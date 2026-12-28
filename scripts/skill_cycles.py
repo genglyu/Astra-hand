@@ -38,6 +38,8 @@ def compact(key, record):
             "waited": "demo_settle" in record["times_ms"],
             "last_gap_mm": [r["gap_mm"] for r in log["demo"][-2:]],
         }
+    if log.get("orient"):
+        extra["tilt"] = log.get("tilt")
     if log.get("balance"):
         extra["balance"] = True
     if log.get("fusion"):
@@ -69,7 +71,7 @@ def compact(key, record):
 
 
 def worker(task):
-    selected, out, resume, refine, fusion, balance, follow = task
+    selected, out, resume, refine, fusion, balance, follow, orient = task
     eyes = BothEyes()
     try:
         for key, sample in selected:
@@ -81,12 +83,17 @@ def worker(task):
                 assert saved["policy"].get("refine", False) == refine
                 assert saved["policy"].get("fusion", False) == fusion
                 assert saved["policy"].get("balance", False) == balance
+                assert saved["policy"].get("orient", False) == orient
                 assert (
                     "return" in saved["policy"]
                     and continuation(saved["policy"]) == follow
                     and "standoff_mm" not in saved["policy"]
                 )
-                if saved["score"]["passed"] and not key.endswith("_00"):
+                if (
+                    saved["score"]["passed"]
+                    and not key.endswith("_00")
+                    and saved["policy"].get("tilt", {}).get("applied_deg", 0) == 0
+                ):
                     continue
                 if stem.with_suffix(".npz").exists():
                     try:
@@ -107,14 +114,18 @@ def worker(task):
                 refine=refine,
                 fusion=fusion,
                 balance=balance,
+                orient=orient,
                 resume=follow,
             )
             score = record["score"]
-            save(
-                stem,
-                record,
-                tape if key.endswith("_00") or not score["passed"] else None,
+            # Retain every failure, each preselected first case and all actual
+            # orientation changes for later contact and decision replay.
+            keep = (
+                key.endswith("_00")
+                or not score["passed"]
+                or record["policy"].get("tilt", {}).get("applied_deg", 0) != 0
             )
+            save(stem, record, tape if keep else None)
             del tape
             print(
                 key,
@@ -135,6 +146,25 @@ def summary(rows, seed, count):
         second = score.get("return", score)
         first = second.get("handoff", second)
         t = row["times_ms"]
+        if "tilt" in row:
+            assert (row["tilt"] is not None) == ("ret_aim" in t)
+            if row["tilt"] is not None:
+                from wrist_profile import CHAMFER, DIAMETER
+
+                tilt = row["tilt"]
+                radius = DIAMETER / 2
+                obs = tilt["observed_deg"]
+                assert len(obs) == 2 and abs(obs[1] - obs[0]) < 2
+                cross = radius * np.sin(np.deg2rad(np.mean(obs)))
+                assert abs(cross - tilt["rim_error_mm"]) < 1e-10
+                bound = np.rad2deg(np.arcsin(1.5 / radius))
+                expected = (
+                    0.0
+                    if abs(cross) <= CHAMFER
+                    else np.clip(np.mean(obs), -bound, bound)
+                )
+                assert abs(expected - tilt["applied_deg"]) < 1e-10
+                assert 0 <= tilt["estimated_speed_ratio"] < 0.95
         if "third" in row:
             third = row["third"]
             assert third["start_passed"] == ("return" in score and second["passed"])
@@ -160,6 +190,24 @@ def summary(rows, seed, count):
             "ret_open" in t
         )
         if score["passed"]:
+            for phase in (first, second, score):
+                assert (
+                    phase["speed_ratio"] <= 1
+                    and phase["soft_errors"] == phase["clips"] == 0
+                )
+                assert (
+                    phase["peak_digit_n"] <= 2.75
+                    and max(phase["overlap_mm"][1:]) <= 0.16
+                )
+                assert (
+                    phase["overlap_mm"][0] <= 0.13 and phase["unsupported_steps"] == 0
+                )
+            stages = [(first, "open"), (second, "ret_open")]
+            if "third" in row:
+                stages.append((score, "demo_open"))
+            for phase, key in stages:
+                a, b = phase["shared_window_ms"]
+                assert a < t[key] < b and b - a == phase["shared_ms"]
             assert (
                 "handoff" in second
                 and first["passed"]
@@ -206,6 +254,18 @@ def summary(rows, seed, count):
         if "third" in rows[0]:
             values.update(
                 start_passed=sum(r["third"]["start_passed"] for r in group),
+                attempted=sum("demo_align" in r["times_ms"] for r in group),
+                touched=sum(
+                    "return" in r["score"] and r["score"]["shared_ms"] > 0
+                    for r in group
+                ),
+                unsupported_steps=sum(
+                    r["score"].get("unsupported_steps", 0) for r in group
+                ),
+                unplanned_contacts=sum(
+                    any("unexpected_contact" in s for s in r["score"]["failures"])
+                    for r in group
+                ),
                 last_released=sum(r["third"]["released"] for r in group),
                 waited=sum(r["third"]["waited"] for r in group),
                 passed_below_008=sum(r["score"]["within_old_0.08_mm"] for r in passed),
@@ -236,7 +296,11 @@ def compare(raw, refined):
         if a == b:
             result["same"] += 1
         else:
-            if base.get("balance") == new.get("balance"):
+            if ("tilt" in base) != ("tilt" in new):
+                assert (new.get("tilt") or {}).get("applied_deg", 0) or new[
+                    "outcome"
+                ] in ("ret_tilt_drift", "ret_tilt_speed")
+            elif base.get("balance") == new.get("balance"):
                 assert not a["passed"] and (
                     new.get("refit_frames", 0) > 0 or new.get("joint_stages")
                 )
@@ -246,17 +310,18 @@ def compare(raw, refined):
     return result
 
 
-def title(refine, fusion, balance, follow):
+def title(refine, fusion, balance, follow, orient=False):
     return (
         ("cycles_" + follow if follow else "cycles")
         + ("_refined" if refine else "")
         + ("_fusion" if fusion else "")
         + ("_balanced" if balance else "")
+        + ("_oriented" if orient else "")
     )
 
 
-def check(dest, refine=False, fusion=False, balance=False, follow=None):
-    name = title(refine, fusion, balance, follow)
+def check(dest, refine=False, fusion=False, balance=False, follow=None, orient=False):
+    name = title(refine, fusion, balance, follow, orient)
     meta = json.loads((dest / (name + ".json")).read_text())
     text = (dest / (name + ".jsonl")).read_text()
     assert hashlib.sha256(text.encode()).hexdigest() == meta["rows_sha256"]
@@ -266,6 +331,7 @@ def check(dest, refine=False, fusion=False, balance=False, follow=None):
         ("refit_frames" in r) == refine
         and ("joint_stages" in r) == fusion
         and ("balance" in r) == balance
+        and ("tilt" in r) == orient
         and r.get("third", {}).get("mode") == follow
         for r in rows
     )
@@ -277,6 +343,11 @@ def check(dest, refine=False, fusion=False, balance=False, follow=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
+    p.add_argument(
+        "--orient",
+        action="store_true",
+        help="match the right pinch diameter to the observed plane",
+    )
     p.add_argument(
         "--balance",
         action="store_true",
@@ -311,7 +382,7 @@ def main():
     args = p.parse_args()
     if args.seed is None:
         args.seed = FOLLOW_SEED if args.follow else SEED
-    name = title(args.refine, args.fusion, args.balance, args.follow)
+    name = title(args.refine, args.fusion, args.balance, args.follow, args.orient)
     if not args.out:
         args.out = OUT / name
     dest = args.report or args.out / "summary"
@@ -329,6 +400,7 @@ def main():
                 args.fusion,
                 args.balance,
                 args.follow,
+                args.orient,
             )
             for j in range(args.jobs)
         ]
@@ -358,7 +430,7 @@ def main():
         (dest / (name + ".json")).write_text(
             json.dumps(result, indent=2, allow_nan=False) + "\n"
         )
-    check(dest, args.refine, args.fusion, args.balance, args.follow)
+    check(dest, args.refine, args.fusion, args.balance, args.follow, args.orient)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ from pass_stereo import fit
 from skill_handoff import Approach, Exchange, PairEyes, crop, finger_ok
 from skill_policy import require
 from skill_receive import RIGHT_CENTER, kinematic, reach, receive_path
-from wrist_profile import DISK, disk
+from wrist_profile import CHAMFER, DIAMETER, DISK, disk
 from wrist_review import pair
 from wrist_sensor import CAM, LEFT_CAM
 
@@ -52,6 +52,56 @@ def start_pose():
     open_left = controls(left[2] @ MIRROR)[1]
     grab = receive(m, np.arange(0, 2300, 2), right[2], balanced=True)[0]
     return approach, parked, hold, open_left, grab
+
+
+def receiver_angle(axes, readings):
+    """Tilt just the right pinch diameter, about the measured center.
+
+    Keep the reference when the mismatch fits within the rim bevel. Cap
+    tip displacement at the same 1.5 mm used to admit the optical fit.
+    This function receives only a robot frame and accepted optical estimates.
+    """
+    diameter, transverse, normal = (axes @ disk()).T
+    tilt = []
+    for row in readings:
+        axis = np.asarray(row["fit"]["normal_world"])
+        if axis @ normal < 0:
+            axis = -axis
+        tilt.append(np.arctan2(axis @ diameter, axis @ normal))
+    require(len(tilt) == 2 and abs(tilt[1] - tilt[0]) < np.deg2rad(2), "ret_tilt_drift")
+    estimate = np.mean(tilt)
+    radius = DIAMETER / 2
+    cross = radius * np.sin(estimate)
+    bound = np.arcsin(1.5 / radius)
+    angle = 0.0 if abs(cross) <= CHAMFER else np.clip(estimate, -bound, bound)
+    return transverse * angle, {
+        "observed_deg": np.rad2deg(tilt).tolist(),
+        "rim_error_mm": float(cross),
+        "applied_deg": float(np.rad2deg(angle)),
+    }
+
+
+def tilted_reach(axes, xyz, delta, readings):
+    from dual_trial import velocity_limits
+    from scipy.spatial.transform import Rotation
+    from t800_dual import AR
+
+    rotvec, stats = receiver_angle(axes, readings)
+    rotated = Rotation.from_rotvec(rotvec).as_matrix() @ axes
+    if stats["applied_deg"] == 0:
+        goal = xyz + axes @ (RIGHT_CENTER - DISK + delta)
+    else:
+        # The incoming pinch rotates about the estimated disk, not the palm.
+        goal = xyz + axes @ delta + rotated @ (RIGHT_CENTER - DISK)
+    start = MEETING[7:]
+    aim = reach("right", goal, rotated, start)
+    # Peak derivative of the quintic ramp is 15/8. The entry is 380 ms,
+    # and return to the original posture takes 420 ms.
+    speed = 1.875 * abs(aim - start) / 0.380
+    ratio = float(np.max(speed / velocity_limits(kinematic())[AR]))
+    stats["estimated_speed_ratio"] = ratio
+    require(ratio < 0.95, "ret_tilt_speed")
+    return aim, stats
 
 
 class Return(Exchange):
@@ -128,8 +178,12 @@ class Return(Exchange):
         xyz, _ = target()
         # reach() indexes the face-grip reference. Convert the desired shift
         # back to that reference before solving IK for the right rim grip.
-        goal = xyz + right @ (RIGHT_CENTER - DISK + delta)
-        aim = reach("right", goal, right, MEETING[7:])
+        if self.log.get("orient"):
+            aim, stats = tilted_reach(right, xyz, delta, self.log["return"][-2:])
+            self.log["tilt"] = stats
+        else:
+            goal = xyz + right @ (RIGHT_CENTER - DISK + delta)
+            aim = reach("right", goal, right, MEETING[7:])
         r = yield rec.move("ret_aim", 380, 140, ar=aim, look=True)
         residual = self.observe(r, "ret_aim")
         self.log["return_residual_mm"] = residual.tolist()

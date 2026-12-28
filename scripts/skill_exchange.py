@@ -278,7 +278,14 @@ def cycle_score(sample, m, tape, log, times, clips):
 
 
 def policy_for(
-    correct, early, cycle, resume=None, refine=False, fusion=False, balance=False
+    correct,
+    early,
+    cycle,
+    resume=None,
+    refine=False,
+    fusion=False,
+    balance=False,
+    orient=False,
 ):
     if resume:
         from skill_continue import EarlyNext, NextPass
@@ -289,7 +296,7 @@ def policy_for(
 
         policy = (EarlyReturn if early else Return)(correct)
     else:
-        if refine or fusion or balance:
+        if refine or fusion or balance or orient:
             raise ValueError("These options apply only to the return")
         return (Approach if early else Exchange)(correct)
     if refine:
@@ -298,6 +305,8 @@ def policy_for(
         policy.log["fusion"] = True
     if balance:
         policy.log["balance"] = True
+    if orient:
+        policy.log["orient"] = True
     return policy
 
 
@@ -323,6 +332,7 @@ def recorded_policy(report):
         log.get("refine", False),
         log.get("fusion", False),
         log.get("balance", False),
+        log.get("orient", False),
     )
 
 
@@ -346,9 +356,10 @@ def run(
     refine=False,
     fusion=False,
     balance=False,
+    orient=False,
 ):
     cycle = cycle or resume is not None
-    policy = policy_for(correct, early, cycle, resume, refine, fusion, balance)
+    policy = policy_for(correct, early, cycle, resume, refine, fusion, balance, orient)
     dev = Drive(sample, policy.plan.robot, eyes, middle=True)
     clips = {}
 
@@ -562,6 +573,11 @@ def main():
     )
     p.add_argument("--slippery", action="store_true")
     p.add_argument(
+        "--orient",
+        action="store_true",
+        help="use both wrist views to tilt the receiving right hand",
+    )
+    p.add_argument(
         "--balance",
         action="store_true",
         help="blend the loaded left hand to the old donor preload while the right approaches",
@@ -604,13 +620,14 @@ def main():
         p.error("--index requires a nonnegative number and --seed")
     if args.resume:
         args.cycle = True
-    if (args.refine or args.fusion or args.balance) and not args.cycle:
+    if (args.refine or args.fusion or args.balance or args.orient) and not args.cycle:
         p.error("the return options require --return or --continue")
     if args.empty:
         if (
             args.refine
             or args.fusion
             or args.balance
+            or args.orient
             or (args.resume and args.resume != "brake")
             or args.check
             or args.audit
@@ -664,6 +681,7 @@ def main():
         key += "_refined" if args.refine else ""
         key += "_fusion" if args.fusion else ""
         key += "_balanced" if args.balance else ""
+        key += "_oriented" if args.orient else ""
         key += "_" + args.resume if args.resume else ""
         path = args.record or args.out / key
         if args.check or args.record:
@@ -674,6 +692,7 @@ def main():
                 assert args.refine == report["policy"].get("refine", False)
                 assert args.fusion == report["policy"].get("fusion", False)
                 assert args.balance == report["policy"].get("balance", False)
+                assert args.orient == report["policy"].get("orient", False)
                 assert args.cycle == cycle and args.early == (
                     "standoff_mm" in report["policy"]
                 )
@@ -704,6 +723,7 @@ def main():
                     refine=args.refine,
                     fusion=args.fusion,
                     balance=args.balance,
+                    orient=args.orient,
                 )
                 save(path, report, tape)
             record = {"report": report}

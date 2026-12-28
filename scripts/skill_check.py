@@ -248,7 +248,41 @@ def check_progression(root):
     assert rows[1]["outcome"] == rows[2]["outcome"] == "demo_show_gap"
 
 
+def check_plane_response():
+    """Known input planes, including reversed signs and rejected inter-frame motion."""
+    from scipy.spatial.transform import Rotation
+    from skill_policy import Stop
+    from skill_return import receiver_angle
+    from wrist_profile import CHAMFER, DIAMETER, disk
+
+    axes = Rotation.from_rotvec([0.7, -0.2, 0.4]).as_matrix()
+    diameter, transverse, normal = (axes @ disk()).T
+
+    def reading(unit):
+        return {"fit": {"normal_world": unit.tolist()}}
+
+    for angle in (0, -1, 1, -4, 4, -11, 11):
+        observed = (
+            Rotation.from_rotvec(transverse * np.radians(angle)).as_matrix() @ normal
+        )
+        delta, stats = receiver_angle(axes, [reading(observed), reading(-observed)])
+        after = Rotation.from_rotvec(delta).as_matrix() @ diameter
+        assert abs(after @ observed) <= abs(diameter @ observed) + 1e-10
+        assert abs(np.sin(np.linalg.norm(delta))) * DIAMETER / 2 <= 1.5 + 1e-10
+        if CHAMFER < abs(stats["rim_error_mm"]) < 1.5:
+            assert abs(after @ observed) < 1e-10
+        elif abs(stats["rim_error_mm"]) <= CHAMFER:
+            assert stats["applied_deg"] == 0
+    try:
+        receiver_angle(axes, [reading(normal), reading(observed)])
+    except Stop as exc:
+        assert str(exc) == "ret_tilt_drift"
+    else:
+        raise AssertionError("unsteady attitude accepted")
+
+
 def check(root):
+    check_plane_response()
     check_handoff(root)
     check_return(root)
     check_continuation(root)
