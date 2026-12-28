@@ -10,6 +10,8 @@
 
 在仓库根目录运行 `.venv/bin/python -B research/vision/smoke.py`。只需 NumPy 和随仓库提供的权重。检查模型校验和、缺测、倒序、时钟、因果性、盲制动拒批以及流式接口与批量计算的一致性。不读取 `outputs/`，不加载 MuJoCo 或 PyTorch，不改写报告。另用 `research/vision/run.sh check` 同时核对已提交的逐次结果、图表和单端算法。初步回归测试的七项检查使用训练模板构造输入，不计入实验样本。
 
+桌面交接与新起姿补报另运行 `research/vision/run.sh desk-check`。只需 NumPy 和已提交文件，无需原始转笔记录。其检查边界和大档案核对命令见[复现方法](DESK.md#复现)。
+
 ## 在评测新估计器前确定的方案
 
 - 开发数据由 `scripts/turn_bank.py` 用 `models/training/desk_starts_v2.npz` 重新做固定腕仿真。按 `scene % 5` 分组，2、3、4 训练，1 选模型，0 校准。相同源场景两侧和多次扰动均在同一组。训练时使用带噪投影和缺帧，测试时使用由 RGB 识别的色环。

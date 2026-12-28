@@ -1,0 +1,275 @@
+{
+  "planned": {
+    "placements": 192,
+    "no_turn": 8,
+    "same_source_ticks": 6732,
+    "coincident_input_eligible_ticks": 4332,
+    "new_abstentions": 0,
+    "new_reports": 1,
+    "lost_correct_only": 0,
+    "gained_correct_only": 0,
+    "both_report": 106,
+    "later": 0,
+    "earlier": 6,
+    "ms_to_first_report_delta": [
+      -22.26415,
+      -40.0,
+      -7.10116
+    ],
+    "original": {
+      "called": 106,
+      "wrong": 1,
+      "first_wrong": 1,
+      "last_wrong": 1,
+      "correct_only": 105,
+      "wrong_ticks": 6,
+      "issued_ticks": 39734,
+      "error_ids": [
+        135
+      ],
+      "earliest_wrong_ms": 380,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "once": {
+      "called": 107,
+      "wrong": 2,
+      "first_wrong": 2,
+      "last_wrong": 2,
+      "correct_only": 105,
+      "wrong_ticks": 7,
+      "issued_ticks": 39832,
+      "error_ids": [
+        125,
+        135
+      ],
+      "earliest_wrong_ms": 240,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "called_change_pp": [
+      0.52083,
+      0.0,
+      1.5625
+    ],
+    "wrong_change_pp": [
+      0.52083,
+      0.0,
+      1.5625
+    ],
+    "correct_only_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "results_sha256": "9ce72dd643eaf0fb782811a2c14f404760a3c4a7fb278fe18da516f290402459",
+    "plan_sha256": "2f9e31756f6855e96acdd30460827639f78a5b83476aa131143f61beca771c66",
+    "same_source_output_ticks": 1866
+  },
+  "nominal": {
+    "placements": 96,
+    "no_turn": 1,
+    "same_source_ticks": 3528,
+    "coincident_input_eligible_ticks": 2272,
+    "new_abstentions": 0,
+    "new_reports": 0,
+    "lost_correct_only": 0,
+    "gained_correct_only": 0,
+    "both_report": 61,
+    "later": 0,
+    "earlier": 4,
+    "ms_to_first_report_delta": [
+      -17.04918,
+      -38.3871,
+      -1.49254
+    ],
+    "original": {
+      "called": 61,
+      "wrong": 0,
+      "first_wrong": 0,
+      "last_wrong": 0,
+      "correct_only": 61,
+      "wrong_ticks": 0,
+      "issued_ticks": 15849,
+      "error_ids": [],
+      "earliest_wrong_ms": null,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "once": {
+      "called": 61,
+      "wrong": 0,
+      "first_wrong": 0,
+      "last_wrong": 0,
+      "correct_only": 61,
+      "wrong_ticks": 0,
+      "issued_ticks": 15904,
+      "error_ids": [],
+      "earliest_wrong_ms": null,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "called_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrong_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "correct_only_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "results_sha256": "126f845c3050ea8cf07c5a5ce3ba9f695223de91aeff9cb6b14c13585939b084",
+    "plan_sha256": "2f9e31756f6855e96acdd30460827639f78a5b83476aa131143f61beca771c66",
+    "same_source_output_ticks": 1203
+  },
+  "random": {
+    "placements": 96,
+    "no_turn": 1,
+    "same_source_ticks": 3528,
+    "coincident_input_eligible_ticks": 2254,
+    "new_abstentions": 0,
+    "new_reports": 1,
+    "lost_correct_only": 0,
+    "gained_correct_only": 1,
+    "both_report": 57,
+    "later": 0,
+    "earlier": 4,
+    "ms_to_first_report_delta": [
+      -28.07018,
+      -57.60262,
+      -2.90909
+    ],
+    "original": {
+      "called": 57,
+      "wrong": 0,
+      "first_wrong": 0,
+      "last_wrong": 0,
+      "correct_only": 57,
+      "wrong_ticks": 0,
+      "issued_ticks": 13311,
+      "error_ids": [],
+      "earliest_wrong_ms": null,
+      "p50_p90_first_report_ms": [
+        240.0,
+        792.0
+      ]
+    },
+    "once": {
+      "called": 58,
+      "wrong": 0,
+      "first_wrong": 0,
+      "last_wrong": 0,
+      "correct_only": 58,
+      "wrong_ticks": 0,
+      "issued_ticks": 13397,
+      "error_ids": [],
+      "earliest_wrong_ms": null,
+      "p50_p90_first_report_ms": [
+        240.0,
+        774.0
+      ]
+    },
+    "called_change_pp": [
+      1.04167,
+      0.0,
+      3.125
+    ],
+    "wrong_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "correct_only_change_pp": [
+      1.04167,
+      0.0,
+      3.125
+    ],
+    "results_sha256": "dcbe29b580c661788b5588db7bb2de825dbfa86c5cd092f82dd1d64c4d298563",
+    "plan_sha256": "2f9e31756f6855e96acdd30460827639f78a5b83476aa131143f61beca771c66",
+    "same_source_output_ticks": 1095
+  },
+  "frozen": {
+    "placements": 96,
+    "no_turn": 0,
+    "same_source_ticks": 3600,
+    "coincident_input_eligible_ticks": 2270,
+    "new_abstentions": 0,
+    "new_reports": 0,
+    "lost_correct_only": 0,
+    "gained_correct_only": 0,
+    "both_report": 48,
+    "later": 0,
+    "earlier": 3,
+    "ms_to_first_report_delta": [
+      -22.91667,
+      -49.13217,
+      0.0
+    ],
+    "original": {
+      "called": 48,
+      "wrong": 1,
+      "first_wrong": 1,
+      "last_wrong": 1,
+      "correct_only": 47,
+      "wrong_ticks": 18,
+      "issued_ticks": 12304,
+      "error_ids": [
+        39
+      ],
+      "earliest_wrong_ms": 240,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "once": {
+      "called": 48,
+      "wrong": 1,
+      "first_wrong": 1,
+      "last_wrong": 1,
+      "correct_only": 47,
+      "wrong_ticks": 18,
+      "issued_ticks": 12359,
+      "error_ids": [
+        39
+      ],
+      "earliest_wrong_ms": 240,
+      "p50_p90_first_report_ms": [
+        240.0,
+        720.0
+      ]
+    },
+    "called_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "wrong_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "correct_only_change_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "results_sha256": "fcb1b60d7019e24e786904b1d606af5d5b4563db478716d9d3fbc4722d74b417",
+    "plan_sha256": "2f9e31756f6855e96acdd30460827639f78a5b83476aa131143f61beca771c66",
+    "same_source_output_ticks": 902
+  }
+}
