@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>指关节的往返力矩 · Astra Hand</title>
+<style>
+:root{--paper:#f9f9f5;--ink:#11272b;--dim:#4a6265;--line:#c8d6d2;--wash:#e5f2ec;--teal:#006958;--blue:#225b99;--amber:#ad4815;--mono:"DejaVu Sans Mono",ui-monospace,monospace;--sans:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1240px,92%);margin:auto}
+a{color:var(--teal);text-underline-offset:4px}
+header,footer,.line,nav,.controls,.legend,.jump,.nav{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+header,footer,.line{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header strong,.small{letter-spacing:.06em;font:600 14px/1.45 var(--mono)}
+header strong{font-size:17px;letter-spacing:.08em}
+header strong::before{content:"";display:inline-block;width:24px;height:6px;background:var(--teal);vertical-align:middle;margin-right:14px}
+nav,.legend,footer,.note,small{color:var(--dim);font-size:14px}
+nav{gap:21px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.2vw,42px);line-height:1.28;letter-spacing:-.03em;margin:9px 0}
+h2{font-size:22px;font-weight:600;line-height:1.4}
+.note{margin-top:7px}
+.small{color:var(--teal)}
+.intro{padding:29px 0 22px;gap:25px;align-items:end}
+.intro p{color:var(--dim);font-size:15px}
+.controls{gap:18px}
+label{font-size:14px;font-weight:500}
+select,button,input{font:inherit;color:inherit;accent-color:var(--teal)}
+select,button{border-radius:7px;border:1px solid #aebfba;background:#fff;min-height:43px;padding:7px 13px;font-size:15px}
+select{display:block;margin-top:5px;min-width:160px}
+button,select,input{cursor:pointer}
+button:hover{background:var(--wash);border-color:var(--teal)}
+button:active{background:#d4e7dd}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #bc6724;outline-offset:3px}
+.board{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(324px,31%)}
+.chart,aside{padding:clamp(17px,2.2vw,32px);min-width:0}
+aside{background:#f2f7f4;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:15px}
+.legend{gap:10px 18px;margin:9px 0 3px}
+.legend span{white-space:nowrap}
+.legend i{display:inline-block;vertical-align:middle;border-top:3px solid var(--teal);width:22px;margin:0 7px 2px 0}
+.legend i.back{border-color:var(--blue);border-top-style:dashed}
+.legend i.point{border:0;border-radius:50%;background:var(--amber);width:10px;height:10px}
+#plot{width:100%;height:clamp(285px,27vw,355px);display:block}
+.jump{margin-top:5px;gap:10px}
+.jump button{flex:1;font-size:14px}
+#q{width:100%;margin:0;min-height:33px}
+#angle{font:600 22px/1.4 var(--mono)}
+#net{font:600 clamp(31px,3vw,40px)/1.32 var(--mono);color:var(--amber)}
+.value{font:500 16px/1.3 var(--mono)}
+.breakdown{display:grid;gap:8px}
+.breakdown .line{font-size:15px;gap:10px}
+.breakdown .line span{font-family:var(--mono)}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:1px 0}
+#model{font-size:18px;font-weight:600}
+#validation{line-height:1.75}
+.positive{color:var(--teal)}
+.back{color:var(--blue)}
+#angleLabel{margin-right:auto}
+#report{margin:38px 0 25px}
+#report .line{align-items:end}
+#report p{color:var(--dim);font-size:15px;margin:7px 0 0}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;margin-top:20px}
+table{width:100%;font-size:14px;border-collapse:collapse}
+th,td{padding:10px 5px;border-bottom:1px solid var(--line);text-align:right}
+td{font-family:var(--mono)}
+th:first-child,td:first-child{font-family:var(--sans);text-align:left}
+th{font-size:13px;color:var(--dim);font-weight:500}
+caption{font-weight:600;text-align:left;padding:8px 0}
+.cols article{min-width:0}
+#report .caption{font-size:13px}
+footer{border-top:1px solid var(--line);padding:18px 0 36px}
+@media(max-width:910px){.board,.cols{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:24px}aside>hr{display:none}#detail{grid-column:1/-1}.intro{align-items:start;gap:15px}.chart{padding:18px 22px}select{min-width:0;width:100%}.controls{width:100%}.controls label{flex:1}.cols{gap:15px}}
+@media(max-width:540px){nav{gap:14px;font-size:13px}header{gap:8px;padding:14px 0}.intro{padding:20px 0 14px}h2{font-size:19px}.legend{font-size:12px;gap:6px 10px}.legend i{width:15px;margin-right:5px}.chart,aside{padding:15px}aside{display:flex;gap:11px}aside>hr{display:block}#plot{height:258px}.controls{gap:9px}.controls label:last-child{flex:1.28}select,button{padding:7px;font-size:14px}.jump{gap:8px}.jump button{line-height:1.4}#report{margin-top:26px}td,th{font-size:12px;padding:9px 3px}#report p{font-size:14px}.cols{margin-top:12px}#report label{flex:1}}
+</style>
+</head>
+<body>
+<header><strong>ASTRA HAND</strong><nav><a href="#report">配对结果</a><a href="settle.png">松手精度</a><a href="spiral.mp4">开合回放 ↗</a></nav></header>
+<main>
+<section class="intro line">
+<div><span class="small">WAVE 01 &nbsp; / &nbsp; 关节弹性</span>
+<h1>同一个角度，两种助力</h1>
+<p>来回拖动角度，观察单根关节反向后，弹力怎样随运动历史变化。</p></div>
+<div class="controls">
+<label>虚拟手<select id="unit"></select></label>
+<label>右手关节<select id="axis"></select></label>
+</div>
+</section>
+<div class="board">
+<section class="chart">
+<div class="line"><h2>角度与被动力矩</h2><span class="small" id="jointCode"></span></div>
+<div class="legend"><span><i></i>从下限转来</span><span><i class="back"></i>从上限转来</span><span><i class="point"></i>当前路径</span></div>
+<svg id="plot" role="img" aria-label="随关节角变化的两个准静态力矩分支和当前力矩"></svg>
+<div class="line"><label for="q" id="angleLabel">目标关节角</label><output for="q" id="angle"></output></div>
+<input id="q" type="range" step="1" aria-describedby="qhelp">
+<div class="jump">
+<button id="forward" class="positive">从下限到此角度</button>
+<button id="backward" class="back">从上限到此角度</button>
+<button id="reverse">反向 1°</button></div>
+<p class="note" id="qhelp">两条曲线各从一个行程端点开始。小幅反向时，当前力矩可以停在两条曲线之间。</p>
+</section>
+<aside>
+<div><small>当前助力矩　mN·m</small><div id="net" aria-live="polite">—</div>
+<p class="note">符号沿本轴编码器正向。这里显示关节力矩，指尖力还取决于姿态和接触位置。</p></div>
+<hr>
+<div class="breakdown">
+<div class="line">静态弹力矩 <span id="elastic"></span></div>
+<div class="line">滞回贡献 <span id="hysteresis"></span></div>
+<hr>
+<div class="line positive">从下限转来 <span id="inc"></span></div>
+<div class="line back">从上限转来 <span id="dec"></span></div>
+<div class="line">同角度力矩差 <span id="gap"></span></div>
+</div>
+<hr>
+<div id="detail"><small>该轴采用的模型</small><div id="model"></div><p class="note" id="validation"></p></div>
+</aside>
+</div>
+<section id="report">
+<div class="line">
+<div><h2>什么时候需要记住换向</h2>
+<p>同一批 128 只虚拟手，分别装上六种假设元件。每个格子列出 128 场开合的运动误差中位数。</p></div>
+<label>指令下发延迟估计<select id="delay"><option value="cross6">6 ms</option><option value="cross">2 ms</option></select></label>
+</div>
+<div class="cols">
+<article>
+<table><caption>控制器跟踪误差　°</caption><thead><tr><th>仿真元件</th><th>直线</th><th>静态曲线</th><th>曲线加记忆</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="caption">每场取伸展与屈曲中较大的全轴均方根误差。每行较小值以粗体标出。实际下发延迟有 4、8、12 ms 三种。</p>
+</article>
+<article>
+<table><caption>同一只手混装不同元件</caption><thead><tr><th>补偿方式</th><th>通过场数</th><th>中位误差 °</th></tr></thead><tbody id="fit"></tbody></table>
+<p class="caption">另测 18 只手，每只 12 个动作。按轴选型使用独立往返扫描，测试扫描仅用于评分。这里固定用 6 ms 提前量。</p>
+<p class="caption"><a href="selection.csv">标定数据</a>　<a href="selected_units.csv">按手配对</a>　<a href="cross6.csv" id="download">当前时序的逐场结果</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer><span>正常重力下的仿真研究 · 图中忽略速度阻尼、接触和端部缓冲</span><a href="../../research/elastic/MODELS.md">建模与适用范围 ↗</a></footer>
+<script id="payload" type="application/json">DATA_PLACEHOLDER</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el('payload').textContent);
+const choices=['直线','静态曲线','曲线加记忆'];
+const ids=['linear','curve','memory'];
+const digits={thumb:'拇指',index:'食指',middle:'中指',ring:'无名指',pinky:'小指'};
+const names={CMC:'腕掌',MCP:'掌指',PIP:'近端',DIP:'远端',IP:'指间'};
+const signs={AA:'侧摆',FE:'屈伸'};
+const clamp=(u,a,b)=>Math.max(a,Math.min(b,u));
+const fmt=x=>(Math.abs(x)<.005?0:x).toFixed(2);
+const degrees=x=>(x/10).toFixed(1)+'°';
+const box=el('q');
+const last=new Map();
+const plots=el('plot');
+let joint,lo,hi,law,s;
+const mnemonic=id=>{
+  const [,d,k,action]=data.names[id].split('_');
+  return digits[d]+' '+names[k]+(signs[action] || (k==='CMC'?'活动':'屈伸'));
+};
+data.sets.forEach((v,k)=>el('unit').add(new Option(v.name,k)));
+data.names.forEach((v,k)=>el('axis').add(new Option(String(k).padStart(2,'0')+'  '+mnemonic(k),k)));
+el('axis').value='9';
+
+function elastic(law,x){
+  if(!law)return 0;
+  const a=law.t;
+  let l=0,r=a.length/2-1;
+  while(l+1<r){
+    const m=(l+r)>>1;
+    if(a[m*2]<=x)l=m;else r=m;
+  }
+  const f=(x-a[2*l])/(a[2*r]-a[2*l]);
+  return (a[2*l+1]*(1-f)+a[2*r+1]*f)/1000;
+}
+function move(law,z,delta){
+  return law?law.w.map((r,i)=>clamp(z[i]+delta,-r,r)):[];
+}
+function drag(law,z){
+  return law?-law.h.reduce((sum,h,i)=>sum+h*z[i]/law.w[i],0)/1000:0;
+}
+function branch(x,up){
+  if(!law)return 0;
+  const z=law.w.map(r=>clamp(up?x-lo-r:x-hi+r,-r,r));
+  return elastic(law,x)+drag(law,z);
+}
+function newState(x){
+  return {x,z:law?law.w.map(r=>clamp(x-lo-r,-r,r)):[],direction:1,trace:[]};
+}
+function step(x){
+  x=clamp(x,lo,hi);
+  if(x===s.x)return;
+  s.direction=Math.sign(x-s.x);
+  const start=s.x, count=Math.ceil(Math.abs(x-start)/2);
+  if(!s.trace.length)s.trace.push([s.x,elastic(law,s.x)+drag(law,s.z)]);
+  for(let i=1;i<=count;i++){
+    const q=start+(x-start)*i/count;
+    s.z=move(law,s.z,q-s.x);s.x=q;
+    s.trace.push([q,elastic(law,q)+drag(law,s.z)]);
+  }
+  if(s.trace.length>170)s.trace.splice(0,s.trace.length-170);
+}
+function startFrom(up){
+  const x=s.x;
+  s.z=law?law.w.map(r=>up?-r:r):[];s.x=up?lo:hi;
+  s.direction=up?1:-1;s.trace.length=0;
+  step(x);s.trace.length=0;refresh();
+}
+function choose(){
+  joint=Number(el('axis').value);
+  const idx=Number(el('unit').value);
+  [lo,hi]=data.limits[joint];
+  law=data.sets[idx].laws[joint];
+  const key=idx+'/'+joint;
+  if(!last.has(key)){
+    const x=hi>=600?450:Math.round((lo+hi)/2);
+    last.set(key,newState(x));
+  }
+  s=last.get(key);
+  const [,d,k,a]=data.names[joint].split('_');
+  el('jointCode').textContent=[d,k,a].filter(Boolean).join(' · ').toUpperCase();
+  box.min=lo;box.max=hi;
+  el('model').textContent=law?choices[ids.indexOf(law.model)]:'未安装卷簧';
+  el('validation').textContent=!law?'这个关节没有附加卷簧。其余手指的状态保持不变。':
+    law.rms!==null?'独立测试的力矩均方根误差为 '+law.rms.toFixed(3)+' mN·m。选型只使用该轴的往返测量。':
+    (idx===0?'初版假设曲线。每轴有两条独立的摩擦支路。':'按持续握持时的电机负担，分别减弱各轴弹性和摩擦支路。');
+  refresh();
+}
+function refresh(){
+  const x=s.x,base=elastic(law,x),h=drag(law,s.z),net=base+h,up=branch(x,true),down=branch(x,false);
+  box.value=String(x);box.setAttribute('aria-valuetext',degrees(x));
+  el('angle').textContent=degrees(x);
+  el('reverse').disabled=(x-s.direction*10<lo||x-s.direction*10>hi);
+  for(const [id,v] of Object.entries({elastic:base,hysteresis:h,net,inc:up,dec:down,gap:Math.abs(up-down)}))el(id).textContent=fmt(v);
+  draw();
+}
+
+function draw(){
+  const width=Math.floor(plots.getBoundingClientRect().width);
+  const height=Math.floor(plots.getBoundingClientRect().height);
+  if(width<50)return;
+  const small=width<420;
+  const l=small?49:61,r=width-(small?13:23),t=32,b=height-40;
+  const up=[],down=[];
+  for(let j=0;j<=320;j++){
+    const x=lo+(hi-lo)*j/320;
+    up.push([x,branch(x,true)]);down.push([x,branch(x,false)]);
+  }
+  const stack=up.concat(down).map(v=>v[1]);
+  const d0=Math.min(...stack),d1=Math.max(...stack);
+  const pad=Math.max((d1-d0)*.09,.25);
+  const y0=d0-pad,y1=d1+pad;
+  const X=x=>l+(x-lo)*(r-l)/(hi-lo);
+  const Y=y=>b-(y-y0)*(b-t)/(y1-y0);
+  const path=arr=>arr.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2)).join(' ');
+  plots.setAttribute('viewBox','0 0 '+width+' '+height);
+  plots.replaceChildren();
+  function mark(what,attrs,txt){
+    const n=document.createElementNS('http://www.w3.org/2000/svg',what);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+    if(txt!==undefined)n.textContent=txt;
+    plots.append(n);
+  }
+  const text=(x,y,v,align='middle')=>mark('text',{x,y,'text-anchor':align,fill:'var(--dim)','font-size':small?11:12,'font-family':'var(--mono)'},v);
+  const line=(x1,y1,x2,y2,extra={})=>mark('line',{x1,y1,x2,y2,stroke:'var(--line)',...extra});
+  text(0,17,'mN·m','start');
+  text(width-1,height-4,'°','end');
+  function ticks(min,max,n){
+    const base=Math.pow(10,Math.floor(Math.log10((max-min)/n)));
+    const step=[1,2,2.5,5,10].find(x=>x*base>=(max-min)/n)*base;
+    const values=[];
+    for(let i=Math.ceil(min/step);i<=Math.floor(max/step);i++)values.push(Number((i*step).toFixed(5)));
+    return values;
+  }
+  for(const y of ticks(y0,y1,5)){
+    line(l,Y(y),r,Y(y),y===0?{stroke:'var(--dim)'}:{});
+    text(l-10,Y(y)+4,String(y),'end');
+  }
+  for(const v of ticks(lo/10,hi/10,small?4:7)){
+    line(X(10*v),t,X(10*v),b,{'stroke-opacity':.54});
+    text(X(10*v),b+21,String(v));
+  }
+  line(l,t,l,b);line(l,b,r,b);
+  mark('path',{d:path(up)+' '+path(down.slice().reverse()).replace('M','L')+'Z',fill:'var(--wash)'});
+  const curve=(arr,color,dash,thickness)=>mark('path',{d:path(arr),stroke:color,fill:'none','stroke-width':thickness,'stroke-dasharray':dash,'stroke-linecap':'round','stroke-linejoin':'round'});
+  curve(up,'var(--teal)','none',2.4);curve(down,'var(--blue)','6 6',2.2);
+  const px=X(s.x),py=Y(elastic(law,s.x)+drag(law,s.z));
+  line(px,t,px,b,{stroke:'var(--amber)','stroke-dasharray':'3 4'});
+  if(s.trace.length)curve(s.trace,'var(--amber)','none',2.5);
+  mark('circle',{cx:px,cy:py,r:5.8,fill:'var(--amber)',stroke:'white','stroke-width':1.8});
+  plots.setAttribute('aria-label',mnemonic(joint)+'在 '+degrees(s.x)+' 的当前被动力矩为 '+el('net').textContent+' 毫牛米');
+}
+el('axis').addEventListener('change',choose);
+el('unit').addEventListener('change',choose);
+box.addEventListener('input',()=>{step(Number(box.value));refresh()});
+el('forward').addEventListener('click',()=>startFrom(true));
+el('backward').addEventListener('click',()=>startFrom(false));
+el('reverse').addEventListener('click',()=>{step(s.x-10*s.direction);refresh()});
+new ResizeObserver(draw).observe(plots);
+function timing(){
+  const timing=el('delay').value;
+  const rows=data.scores[timing];
+  const labels=['直线，无滞回','曲线，无滞回','曲线，弱滞回','曲线，标称滞回','曲线，强滞回','直线，标称滞回'];
+  el('compare').replaceChildren();
+  rows.forEach((numbers,i)=>{
+    const row=el('compare').insertRow();
+    row.insertCell().textContent=labels[i];
+    for(const n of numbers){
+      const dest=row.insertCell();
+      dest.textContent=n.toFixed(4);
+      if(n===Math.min(...numbers)){dest.style.fontWeight='bold';dest.className='positive'}
+    }
+  });
+  el('download').href=timing+'.csv';
+}
+data.scores.mix.forEach(([ok,n,rms],i)=>{
+  const row=el('fit').insertRow();
+  row.insertCell().textContent=['统一标称参数','逐轴拟合直线','逐轴拟合静态曲线','逐轴拟合带记忆曲线','按轴独立选择'][i];
+  row.insertCell().textContent=ok+' / '+n;
+  row.insertCell().textContent=rms.toFixed(5);
+});
+el('delay').addEventListener('change',timing);
+function check(){
+  let count=0,max=0;
+  for(const set of data.sets){
+    Object.keys(set.laws).sort((a,b)=>Number(a)-Number(b)).forEach((j,k)=>{
+      const law=set.laws[j];
+      let z=law.w.map(v=>v),prev=data.limits[j][1];
+      for(const [angles,torques] of set.test){
+        const x=angles[j];
+        z=move(law,z,x-prev);prev=x;
+        max=Math.max(max,Math.abs(1000*(elastic(law,x)+drag(law,z))-torques[k]));
+        count++;
+      }
+    });
+  }
+  if(!Number.isFinite(max)||max>.51||count!==2560)throw new Error('Curve check failed '+max);
+  document.documentElement.dataset.verified=String(count);
+  document.documentElement.dataset.maxError=String(max);
+}
+check();choose();timing();
+</script>
+</body>
+</html>
