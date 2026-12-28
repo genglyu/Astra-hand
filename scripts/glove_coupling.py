@@ -19,6 +19,7 @@ from glove_cycles import block
 from glove_isolation import OUT
 from glove_model import write_json
 from glove_phase import DIGIT, Sequence
+from glove_response import read_weights
 from glove_servo import CONTACT_GAINS
 from spin import HIGH, LOW
 
@@ -28,7 +29,8 @@ RAMP = 640
 SETTLE = 1100
 TRANSFER_MS = 1500
 PAD_POLICIES = ("pad", "pad_local")
-AFTER_TRANSFER = ("seated", "tangent", *PAD_POLICIES)
+HELPERS = ("tangent", "learned", *PAD_POLICIES)
+AFTER_TRANSFER = ("seated", *HELPERS)
 
 
 def counterflex(q):
@@ -121,6 +123,7 @@ class Probe(Sequence):
         if axis not in range(22) or (axis != J and policy in ("finger", "compliant")):
             raise ValueError("The planar compensation model is for the middle MCP only")
         self.axis = axis
+        self.helpers = read_weights()[:, axis] if policy == "learned" else None
         kwargs = (
             {"jitter_ms": timing.jitter_ms, "rate": timing.rate, "seed": timing.seed}
             if timing
@@ -162,10 +165,12 @@ class Probe(Sequence):
             self.pose = y.copy()
             self.command = previous.copy()
             self.balance = ff.copy()
-            if self.policy in ("tangent", *PAD_POLICIES):
-                helper = tangent_step(
-                    ctl, self.axis, y, previous, ff, pad=self.policy in PAD_POLICIES
-                )
+            if self.policy in HELPERS:
+                helper = self.helpers
+                if helper is None:
+                    helper = tangent_step(
+                        ctl, self.axis, y, previous, ff, pad=self.policy in PAD_POLICIES
+                    )
                 amount = self.nominal[:, self.axis] - self.nominal[CUT, self.axis]
                 self.nominal += amount[:, None] * helper
             if self.policy == "finger":
@@ -203,7 +208,7 @@ class Probe(Sequence):
 
 
 def run(pair):
-    dest, i, spec, policy, system, model, dwell, damper, axes = pair
+    dest, i, spec, policy, system, model, dwell, damper, axes, save_response = pair
     c = replace(
         spec,
         mode="powered",
@@ -221,22 +226,28 @@ def run(pair):
         c = replace(c, close="guard", release="plan", jitter_ms=0.0, rate=0.0)
     base, b = simulate(c, sequence=Probe(0.0, policy, dwell, timing=timing))
     records = {}
+    response = []
     for axis in axes:
         label = i if len(axes) == 1 else f"{i:03}_{axis:02}"
         test, t = simulate(
             c, sequence=Probe(np.deg2rad(sign), policy, dwell, axis, timing=timing)
         )
         records[label] = measure(dest, label, policy, axis, i, sign, base, b, test, t)
+        if save_response:
+            w = slice(records[label]["start_ms"], int(t["stop"]), 10)
+            response.append(sign * np.rad2deg(t["q"][w, :22] - b["q"][w, :22]))
+    if save_response:
+        np.savez_compressed(
+            dest / f"response_{i:03}.npz",
+            step_deg=np.stack(response, axis=-1),
+            seed=c.seed,
+        )
     return records
 
 
 def measure(dest, label, policy, axis, i, sign, base, b, test, t):
     other = DIGIT != DIGIT[axis]
-    still = (
-        other
-        if policy in ("finger", "tangent", *PAD_POLICIES)
-        else np.arange(22) != axis
-    )
+    still = other if policy in ("finger", *HELPERS) else np.arange(22) != axis
     end = int(t["stop"])
     start = START - 4 + (TRANSFER_MS if policy in AFTER_TRANSFER else 0)
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
@@ -309,6 +320,9 @@ def measure(dest, label, policy, axis, i, sign, base, b, test, t):
 def main(o):
     dest = OUT / o.run / "coupling"
     dest.mkdir(exist_ok=True, parents=True)
+    physical = list(block("cylinder", o.n, o.seed))
+    if o.both_directions:
+        physical = [(2 * i + j, c) for i, c in physical for j in (0, 1)]
     tasks = [
         (
             dest,
@@ -320,8 +334,9 @@ def main(o):
             o.dwell_ms,
             o.damper,
             tuple(range(22)) if o.all_axes else (J,),
+            o.save_response,
         )
-        for i, c in block("cylinder", o.n, o.seed)
+        for i, c in physical
     ]
     with get_context("spawn").Pool(o.jobs) as pool:
         data = {}
@@ -370,6 +385,8 @@ if __name__ == "__main__":
         default="baseline",
     )
     p.add_argument("--all-axes", action="store_true")
+    p.add_argument("--both-directions", action="store_true")
+    p.add_argument("--save-response", action="store_true")
     p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--seed", type=int, default=128913)
     p.add_argument("--jobs", type=int, default=4)
@@ -377,6 +394,8 @@ if __name__ == "__main__":
     p.add_argument("--dwell-ms", type=int, default=1500)
     p.add_argument("--damper", type=float, default=0.0)
     o = p.parse_args()
+    if o.save_response and not (o.all_axes and o.policy == "seated"):
+        p.error("Response identification needs all individual axes after transfer")
     if o.all_axes and o.policy in ("finger", "compliant"):
         p.error("The planar middle MCP model cannot test all axes")
     if o.policy in AFTER_TRANSFER and o.dwell_ms < 1200 + TRANSFER_MS:
