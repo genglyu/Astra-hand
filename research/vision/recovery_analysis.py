@@ -18,7 +18,7 @@ from desk_segments import (
     paths,
     validate,
 )
-from desk_signals import PHOTOS, sample_path
+from desk_signals import CLOCK, PHOTOS, sample_path
 from monitor import load
 from recovery import RESPONSE_EXPOSURES, REVISION, supplement
 
@@ -250,6 +250,44 @@ def summary(fields, pairs, mask, *, intervals=False):
     return result
 
 
+def wrong_intervals(rows, packets, base, combined, provisional):
+    """Score completed streams after emission. Timings are relative to each spin."""
+    result = []
+    for i, packet in enumerate(packets):
+        case = rows[packet.serial]["case"]
+        emitted = packet.order * combined[i]
+        wrong = emitted * case["sign"] < 0
+        edges = np.diff(np.r_[0, wrong.astype(int), 0])
+        for first, end in zip(
+            np.flatnonzero(edges > 0), np.flatnonzero(edges < 0), strict=True
+        ):
+            result.append(
+                {
+                    "id": packet.serial,
+                    "round": packet.spin.index + 1,
+                    "grip": packet.spin.segment + 1,
+                    "first_ms": int(CLOCK[first]),
+                    "last_ms": int(CLOCK[end - 1]),
+                    "wrong_ticks": int(end - first),
+                    "actual_mm": round(float(case["z"][1]), 6),
+                    "actor_before_mm": round(float(packet.order * packet.d[0, 1]), 6),
+                    "actor_after_mm": round(float(packet.order * packet.d[1, 1]), 6),
+                    "supplement_only_ticks": int(
+                        np.count_nonzero(
+                            (base.report[i, first:end] == 0)
+                            & (provisional[i, first:end] != 0)
+                        )
+                    ),
+                    "first_memory_mm": round(
+                        float(packet.order * base.values[i, first, 1]), 6
+                    )
+                    if base.report[i, first]
+                    else None,
+                }
+            )
+    return result
+
+
 def evaluate(scope, folder):
     proto, rows = validate(folder, scope)
     fresh = scope == "mesa_recovery"
@@ -309,6 +347,13 @@ def evaluate(scope, folder):
         ),
     }
     if fresh:
+        result["wrong_intervals"] = wrong_intervals(
+            rows, packets, base, combined, provisional
+        )
+        assert (
+            sum(item["wrong_ticks"] for item in result["wrong_intervals"])
+            == all_cases["combined"]["wrong_ticks"]
+        )
         result["cross_checked_prior_scenes"] = previous
         result["observed_stop_events"] = sum(r["sensor_stop"] for r in rows)
         result["confirmed_stop_events"] = sum(r["confirmed_success"] for r in rows)

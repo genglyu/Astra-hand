@@ -2,7 +2,7 @@
 
 [运行与接口](../../research/vision/README.md) · [原始 640 次回放](desk.json) · [独立闭环](closed.json) · [单端试验](partial.json) · [逐拍交互图](trace.html) · [跨轮物性判断](properties.svg) · [滑脱与时限](deadlines.svg) · [图像核查](rgb.json) · [前代转笔与抛接](../../PEN_ADAPT.md)
 
-[随机交接时能否判断偏心](handover/README.md) · [96 对整桌起姿](handover/initial.svg) · [补充判断的冻结方案](../../research/vision/RECOVERY.md)
+[随机交接时能否判断偏心](handover/README.md) · [96 对整桌起姿](handover/initial.svg) · [补充判断的冻结方案](../../research/vision/RECOVERY.md) · [新起姿的补报与错向](recovery/README.md)
 
 在第一次独立固定腕测试中，遮挡时的 20 ms 笔心预测均误从 **4.76 降到 2.91 mm**，有向笔轴误差从 **5.81° 降到 5.04°**。但估计更准并不保证做完五圈。完全不给图像后，即使偶尔猜对方向，也没有足够证据报告偏心或批准停机。只要先前已违规，本轮转得再好也不能视为全程成功。
 

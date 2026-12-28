@@ -4,11 +4,13 @@
 
 [结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [遮挡时限](../../reports/vision/deadlines.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
 
-[随机交接回放方案](DESK.md) · [初握偏心与误停](../../reports/vision/handover/README.md) · [补充方向判断](RECOVERY.md)
+[随机交接回放方案](DESK.md) · [初握偏心与误停](../../reports/vision/handover/README.md) · [补充方向判断](RECOVERY.md) · [48 对新起姿的补报与错向](../../reports/vision/recovery/README.md)
 
 ## 快速回归检查
 
 在仓库根目录运行 `.venv/bin/python -B research/vision/smoke.py`。只需 NumPy 和随仓库提供的权重。检查模型校验和、缺测、倒序、时钟、因果性、盲制动拒批以及流式接口与批量计算的一致性。不读取 `outputs/`，不加载 MuJoCo 或 PyTorch，不改写报告。另用 `research/vision/run.sh check` 同时核对已提交的逐次结果、图表和单端算法。初步回归测试的七项检查使用训练模板构造输入，不计入实验样本。
+
+桌面交接与新起姿补报另运行 `research/vision/run.sh desk-check`。只需 NumPy 和已提交文件，无需原始转笔记录。其检查边界和大档案核对命令见[复现方法](DESK.md#复现)。
 
 ## 在评测新估计器前确定的方案
 

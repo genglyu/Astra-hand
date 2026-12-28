@@ -22,12 +22,13 @@
 
 ## 复现
 
-[原始事件、逐拍记录与失败定位](../../reports/vision/handover/README.md)和[补充方向的独立验证方案](RECOVERY.md)分开保存。只检查分段、缺测、反向、重复曝光、未来输入和已提交的小表，不读大档案、不渲染、不加载 PyTorch 时运行
+[原始事件、逐拍记录与失败定位](../../reports/vision/handover/README.md)和[新起姿的补报检验](../../reports/vision/recovery/README.md)分开保存。在干净克隆根目录，安装 NumPy 后运行
 
 ```bash
-research/vision/run.sh desk-test
-.venv/bin/python -B research/vision/desk_verify.py --archived
+research/vision/run.sh desk-check
 ```
+
+命令默认使用 `.venv/bin/python`。也可设置 `PYTHON_BIN` 指向已安装 NumPy 的解释器。无需 `outputs/v5`、`.cache/vision`、PyTorch、MuJoCo 或渲染器。它运行 12 项合成输入测试，覆盖重复曝光、未来输入、缺测、换手、重抓、反向与同源计权。随后逐场对照已提交的 CSV 和 JSON，核对分母、分段、漏报、错向时长、首次触发的曝光时刻、两种渲染记录、消融逐拍变化、方案和代码摘要。另检查 SVG 是否可解析。这里只交叉核对 9 组输入的摘要，无法代替原始 1,189 个文件的逐字节校验或全轨迹重放。只跑合成测试时可用 `research/vision/run.sh desk-test`。
 
 完整原始复核需要 `outputs/v5/grips/{nominal,random}`、`outputs/v5/corner_spin/{base,guard}` 和 `outputs/v5/sweep/planned` 各自的 `protocol.json`、`results.jsonl` 及原始首对 NPZ。控制提交的原样快照从本地 Git 对象临时解包，不切换分支、不覆盖控制代码或权重。建立好根目录的模型、仿真资源、CPU 依赖和软件 EGL 后，可在未生成复验的独立工作树逐项运行
 
