@@ -8,6 +8,7 @@
       "wrong_local": 0,
       "prior_invalid": 2,
       "confirmed": 76,
+      "both_invalid": 0,
       "called": 78,
       "no_call": 18
     },
@@ -19,6 +20,10 @@
       "axis_frame_changed": 2,
       "hand_changed": 1,
       "empty_probe": 39,
+      "empty_then_strong": 28,
+      "blocked_segments": 43,
+      "all_segments_blocked": 40,
+      "blocked_but_strong_revision": 27,
       "blank_round": 1,
       "transferred": 92,
       "safe": 86,
@@ -27,7 +32,9 @@
       "early_stop": 65,
       "prior_wrong_local": 0,
       "prior_invalid_prefix": 2,
+      "prior_both_invalid": 0,
       "prior_confirmed": 76,
+      "memory_max_reportable": 55,
       "placements": 96,
       "pairs": 48,
       "no_spin": 1,
@@ -68,7 +75,34 @@
       "corrected_sign": 0,
       "new_wrong_sign": 0,
       "lost_report": 0,
-      "gained_report": 34
+      "gained_report": 34,
+      "same_inputs": {
+        "valid_at_both": 59,
+        "wrong_raw_before": 1,
+        "wrong_raw_after": 0,
+        "coverage_delta_pp": [
+          35.41667,
+          28.125,
+          43.75
+        ],
+        "mae_change": [
+          [
+            0.57285,
+            0.09739,
+            0.98907
+          ],
+          [
+            -1.07952,
+            -1.56707,
+            -0.63689
+          ],
+          [
+            -0.02538,
+            -0.04258,
+            -0.0095
+          ]
+        ]
+      }
     },
     "group": {
       "opposite": {
@@ -79,6 +113,10 @@
         "axis_frame_changed": 0,
         "hand_changed": 0,
         "empty_probe": 15,
+        "empty_then_strong": 15,
+        "blocked_segments": 15,
+        "all_segments_blocked": 15,
+        "blocked_but_strong_revision": 15,
         "blank_round": 0,
         "transferred": 48,
         "safe": 45,
@@ -87,7 +125,9 @@
         "early_stop": 31,
         "prior_wrong_local": 0,
         "prior_invalid_prefix": 2,
+        "prior_both_invalid": 0,
         "prior_confirmed": 38,
+        "memory_max_reportable": 33,
         "placements": 48,
         "pairs": 24,
         "no_spin": 0,
@@ -138,6 +178,10 @@
         "axis_frame_changed": 2,
         "hand_changed": 1,
         "empty_probe": 24,
+        "empty_then_strong": 13,
+        "blocked_segments": 28,
+        "all_segments_blocked": 25,
+        "blocked_but_strong_revision": 12,
         "blank_round": 1,
         "transferred": 44,
         "safe": 41,
@@ -146,7 +190,9 @@
         "early_stop": 34,
         "prior_wrong_local": 0,
         "prior_invalid_prefix": 0,
+        "prior_both_invalid": 0,
         "prior_confirmed": 38,
+        "memory_max_reportable": 22,
         "placements": 48,
         "pairs": 24,
         "no_spin": 1,
@@ -200,6 +246,7 @@
       "wrong_local": 1,
       "prior_invalid": 1,
       "confirmed": 79,
+      "both_invalid": 0,
       "called": 81,
       "no_call": 15
     },
@@ -211,6 +258,10 @@
       "axis_frame_changed": 1,
       "hand_changed": 1,
       "empty_probe": 34,
+      "empty_then_strong": 24,
+      "blocked_segments": 37,
+      "all_segments_blocked": 37,
+      "blocked_but_strong_revision": 26,
       "blank_round": 2,
       "transferred": 93,
       "safe": 85,
@@ -219,7 +270,9 @@
       "early_stop": 66,
       "prior_wrong_local": 1,
       "prior_invalid_prefix": 1,
+      "prior_both_invalid": 0,
       "prior_confirmed": 79,
+      "memory_max_reportable": 58,
       "placements": 96,
       "pairs": 48,
       "no_spin": 1,
@@ -260,7 +313,34 @@
       "corrected_sign": 0,
       "new_wrong_sign": 0,
       "lost_report": 0,
-      "gained_report": 36
+      "gained_report": 36,
+      "same_inputs": {
+        "valid_at_both": 61,
+        "wrong_raw_before": 2,
+        "wrong_raw_after": 1,
+        "coverage_delta_pp": [
+          37.5,
+          29.16667,
+          46.875
+        ],
+        "mae_change": [
+          [
+            0.3667,
+            -0.04645,
+            0.74154
+          ],
+          [
+            -1.59807,
+            -2.19165,
+            -1.01539
+          ],
+          [
+            -0.03901,
+            -0.05605,
+            -0.0228
+          ]
+        ]
+      }
     },
     "group": {
       "opposite": {
@@ -271,6 +351,10 @@
         "axis_frame_changed": 0,
         "hand_changed": 0,
         "empty_probe": 14,
+        "empty_then_strong": 14,
+        "blocked_segments": 14,
+        "all_segments_blocked": 14,
+        "blocked_but_strong_revision": 14,
         "blank_round": 0,
         "transferred": 48,
         "safe": 45,
@@ -279,7 +363,9 @@
         "early_stop": 34,
         "prior_wrong_local": 0,
         "prior_invalid_prefix": 1,
+        "prior_both_invalid": 0,
         "prior_confirmed": 43,
+        "memory_max_reportable": 34,
         "placements": 48,
         "pairs": 24,
         "no_spin": 0,
@@ -330,6 +416,10 @@
         "axis_frame_changed": 1,
         "hand_changed": 1,
         "empty_probe": 20,
+        "empty_then_strong": 10,
+        "blocked_segments": 23,
+        "all_segments_blocked": 23,
+        "blocked_but_strong_revision": 12,
         "blank_round": 2,
         "transferred": 45,
         "safe": 40,
@@ -338,7 +428,9 @@
         "early_stop": 32,
         "prior_wrong_local": 1,
         "prior_invalid_prefix": 0,
+        "prior_both_invalid": 0,
         "prior_confirmed": 36,
+        "memory_max_reportable": 24,
         "placements": 48,
         "pairs": 24,
         "no_spin": 1,

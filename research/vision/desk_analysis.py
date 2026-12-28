@@ -97,6 +97,8 @@ def selected(fields, mask, pairs, detail=False):
             for key in ("wrong_local", "prior_invalid", "confirmed")
         }
         assert sum(result.values()) == n(call)
+        result["both_invalid"] = count_if(rule + "_both_invalid")
+        assert result["both_invalid"] <= result["wrong_local"]
         result.update(
             called=n(call),
             abstained_with_inputs=n(active & ~call),
