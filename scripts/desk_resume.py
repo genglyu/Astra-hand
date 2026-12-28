@@ -98,6 +98,8 @@ def options(kind, folder, cfg):
         "stop_on_confidence": kind == "stop" or study or kind in GRIPS,
         "carry_prior": checksum(PRIOR),
     }
+    if kind in GRIPS:
+        expected.update(isolated_planner=True)
     if kind == "grips/random":
         expected.update(
             grip_seed=39102854,

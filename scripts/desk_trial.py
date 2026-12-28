@@ -45,6 +45,14 @@ def run(args, rows, index, moving):
     start = monotonic()
     try:
         for k, c in rows:
+            if output and getattr(args, "isolated_planner", False):
+                # The IK workspace also contains the opposite arm. Its previous
+                # pose can change a Jacobian by roundoff across shuffled runs.
+                # Isolate it per scene, never between attempts of one mission.
+                ik = HandoverSolver(io.model, prior=None if args.no_prior else PRIOR)
+                skill.planner = ik
+                skill.routes = Routes(io.model)
+                prior_pair = None
             if variations is not None and k // 2 != prior_pair:
                 from pass_variation import VariedRoutes
 
@@ -165,6 +173,11 @@ def main():
         type=int,
         help="Vary the handover target physically. Pairs receive identical variations.",
     )
+    ap.add_argument(
+        "--isolated-planner",
+        action="store_true",
+        help="Build a fresh IK workspace at each new scene, preserving all retries.",
+    )
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT / "desk")
     args = ap.parse_args()
@@ -211,6 +224,7 @@ def main():
             "stop_on_confidence": args.stop,
             "carry_prior": None if args.no_prior else checksum(PRIOR),
             **variation,
+            **({"isolated_planner": True} if args.isolated_planner else {}),
         },
     )
     parts = [

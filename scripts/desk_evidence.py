@@ -287,6 +287,7 @@ def check_source(root, kind):
             kind == "stop" or kind.startswith("response/") or kind in GRIPS
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
+        assert cfg.get("isolated_planner", False) == (kind in GRIPS)
         if kind == "grips/random":
             assert cfg["grip_seed"] == 39102854
             assert cfg["grip_delta_mm_deg"] == perturbations(
@@ -387,6 +388,19 @@ def voted(e):
     return bool(e.get("retained") and e["forecast"]["approved"])
 
 
+def first_fault_stage(row):
+    if not row["violations_ms"]:
+        return None
+    stamp = min(row["violations_ms"].values())
+    # Violations use the end of a millisecond, event times its beginning.
+    before = [e["state"] for e in row["events"] if e["t"] < stamp]
+    if not before:
+        return "initial"
+    if before[-1] == "spin":
+        return f"spin_{before.count('spin')}"
+    return before[-1]
+
+
 def compact(source, r, variations=None):
     c = r["case"]
     spins = [e for e in r["events"] if e["state"] == "spin"]
@@ -463,7 +477,9 @@ def compact(source, r, variations=None):
         },
         "com_80ms_mm": offset("before"),
         "com_800ms_mm": offset("after"),
+        "spin_reasons": "|".join(",".join(t["reasons"]) or "pass" for t in a),
         "first_violation_ms": min(r["violations_ms"].values(), default=None),
+        "first_violation_stage": first_fault_stage(r),
         "violations": "|".join(r["violations_ms"]),
         "full_safe": int(r["safe"]),
         "success": int(r["success"]),
@@ -567,6 +583,9 @@ def counts(rows):
         ],
         "safety_ok": sum(r["safe"] for r in rows),
         "violations": dict(Counter(k for r in rows for k in r["violations_ms"])),
+        "first_violation_stage": dict(
+            Counter(first_fault_stage(r) for r in rows if not r["safe"])
+        ),
         "clean_but_no_transfer": sum(r["safe"] and not r["transferred"] for r in rows),
         "clean_but_no_pass": sum(
             r["safe"] and r["transferred"] and not r["success"] for r in rows

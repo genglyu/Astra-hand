@@ -14,6 +14,6 @@ for arm in "${arms[@]}"; do
     args=()
     if [[ "$arm" == random ]]; then args+=(--grip-seed 39102854); fi
     .venv/bin/python scripts/desk_trial.py --jobs 1 --groups opposite=24,mixed=24 \
-        --seed 39102853 --out "$folder/$arm" --record 1 --stop --sense models/turn_sense.npz "${args[@]}"
+        --seed 39102853 --isolated-planner --out "$folder/$arm" --record 1 --stop --sense models/turn_sense.npz "${args[@]}"
     .venv/bin/python scripts/hand_audit.py "$folder/$arm"
 done
