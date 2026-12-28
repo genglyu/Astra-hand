@@ -6,6 +6,7 @@ contact labels, future commands, or physics package are used for inference.
 """
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -15,10 +16,42 @@ from types import SimpleNamespace
 
 import numpy as np
 from hand_stack import Fingers
-from pass_policy import END, FRAME, LAG, PROBE, Release, Stream
+from pass_policy import END, FRAME, LAG, PROBE, Release, Retention, Stream
 from spin_camera import observe, read
 from table_track import DELAY, INTERVAL, LOOKAHEAD, Track, region
 from table_vision import locate, patches
+
+# A closed allow-list prevents accidentally exporting new simulator channels.
+INPUTS = frozenset(
+    (
+        "calibration",
+        "grip",
+        "length",
+        "direction",
+        "wide",
+        "crop",
+        "picking",
+        "receiver",
+        "clamp_exp",
+        "clamp_rgb",
+        "turn_exp",
+        "turn_rgb",
+        "turning",
+        "brake_dq",
+    )
+)
+FORECAST = (
+    "predicted_turns",
+    "min_radius",
+    "min_clear",
+    "brake_drift_deg",
+    "readable",
+    "motion_confidence",
+    "low_confidence",
+    "brake_contact",
+    "worst_contact",
+    "worst_pressure",
+)
 
 
 def load(folder, name):
@@ -118,26 +151,37 @@ def handoff(cal, samples, timer):
     return -1
 
 
-def rotate(net, cal, samples, timer):
+def rotate(net, cal, observer, samples, timer):
     direction = int(samples["direction"])
     angles = samples["turning"]
-    assert (len(angles) - PROBE) % END == 0
-    attempts = (len(angles) - PROBE) // END
+    attempts, remainder = divmod(len(angles) - PROBE, END)
+    if remainder or not 1 <= attempts <= 3:
+        raise ValueError("Expected one to three complete rotations")
+    if samples["brake_dq"].shape != (attempts, 40, 22):
+        raise ValueError("Missing final encoder speeds")
     q_index = j = 0
     times = samples["turn_exp"]
     u = []
     d = []
     memory = None
+    decisions = []
     for k in range(attempts):
-        ctrl = Stream(net, memory)
+        monitor = Retention()
+        ctrl = Stream(net, memory, observer)
         for t in range(PROBE if k else 0, PROBE + END):
             if j < len(times) and times[j] + LAG <= q_index:
-                assert times[j] + LAG == q_index and times[j] == j * FRAME - LAG
+                if times[j] + LAG != q_index or times[j] != j * FRAME - LAG:
+                    raise ValueError("Invalid close camera timestamp")
                 _, ends = timer.call(
                     "near_rgb", frame, samples["turn_rgb"][j], direction
                 )
                 ctrl.image(t - LAG, t, ends)
                 j += 1
+            if t >= PROBE + END - 40:
+                # Previous request is produced by this replay. The recorded
+                # test windows have no firmware clipping during this hold.
+                dq = samples["brake_dq"][k, t - (PROBE + END - 40)]
+                monitor.observe(u[-1], angles[q_index], dq)
             action = timer.call("turn_update", ctrl.update, t, angles[q_index])
             if t >= PROBE and (t - PROBE) % 20 == 0:
                 timer.t["turn_decision"].append(timer.t["turn_update"][-1])
@@ -145,16 +189,35 @@ def rotate(net, cal, samples, timer):
             q_index += 1
         d.append(np.stack([ctrl.start, ctrl.estimate]))
         memory = ctrl.estimate.copy()
-    return np.array(u), np.array(d)
+        status = monitor.report()
+        forecast = timer.call("stop_decision", ctrl.horizon.report)
+        decisions.append(
+            [
+                *[forecast[name] for name in FORECAST],
+                *status["brake_load_mrad"],
+                status["brake_speed"],
+                status["retained"],
+                forecast["approved"] and status["retained"],
+            ]
+        )
+    if j != len(times):
+        raise ValueError("Unexpected exposure count")
+    return np.array(u), np.array(d), np.array(decisions)
 
 
 def compute(bundle, samples, timer):
+    if set(samples) != INPUTS:
+        raise ValueError("Unexpected or missing sensor channels")
+    if samples["direction"] not in (-1, 1):
+        raise ValueError("Invalid shaft direction")
     state, windows = track(samples, timer)
     u, p = pickup(bundle["pinch"], bundle["geometry"], samples, timer)
     allow = handoff(bundle["cal"], samples, timer)
     if allow < 0:
         raise ValueError("Exchange denied")
-    v, d = rotate(bundle["actor"], bundle["cal"], samples, timer)
+    v, d, decisions = rotate(
+        bundle["actor"], bundle["cal"], bundle["observer"], samples, timer
+    )
     return {
         "table": state,
         "windows": windows,
@@ -163,38 +226,47 @@ def compute(bundle, samples, timer):
         "permission": np.array(allow),
         "turn": v,
         "estimates": d,
+        "decisions": decisions,
     }
 
 
 def bundle(folder):
-    return {k: load(folder, k + ".npz") for k in ("pinch", "actor", "cal", "geometry")}
+    return {
+        k: load(folder, k + ".npz")
+        for k in ("pinch", "actor", "cal", "geometry", "observer")
+    }
 
 
 def verify(folder, rounds=1):
+    if rounds < 1:
+        raise ValueError("Repeat must be positive")
+    expected_files = json.loads((folder / "contract.json").read_text())["sha256"]
+    actual_files = {p.name for p in folder.iterdir() if p.suffix in {".py", ".npz"}}
+    if set(expected_files) != actual_files:
+        raise ValueError("Incomplete or unexpected replay files")
+    for name, digest in expected_files.items():
+        if hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Checksum mismatch: {name}")
     package = bundle(folder)
     cases = []
     timer = Timing()
     for path in sorted(folder.glob("sensors_*.npz")):
         inputs = load(folder, path.name)
-        assert not set(inputs) & {
-            "qpos",
-            "z",
-            "mass",
-            "depth",
-            "force",
-            "truth",
-            "u",
-            "commands",
-            "support",
-            "success",
-        }
-        expected = load(folder, path.name.replace("sensors_", "expected_"))
-        for _ in range(rounds):
+        for i in range(rounds):
             out = compute(package, inputs, timer)
-            assert set(out) == set(expected)
+            if i == 0:
+                # Read the separate reference only after computing the outputs.
+                expected = load(folder, path.name.replace("sensors_", "expected_"))
+            if set(out) != set(expected):
+                raise ValueError("Missing or unexpected outputs")
             for k, a in out.items():
                 np.testing.assert_allclose(
-                    a, expected[k], atol=1.0e-10, rtol=0.0, err_msg=k
+                    a,
+                    expected[k],
+                    atol=1.0e-5 if k == "decisions" else 1.0e-10,
+                    rtol=0.0,
+                    equal_nan=False,
+                    err_msg=k,
                 )
         cases.append(
             {
@@ -204,6 +276,8 @@ def verify(folder, rounds=1):
                 "permission_ms": int(out["permission"]),
                 "turn_ms": len(out["turn"]),
                 "attempts": len(out["estimates"]),
+                "retained": out["decisions"][:, -2].astype(bool).tolist(),
+                "may_stop": out["decisions"][:, -1].astype(bool).tolist(),
                 "max_error": {
                     k: float(np.nanmax(np.abs(a - expected[k]))) for k, a in out.items()
                 },

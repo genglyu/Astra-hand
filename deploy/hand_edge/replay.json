@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "sensor_file": "sensors_0.npz",
+      "servo_samples": 236,
+      "close_ms": 1489,
+      "permission_ms": 200,
+      "turn_ms": 10160,
+      "attempts": 3,
+      "retained": [
+        true,
+        true,
+        true
+      ],
+      "may_stop": [
+        true,
+        true,
+        true
+      ],
+      "max_error": {
+        "table": 0.0,
+        "windows": 0.0,
+        "pick": 0.0,
+        "confidence": 0.0,
+        "permission": 0.0,
+        "turn": 0.0,
+        "estimates": 0.0,
+        "decisions": 0.0
+      }
+    },
+    {
+      "sensor_file": "sensors_1.npz",
+      "servo_samples": 236,
+      "close_ms": 1489,
+      "permission_ms": 200,
+      "turn_ms": 10160,
+      "attempts": 3,
+      "retained": [
+        true,
+        true,
+        true
+      ],
+      "may_stop": [
+        true,
+        true,
+        true
+      ],
+      "max_error": {
+        "table": 0.0,
+        "windows": 0.0,
+        "pick": 0.0,
+        "confidence": 0.0,
+        "permission": 0.0,
+        "turn": 0.0,
+        "estimates": 0.0,
+        "decisions": 0.0
+      }
+    }
+  ],
+  "repeat": 3,
+  "timing": {
+    "overhead_rgb": {
+      "n": 6,
+      "median_us": 3204.998,
+      "p99_us": 4227.8347,
+      "max_us": 4243.858,
+      "over_ms": 6
+    },
+    "window_rgb": {
+      "n": 354,
+      "median_us": 292.67449999999997,
+      "p99_us": 1375.430249999965,
+      "max_us": 13596.353000000001,
+      "over_ms": 4
+    },
+    "finger_update": {
+      "n": 8934,
+      "median_us": 39.345,
+      "p99_us": 64.14003000000002,
+      "max_us": 3140.282,
+      "over_ms": 3
+    },
+    "release_gate": {
+      "n": 1206,
+      "median_us": 2.3930000000000002,
+      "p99_us": 6.113300000000001,
+      "max_us": 16.785,
+      "over_ms": 0
+    },
+    "near_rgb": {
+      "n": 1548,
+      "median_us": 617.3924999999999,
+      "p99_us": 1606.3513499999956,
+      "max_us": 4013.936,
+      "over_ms": 192
+    },
+    "turn_update": {
+      "n": 60960,
+      "median_us": 3.799,
+      "p99_us": 129.96299999999962,
+      "max_us": 3104.956,
+      "over_ms": 3
+    },
+    "turn_decision": {
+      "n": 3024,
+      "median_us": 59.1775,
+      "p99_us": 399.3915399999999,
+      "max_us": 3104.956,
+      "over_ms": 3
+    },
+    "stop_decision": {
+      "n": 18,
+      "median_us": 173.534,
+      "p99_us": 200.06407,
+      "max_us": 201.446,
+      "over_ms": 0
+    }
+  }
+}
