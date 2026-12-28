@@ -1,5 +1,9 @@
 # Astra Hand · 灵巧手与人形机器人接触仿真
 
+**[四条并行研究线与复核命令](research/README.md)** · [独立卷簧](research/elastic/README.md) · [桌面取笔与连续转笔](research/pen/README.md) · [视觉预测与遮挡](research/vision/README.md) · [平桌取牌与取币](research/skills/README.md) · [备份和恢复](BACKUP.md)
+
+从整合版运行 `python3 research/parallel.py` 可同时检查四条研究线。以下画面是相关任务的历次演示，当前的泛化测试和未通过样本以各研究报告为准。
+
 ## T800 Pro 已装上两只 Sharpa Wave 01
 
 [**整机与手部同步，含双腕慢放**](outputs/v3/magic/dual_hands.mp4) · [9 秒原速近景](outputs/v3/magic/roundtrip.mp4) · [安装、动作与验证](DUAL.md) · [关节和相机对应表](outputs/v3/magic/dual_rig.json)
