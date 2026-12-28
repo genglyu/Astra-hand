@@ -11,18 +11,14 @@ from multiprocessing import get_context
 from time import monotonic
 
 import numpy as np
-from glove_accuracy import minimum_jerk
 from glove_contact import CUT, simulate
-from glove_coupling import Probe
+from glove_coupling import Probe, Transfer
 from glove_cycles import Cycle, block, trial
 from glove_isolation import OUT
 from glove_model import write_json
 from glove_servo import CONTACT_GAINS
-from spin import HIGH, LOW
 
 CONDITIONS = ("stock", "cancel", "transfer", "off")
-RAMP = 640
-SETTLE = 1100
 
 
 class Support(Probe):
@@ -33,24 +29,15 @@ class Support(Probe):
     that posture has settled. The gains and actuator limits do not change.
     """
 
-    def __init__(self, duration_ms):
-        super().__init__(0.0, "anchor", duration_ms)
+    def __init__(self, duration_ms, *, timing=None):
+        super().__init__(0.0, "anchor", duration_ms, timing=timing)
+        self.transfer = Transfer()
 
     def maintain(self, ctl, y, i, t, previous, ff, lead):
-        elapsed = i - CUT
-        if elapsed == 0:
-            self.original = previous.copy()
-            self.bias = ff.copy()
-            self.filtered = y.copy()
-        if elapsed < SETTLE:
-            self.filtered += 0.14 * (y - self.filtered)
-        a = minimum_jerk(min(RAMP, elapsed), RAMP)[0]
-        desired = self.original + a * (self.filtered - self.original)
-        u = desired.clip(LOW, HIGH)
-        return u, (1.0 - a) * self.bias, int(np.count_nonzero(desired != u))
+        return self.transfer.apply(y, i, previous, ff)
 
 
-def execute(spec, policy):
+def execute(spec, policy, *, timed=False):
     off = policy == "off"
     c = replace(
         spec,
@@ -67,10 +54,14 @@ def execute(spec, policy):
     if off:
         x, r = trial(c)
     else:
+        if not timed:
+            # The historical powered trials used the nominal schedule.
+            c = replace(c, release="plan", jitter_ms=0.0, rate=0.0)
+        timing = c if timed else None
         seq = (
-            Support(duration)
+            Support(duration, timing=timing)
             if policy == "transfer"
-            else Probe(0.0, "anchor", duration)
+            else Probe(0.0, "anchor", duration, timing=timing)
         )
         x, r = simulate(c, sequence=seq)
     a, b = CUT, int(r["stop"])
@@ -81,6 +72,8 @@ def execute(spec, policy):
     changes = np.rad2deg(q[s:b, :22] - q[a, :22])
     result = {
         "policy": policy,
+        "schedule": "timed" if timed or off else "nominal",
+        "normal_by_digit_N": x["normal_by_digit_N"],
         "test": x["test"],
         **{
             k: x[k]
@@ -124,8 +117,8 @@ def execute(spec, policy):
 
 
 def process(job):
-    name, c, policy, out, save = job
-    result, r = execute(c, policy)
+    name, c, policy, out, save, timed = job
+    result, r = execute(c, policy, timed=timed)
     if save:
         b = int(r["stop"])
         np.savez_compressed(
@@ -162,7 +155,9 @@ def main(opts):
             )
         ]
     jobs = [
-        (f"{i:03}_{p}", c, p, dest, i == 0) for i, c in cases for p in opts.conditions
+        (f"{i:03}_{p}", c, p, dest, i == 0, opts.timed)
+        for i, c in cases
+        for p in opts.conditions
     ]
     rows = {}
     t = monotonic()
@@ -194,6 +189,11 @@ if __name__ == "__main__":
     )
     p.add_argument("--seed", type=int, default=46511370)
     p.add_argument("--jobs", type=int, default=3)
+    p.add_argument(
+        "--timed",
+        action="store_true",
+        help="Apply the same timing perturbations to powered and off trials",
+    )
     p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
     opts = p.parse_args()

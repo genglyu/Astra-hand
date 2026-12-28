@@ -21,6 +21,9 @@ from spin import HIGH, LOW
 
 START = CUT + 300
 J = 9
+RAMP = 640
+SETTLE = 1100
+TRANSFER_MS = 1500
 
 
 def counterflex(q):
@@ -41,12 +44,36 @@ def counterflex(q):
     return -g[0] * g[1:] / (g[1:] @ g[1:] + 1.0e-8)
 
 
+class Transfer:
+    """Seat the object by handing off motor support to the passive torque."""
+
+    def apply(self, y, i, previous, ff):
+        elapsed = i - CUT
+        if elapsed == 0:
+            self.original = previous.copy()
+            self.bias = ff.copy()
+            self.filtered = y.copy()
+        if elapsed < SETTLE:
+            self.filtered += 0.14 * (y - self.filtered)
+        a = minimum_jerk(min(RAMP, elapsed), RAMP)[0]
+        desired = self.original + a * (self.filtered - self.original)
+        u = desired.clip(LOW, HIGH)
+        return u, (1.0 - a) * self.bias, int(np.count_nonzero(desired != u))
+
+
 class Probe(Sequence):
-    def __init__(self, step, policy, duration_ms=1500, axis=J):
+    def __init__(self, step, policy, duration_ms=1500, axis=J, *, timing=None):
         if axis not in range(22) or (axis != J and policy in ("finger", "compliant")):
             raise ValueError("The planar compensation model is for the middle MCP only")
         self.axis = axis
-        super().__init__(False, "guard", "plan")
+        kwargs = (
+            {"jitter_ms": timing.jitter_ms, "rate": timing.rate, "seed": timing.seed}
+            if timing
+            else {}
+        )
+        super().__init__(False, "guard", "recover" if timing else "plan", **kwargs)
+        self.transfer = Transfer() if policy == "seated" else None
+        self.delay = TRANSFER_MS if self.transfer is not None else 0
         self.duration_ms = duration_ms
         self.step = step
         self.policy = policy
@@ -58,7 +85,7 @@ class Probe(Sequence):
         q, v, a = [
             np.pad(x, ((0, self.duration_ms), (0, 0)), mode="edge") for x in (q, v, a)
         ]
-        t = np.arange(len(q)) - START
+        t = np.arange(len(q)) - START - self.delay
         for z, f in zip((q, v, a), minimum_jerk(t, 200), strict=True):
             z[:, self.axis] += self.step * f
         self.nominal = q.copy()
@@ -73,8 +100,10 @@ class Probe(Sequence):
             command[i:] = (self.nominal[i:] + self.offset).clip(LOW, HIGH)
 
     def maintain(self, ctl, y, i, t, previous, ff, lead):
+        if i < CUT + self.delay:
+            return self.transfer.apply(y, i, previous, ff)
         k = min(i + 3, len(self.nominal) - 1)
-        if i == CUT:
+        if i == CUT + self.delay:
             self.pose = y.copy()
             self.command = previous.copy()
             self.balance = ff.copy()
@@ -115,11 +144,18 @@ def run(pair):
     )
     sign = 1.0 if i % 2 == 0 else -1.0
     # Only the pulse changes. Reuse one identical quiet trial per hand.
-    base, b = simulate(c, sequence=Probe(0.0, policy, dwell))
+    timing = c if policy == "seated" else None
+    if timing:
+        c = replace(c, close="guard", release="recover")
+    else:
+        c = replace(c, close="guard", release="plan", jitter_ms=0.0, rate=0.0)
+    base, b = simulate(c, sequence=Probe(0.0, policy, dwell, timing=timing))
     records = {}
     for axis in axes:
         label = i if len(axes) == 1 else f"{i:03}_{axis:02}"
-        test, t = simulate(c, sequence=Probe(np.deg2rad(sign), policy, dwell, axis))
+        test, t = simulate(
+            c, sequence=Probe(np.deg2rad(sign), policy, dwell, axis, timing=timing)
+        )
         records[label] = measure(dest, label, policy, axis, i, sign, base, b, test, t)
     return records
 
@@ -128,7 +164,7 @@ def measure(dest, label, policy, axis, i, sign, base, b, test, t):
     other = DIGIT != DIGIT[axis]
     still = other if policy == "finger" else np.arange(22) != axis
     end = int(t["stop"])
-    start = START - 4
+    start = START - 4 + (TRANSFER_MS if policy == "seated" else 0)
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
     np.testing.assert_array_equal(
         b["command"][start:end, still], t["command"][start:end, still]
@@ -138,8 +174,15 @@ def measure(dest, label, policy, axis, i, sign, base, b, test, t):
     delta = np.rad2deg(x[:, :22])
     force = t["contacts"][window, :6].sum(1)
     raw = np.rad2deg(t["q"][window, :22] - t["q"][start, :22])
+    contact = 1 + DIGIT[axis]
     item = {
         "policy": policy,
+        "target_before_N": float(b["contacts"][start - 100 : start, contact].mean()),
+        "target_min_N": float(t["contacts"][window, contact].min()),
+        "target_mean_N": float(t["contacts"][window, contact].mean()),
+        "normal_by_digit_N": t["contacts"][window, 1:6].mean(0).tolist(),
+        "min_digits_touching": int((t["contacts"][window, 1:6] > 0.1).sum(1).min()),
+        "start_ms": start,
         "axis": axis,
         "digit": int(DIGIT[axis]),
         "command_delta_deg": np.rad2deg(
@@ -249,7 +292,7 @@ if __name__ == "__main__":
     p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
     p.add_argument(
         "--policy",
-        choices=("baseline", "anchor", "finger", "compliant"),
+        choices=("baseline", "anchor", "finger", "compliant", "seated"),
         default="baseline",
     )
     p.add_argument("--all-axes", action="store_true")
@@ -261,7 +304,9 @@ if __name__ == "__main__":
     p.add_argument("--damper", type=float, default=0.0)
     o = p.parse_args()
     if o.all_axes and o.policy in ("finger", "compliant"):
-        p.error("Only baseline and anchor support all-axis measurements")
+        p.error("Only baseline, anchor and seated support all-axis measurements")
+    if o.policy == "seated" and o.dwell_ms < 1200 + TRANSFER_MS:
+        p.error("A seated pulse needs at least 2700 ms")
     if o.dwell_ms < 1200 or o.dwell_ms % 2 or o.damper < 0:
         p.error("Use an even hold of at least 1200 ms and non-negative damping.")
     main(o)

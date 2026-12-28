@@ -9,6 +9,7 @@ import numpy as np
 from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
 from glove_control import Glove
+from glove_coupling import CUT, TRANSFER_MS, Probe
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import Spiral, nominal, table
@@ -29,6 +30,7 @@ from glove_servo import (
     TORSION,
     Local,
 )
+from glove_support import Support
 from glove_torsion import REST, K
 from spin import HIGH, LOW
 
@@ -308,6 +310,32 @@ class SpringTests(unittest.TestCase):
         self.assertEqual(x["test"]["control"], "balanced")
         self.assertFalse(r["tau"][c.dark : int(r["stop"])].any())
         self.assertLess(x["reopen_pp_all_deg"], 0.1)
+
+    def test_matched_transfer_timing(self):
+        spec = next(block("cylinder", 1, 6921))[1]
+        cfg = replace(spec, close="guard", release="recover", system="spiral")
+        initial = EXTENDED + 0.003
+        expected = Sequence(
+            False,
+            "guard",
+            "recover",
+            seed=cfg.seed,
+            jitter_ms=cfg.jitter_ms,
+            rate=cfg.rate,
+        ).closing(initial)
+        support = Support(5700, timing=cfg)
+        seated = Probe(np.deg2rad(1), "seated", 5700, 2, timing=cfg)
+        hold, pulse = support.closing(initial), seated.closing(initial)
+        for ref, a, b in zip(expected, hold, pulse, strict=True):
+            np.testing.assert_array_equal(ref, a[: len(ref)])
+            np.testing.assert_array_equal(
+                a[: CUT + TRANSFER_MS], b[: CUT + TRANSFER_MS]
+            )
+        np.testing.assert_allclose(
+            np.rad2deg(pulse[0][-1] - hold[0][-1]), np.eye(22)[2]
+        )
+        with self.assertRaises(ValueError):
+            Probe(0.0, "finger", axis=2)
 
     def test_dorsal_envelope(self):
         base = Cycle()
