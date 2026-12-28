@@ -1,6 +1,6 @@
 # 独立卷簧、开合精度与持握出力
 
-[29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
+[拖动角度观察往返力矩](../../reports/elastic/curves.html) · [29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
 
 **建议保留每根轴独立的预紧与滞回状态，按动作阶段分配电机出力。** 张开时补偿弹簧，握稳后逐步将支撑交给弹簧。固定腕空手开合的独立复核中，考虑换向历史使配对跟踪误差中位数降低 27.7%。带载时需要同时看姿态、各电机持续出力和再张开代价。弹簧越强，松手后保持张开越费力。
 
@@ -11,6 +11,8 @@
 **[带载独立性与两分钟持握](LIMITS.md)** 使用新的逐轴强度复测单指动作，并比较两套切向接触设置。128 场都没有掉落，能保持在 10 mm 和 10° 以内的时长仍对接触模型很敏感。
 
 **[松手后各关节独立修正](LIMITS.md#只在手指停到目标后修正)** 在新的 576 场试验中比较四种方法。本轴编码器闭环的末段最差误差为 0.043°，144/144 次小于 0.10°。另用 96 场区分同指和周围手指。[松手精度与代价图](../../reports/elastic/settle.png)
+
+**[按每根轴选择静态曲线或带记忆的曲线](MODELS.md)** 在 18 只混合配置的虚拟手上，独立标定后运动误差的配对降幅中位数为 10.23%。如果实物滞回很弱，统一套用标称滞回可能降低精度。两种时间设定和全部失败记录均单列。
 
 ## 关节受力
 

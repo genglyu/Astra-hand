@@ -272,6 +272,70 @@ def check_mixed(report):
             check_pair(*pair, RMS, info["effects"][method])
 
 
+def check_curves(report):
+    from glove_mixed_report import AXES as ACTIVE
+    from glove_mixed_report import METHODS as CHOICES
+
+    text = (BASE / "curves.html").read_text()
+    template = (ROOT / "research/elastic/curves.template").read_text()
+    prefix, suffix = template.split("DATA_PLACEHOLDER")
+    assert text.startswith(prefix) and text.endswith(suffix)
+    payload = json.loads(text[len(prefix) : -len(suffix)])
+    assert (
+        payload["names"]
+        == json.loads((ROOT / "deploy/spiral_edge/manifest.json").read_text())["joints"]
+    )
+    limits = np.array(payload["limits"])
+    assert limits.shape == (22, 2) and np.all(limits[:, 0] < limits[:, 1])
+    assert len(payload["sets"]) == 20
+    chosen = {
+        (int(v["unit"]), int(v["axis"])): v
+        for v in data("selection", 864)
+        if v["chosen"] == "True"
+    }
+    count = 0
+    for unit, arm in enumerate(payload["sets"], start=-2):
+        assert sorted(int(k) for k in arm["laws"]) == list(ACTIVE)
+        for pos, j in enumerate(ACTIVE):
+            law = arm["laws"][str(j)]
+            x, y = np.asarray(law["t"]).reshape(-1, 2).T
+            assert np.all(np.diff(x) > 0) and np.all(np.diff(y) <= 0)
+            assert x[0] <= limits[j, 0] < limits[j, 1] <= x[-1]
+            r = np.asarray(law["w"])
+            m = np.asarray(law["h"])
+            assert r.shape == m.shape and (m >= 0).all() and (r > 0).all()
+            if unit >= 0:
+                record = chosen[unit, j]
+                assert law["model"] == record["model"]
+                assert law["rms"] == round(float(record["rms_mNm"]), 4)
+                assert abs(m.sum() / 1000 - float(record["half_band_mNm"])) < 1e-8
+            else:
+                assert law["model"] == "memory" and law["rms"] is None
+            old = limits[j, 1]
+            history = r.copy()
+            for angles, torques in arm["test"]:
+                q = angles[j]
+                history = np.clip(history + q - old, -r, r)
+                expected = np.interp(q, x, y) - m @ (history / r)
+                assert abs(expected - torques[pos]) < 0.51
+                count += 1
+                old = q
+    assert count == 2560
+    for k in ("cross", "cross6"):
+        assert payload["scores"][k] == [
+            [
+                report[k]["groups"][shape + "_" + model][RMS]["median"]
+                for model in SERVOS
+            ]
+            for shape in CROSS_PLANTS
+        ]
+    groups = report["mixed"]["arms"]
+    assert payload["scores"]["mix"] == [
+        [groups[key]["pass"], groups[key]["n"], groups[key][RMS]["median"]]
+        for key in CHOICES
+    ]
+
+
 def check_tracking(report):
     batches = grouped(data("tracking", 12 * 512), "run")
     assert len(batches) == 12
@@ -1112,6 +1176,7 @@ def main():
         check_tracking,
         check_cross,
         check_mixed,
+        check_curves,
         check_digits,
         check_bench,
         check_cycles,

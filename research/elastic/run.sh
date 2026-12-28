@@ -63,6 +63,7 @@ case "${1:-smoke}" in
     report)
         .venv/bin/python -B scripts/glove_digest.py
         .venv/bin/python -B scripts/glove_charts.py
+        .venv/bin/python -B scripts/glove_view.py
         .venv/bin/python -B research/elastic/check.py
         ;;
     film)
