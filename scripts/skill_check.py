@@ -309,6 +309,19 @@ def check(root):
         for line in (root / "fusion_probe.jsonl").read_text().splitlines()
     ]
     skill_probe.check(probes, cycles)
+    fusion = skill_cycles.check(root, fusion=True)
+    print("joint silhouette fit", skill_cycles.compare(cycles, fusion))
+    # Test the offline predictions against full reruns, including delayed
+    # failures. Passing a camera test does not confer a physical success.
+    pending = {r["id"]: r["sensor_trials"]["clean"] == "accepted" for r in probes}
+    for old, new in zip(cycles, fusion, strict=True):
+        if old["id"] in pending:
+            assert pending.pop(old["id"]) == (
+                new["times_ms"]["end"] > old["times_ms"]["end"]
+            )
+        else:
+            assert old["score"] == new["score"]
+    assert not pending
     random = json.loads((root / "return_random.json").read_text())
     assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
     for key, field in (("qpos", "state"), ("rgb", "camera")):
