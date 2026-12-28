@@ -11,10 +11,12 @@ from spin import HIGH, LOW
 
 
 class Clearance:
-    def __init__(self, model=None):
+    def __init__(self, model=None, *, shell=0):
         self.m = (
             scene(
-                Trial(shape="cylinder", design="free", system="thumb_base"), empty=True
+                Trial(shape="cylinder", design="free", system="thumb_base"),
+                empty=True,
+                shell=shell,
             )
             if model is None
             else model

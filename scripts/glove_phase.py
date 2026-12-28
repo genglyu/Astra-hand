@@ -62,7 +62,7 @@ def schedule(kind, opening):
             wait[:5] = 240.0
         elif kind != "sync":
             raise ValueError(kind)
-    elif kind == "last":
+    elif kind in ("last", "guard"):
         # Abduction and fifth metacarpal lead flexion. Fold the little finger
         # side first, delay distal flexion, then bring the thumb across.
         wait[5:] = [
@@ -97,12 +97,20 @@ def schedule(kind, opening):
 class Sequence:
     support_ms = 2060
 
-    def __init__(self, fist, close, release, *, jitter_ms=0.0, rate=0.0, seed=0):
+    def __init__(
+        self, fist, close, release, *, shell=0, jitter_ms=0.0, rate=0.0, seed=0
+    ):
         self.goal = FIST if fist else CLOSED
         self.close = close
         self.release = release
         self.stats = {}
-        self.model = Clearance() if release in ("plan", "clock") else None
+        self.model = (
+            Clearance(shell=shell)
+            if release in ("plan", "clock") or close == "guard"
+            else None
+        )
+        self.offset = np.zeros(22)
+        self.correct = np.zeros(22)
         rng = np.random.default_rng(seed)
         # Independent per-axis deviations are paired across the compared paths.
         self.jitter = rng.uniform(-jitter_ms, jitter_ms, (2, 22))
@@ -146,7 +154,39 @@ class Sequence:
         return result
 
     def closing(self, measured):
-        return self.plan(measured, False)
+        path = self.plan(measured, False)
+        if self.close == "guard":
+            self.nominal = path[0].copy()
+        return path
+
+    def update(self, y, i, command):
+        if self.close != "guard":
+            return
+        if i % 12 == 0:
+            # Project over a short lookahead, using only the encoders and the
+            # requested increment. Preserve clearance already won on closure.
+            look = min(i + 50, len(command) - 1)
+            pred = y + self.nominal[look] - self.nominal[i]
+            shift = np.zeros(22)
+            for (a, b), (dist, g) in self.model.rows(pred, 2.0).items():
+                if self.model.palm[a] or self.model.palm[b]:
+                    continue
+                if dist >= 1.1:
+                    continue
+                # The thumb is coming in last. A blocked thumb should not
+                # cause a finger already in support to let go of its load.
+                weight = np.ones(22)
+                if self.model.thumb[a] != self.model.thumb[b]:
+                    weight[5:] = 0.10
+                direction = weight * g
+                missing = 1.1 - dist - g @ shift
+                if missing > 0.0:
+                    shift += direction * missing / (g @ direction + 1.0)
+            self.correct = np.clip(self.correct + 0.48 * shift, -0.145, 0.145)
+        self.offset += np.clip(0.12 * (self.correct - self.offset), -0.0018, 0.0018)
+        use = slice(i, i + 6)
+        command[use] = (self.nominal[use] + self.offset).clip(LOW, HIGH)
+        self.stats["grasp"]["avoid_deg"] = float(np.rad2deg(abs(self.offset).max()))
 
     def opening(self, measured):
         return self.plan(measured, True)

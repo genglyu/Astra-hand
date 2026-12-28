@@ -5,7 +5,7 @@ a *desired* kinematic state, not a simulation state. Only timestamped encoder
 readings enter the low-bandwidth correction loop.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from glove_control import Glove
@@ -57,6 +57,11 @@ GUARDED = Gains(**{**vars(STEADY), "age_limit": True})
 # Independent coefficient for speed-dependent drag. Static trim survives
 # the end of a stroke but speed compensation must vanish at zero velocity.
 ADAPTIVE = Gains(**{**vars(GUARDED), "adapt_speed": 42.0})
+
+# Margin against under-estimated command travel and low joint friction.
+# Only the slow and direct proportional paths are reduced. Keep the same
+# integral action at rest and the local motor damping.
+TORSION = replace(ADAPTIVE, feedback=0.65, hold_factor=0.70)
 
 
 class Local:

@@ -211,10 +211,13 @@ def native_kv():
     return m.actuator_biasprm[:, 2].copy()
 
 
-def scene(c, *, empty=False):
-    m = mj.MjModel.from_xml_string(
-        ET.tostring(assembly(c, empty=empty), encoding="unicode")
-    )
+def scene(c, *, empty=False, shell=0):
+    xml = assembly(c, empty=empty)
+    if shell:
+        from glove_shell import mount
+
+        mount(xml, shell)
+    m = mj.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
     assert not (m.neq or m.nsensor) and m.nu == 22 and m.nq == 22 + (0 if empty else 7)
     m.actuator_biasprm[:, 2] = native_kv()
     m.opt.impratio = c.ratio

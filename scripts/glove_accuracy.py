@@ -4,7 +4,7 @@ The control process receives encoder samples, a timestamped reference and
 local calibration. Test-only logs read the plant after motor commands.
 """
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import lru_cache
 
 import mujoco as mj
@@ -267,16 +267,25 @@ def drive(m, d, u, ff, drive_mode):
         m.actuator_biasprm[:, 0] = ff
 
 
-def simulate(c, mode="local", gains=DEFAULT_GAINS):
+def simulate(c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=None):
     if mj.get_mjcb_passive():
         raise RuntimeError("callback must be private to this worker")
-    ctl = Local(calibration(c.bare, c.loaded), mode, gains, dt=0.001 * STEP)
-    q, v, a, windows = program(c)
+    if damper is not None:
+        from glove_torsion import install, profile
+
+        c = replace(c, bare=True, loaded=True)
+    tab = calibration(c.bare, c.loaded)
+    if damper is not None:
+        tab["law"] = profile(damper)
+    ctl = Local(tab, mode, gains, dt=0.001 * STEP)
+    q, v, a, windows = program(c) if trajectory is None else trajectory
     lead = precompute(c, ctl, q, v, a)
     N = len(q) - 1
     m = scene(setting(c), empty=True)
     assert m.opt.timestep == 0.001
     spring = vary(m, c)
+    if damper is not None:
+        damping = install(m, c, damper)
     d = mj.MjData(m)
     d.qpos[:] = q[0]
     mj.mj_forward(m, d)
@@ -316,6 +325,8 @@ def simulate(c, mode="local", gains=DEFAULT_GAINS):
             torque[i] = d.qfrc_actuator
             if spring:
                 passive[i] = spring.last
+            if damper is not None:
+                passive[i] = d.qfrc_spring - damping * speed[i - 1]
             depth[i] = -1000 * d.contact.dist.min(initial=0.0)
     finally:
         if spring:
@@ -338,7 +349,14 @@ def simulate(c, mode="local", gains=DEFAULT_GAINS):
         "depth": depth,
         "clips": clips,
     }
-    summary = evaluate(record, windows, names, ASSISTED if c.loaded else CORE)
+    summary = evaluate(
+        record,
+        windows,
+        names,
+        np.arange(22) if damper is not None else (ASSISTED if c.loaded else CORE),
+    )
+    if damper is not None:
+        summary["damper"] = damper
     summary.update(
         mode=mode,
         case=asdict(c),

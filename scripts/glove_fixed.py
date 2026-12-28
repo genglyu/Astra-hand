@@ -12,7 +12,7 @@ import shapely as sh
 from shapely.geometry import LineString, Polygon, box
 import trimesh as tm
 
-from glove_bow import ROOT, MIDDLE, THUMB, TIP, BASAL, bank, interpolate
+from glove_bow import ROOT, MIDDLE, THUMB, TIP, BASAL, positions
 from glove_elastic import FE, PP_LENGTH, DEPTH
 from glove_parts import (
     Datum,
@@ -83,7 +83,7 @@ def clamp(pack, side, holder, shift=0.0):
 
 
 def leaves(pack, angle, holder, shift):
-    paths = interpolate(bank(pack), angle, "positions")
+    paths = positions(pack, angle)
     for j, line in enumerate(paths):
         arc = pack.layer(j)
         pts = pack.tabs(line, angle, j)

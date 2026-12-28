@@ -48,8 +48,7 @@ class Pack:
         return np.vstack([xy[0] - v, xy, xy[-1] + w])
 
     def trace(self, q, j):
-        x = bank(self)
-        return self.tabs(interpolate(x, q, "positions")[j], q, j)
+        return self.tabs(positions(self, q)[j], q, j)
 
 
 # Increasing exit offsets keep the free arches apart. Each strip has its
@@ -137,6 +136,23 @@ def interpolate(data, q, field):
     )
     i = min(len(angles) - 2, int(t))
     return data[field][i] * (1.0 - (t - i)) + data[field][i + 1] * (t - i)
+
+
+def positions(pack, q):
+    """Both ends follow their clamps, including compliant stop overtravel.
+
+    Keep the force calibration unchanged. The final mesh cannot be frozen at
+    the tabulated endpoint when a soft joint limit yields in the simulation.
+    """
+    data = bank(pack)
+    if data["angles"][0] <= q <= data["angles"][-1]:
+        return interpolate(data, q, "positions")
+    return np.stack(
+        [
+            pack.layer(j).solve(q, int(data["n"]), stability=False)["xy"]
+            for j in range(pack.count)
+        ]
+    )
 
 
 def curve(pack, n=96, step=1.0):

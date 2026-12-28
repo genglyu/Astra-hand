@@ -9,12 +9,14 @@ from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
 from glove_cycles import Cycle, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
+from glove_isolation import measure_pair, pulse
 from glove_phase import EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
 from glove_precision import reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE, GUARDED
+from glove_servo import ADAPTIVE, GUARDED, TORSION
+from glove_torsion import REST, K
 from spin import HIGH, LOW
 
 
@@ -104,6 +106,43 @@ class SpringTests(unittest.TestCase):
         np.testing.assert_allclose((vb - va) * 0.5e3 / h, a, atol=0.25)
         np.testing.assert_allclose(q[0], x[0])
         np.testing.assert_allclose(q[-1], x[-1])
+
+    def test_independent_torsion(self):
+        spec = Cycle(system="torsion", damper=0.0)
+        _, m, d, hidden = prepare(spec)
+        self.assertIsNone(hidden)
+        self.assertFalse(m.ntendon or m.neq)
+        before = d.qfrc_spring.copy()
+        d.qpos[9] += np.deg2rad(1.0)
+        mj.mj_forward(m, d)
+        np.testing.assert_allclose(
+            d.qfrc_spring[ASSISTED], K * (REST - d.qpos[ASSISTED]), atol=1.0e-14
+        )
+        self.assertEqual(np.flatnonzero(d.qfrc_spring - before).tolist(), [9])
+        self.assertFalse(d.qfrc_spring[5:9].any())
+        case = tracking.Case(estimate_ms=4)
+        records = []
+        for motion in (1.0, 0.0):
+            x, r = tracking.simulate(
+                case, "drive", TORSION, damper=0.0, trajectory=pulse(9, motion)
+            )
+            self.assertEqual(x["depth_mm"], 0.0)
+            records.append(r)
+        item = measure_pair(*records, 9, 1.0)
+        self.assertAlmostEqual(item["amplitude_deg"], 1.0, delta=0.04)
+        self.assertLess(item["adjacent_paired_deg"], 1.0e-10)
+        self.assertLess(item["adjacent_raw_deg"], 0.05)
+
+    def test_dorsal_envelope(self):
+        base = Cycle()
+        _, plain, _, _ = prepare(base)
+        _, cover, d, _ = prepare(Cycle(shell=70))
+        np.testing.assert_allclose(plain.body_mass, cover.body_mass)
+        self.assertEqual(plain.nq, cover.nq)
+        self.assertEqual(d.ncon, 0)
+        self.assertGreater(cover.ngeom, plain.ngeom)
+        self.assertEqual(cover.neq, 0)
+        self.assertEqual(cover.nu, 22)
 
     def test_order(self):
         seq = Sequence(True, "last", "plan")

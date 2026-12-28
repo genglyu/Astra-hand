@@ -39,6 +39,8 @@ from glove_rig import (
     scene,
 )
 from glove_servo import GUARDED, RESTORE_MS, THUMB_LEAD_MS, Local, authority
+from glove_torsion import install as install_springs
+from glove_torsion import profile as torsion_profile
 from spin import HIGH, LOW, SPEED
 
 CONTACT = PRE / "contacts"
@@ -105,8 +107,8 @@ class Test:
     def readings(self):
         return Case(
             seed=self.seed,
-            loaded=self.system in ("preload", "taper"),
-            bare=self.system == "stock",
+            loaded=self.system in ("preload", "taper", "torsion"),
+            bare=self.system in ("stock", "torsion"),
             scale=self.spring,
             scatter=self.scatter,
             damping=self.viscous,
@@ -125,7 +127,7 @@ class Test:
     def scene(self):
         return Trial(
             shape="cylinder" if self.empty else self.shape,
-            design="stock" if self.system == "stock" else "free",
+            design="stock" if self.system in ("stock", "torsion") else "free",
             system="thumb_base",
             mass=self.mass,
             mu=self.mu,
@@ -220,7 +222,7 @@ def prepare(c):
     tab = calibration(case.bare, case.loaded)
     # Construct the nominal RNE tree before installing a process-wide callback.
     reference_model(case.bare)
-    m = scene(c.scene, empty=c.empty)
+    m = scene(c.scene, empty=c.empty, shell=getattr(c, "shell", 0))
     ref, noslip, _ratio = STIFF[c.solver]
     if ref:
         m.geom_solref[:, 0] = np.minimum(ref, m.geom_solref[:, 0])
@@ -228,6 +230,11 @@ def prepare(c):
     if c.system == "taper":
         tab["law"] = preload(TAPER)
     physical = vary(m, case, law=tab["law"])
+    if c.system == "torsion":
+        damper = getattr(c, "damper", 1.0)
+        tab["law"] = torsion_profile(damper)
+        assert physical is None
+        install_springs(m, case, damper)
     assert m.opt.timestep == 0.001 and not m.neq and m.nu == 22
     d = mj.MjData(m)
     initial = OPEN_GAUGE.copy()
@@ -282,7 +289,7 @@ def grip_command(obs, j, ctl, drive_mode):
     )
 
 
-def track(ctl, y, goal, lead, j, sample, case, warm):
+def track(ctl, y, goal, lead, j, sample, case, warm, *, blend=0):
     k = min(len(goal) - 1, j + case.estimate_ms + STEP // 2)
     blocked = np.full(22, j < warm) | (abs(y - goal[sample]) > np.deg2rad(3.5))
     u, ff = ctl.update(
@@ -293,6 +300,11 @@ def track(ctl, y, goal, lead, j, sample, case, warm):
         force_mask=blocked,
         age_s=0.001 * (case.encoder_ms + case.estimate_ms),
     )
+    if blend and warm<=j<warm+blend:
+        # The inner loop has already reached most of its authority. Blend
+        # in the integral/feedback path to avoid a step in the drive torque.
+        base=(lead[k]*ctl.kp).clip(-ctl.limit,ctl.limit)
+        ff=base+minimum_jerk(j-warm,blend)[0]*(ff-base)
     return u, ff, int(np.count_nonzero(ctl.clips))
 
 
@@ -315,6 +327,7 @@ def simulate(c, *, sequence=None, record=None):
         "arch",
         "preload",
         "taper",
+        "torsion",
     ):
         raise ValueError(c)
     if sequence is None and c.empty and not c.mode.endswith("start_off"):
@@ -324,6 +337,9 @@ def simulate(c, *, sequence=None, record=None):
     drive_mode = c.interface == "drive"
     ctl = Local(tab, "drive" if drive_mode else "local", GUARDED, dt=0.002)
     start = CUT
+    native = c.system == "torsion"
+    if native:
+        damping = m.dof_damping[:22] - reference_model(True)[0].dof_damping
     stop = CUT + round(1000 * c.duration)
     n = stop + c.ramp_ms + c.lead_ms + REOPEN + DWELL
     strength = np.ones(n)
@@ -331,6 +347,14 @@ def simulate(c, *, sequence=None, record=None):
         strength[stop : stop + c.ramp_ms] = authority(
             np.arange(c.ramp_ms) // STEP * STEP
         )
+    fade_ms = getattr(c, "fade_ms", 0)
+    if fade_ms:
+        if not c.off or c.dark != CUT or fade_ms > CUT or fade_ms % STEP:
+            raise ValueError("A drive handover requires a planned, aligned cut")
+        # Change motor authority only. The springs, joint damping, stops
+        # and all unconstrained degrees of freedom remain on the plant.
+        t = np.arange(fade_ms) // STEP * STEP
+        strength[CUT - fade_ms : CUT] = minimum_jerk(fade_ms - t, fade_ms)[0]
     q = np.empty((n + 1, m.nq))
     q[0] = d.qpos
     vel, tau, passive, commands, extra, stops, ref = [
@@ -380,6 +404,7 @@ def simulate(c, *, sequence=None, record=None):
                 t = max(0, i - c.encoder_ms)
                 y = measure(q[t, :22], noise[i], c.quantum_deg)
                 if i < stop and sequence is not None:
+                    sequence.update(y, i, close)
                     u, ff, count = track(ctl, y, close, close_lead, i, t, setup, 0)
                     ref[i : i + STEP] = close[i : i + STEP]
                 elif i < stop:
@@ -390,7 +415,15 @@ def simulate(c, *, sequence=None, record=None):
                 else:
                     j = i - stop
                     u, ff, count = track(
-                        ctl, y, goal, lead, j, max(0, t - stop), setup, c.ramp_ms or 350
+                        ctl,
+                        y,
+                        goal,
+                        lead,
+                        j,
+                        max(0, t - stop),
+                        setup,
+                        getattr(c, "feedback_ms", c.ramp_ms or 350),
+                        blend=getattr(c,"blend_ms",0),
                     )
                     ref[i : i + STEP] = goal[j : j + STEP]
                 # Hold the first command through bus delay at power-up.
@@ -402,8 +435,10 @@ def simulate(c, *, sequence=None, record=None):
                 extra[sl] = ff
                 clips[sl] = count
                 alpha = strength[i]
-                if c.ramp_ms and stop <= i <= stop + c.ramp_ms:
-                    # Re-engage existing motors smoothly. Only reduce gains.
+                if (c.ramp_ms and stop <= i <= stop + c.ramp_ms) or (
+                    fade_ms and CUT - fade_ms <= i < CUT
+                ):
+                    # Only reduce the gains of the existing motors.
                     m.actuator_gainprm[:, 0] = alpha * kp
                     m.actuator_biasprm[:, 1] = -alpha * kp
                     m.actuator_biasprm[:, 2] = -np.sqrt(alpha) * kv
@@ -414,6 +449,10 @@ def simulate(c, *, sequence=None, record=None):
             tau[i] = d.qfrc_actuator[:22]
             if physical:
                 passive[i] = physical.last
+            if native:
+                passive[i] = d.qfrc_spring[:22]
+                if i:
+                    passive[i] -= damping * vel[i - 1]
             sensors[i], stops[i] = obs.inspect(m, d)
             if diagnostics is not None:
                 diagnostics.inspect(m, d, i)
