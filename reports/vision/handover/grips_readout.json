@@ -1,0 +1,955 @@
+{
+  "nominal": {
+    "results_sha256": "e0926c2a99eb6684013a1b2a51566c14de012e3e450cc42241a50cf34d5f66d3",
+    "proof": {
+      "raw_spins": 7,
+      "raw_spin_frames": 596,
+      "raw_command_ticks": 23520,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 7,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "incomplete_without_samples": 0,
+      "not_saved": 91,
+      "observed": 4,
+      "observed_pairs": 2,
+      "no_views": 0,
+      "observed_early_end": 3,
+      "observed_restarts": 0,
+      "observed_probe_missing": 2,
+      "observed_spins": 7,
+      "at_least_one_confirmable": 4,
+      "sensor": {
+        "reported": 4,
+        "silent_observed": 0,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 2,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          80.0,
+          2670.0
+        ],
+        "240": {
+          "reported": 2,
+          "wrong": 0,
+          "from_then_on": 4,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 1
+        },
+        "720": {
+          "reported": 2,
+          "wrong": 0,
+          "from_then_on": 3,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 1
+        }
+      },
+      "memory": {
+        "reported": 1,
+        "silent_observed": 3,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 0,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          240.0,
+          240.0
+        ],
+        "240": {
+          "reported": 1,
+          "wrong": 0,
+          "from_then_on": 1,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 0
+        },
+        "720": {
+          "reported": 1,
+          "wrong": 0,
+          "from_then_on": 1,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 0
+        }
+      },
+      "stops": {
+        "recorded": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 4,
+          "called": 4,
+          "abstained_with_inputs": 0,
+          "known_no_call": 1,
+          "paired_confirmed": 2,
+          "missed": 0
+        },
+        "old_angles": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 4,
+          "called": 4,
+          "abstained_with_inputs": 0,
+          "known_no_call": 1,
+          "paired_confirmed": 2,
+          "missed": 0
+        },
+        "rgb": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 2,
+          "called": 2,
+          "abstained_with_inputs": 2,
+          "known_no_call": 3,
+          "paired_confirmed": 0,
+          "missed": 2
+        },
+        "fusion": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 2,
+          "called": 2,
+          "abstained_with_inputs": 2,
+          "known_no_call": 3,
+          "paired_confirmed": 0,
+          "missed": 2
+        }
+      },
+      "common_mae": {
+        "240": {
+          "mass_g": {
+            "n": 4,
+            "actor": 1.374461,
+            "memory": 1.374461,
+            "delta": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "offset_mm": {
+            "n": 1,
+            "actor": 6.538322,
+            "memory": 5.911416,
+            "delta": [
+              -0.62691,
+              -0.62691,
+              -0.62691
+            ]
+          },
+          "friction": {
+            "n": 4,
+            "actor": 0.097962,
+            "memory": 0.090873,
+            "delta": [
+              -0.00709,
+              -0.02648,
+              0.0123
+            ]
+          }
+        },
+        "720": {
+          "mass_g": {
+            "n": 4,
+            "actor": 2.6061,
+            "memory": 1.18175,
+            "delta": [
+              -1.42435,
+              -1.5952,
+              -1.2535
+            ]
+          },
+          "offset_mm": {
+            "n": 1,
+            "actor": 1.142414,
+            "memory": 2.508685,
+            "delta": [
+              1.36627,
+              1.36627,
+              1.36627
+            ]
+          },
+          "friction": {
+            "n": 4,
+            "actor": 0.028869,
+            "memory": 0.021684,
+            "delta": [
+              -0.00718,
+              -0.00936,
+              -0.00501
+            ]
+          }
+        }
+      }
+    },
+    "direction_failures": [],
+    "pose": {
+      "20": {
+        "settle": {
+          "available": 84,
+          "reported": 58,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            1.629102,
+            3.158605
+          ],
+          "deg_mean_p90": [
+            1.827277,
+            3.478961
+          ],
+          "within_width": [
+            1.0,
+            1.0
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              2.754428,
+              5.976787
+            ],
+            "deg_mean_p90": [
+              2.537628,
+              7.596757
+            ]
+          }
+        },
+        "motion": {
+          "available": 840,
+          "reported": 811,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 150,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.014877,
+            5.319563
+          ],
+          "deg_mean_p90": [
+            4.936647,
+            9.229885
+          ],
+          "within_width": [
+            0.797781,
+            0.887793
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.797342,
+              5.990153
+            ],
+            "deg_mean_p90": [
+              6.018433,
+              11.087482
+            ]
+          }
+        },
+        "brake": {
+          "available": 252,
+          "reported": 216,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 20,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.345196,
+            4.283407
+          ],
+          "deg_mean_p90": [
+            1.16471,
+            2.348179
+          ],
+          "within_width": [
+            0.763889,
+            0.962963
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.723936,
+              7.489818
+            ],
+            "deg_mean_p90": [
+              1.876905,
+              3.540711
+            ]
+          }
+        }
+      },
+      "40": {
+        "settle": {
+          "available": 77,
+          "reported": 51,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            1.655846,
+            2.980897
+          ],
+          "deg_mean_p90": [
+            2.298701,
+            4.33983
+          ],
+          "within_width": [
+            0.980392,
+            0.980392
+          ]
+        },
+        "motion": {
+          "available": 833,
+          "reported": 775,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 131,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.84358,
+            5.033362
+          ],
+          "deg_mean_p90": [
+            5.238854,
+            9.740607
+          ],
+          "within_width": [
+            0.810323,
+            0.894194
+          ]
+        },
+        "brake": {
+          "available": 245,
+          "reported": 209,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 18,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.345783,
+            4.128094
+          ],
+          "deg_mean_p90": [
+            1.232399,
+            2.476366
+          ],
+          "within_width": [
+            0.736842,
+            0.952153
+          ]
+        }
+      },
+      "80": {
+        "settle": {
+          "available": 63,
+          "reported": 37,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.080277,
+            3.223172
+          ],
+          "deg_mean_p90": [
+            2.513575,
+            4.196628
+          ],
+          "within_width": [
+            0.972973,
+            1.0
+          ]
+        },
+        "motion": {
+          "available": 819,
+          "reported": 683,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 85,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.773319,
+            4.725238
+          ],
+          "deg_mean_p90": [
+            5.928236,
+            11.26258
+          ],
+          "within_width": [
+            0.904832,
+            0.897511
+          ]
+        },
+        "brake": {
+          "available": 231,
+          "reported": 194,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 13,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.515046,
+            4.853667
+          ],
+          "deg_mean_p90": [
+            1.486275,
+            3.033796
+          ],
+          "within_width": [
+            0.814433,
+            0.948454
+          ]
+        }
+      }
+    },
+    "reversals": [],
+    "reversal_cases": 0
+  },
+  "random": {
+    "results_sha256": "1f48a7e231a4197c1ca91a85d94fa7b7a2ea74731d9d0c646b123fdebe641051",
+    "proof": {
+      "raw_spins": 8,
+      "raw_spin_frames": 680,
+      "raw_command_ticks": 26880,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 8,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "incomplete_without_samples": 0,
+      "not_saved": 91,
+      "observed": 4,
+      "observed_pairs": 2,
+      "no_views": 0,
+      "observed_early_end": 2,
+      "observed_restarts": 0,
+      "observed_probe_missing": 3,
+      "observed_spins": 8,
+      "at_least_one_confirmable": 4,
+      "sensor": {
+        "reported": 4,
+        "silent_observed": 0,
+        "wrong_once_or_more": 1,
+        "both_in_pair_without_error": 1,
+        "first_wrong": 1,
+        "changed_sign": 1,
+        "first_ms_p50_p90": [
+          70.0,
+          262.0
+        ],
+        "240": {
+          "reported": 2,
+          "wrong": 0,
+          "from_then_on": 4,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 0
+        },
+        "720": {
+          "reported": 2,
+          "wrong": 0,
+          "from_then_on": 3,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 1
+        }
+      },
+      "memory": {
+        "reported": 1,
+        "silent_observed": 3,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 0,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          240.0,
+          240.0
+        ],
+        "240": {
+          "reported": 1,
+          "wrong": 0,
+          "from_then_on": 1,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 0
+        },
+        "720": {
+          "reported": 1,
+          "wrong": 0,
+          "from_then_on": 1,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 0
+        }
+      },
+      "stops": {
+        "recorded": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 4,
+          "called": 4,
+          "abstained_with_inputs": 0,
+          "known_no_call": 1,
+          "paired_confirmed": 2,
+          "missed": 0
+        },
+        "old_angles": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 4,
+          "called": 4,
+          "abstained_with_inputs": 0,
+          "known_no_call": 1,
+          "paired_confirmed": 2,
+          "missed": 0
+        },
+        "rgb": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 1,
+          "called": 1,
+          "abstained_with_inputs": 3,
+          "known_no_call": 4,
+          "paired_confirmed": 0,
+          "missed": 3
+        },
+        "fusion": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 1,
+          "called": 1,
+          "abstained_with_inputs": 3,
+          "known_no_call": 4,
+          "paired_confirmed": 0,
+          "missed": 3
+        }
+      },
+      "common_mae": {
+        "240": {
+          "mass_g": {
+            "n": 4,
+            "actor": 2.012959,
+            "memory": 2.012959,
+            "delta": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "offset_mm": {
+            "n": 1,
+            "actor": 2.675102,
+            "memory": 2.289839,
+            "delta": [
+              -0.38526,
+              -0.38526,
+              -0.38526
+            ]
+          },
+          "friction": {
+            "n": 4,
+            "actor": 0.09908,
+            "memory": 0.080812,
+            "delta": [
+              -0.01827,
+              -0.03681,
+              0.00027
+            ]
+          }
+        },
+        "720": {
+          "mass_g": {
+            "n": 4,
+            "actor": 1.80479,
+            "memory": 1.73927,
+            "delta": [
+              -0.06552,
+              -0.71436,
+              0.58332
+            ]
+          },
+          "offset_mm": {
+            "n": 1,
+            "actor": 3.502301,
+            "memory": 2.220632,
+            "delta": [
+              -1.28167,
+              -1.28167,
+              -1.28167
+            ]
+          },
+          "friction": {
+            "n": 4,
+            "actor": 0.012732,
+            "memory": 0.011569,
+            "delta": [
+              -0.00116,
+              -0.00185,
+              -0.00047
+            ]
+          }
+        }
+      }
+    },
+    "direction_failures": [
+      {
+        "head": "sensor",
+        "id": 49,
+        "segment": 1,
+        "round": 1,
+        "within_segment": 1,
+        "order": -1,
+        "true_mm": 4.288,
+        "first_mm": -6.226949,
+        "first_age_ms": 40,
+        "wrong_ticks": 2,
+        "intervals_ms_inclusive": [
+          [
+            60,
+            80
+          ]
+        ]
+      }
+    ],
+    "pose": {
+      "20": {
+        "settle": {
+          "available": 96,
+          "reported": 55,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.092354,
+            3.66212
+          ],
+          "deg_mean_p90": [
+            2.748515,
+            6.479711
+          ],
+          "within_width": [
+            0.945455,
+            0.818182
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              2.989211,
+              7.153933
+            ],
+            "deg_mean_p90": [
+              3.344994,
+              8.267134
+            ]
+          }
+        },
+        "motion": {
+          "available": 960,
+          "reported": 934,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 174,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.429723,
+            5.665635
+          ],
+          "deg_mean_p90": [
+            4.903264,
+            9.288793
+          ],
+          "within_width": [
+            0.813704,
+            0.88758
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              4.067766,
+              7.030528
+            ],
+            "deg_mean_p90": [
+              5.656236,
+              10.681315
+            ]
+          }
+        },
+        "brake": {
+          "available": 288,
+          "reported": 176,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 36,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.080203,
+            3.56465
+          ],
+          "deg_mean_p90": [
+            1.507861,
+            2.275065
+          ],
+          "within_width": [
+            0.761364,
+            0.948864
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.150117,
+              5.219247
+            ],
+            "deg_mean_p90": [
+              1.974106,
+              3.07905
+            ]
+          }
+        }
+      },
+      "40": {
+        "settle": {
+          "available": 88,
+          "reported": 47,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.18654,
+            3.429097
+          ],
+          "deg_mean_p90": [
+            3.006488,
+            6.582546
+          ],
+          "within_width": [
+            0.787234,
+            0.765957
+          ]
+        },
+        "motion": {
+          "available": 952,
+          "reported": 887,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 149,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.265727,
+            5.397734
+          ],
+          "deg_mean_p90": [
+            5.343631,
+            10.58349
+          ],
+          "within_width": [
+            0.820744,
+            0.880496
+          ]
+        },
+        "brake": {
+          "available": 280,
+          "reported": 167,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 30,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.038128,
+            3.650438
+          ],
+          "deg_mean_p90": [
+            1.461073,
+            1.898005
+          ],
+          "within_width": [
+            0.802395,
+            0.958084
+          ]
+        }
+      },
+      "80": {
+        "settle": {
+          "available": 72,
+          "reported": 32,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.49617,
+            4.048595
+          ],
+          "deg_mean_p90": [
+            3.129312,
+            7.225392
+          ],
+          "within_width": [
+            0.96875,
+            0.875
+          ]
+        },
+        "motion": {
+          "available": 936,
+          "reported": 772,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 93,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.197086,
+            5.62673
+          ],
+          "deg_mean_p90": [
+            6.229835,
+            12.119026
+          ],
+          "within_width": [
+            0.900259,
+            0.884715
+          ]
+        },
+        "brake": {
+          "available": 264,
+          "reported": 149,
+          "cases": 4,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 18,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.119288,
+            3.777002
+          ],
+          "deg_mean_p90": [
+            1.846538,
+            2.499453
+          ],
+          "within_width": [
+            0.818792,
+            0.959732
+          ]
+        }
+      }
+    },
+    "reversals": [],
+    "reversal_cases": 0
+  }
+}
