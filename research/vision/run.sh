@@ -29,7 +29,8 @@ vision_stage() {
         calibrate)
             vision_step rgb_development --jobs "$jobs"
             vision_step calibrate_rgb
-            vision_step fit_confidence ;;
+            vision_step fit_confidence
+            vision_step fit_properties ;;
         closed)
             vision_step closed_loop --jobs "$jobs"
             vision_step evaluate closed ;;
@@ -43,6 +44,11 @@ vision_stage() {
         pilot|partial)
             vision_step partial_loop "$1" --jobs "$jobs"
             vision_step check_partial "$1" ;;
+        shifted)
+            vision_step shifted --jobs "$jobs"
+            vision_step check_properties shifted ;;
+        properties) vision_step property_replay ;;
+        continuous) vision_step check_properties continuous ;;
         guard) vision_step check_partial guard ;;
         partitions) vision_step partition ;;
         figures) vision_step figures ;;
@@ -50,11 +56,11 @@ vision_stage() {
         timing) vision_step timing ;;
         v4) vision_step check_v4 ;;
         all)
-            for phase in bank train calibrate closed desk bands pilot partial guard partitions figures trace check; do
+            for phase in bank train calibrate closed desk bands pilot partial shifted properties continuous guard partitions figures trace check; do
                 vision_stage "$phase"
             done ;;
         -h|--help|help)
-            echo "research/vision/run.sh smoke|check|closed|desk|partial|guard|partitions|figures|trace|timing|v4"
+            echo "research/vision/run.sh smoke|check|closed|desk|partial|shifted|properties|continuous|guard|partitions|figures|trace|timing|v4"
             echo "Development and full rerun: bank|train|calibrate|bands|pilot|all" ;;
         *) echo "Unknown stage $1" >&2; exit 2 ;;
     esac

@@ -3,7 +3,9 @@
     "desk": 26122873,
     "rgb_development": 73081245,
     "closed": 38122647,
-    "partial": 83745291
+    "partial": 83745291,
+    "shifted": 90163482,
+    "long_gap": 61298743
   },
   "development_scene_id": {
     "unique": {
@@ -22,15 +24,26 @@
       "desk": 320,
       "rgb_development": 108,
       "closed": 60,
-      "partial": 120
+      "partial": 120,
+      "shifted": 144,
+      "long_gap": 120
     },
     "intersections": {
       "desk_vs_rgb_development": 0,
       "desk_vs_closed": 0,
       "desk_vs_partial": 0,
+      "desk_vs_shifted": 0,
+      "desk_vs_long_gap": 0,
       "rgb_development_vs_closed": 0,
       "rgb_development_vs_partial": 0,
-      "closed_vs_partial": 0
+      "rgb_development_vs_shifted": 0,
+      "rgb_development_vs_long_gap": 0,
+      "closed_vs_partial": 0,
+      "closed_vs_shifted": 0,
+      "closed_vs_long_gap": 0,
+      "partial_vs_shifted": 0,
+      "partial_vs_long_gap": 0,
+      "shifted_vs_long_gap": 0
     }
   },
   "initial_pose_float32": {
@@ -38,15 +51,26 @@
       "starts": 396,
       "rgb_development": 108,
       "closed": 60,
-      "partial": 120
+      "partial": 120,
+      "shifted": 144,
+      "long_gap": 120
     },
     "intersections": {
       "starts_vs_rgb_development": 0,
       "starts_vs_closed": 0,
       "starts_vs_partial": 0,
+      "starts_vs_shifted": 0,
+      "starts_vs_long_gap": 0,
       "rgb_development_vs_closed": 0,
       "rgb_development_vs_partial": 0,
-      "closed_vs_partial": 0
+      "rgb_development_vs_shifted": 0,
+      "rgb_development_vs_long_gap": 0,
+      "closed_vs_partial": 0,
+      "closed_vs_shifted": 0,
+      "closed_vs_long_gap": 0,
+      "partial_vs_shifted": 0,
+      "partial_vs_long_gap": 0,
+      "shifted_vs_long_gap": 0
     }
   },
   "angle_stream_168x9_float32": {

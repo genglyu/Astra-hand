@@ -248,8 +248,109 @@ def partial():
     chart.save("partial")
 
 
+def properties():
+    data = read("shifted")["shifted"]
+    n = data["placements"]
+    row = data["properties"]["all"]
+    labels = [
+        ("round1_ms240", "首轮　240 ms"),
+        ("round1_ms720", "首轮　720 ms"),
+        ("round1_ms3340", "首轮　3,340 ms"),
+        ("round2_ms3340", "二轮　3,340 ms"),
+        ("round3_ms3340", "三轮　3,340 ms"),
+    ]
+    graph = Chart(
+        "看不清笔时，什么时候能判断配重方向？",
+        f"{data['pairs']} 对起姿，{n} 次放笔，遮挡起点分为 12 档。偏心、质量和摩擦都由相机、关节和既有动作估计。",
+        930,
+    )
+    graph.key(785, 43, BEFORE, "原控制器")
+    graph.key(965, 43, AFTER, "组合估计")
+    graph.text(42, 189, "同拍可用数", 17, DIM)
+    for j, title in enumerate(("质量误差 · g", "偏心误差 · mm", "摩擦系数误差")):
+        x = 258 + j * 310
+        graph.text(x, 189, title, 17, DIM)
+        high = max(
+            row[k]["mae"][model][j]
+            for k, _ in labels
+            for model in ("actor", "combined")
+        )
+        for i, (key, _) in enumerate(labels):
+            for model, dy, color in (("actor", 0, BEFORE), ("combined", 19, AFTER)):
+                y = 212 + i * 72 + dy
+                v = row[key]["mae"][model][j]
+                length = 194 * v / max(high, 0.00001)
+                graph.rect(x, y, length, 11, color, 3)
+                graph.text(
+                    x + length + 9,
+                    y + 11,
+                    f"{v:.3f}" if j == 2 else f"{v:.2f}",
+                    15,
+                    color,
+                )
+    for i, (k, name) in enumerate(labels):
+        y = 224 + i * 72
+        graph.text(42, y, name, 18)
+        graph.text(42, y + 22, f"{row[k]['eligible']} / {n}", 15, DIM)
+    graph.rect(42, 564, 1116, 1, LINE)
+    graph.text(42, 605, "三轮中曾报告偏心方向", 19, weight=600)
+    for x, c, label in (
+        (857, AFTER, "全对"),
+        (993, RED, "曾报错"),
+        (1120, DIM, "未报告"),
+    ):
+        graph.text(x, 605, label, 17, c, "end")
+    for i, (rule, name) in enumerate(
+        (
+            ("direct", "单看预判器"),
+            ("after_entry", "延后至 240 ms"),
+            ("weighted_only", "使用组合估计"),
+            ("agreement", "再要求三份同向"),
+        )
+    ):
+        stats = data["continuous_sign"][rule]
+        correct = stats["reported"] - stats["ever_wrong"]
+        y = 648 + i * 43
+        graph.text(42, y, name, 18)
+        x = 245
+        for col, v, c in (
+            (857, correct, AFTER),
+            (993, stats["ever_wrong"], RED),
+            (1120, stats["silent"], GRAY),
+        ):
+            width = 500 * v / n
+            graph.rect(x, y - 15, width, 15, c)
+            x += width
+            graph.text(col, y, v, 19, c if c != GRAY else DIM, "end", 600)
+    graph.rect(42, 808, 1116, 1, LINE)
+    graph.text(
+        42,
+        844,
+        "上图的两种读数在每一行采用相同样本，报告平均绝对误差。即使偏心符号被暂缓，内部偏心估计仍计入误差。",
+        16,
+        DIM,
+    )
+    graph.text(
+        42,
+        873,
+        "下图按放笔计数。全对要求至少报告过一次且从未报错。三份估计一致时仍须通过方向与幅值检查。",
+        16,
+        DIM,
+    )
+    graph.text(
+        42,
+        902,
+        "组合结果只用于旁路判断。图中的误差变化不能解释为控制成功率的提升。",
+        16,
+        DIM,
+    )
+    graph.save("properties")
+
+
 if __name__ == "__main__":
     pose()
     stops()
     if (BASE / "partial.json").exists():
         partial()
+    if (BASE / "shifted.json").exists():
+        properties()

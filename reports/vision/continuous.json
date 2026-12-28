@@ -1,0 +1,317 @@
+{
+  "natural": {
+    "pairs": 60,
+    "placements": 120,
+    "rounds": 360,
+    "axes": {
+      "20": {
+        "possible": 60480,
+        "reported": 47914,
+        "reported_placements": 120,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 60120,
+        "reported": 46253,
+        "reported_placements": 120,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 59400,
+        "reported": 41712,
+        "reported_placements": 120,
+        "reversals": 2,
+        "any_reversal": 1,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 117,
+      "silent": 3,
+      "ever_wrong": 3,
+      "ever_wrong_abs_6_or_more": 2,
+      "switched_in_round": 2,
+      "both_always_correct": 55,
+      "pairs_with_error": 2,
+      "reported_ticks": 42466,
+      "wrong_ticks": 25
+    }
+  },
+  "one_side": {
+    "pairs": 60,
+    "placements": 120,
+    "rounds": 360,
+    "axes": {
+      "20": {
+        "possible": 60480,
+        "reported": 40544,
+        "reported_placements": 120,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 60120,
+        "reported": 38156,
+        "reported_placements": 120,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 59400,
+        "reported": 33115,
+        "reported_placements": 120,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 116,
+      "silent": 4,
+      "ever_wrong": 3,
+      "ever_wrong_abs_6_or_more": 1,
+      "switched_in_round": 0,
+      "both_always_correct": 54,
+      "pairs_with_error": 3,
+      "reported_ticks": 35909,
+      "wrong_ticks": 95
+    }
+  },
+  "no_image": {
+    "pairs": 60,
+    "placements": 120,
+    "rounds": 360,
+    "axes": {
+      "20": {
+        "possible": 60480,
+        "reported": 0,
+        "reported_placements": 0,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 60120,
+        "reported": 0,
+        "reported_placements": 0,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 59400,
+        "reported": 0,
+        "reported_placements": 0,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 0,
+      "silent": 120,
+      "ever_wrong": 0,
+      "ever_wrong_abs_6_or_more": 0,
+      "switched_in_round": 0,
+      "both_always_correct": 0,
+      "pairs_with_error": 0,
+      "reported_ticks": 0,
+      "wrong_ticks": 0
+    }
+  },
+  "strict": {
+    "pairs": 120,
+    "placements": 240,
+    "rounds": 720,
+    "axes": {
+      "20": {
+        "possible": 120960,
+        "reported": 83517,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 120240,
+        "reported": 78773,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 118800,
+        "reported": 68627,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 238,
+      "silent": 2,
+      "ever_wrong": 3,
+      "ever_wrong_abs_6_or_more": 0,
+      "switched_in_round": 0,
+      "both_always_correct": 115,
+      "pairs_with_error": 3,
+      "reported_ticks": 76337,
+      "wrong_ticks": 107
+    }
+  },
+  "half": {
+    "pairs": 120,
+    "placements": 240,
+    "rounds": 720,
+    "axes": {
+      "20": {
+        "possible": 120960,
+        "reported": 85634,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 120240,
+        "reported": 80768,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 118800,
+        "reported": 70262,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 236,
+      "silent": 4,
+      "ever_wrong": 3,
+      "ever_wrong_abs_6_or_more": 0,
+      "switched_in_round": 0,
+      "both_always_correct": 113,
+      "pairs_with_error": 3,
+      "reported_ticks": 78076,
+      "wrong_ticks": 111
+    }
+  },
+  "triplet": {
+    "pairs": 120,
+    "placements": 240,
+    "rounds": 720,
+    "axes": {
+      "20": {
+        "possible": 120960,
+        "reported": 82953,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 120240,
+        "reported": 78218,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 118800,
+        "reported": 67775,
+        "reported_placements": 240,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 234,
+      "silent": 6,
+      "ever_wrong": 5,
+      "ever_wrong_abs_6_or_more": 0,
+      "switched_in_round": 0,
+      "both_always_correct": 111,
+      "pairs_with_error": 5,
+      "reported_ticks": 75241,
+      "wrong_ticks": 81
+    }
+  },
+  "desk": {
+    "pairs": 320,
+    "placements": 640,
+    "rounds": 1859,
+    "axes": {
+      "20": {
+        "possible": 312312,
+        "reported": 277063,
+        "reported_placements": 632,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 310453,
+        "reported": 268461,
+        "reported_placements": 632,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 306735,
+        "reported": 244348,
+        "reported_placements": 632,
+        "reversals": 0,
+        "any_reversal": 0,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "sign": {
+      "reported": 617,
+      "silent": 23,
+      "ever_wrong": 9,
+      "ever_wrong_abs_6_or_more": 0,
+      "switched_in_round": 1,
+      "both_always_correct": 292,
+      "pairs_with_error": 9,
+      "reported_ticks": 217103,
+      "wrong_ticks": 24
+    }
+  }
+}

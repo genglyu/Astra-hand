@@ -1,0 +1,36 @@
+{
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "placements": 288,
+  "ticks": 145152,
+  "eligible": 91436,
+  "signed_ticks": 75836,
+  "placements_reporting": 248,
+  "placements_ever_wrong": 0,
+  "eligible_changed": 0,
+  "sign_changed": 0,
+  "max_difference_on_common_outputs": [
+    7.157792580869682e-08,
+    2.0151314377159224e-06,
+    3.0921105009795724e-08
+  ],
+  "timing_unit": "microseconds, PropertyMemory.update only",
+  "percentiles": [
+    50,
+    90,
+    99,
+    100
+  ],
+  "all_updates": [
+    56.218,
+    58.598,
+    62.102,
+    93.91
+  ],
+  "reportable_updates": [
+    56.947,
+    59.306,
+    63.074,
+    93.91
+  ]
+}

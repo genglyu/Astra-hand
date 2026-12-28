@@ -2,11 +2,11 @@
 
 这项研究只允许一台标定单目、带噪关节角、控制时钟和刚发出的关节目标。物体参数、真值姿态、接触、关节力矩、仿真关节速度及试验结果只用于离线监督和评分。已有策略及 `models/turn_sense.npz` 冻结。新估计器放在本目录，单独评测。实验不改原有 V5 记录或策略。
 
-[结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
+[结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
 
 ## 快速回归检查
 
-在仓库根目录运行 `.venv/bin/python -B research/vision/smoke.py`。只需 NumPy 和随仓库提供的权重。检查模型校验和、缺测、倒序、时钟、因果性、盲制动拒批以及流式接口与批量计算的一致性。不读取 `outputs/`，不加载 MuJoCo 或 PyTorch，不改写报告。另用 `research/vision/run.sh check` 同时核对已提交的逐次结果、图表和单端算法。烟雾测试的七项检查使用训练模板构造输入，不计入实验样本。
+在仓库根目录运行 `.venv/bin/python -B research/vision/smoke.py`。只需 NumPy 和随仓库提供的权重。检查模型校验和、缺测、倒序、时钟、因果性、盲制动拒批以及流式接口与批量计算的一致性。不读取 `outputs/`，不加载 MuJoCo 或 PyTorch，不改写报告。另用 `research/vision/run.sh check` 同时核对已提交的逐次结果、图表和单端算法。初步回归测试的七项检查使用训练模板构造输入，不计入实验样本。
 
 ## 在评测新估计器前确定的方案
 
@@ -46,6 +46,21 @@
 
 三轮内合格在缺帧、遮左半幅加推算、仅一端色号加推算时分别为 194、191、200 次，分母各 240。遮左半幅时，原观察器批准 178 次、误停 6 次，RGB 校准规则批准 79 次、未见误停。两种条件的单端推算都未证明能稳定提高三轮合格率。默认流式接口保持严格双端要求。详见[区间、漏报和失败](../../reports/vision/README.md)。
 
+## 连续配重判断与三物性估计
+
+前两批在 240、720、3,340 ms 抽查配重，也检查了转动段的轴向。逐拍复查另发现仅保留一端色号的 240 次放笔中有 5 次曾在任一拍报错偏心符号，均来自真实偏心绝对值不足 6 mm 的笔。固定腕周期遮挡时，原控制器首圈后的质量估计还可能比初次探测更差。两批均保留作诊断。以下方案在新物理仿真前确定。
+
+- 控制器第一次握持 80 ms 后得到初估，720 ms 时可能更新并沿用至后两轮。额外计算预判器的历史平均，只计每轮 240 ms 起且通过 20 ms 朝向门的时刻。将初估、当前控制器估计、预判器历史平均三者按非负且和为一的权重组合。质量、轴向偏心和摩擦各学一组。分首轮更新前、首轮更新后、后两轮三个阶段，使用原 108 对 RGB 开发场景，在每个阶段对有数据的放笔等权，最小化均方误差。推算和停机都不改变控制器。
+- 仅在上述朝向门有效、三份偏心估计同号且绝对值均至少 2 mm，合成估计绝对值至少 6 mm 时才报告配重符号。初估保持不变，因此同一支笔不可能先后报告两个符号。初估错误时可能始终拒报或一直报错，须逐笔计分。更换笔、释放后重新抓取或改变参考方向必须清空历史。
+- 新种子 90163482，三组各 48 对共 144 对、288 次放笔。每对保持相同相机和噪声，连续三轮。每 480 ms 置灰左半幅 200 ms，首个周期内的相位按每 40 ms 一档轮换 12 档，每组各档 4 对。遮挡发生在检测之前，动作只接收直接双端拟合。没有单端推算及物性判断的动作干预。
+- 所有合法预测时刻均检查朝向和偏心，按放笔统计曾报告、曾报错、没有报告、两侧都对，以及 720 ms 时的方向和物性估计。比较首轮 240、720、3,340 ms 和后两轮 3,340 ms 的可用比例与同一时刻的绝对误差。物性估计仅在朝向门有效且已达 240 ms 时计算，未通过偏心判断时，内部连续估计只能用于离线评分。比较误差时始终使用相同子集并保留完整分母。另按上述配对方法列出全程误停和三轮内实际合格数。为分开考察延后起报、组合权重、三者同向三项影响，逐项列出移除同向要求、原预判器同样延后至 240 ms 的对照。
+
+## 延长遮挡的扩围验证
+
+第三组有一次扩围放笔滑脱时，20、40、80 ms 时距共 14 个三维轴向反向报告。该例有相同时段的重叠窗口。预先固定最后一项独立验证，对比既定 260 ms 和缩短到 120 ms 的显示期限。120 ms 是标称 480 ms 一圈的四分之一，从末次直接曝光算到预判目标时刻。只缩短准许显示轴向的期限，其他门槛、停止规则、物性估计和原动作均不变化。先前场景作为事后诊断。
+
+新种子 61298743，从扩围物性分布重新取 120 对起姿，12 个遮挡相位各 10 对。每次只放一次，连续三轮，每 480 ms 遮左半幅 280 ms，使用双端定位。逐拍记录所有三个时距的朝向误差，主指标为对任一时距曾报告误差超过 90° 的放笔数。共同报告各时距的可用窗口数、错向时间、未报告数和每次放笔的动作结果。复查三份组合的偏心符号、首轮 720 ms 物性与每种停机规则。专门考察较难场景，不把结果与其他组简单合并。
+
 ## 运行与复核
 
 在仓库根目录使用本目录的 [run.sh](run.sh)。它只调用独立脚本。开发或复测的原始记录在 `.cache/vision/`，压缩模型在 `research/vision/`，统计和图表在 `reports/vision/`。安装步骤见 [PEN_RUN.md](../../PEN_RUN.md)。仅做下列快速检查时无需 MuJoCo、PyTorch、原始影像或训练数据。
@@ -55,11 +70,13 @@ research/vision/run.sh smoke
 research/vision/run.sh check
 ```
 
-使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。两组实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，应在另一份工作树保存新数据。
+使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。三组独立实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，应在另一份工作树保存新数据。
 
 ```bash
 JOBS=2 research/vision/run.sh closed
 JOBS=2 research/vision/run.sh partial
+JOBS=2 research/vision/run.sh shifted
+research/vision/run.sh properties
 research/vision/run.sh figures
 research/vision/run.sh trace
 ```
@@ -69,10 +86,11 @@ research/vision/run.sh trace
 ```bash
 research/vision/run.sh desk
 research/vision/run.sh guard
+research/vision/run.sh continuous
 research/vision/run.sh figures
 ```
 
-从头重做开发实验时，`bank` 生成 6,144 段固定腕训练轨迹，`train` 训练 GRU，`calibrate` 独立生成 RGB 开发组及两个停机阈值，`bands` 核对重渲染的一端色环，`pilot` 对照开发组的动作，`partitions` 检查独立分组。这些过程会重写本目录下的研究权重和报告。下列 `all` 按依赖顺序运行所有视觉研究步骤，仍需已经完成的桌面原始试验。V4 的媒体核验单独执行。
+从头重做开发实验时，`bank` 生成 6,144 段固定腕训练轨迹，`train` 训练 GRU，`calibrate` 独立生成 RGB 开发组、停机阈值和物性估计权重，`bands` 核对重渲染的一端色环，`pilot` 对照开发组的动作，`partitions` 检查独立分组。这些过程会重写本目录下的研究权重和报告。下列 `all` 按依赖顺序运行所有视觉研究步骤，仍需已经完成的桌面原始试验。V4 的媒体核验单独执行。
 
 ```bash
 JOBS=3 research/vision/run.sh all
@@ -104,3 +122,34 @@ local_stop = reader.finish()["rgb"]
 `order` 在移交时由已知手部坐标约定固定，绝不能看重心符号切换。当图像、支撑或置信度不足时，`forecasts` 不包含对应时距，`offset_sign` 为 `None`。只有完整色环拟合才能更新 `observed` 和曝光年龄。实验性的 `partial=True` 还可返回单独的 `inferred` 二维推算，它的可用范围见[验证报告](../../reports/vision/README.md)。缺测和零偏心不同。
 
 若已有冻结的动作策略，使用 `load(dual=True)` 并在每次 `update` 后调用 `reader.after_action(t, estimate)`。传入该时刻策略自身从历史传感器得到的四维估计，顺序是质量 g、轴向偏心 mm、摩擦系数和回转半径 mm，不能传入仿真真值。完成后 `finish()` 会额外报告 `fusion`。两个布尔量均为本轮动作的旁路证据。上游转交失败、轨迹约束、硬件保护和掉落处理仍由集成系统单独执行。这个接口不会向电机发送指令。
+
+
+### 跨轮保留物性判断
+
+可选 [PropertyMemory](property_filter.py) 只适用于同一固定腕、同一支笔连续三轮，且三轮沿用同一轴向编号。首次放笔后创建一次，记录初握结果和已通过门控的估计。策略每 20 ms 给出自身当前的四维估计。首轮第 720 ms 才能使用更新值，其余时刻不得预读轮末结果。
+
+```python
+from monitor import Monitor, load
+from property_filter import PropertyMemory
+
+assets = load()
+history = PropertyMemory()
+for index, stream in enumerate(rounds):
+    reader = Monitor(assets, repeat=index > 0, order=1)
+    for t, q, previous, rgb, actor_estimate in stream:
+        packet = reader.update(
+            t,
+            q,
+            previous,
+            rgb=rgb,
+            exposure=t - 20 if rgb is not None else None,
+        )
+        estimate = history.update(reader, t, actor_estimate)
+        if estimate is not None:
+            mass = estimate["mass_g"]
+            friction = estimate["friction"]
+            signed_offset = estimate["offset_mm"]
+    stop_evidence = reader.finish()["rgb"]
+```
+
+图像不足或未到运动阶段时，整条 `estimate` 暂缓。只要三份估计未达到同向及幅值要求，`offset_mm` 单独返回 `None`。正负由相机约定的轴向决定。`actor_estimate` 是上面说明的策略估计，顺序为质量、偏心、摩擦和回转半径。动作策略不提供该信息时，只能使用单观察器的接口。若同时使用双观察器，仍须在每一拍执行 `after_action`。

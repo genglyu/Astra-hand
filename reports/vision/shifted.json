@@ -1,0 +1,1239 @@
+{
+  "protocol_sha256": "541fd8e92d3f0fe14e51540a67925ae57058a0fc9a456fb4f66100831728705e",
+  "property_weights_sha256": "16858e4cfee6dd6516656812912e414d8cfe7dd413b6615938112c2879d01bd8",
+  "fields": [
+    "mass_g",
+    "offset_mm",
+    "friction"
+  ],
+  "shifted": {
+    "placements": 288,
+    "pairs": 144,
+    "rounds": 864,
+    "no_complete_round": 0,
+    "successful_local_rounds": 483,
+    "any_local": 217,
+    "any_full": 217,
+    "within_full": [
+      136,
+      200,
+      217
+    ],
+    "both_full": 95,
+    "never_slip": 230,
+    "qualified_and_no_slip": 210,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 94387,
+          "errors": 22,
+          "cases_with_error": 3,
+          "mm": [
+            3.30798,
+            5.82791
+          ],
+          "deg": [
+            5.09957,
+            10.48404
+          ]
+        },
+        "basic_near": {
+          "windows": 77854,
+          "errors": 11,
+          "cases_with_error": 2,
+          "mm": [
+            2.74559,
+            4.89136
+          ],
+          "deg": [
+            4.481,
+            9.08269
+          ]
+        },
+        "current_near": {
+          "windows": 71451,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            2.66068,
+            4.73278
+          ],
+          "deg": [
+            4.40724,
+            8.955
+          ]
+        },
+        "away": {
+          "windows": 9293,
+          "errors": 4776,
+          "cases_with_error": 56,
+          "mm": [
+            66195.49219,
+            187342.79688
+          ],
+          "deg": [
+            91.90819,
+            151.24644
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 93579,
+          "errors": 22,
+          "cases_with_error": 3,
+          "mm": [
+            3.38046,
+            5.98212
+          ],
+          "deg": [
+            5.64425,
+            11.55347
+          ]
+        },
+        "basic_near": {
+          "windows": 75521,
+          "errors": 14,
+          "cases_with_error": 2,
+          "mm": [
+            2.7824,
+            4.98896
+          ],
+          "deg": [
+            4.93766,
+            9.89461
+          ]
+        },
+        "current_near": {
+          "windows": 66161,
+          "errors": 5,
+          "cases_with_error": 1,
+          "mm": [
+            2.68263,
+            4.79805
+          ],
+          "deg": [
+            4.8133,
+            9.70766
+          ]
+        },
+        "away": {
+          "windows": 9237,
+          "errors": 4711,
+          "cases_with_error": 56,
+          "mm": [
+            66303.19531,
+            187778.21875
+          ],
+          "deg": [
+            91.61056,
+            150.87964
+          ]
+        },
+        "basic_away": {
+          "windows": 1,
+          "errors": 1,
+          "cases_with_error": 1,
+          "mm": [
+            111.6161,
+            111.6161
+          ],
+          "deg": [
+            123.01089,
+            123.01089
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 91963,
+          "errors": 23,
+          "cases_with_error": 3,
+          "mm": [
+            4.01373,
+            7.13111
+          ],
+          "deg": [
+            6.82,
+            14.00561
+          ]
+        },
+        "basic_near": {
+          "windows": 69477,
+          "errors": 11,
+          "cases_with_error": 2,
+          "mm": [
+            3.31563,
+            5.93101
+          ],
+          "deg": [
+            5.8226,
+            11.69824
+          ]
+        },
+        "current_near": {
+          "windows": 55339,
+          "errors": 5,
+          "cases_with_error": 1,
+          "mm": [
+            3.20683,
+            5.70646
+          ],
+          "deg": [
+            5.63817,
+            11.30099
+          ]
+        },
+        "away": {
+          "windows": 9125,
+          "errors": 4674,
+          "cases_with_error": 56,
+          "mm": [
+            66509.07031,
+            188268.375
+          ],
+          "deg": [
+            91.55936,
+            151.41664
+          ]
+        },
+        "basic_away": {
+          "windows": 7,
+          "errors": 3,
+          "cases_with_error": 1,
+          "mm": [
+            274.95258,
+            490.00345
+          ],
+          "deg": [
+            81.95786,
+            120.3828
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 288,
+          "reported": 200,
+          "wrong": 9,
+          "both": 55
+        },
+        "720": {
+          "available": 288,
+          "reported": 135,
+          "wrong": 1,
+          "both": 35
+        },
+        "3340": {
+          "available": 288,
+          "reported": 146,
+          "wrong": 0,
+          "both": 39
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 96,
+          "reported": 77,
+          "wrong": 0,
+          "both": 29
+        },
+        "720": {
+          "available": 96,
+          "reported": 57,
+          "wrong": 0,
+          "both": 20
+        },
+        "3340": {
+          "available": 96,
+          "reported": 62,
+          "wrong": 0,
+          "both": 15
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 96,
+          "reported": 58,
+          "wrong": 2,
+          "both": 11
+        },
+        "720": {
+          "available": 96,
+          "reported": 42,
+          "wrong": 0,
+          "both": 10
+        },
+        "3340": {
+          "available": 96,
+          "reported": 43,
+          "wrong": 0,
+          "both": 9
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 96,
+          "reported": 65,
+          "wrong": 7,
+          "both": 15
+        },
+        "720": {
+          "available": 96,
+          "reported": 36,
+          "wrong": 1,
+          "both": 5
+        },
+        "3340": {
+          "available": 96,
+          "reported": 41,
+          "wrong": 0,
+          "both": 15
+        }
+      }
+    },
+    "stop": {
+      "frozen": {
+        "called": 196,
+        "no_call": 92,
+        "correct_local": 186,
+        "false_local": 10,
+        "failed_prefix_only": 0,
+        "correct_full": 186,
+        "false_full": 10,
+        "missed_local": 31,
+        "missed_full": 31,
+        "both_full": 80,
+        "stopped_round": [
+          113,
+          61,
+          22
+        ],
+        "rounds_executed": 577,
+        "precision_local": 0.94898,
+        "precision_full": 0.94898,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 9,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.91111,
+          0.9797
+        ]
+      },
+      "horizons": {
+        "called": 132,
+        "no_call": 156,
+        "correct_local": 125,
+        "false_local": 7,
+        "failed_prefix_only": 0,
+        "correct_full": 125,
+        "false_full": 7,
+        "missed_local": 92,
+        "missed_full": 92,
+        "both_full": 22,
+        "stopped_round": [
+          80,
+          31,
+          21
+        ],
+        "rounds_executed": 673,
+        "precision_local": 0.94697,
+        "precision_full": 0.94697,
+        "delta_full_pp": [
+          -21.18056,
+          -25.69444,
+          -16.66667
+        ],
+        "false_local_pairs": 7,
+        "false_local_delta_pp": [
+          -1.04167,
+          -3.47222,
+          1.04167
+        ],
+        "precision_full_interval": [
+          0.90647,
+          0.98387
+        ]
+      },
+      "rgb": {
+        "called": 90,
+        "no_call": 198,
+        "correct_local": 87,
+        "false_local": 3,
+        "failed_prefix_only": 0,
+        "correct_full": 87,
+        "false_full": 3,
+        "missed_local": 130,
+        "missed_full": 130,
+        "both_full": 12,
+        "stopped_round": [
+          51,
+          26,
+          13
+        ],
+        "rounds_executed": 736,
+        "precision_local": 0.96667,
+        "precision_full": 0.96667,
+        "delta_full_pp": [
+          -34.375,
+          -39.58333,
+          -29.16667
+        ],
+        "false_local_pairs": 3,
+        "false_local_delta_pp": [
+          -2.43056,
+          -4.51389,
+          -0.69444
+        ],
+        "precision_full_interval": [
+          0.92424,
+          1.0
+        ]
+      },
+      "fusion": {
+        "called": 122,
+        "no_call": 166,
+        "correct_local": 120,
+        "false_local": 2,
+        "failed_prefix_only": 0,
+        "correct_full": 120,
+        "false_full": 2,
+        "missed_local": 97,
+        "missed_full": 97,
+        "both_full": 22,
+        "stopped_round": [
+          54,
+          45,
+          23
+        ],
+        "rounds_executed": 711,
+        "precision_local": 0.98361,
+        "precision_full": 0.98361,
+        "delta_full_pp": [
+          -22.91667,
+          -28.125,
+          -18.05556
+        ],
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          -2.77778,
+          -4.86111,
+          -1.04167
+        ],
+        "precision_full_interval": [
+          0.95798,
+          1.0
+        ]
+      }
+    },
+    "all_ticks": {
+      "20": {
+        "possible": 145152,
+        "reported": 95901,
+        "reported_placements": 288,
+        "reversals": 4,
+        "any_reversal": 1,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "40": {
+        "possible": 144288,
+        "reported": 90383,
+        "reported_placements": 288,
+        "reversals": 5,
+        "any_reversal": 1,
+        "in_start": 0,
+        "in_brake": 0
+      },
+      "80": {
+        "possible": 142560,
+        "reported": 78808,
+        "reported_placements": 288,
+        "reversals": 5,
+        "any_reversal": 1,
+        "in_start": 0,
+        "in_brake": 0
+      }
+    },
+    "continuous_sign": {
+      "direct": {
+        "reported": 286,
+        "silent": 2,
+        "ever_wrong": 19,
+        "ever_wrong_abs_6_or_more": 2,
+        "switched_in_round": 2,
+        "both_always_correct": 123,
+        "pairs_with_error": 19,
+        "reported_ticks": 80388,
+        "wrong_ticks": 208
+      },
+      "after_entry": {
+        "reported": 285,
+        "silent": 3,
+        "ever_wrong": 14,
+        "ever_wrong_abs_6_or_more": 1,
+        "switched_in_round": 0,
+        "both_always_correct": 127,
+        "pairs_with_error": 14,
+        "reported_ticks": 76945,
+        "wrong_ticks": 138
+      },
+      "weighted_only": {
+        "reported": 249,
+        "silent": 39,
+        "ever_wrong": 0,
+        "ever_wrong_abs_6_or_more": 0,
+        "switched_in_round": 0,
+        "both_always_correct": 117,
+        "pairs_with_error": 0,
+        "reported_ticks": 76027,
+        "wrong_ticks": 0,
+        "zero_false_pair_upper95": 0.02059
+      },
+      "agreement": {
+        "reported": 248,
+        "silent": 40,
+        "ever_wrong": 0,
+        "ever_wrong_abs_6_or_more": 0,
+        "switched_in_round": 0,
+        "both_always_correct": 116,
+        "pairs_with_error": 0,
+        "reported_ticks": 75836,
+        "wrong_ticks": 0,
+        "zero_false_pair_upper95": 0.02059
+      },
+      "change_pp": {
+        "any_report": [
+          -13.19444,
+          -18.05556,
+          -9.02778
+        ],
+        "ever_wrong": [
+          -6.59722,
+          -9.375,
+          -4.16667
+        ],
+        "any_report_vs_after_entry": [
+          -12.84722,
+          -17.36111,
+          -8.68056
+        ],
+        "ever_wrong_vs_after_entry": [
+          -4.86111,
+          -7.29167,
+          -2.77778
+        ],
+        "any_report_vs_weighted_only": [
+          -0.34722,
+          -1.04167,
+          0.0
+        ],
+        "ever_wrong_vs_weighted_only": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "phase_ms": {
+      "0": {
+        "placements": 24,
+        "masked_frames": 2160,
+        "accepted_masked": 0,
+        "reported": 23,
+        "any_wrong": 0,
+        "within_3": 16
+      },
+      "40": {
+        "placements": 24,
+        "masked_frames": 2160,
+        "accepted_masked": 0,
+        "reported": 20,
+        "any_wrong": 0,
+        "within_3": 19
+      },
+      "80": {
+        "placements": 24,
+        "masked_frames": 2088,
+        "accepted_masked": 0,
+        "reported": 17,
+        "any_wrong": 0,
+        "within_3": 14
+      },
+      "120": {
+        "placements": 24,
+        "masked_frames": 2016,
+        "accepted_masked": 0,
+        "reported": 20,
+        "any_wrong": 0,
+        "within_3": 18
+      },
+      "160": {
+        "placements": 24,
+        "masked_frames": 1944,
+        "accepted_masked": 0,
+        "reported": 22,
+        "any_wrong": 0,
+        "within_3": 20
+      },
+      "200": {
+        "placements": 24,
+        "masked_frames": 1872,
+        "accepted_masked": 0,
+        "reported": 23,
+        "any_wrong": 0,
+        "within_3": 19
+      },
+      "240": {
+        "placements": 24,
+        "masked_frames": 1800,
+        "accepted_masked": 0,
+        "reported": 19,
+        "any_wrong": 0,
+        "within_3": 16
+      },
+      "280": {
+        "placements": 24,
+        "masked_frames": 1800,
+        "accepted_masked": 0,
+        "reported": 18,
+        "any_wrong": 0,
+        "within_3": 19
+      },
+      "320": {
+        "placements": 24,
+        "masked_frames": 1872,
+        "accepted_masked": 0,
+        "reported": 22,
+        "any_wrong": 0,
+        "within_3": 18
+      },
+      "360": {
+        "placements": 24,
+        "masked_frames": 1944,
+        "accepted_masked": 0,
+        "reported": 23,
+        "any_wrong": 0,
+        "within_3": 20
+      },
+      "400": {
+        "placements": 24,
+        "masked_frames": 2016,
+        "accepted_masked": 0,
+        "reported": 21,
+        "any_wrong": 0,
+        "within_3": 17
+      },
+      "440": {
+        "placements": 24,
+        "masked_frames": 2088,
+        "accepted_masked": 0,
+        "reported": 20,
+        "any_wrong": 0,
+        "within_3": 21
+      }
+    },
+    "properties": {
+      "all": {
+        "ever": {
+          "placements": 288,
+          "reported": 248,
+          "wrong": 0
+        },
+        "round1_ms240": {
+          "placements": 288,
+          "eligible": 287,
+          "reported": 228,
+          "wrong": 0,
+          "pairs_both_correct": 99,
+          "mae": {
+            "initial": [
+              1.84677,
+              1.78284,
+              0.09067
+            ],
+            "actor": [
+              1.84677,
+              1.78284,
+              0.09067
+            ],
+            "observer_mean": [
+              2.00085,
+              5.47827,
+              0.10524
+            ],
+            "instant": [
+              2.00085,
+              5.47827,
+              0.10524
+            ],
+            "combined": [
+              1.84677,
+              1.84609,
+              0.08869
+            ]
+          },
+          "compared_with_actor": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.06326,
+              0.01804,
+              0.1092
+            ],
+            [
+              -0.00197,
+              -0.0082,
+              0.00447
+            ]
+          ],
+          "offset_mae_when_reported": 1.84675
+        },
+        "round1_ms720": {
+          "placements": 288,
+          "eligible": 171,
+          "reported": 143,
+          "wrong": 0,
+          "pairs_both_correct": 45,
+          "mae": {
+            "initial": [
+              1.86717,
+              1.85761,
+              0.09451
+            ],
+            "actor": [
+              2.44654,
+              2.34878,
+              0.03294
+            ],
+            "observer_mean": [
+              1.99783,
+              4.89196,
+              0.08169
+            ],
+            "instant": [
+              2.02225,
+              4.1347,
+              0.0894
+            ],
+            "combined": [
+              1.76948,
+              2.00992,
+              0.03312
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -0.67707,
+              -0.98145,
+              -0.35426
+            ],
+            [
+              -0.33887,
+              -0.5499,
+              -0.13072
+            ],
+            [
+              0.00018,
+              -0.00138,
+              0.00182
+            ]
+          ],
+          "offset_mae_when_reported": 1.99914
+        },
+        "round1_ms3340": {
+          "placements": 288,
+          "eligible": 189,
+          "reported": 149,
+          "wrong": 0,
+          "pairs_both_correct": 39,
+          "mae": {
+            "initial": [
+              1.86245,
+              1.66757,
+              0.08495
+            ],
+            "actor": [
+              2.50962,
+              2.01121,
+              0.04023
+            ],
+            "observer_mean": [
+              1.78613,
+              3.23643,
+              0.04593
+            ],
+            "instant": [
+              1.78667,
+              2.77626,
+              0.0501
+            ],
+            "combined": [
+              1.76417,
+              1.68376,
+              0.03809
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -0.74545,
+              -1.02427,
+              -0.4521
+            ],
+            [
+              -0.32745,
+              -0.49753,
+              -0.15383
+            ],
+            [
+              -0.00214,
+              -0.00329,
+              -0.00094
+            ]
+          ],
+          "offset_mae_when_reported": 1.73662
+        },
+        "round2_ms3340": {
+          "placements": 288,
+          "eligible": 147,
+          "reported": 117,
+          "wrong": 0,
+          "pairs_both_correct": 17,
+          "mae": {
+            "initial": [
+              1.93794,
+              1.61021,
+              0.07941
+            ],
+            "actor": [
+              2.26755,
+              1.94753,
+              0.04097
+            ],
+            "observer_mean": [
+              1.67837,
+              1.87358,
+              0.0392
+            ],
+            "instant": [
+              1.7055,
+              1.64058,
+              0.04415
+            ],
+            "combined": [
+              1.75099,
+              1.54572,
+              0.03366
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -0.51656,
+              -0.8285,
+              -0.18689
+            ],
+            [
+              -0.4018,
+              -0.58889,
+              -0.20733
+            ],
+            [
+              -0.0073,
+              -0.01107,
+              -0.00332
+            ]
+          ],
+          "offset_mae_when_reported": 1.59311
+        },
+        "round3_ms3340": {
+          "placements": 288,
+          "eligible": 129,
+          "reported": 101,
+          "wrong": 0,
+          "pairs_both_correct": 11,
+          "mae": {
+            "initial": [
+              1.89058,
+              1.51538,
+              0.07538
+            ],
+            "actor": [
+              2.14417,
+              1.87746,
+              0.04078
+            ],
+            "observer_mean": [
+              1.62906,
+              1.23405,
+              0.03459
+            ],
+            "instant": [
+              1.6374,
+              1.99375,
+              0.04232
+            ],
+            "combined": [
+              1.68935,
+              1.32006,
+              0.03272
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -0.45482,
+              -0.76397,
+              -0.14669
+            ],
+            [
+              -0.5574,
+              -0.74095,
+              -0.37708
+            ],
+            [
+              -0.00806,
+              -0.01196,
+              -0.00397
+            ]
+          ],
+          "offset_mae_when_reported": 1.33493
+        }
+      },
+      "opposite": {
+        "ever": {
+          "placements": 96,
+          "reported": 96,
+          "wrong": 0
+        },
+        "round1_ms720": {
+          "placements": 96,
+          "eligible": 58,
+          "reported": 58,
+          "wrong": 0,
+          "pairs_both_correct": 21,
+          "mae": {
+            "initial": [
+              1.28542,
+              1.11855,
+              0.03923
+            ],
+            "actor": [
+              2.73174,
+              1.9328,
+              0.0296
+            ],
+            "observer_mean": [
+              0.29676,
+              3.92355,
+              0.04383
+            ],
+            "instant": [
+              0.37708,
+              3.74346,
+              0.06506
+            ],
+            "combined": [
+              1.21691,
+              1.32048,
+              0.02704
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -1.51484,
+              -1.90481,
+              -1.11682
+            ],
+            [
+              -0.61232,
+              -0.8943,
+              -0.32106
+            ],
+            [
+              -0.00257,
+              -0.00366,
+              -0.00147
+            ]
+          ],
+          "offset_mae_when_reported": 1.32048
+        }
+      },
+      "mixed": {
+        "ever": {
+          "placements": 96,
+          "reported": 76,
+          "wrong": 0
+        },
+        "round1_ms720": {
+          "placements": 96,
+          "eligible": 61,
+          "reported": 47,
+          "wrong": 0,
+          "pairs_both_correct": 16,
+          "mae": {
+            "initial": [
+              1.39887,
+              1.87084,
+              0.0804
+            ],
+            "actor": [
+              2.30569,
+              1.88885,
+              0.02465
+            ],
+            "observer_mean": [
+              1.78421,
+              4.84776,
+              0.06519
+            ],
+            "instant": [
+              1.77386,
+              3.76024,
+              0.06603
+            ],
+            "combined": [
+              1.3153,
+              1.82705,
+              0.02301
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -0.99039,
+              -1.39866,
+              -0.59377
+            ],
+            [
+              -0.0618,
+              -0.37453,
+              0.2454
+            ],
+            [
+              -0.00164,
+              -0.00346,
+              0.00013
+            ]
+          ],
+          "offset_mae_when_reported": 1.91692
+        }
+      },
+      "stress": {
+        "ever": {
+          "placements": 96,
+          "reported": 76,
+          "wrong": 0
+        },
+        "round1_ms720": {
+          "placements": 96,
+          "eligible": 52,
+          "reported": 38,
+          "wrong": 0,
+          "pairs_both_correct": 8,
+          "mae": {
+            "initial": [
+              3.06542,
+              2.66642,
+              0.17272
+            ],
+            "actor": [
+              2.29366,
+              3.35229,
+              0.04637
+            ],
+            "observer_mean": [
+              4.14575,
+              6.02397,
+              0.14328
+            ],
+            "instant": [
+              4.14862,
+              5.01035,
+              0.14398
+            ],
+            "combined": [
+              2.91859,
+              2.99342,
+              0.05176
+            ]
+          },
+          "compared_with_actor": [
+            [
+              0.62493,
+              -0.02641,
+              1.31173
+            ],
+            [
+              -0.35887,
+              -0.8382,
+              0.11891
+            ],
+            [
+              0.00539,
+              0.00083,
+              0.01003
+            ]
+          ],
+          "offset_mae_when_reported": 3.13668
+        }
+      },
+      "abs_under_6": {
+        "ever": {
+          "placements": 68,
+          "reported": 29,
+          "wrong": 0
+        },
+        "round1_ms720": {
+          "placements": 68,
+          "eligible": 46,
+          "reported": 19,
+          "wrong": 0,
+          "pairs_both_correct": 2,
+          "mae": {
+            "initial": [
+              2.39673,
+              2.6806,
+              0.13226
+            ],
+            "actor": [
+              1.92623,
+              2.90854,
+              0.02972
+            ],
+            "observer_mean": [
+              3.00341,
+              6.48796,
+              0.10452
+            ],
+            "instant": [
+              2.96525,
+              5.03353,
+              0.11096
+            ],
+            "combined": [
+              2.15838,
+              3.04342,
+              0.03194
+            ]
+          },
+          "compared_with_actor": [
+            [
+              0.23215,
+              -0.53396,
+              1.01349
+            ],
+            [
+              0.13488,
+              -0.32577,
+              0.55193
+            ],
+            [
+              0.00221,
+              -0.00241,
+              0.00666
+            ]
+          ],
+          "offset_mae_when_reported": 4.5779
+        }
+      },
+      "abs_6_or_more": {
+        "ever": {
+          "placements": 220,
+          "reported": 219,
+          "wrong": 0
+        },
+        "round1_ms720": {
+          "placements": 220,
+          "eligible": 125,
+          "reported": 124,
+          "wrong": 0,
+          "pairs_both_correct": 43,
+          "mae": {
+            "initial": [
+              1.6723,
+              1.55475,
+              0.08062
+            ],
+            "actor": [
+              2.63802,
+              2.14279,
+              0.03412
+            ],
+            "observer_mean": [
+              1.62777,
+              4.30463,
+              0.07329
+            ],
+            "instant": [
+              1.67522,
+              3.80393,
+              0.08147
+            ],
+            "combined": [
+              1.62636,
+              1.62959,
+              0.03355
+            ]
+          },
+          "compared_with_actor": [
+            [
+              -1.01166,
+              -1.33662,
+              -0.70981
+            ],
+            [
+              -0.51321,
+              -0.7454,
+              -0.27843
+            ],
+            [
+              -0.00057,
+              -0.00208,
+              0.00102
+            ]
+          ],
+          "offset_mae_when_reported": 1.60401
+        }
+      }
+    }
+  }
+}
