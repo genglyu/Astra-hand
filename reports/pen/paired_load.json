@@ -1,0 +1,348 @@
+{
+  "study": "sweep/sensor",
+  "results_sha256": "03dad4ca18801eea5d26901b1e43b27e10e99fa8b14816c9fc52b101e60a98e1",
+  "groups": {
+    "all": {
+      "pairs": 96,
+      "both_started": 91,
+      "initial_center_delta_mm_p50_p95": [
+        0.97021,
+        3.11868
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        9.25684,
+        19.32677
+      ],
+      "both_passed": 68,
+      "both_confirmed": 59,
+      "both_confirmed_with_extra_pickups": 50,
+      "at_80ms": {
+        "no_pair": 5,
+        "abstained": 57,
+        "wrong": 10,
+        "correct": 24,
+        "correct_and_both_passed": 18,
+        "correct_and_both_confirmed": 17
+      },
+      "at_800ms": {
+        "no_pair": 5,
+        "abstained": 0,
+        "wrong": 2,
+        "correct": 89,
+        "correct_and_both_passed": 66,
+        "correct_and_both_confirmed": 57
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 5,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 2,
+          "correct": 55
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 10
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 24
+        }
+      }
+    },
+    "opposite": {
+      "pairs": 24,
+      "both_started": 24,
+      "initial_center_delta_mm_p50_p95": [
+        2.18138,
+        3.59193
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        16.42264,
+        21.91701
+      ],
+      "both_passed": 20,
+      "both_confirmed": 16,
+      "both_confirmed_with_extra_pickups": 14,
+      "at_80ms": {
+        "no_pair": 0,
+        "abstained": 15,
+        "wrong": 0,
+        "correct": 9,
+        "correct_and_both_passed": 8,
+        "correct_and_both_confirmed": 7
+      },
+      "at_800ms": {
+        "no_pair": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "correct": 24,
+        "correct_and_both_passed": 20,
+        "correct_and_both_confirmed": 16
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 15
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 9
+        }
+      }
+    },
+    "area": {
+      "pairs": 24,
+      "both_started": 24,
+      "initial_center_delta_mm_p50_p95": [
+        0.83252,
+        3.1223
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        4.99323,
+        17.60819
+      ],
+      "both_passed": 19,
+      "both_confirmed": 17,
+      "both_confirmed_with_extra_pickups": 15,
+      "at_80ms": {
+        "no_pair": 0,
+        "abstained": 16,
+        "wrong": 2,
+        "correct": 6,
+        "correct_and_both_passed": 5,
+        "correct_and_both_confirmed": 5
+      },
+      "at_800ms": {
+        "no_pair": 0,
+        "abstained": 0,
+        "wrong": 1,
+        "correct": 23,
+        "correct_and_both_passed": 18,
+        "correct_and_both_confirmed": 16
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 1,
+          "correct": 15
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 2
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 6
+        }
+      }
+    },
+    "rim": {
+      "pairs": 24,
+      "both_started": 21,
+      "initial_center_delta_mm_p50_p95": [
+        0.86925,
+        2.67615
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        4.66693,
+        14.88627
+      ],
+      "both_passed": 15,
+      "both_confirmed": 13,
+      "both_confirmed_with_extra_pickups": 13,
+      "at_80ms": {
+        "no_pair": 3,
+        "abstained": 11,
+        "wrong": 5,
+        "correct": 5,
+        "correct_and_both_passed": 4,
+        "correct_and_both_confirmed": 4
+      },
+      "at_800ms": {
+        "no_pair": 3,
+        "abstained": 0,
+        "wrong": 1,
+        "correct": 20,
+        "correct_and_both_passed": 14,
+        "correct_and_both_confirmed": 12
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 3,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 1,
+          "correct": 10
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 5
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 5
+        }
+      }
+    },
+    "hardware": {
+      "pairs": 12,
+      "both_started": 10,
+      "initial_center_delta_mm_p50_p95": [
+        0.32681,
+        1.83194
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        6.84306,
+        16.02556
+      ],
+      "both_passed": 6,
+      "both_confirmed": 6,
+      "both_confirmed_with_extra_pickups": 5,
+      "at_80ms": {
+        "no_pair": 2,
+        "abstained": 5,
+        "wrong": 2,
+        "correct": 3,
+        "correct_and_both_passed": 0,
+        "correct_and_both_confirmed": 0
+      },
+      "at_800ms": {
+        "no_pair": 2,
+        "abstained": 0,
+        "wrong": 0,
+        "correct": 10,
+        "correct_and_both_passed": 6,
+        "correct_and_both_confirmed": 6
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 2,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 5
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 2
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 3
+        }
+      }
+    },
+    "drop": {
+      "pairs": 12,
+      "both_started": 12,
+      "initial_center_delta_mm_p50_p95": [
+        1.57158,
+        2.78231
+      ],
+      "initial_axis_delta_deg_p50_p95": [
+        15.36379,
+        19.23779
+      ],
+      "both_passed": 8,
+      "both_confirmed": 7,
+      "both_confirmed_with_extra_pickups": 3,
+      "at_80ms": {
+        "no_pair": 0,
+        "abstained": 10,
+        "wrong": 1,
+        "correct": 1,
+        "correct_and_both_passed": 1,
+        "correct_and_both_confirmed": 1
+      },
+      "at_800ms": {
+        "no_pair": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "correct": 12,
+        "correct_and_both_passed": 8,
+        "correct_and_both_confirmed": 7
+      },
+      "from_80ms_to_800ms": {
+        "no_pair": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 0
+        },
+        "abstained": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 10
+        },
+        "wrong": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 1
+        },
+        "correct": {
+          "no_pair": 0,
+          "abstained": 0,
+          "wrong": 0,
+          "correct": 1
+        }
+      }
+    }
+  }
+}

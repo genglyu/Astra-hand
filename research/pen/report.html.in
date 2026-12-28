@@ -196,7 +196,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <footer id="data">
 <p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 @@REPLAYS@@ 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>
 <nav aria-label="下载数据与说明">
-<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a>@@WRISTLINK@@@@TIMELINES@@
+<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a>@@WRISTLINK@@@@PAIRLINK@@@@TIMELINES@@
 <a href="@@STACK@@">评分方法</a><a href="@@EDGE@@">端侧包</a><a href="@@METHOD@@">复现命令</a>
 </nav>
 </footer>

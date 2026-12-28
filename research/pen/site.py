@@ -245,7 +245,7 @@ def conditions(meta, key):
     return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场，未开转 {failed} 场。{stop}{extra}"
 
 
-def followup(meta):
+def followup(meta, paired=None):
     if "grips" not in meta:
         return ""
     rows = []
@@ -296,7 +296,7 @@ def followup(meta):
             + "</tbody></table></div>"
         )
     if "sweep" in meta:
-        block += sweep(meta)
+        block += sweep(meta, paired)
     if "relief" in meta:
         a, b = [meta["groups"]["relief/" + k]["all"] for k in ("adaptive", "relieve")]
         verified = meta["relief"]["onset"]["identical_prefix"]
@@ -308,7 +308,7 @@ def followup(meta):
     return block + "</section>"
 
 
-def sweep(meta):
+def sweep(meta, paired=None):
     note = meta["sweep"]["prefix"]
     sensor = meta["groups"]["sweep/sensor"]
     all_runs = sensor["all"]
@@ -358,6 +358,19 @@ def sweep(meta):
             + "".join(accepted)
             + '</tbody></table></div><p class="note emplace">确认均要求整场合规、最后一次通过。原任务最多取笔三次、转笔三次，重取后继续累计转笔次数。最后一列另按转笔次数加额外取笔次数不超过三次复算，保留全部分母。</p>'
         )
+    if paired:
+        all_pairs = paired["groups"]["all"]
+        opposite = paired["groups"]["opposite"]
+        confirmed += (
+            '<h3 class="emplace">能分清两支笔的配重方向吗？</h3>'
+            f'<p class="lead">全桌面 {all_pairs["pairs"]} 对里有 {all_pairs["both_started"]} 对两支都开转。'
+            f"首次探测后，模型对 {all_pairs['at_80ms']['correct']} 对的两个方向都判断正确。"
+            f"第一圈结束后有 {all_pairs['at_800ms']['correct']} 对，其中 {all_pairs['at_800ms']['correct_and_both_confirmed']} 对两支笔都得到有效的结束确认。</p>"
+            f'<p class="note">固定 14 g、重心偏移 ±14 mm 的 {opposite["pairs"]} 对里，'
+            f"第一圈后两支方向都判对的有 {opposite['at_800ms']['correct']} 对。"
+            f"相同的交接目标下，两支笔实际开转时轴向差中位数为 {opposite['initial_axis_delta_deg_p50_p95'][0]:.2f}°。"
+            "手指接触和物体运动已经发生，模型可以从这些动态差异中获得信息。</p>"
+        )
     return (
         f"""
         <h3 id="sweep" class="emplace">从全桌面抽样，掉落后能否自己拿回来？</h3>
@@ -387,6 +400,12 @@ def build(root, publish=None, partial=False):
             shutil.copyfile(base / name, folder / name)
         if (base / "wrist.json").exists():
             shutil.copyfile(base / "wrist.json", folder / "wrist.json")
+    paired = None
+    if "sweep" in meta and (base / "paired_load.json").is_file():
+        paired = read(base / "paired_load.json")
+        if publish:
+            for name in ("paired_load.json", "paired_load.csv"):
+                shutil.copyfile(base / name, folder / name)
     files = []
     for key in ("random", "mixed", "drop"):
         if key == "drop" and publish:
@@ -508,7 +527,10 @@ def build(root, publish=None, partial=False):
         "WRISTLINK": wrist_link,
         "EXTRA": extra,
         "CONDITION": conditions(meta, "desk"),
-        "FOLLOWUP": followup(meta),
+        "FOLLOWUP": followup(meta, paired),
+        "PAIRLINK": f'<a href="{data_prefix}paired_load.csv">重心判断逐对 CSV</a>'
+        if paired
+        else "",
         "JSON": json.dumps(details, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
