@@ -90,6 +90,29 @@ def group(items):
     }
 
 
+def novelty(current, previous):
+    """Compare assigned tabletop poses and material tuples at CSV precision."""
+
+    def compare(keys):
+        def value(row):
+            return tuple(
+                abs(float(row[k])) if k == "com_mm" else float(row[k]) for k in keys
+            )
+
+        first = {value(r) for r in current}
+        baseline = {value(r) for r in previous}
+        return {
+            "unique": len(first),
+            "previous_unique": len(baseline),
+            "exact_overlap": len(first & baseline),
+        }
+
+    return {
+        "table_xy_yaw": compare(("x_mm", "y_mm", "yaw_rad")),
+        "mass_absolute_offset_friction": compare(("mass_g", "com_mm", "mu")),
+    }
+
+
 def analysis(folder):
     meta = read(folder / "summary.json")
     sources = {k: meta["sources"]["relief/" + k] for k in ARMS}
@@ -152,6 +175,11 @@ def analysis(folder):
     assert result["all"]["matched"] == meta["relief"]["onset"]["identical_prefix"]
     return {
         "seed": 39103561,
+        "novelty_csv_precision": novelty(
+            cohorts[0],
+            [r for r in episodes if not r["run"].startswith("relief/")]
+            + table(folder / "pickup.csv"),
+        ),
         "results_sha256": {k: v["results_sha256"] for k, v in sources.items()},
         "observer_sha256": MODEL,
         "first_sha256": sha(folder / "relief_first.csv"),
