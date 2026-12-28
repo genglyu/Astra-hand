@@ -117,7 +117,8 @@ def element(scene, shape, size, center, attitude, color, spec=0.15, emission=0.0
 
 
 class Studio:
-    def __init__(self, width, height, model=None):
+    def __init__(self, width, height, model=None, *, backdrop=0.55):
+        self.backdrop = backdrop
         self.pen = model is None
         self.m = m = plant(full=True, audit=False) if self.pen else model
         self.d = mj.MjData(m)
@@ -190,8 +191,8 @@ class Studio:
         element(
             scene,
             mj.mjtGeom.mjGEOM_BOX,
-            [2.0, 2.0, 0.002],
-            self.aim + 0.55 * self.forward,
+            [max(2.0, 3 * self.backdrop), max(2.0, 3 * self.backdrop), 0.002],
+            self.aim + self.backdrop * self.forward,
             back,
             [0.065, 0.099, 0.139],
             0.0,

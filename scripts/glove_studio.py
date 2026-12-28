@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-import os
+
 import bpy as b
 import numpy as np
 from mathutils import Matrix, Vector
@@ -12,6 +12,13 @@ CACHE = ROOT / ".cache/glove_render"
 OUT = ROOT / "outputs/glove/views"
 SWATCH = {
     "ceramic": ("c4ced4", 0.36, 0.33),
+    "fixture_navy": ("213847", 0.44, 0.32),
+    "fixture_rubber": ("16212b", 0.04, 0.66),
+    "fixture_poly": ("355360", 0.19, 0.44),
+    "fixture_steel": ("506e7b", 0.55, 0.30),
+    "fixture_blue": ("277f94", 0.25, 0.29),
+    "fixture_ivory": ("cceae6", 0.22, 0.44),
+    "fixture_blank": ("ff8314", 0.12, 0.36),
     "metal": ("4c5965", 0.74, 0.28),
     "grip": ("243340", 0.08, 0.56),
     "steel": ("758797", 0.83, 0.31),
@@ -77,6 +84,10 @@ def view(key, mode):
         return [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0]
     if mode == "wide":
         return [-1.0, -0.22, 0.15], [0.0, 1.0, 0.0]
+    if key == "profile191":
+        return [-1.0, 0.21, 0.24], [0.0, 1.0, 0.0]
+    if key == "profile191_grip":
+        return [1.0, -0.14, 0.57], [0.0, 1.0, 0.0]
     if key == "cartridge":
         return [0.0, -0.42, 1.0], [0.0, 1.0, 0.0]
     if key in ("exploded", "portal", "cut"):
@@ -130,6 +141,9 @@ def render(key, o):
     c = allp.max(0)
     focus = basis @ ((a + c) * 0.5)
     scale = 2.9 / max((c - a) * np.array([1.0, o.width / o.height, 0.3]))
+    if key == "profile191_grip":
+        focus = np.array([46.0, 10.0, 100.0])
+        scale = 3.0 / 355.0
     for j, (name, kind) in enumerate(zip(data["names"], data["labels"], strict=True)):
         mesh = b.data.meshes.new(str(name))
         mesh.from_pydata(

@@ -39,6 +39,7 @@ from glove_rig import (
     scene,
 )
 from glove_servo import CONTACT_GAINS, RESTORE_MS, THUMB_LEAD_MS, Local, authority
+from glove_shapes import silhouette
 from glove_torsion import install as install_springs
 from glove_torsion import profile as torsion_profile
 from spin import HIGH, LOW, SPEED
@@ -303,6 +304,11 @@ def prepare(c, *, reference_law=None, test_spring=None):
     assert m.opt.timestep == 0.001 and not m.neq and m.nu == 22
     d = mj.MjData(m)
     initial = OPEN_GAUGE.copy()
+    if silhouette(c.shape) and c.init == "ready":
+        # Clear the maximum lower extension in the pre-grasp.
+        # Same initialization for both hands, before any simulation step.
+        initial[5] -= 0.045
+        initial[11] += 0.40
     if c.init == "extended":
         initial = pose(True, True)[0]
     elif c.init == "flat":
@@ -434,6 +440,9 @@ def simulate(c, *, sequence=None, record=None, reference_law=None, test_spring=N
     noise = readings(c.readings, n)
     diagnostics = record(m, n) if record else None
     support_ms = 1050 if sequence is None else sequence.support_ms
+    # Some profiles project much farther than the small gauges. Lower
+    # both rests clear of the entire rotation envelope before the hold.
+    descent = 0.82 if silhouette(c.shape) else 0.218
     if sequence is not None and c.dark:
         if not drive_mode:
             raise ValueError("Ordered cycles use the torque feedforward interface")
@@ -465,7 +474,7 @@ def simulate(c, *, sequence=None, record=None, reference_law=None, test_spring=N
                 d.ctrl[:] = 0.0
                 m.actuator_biasprm[:, 0] = 0.0
             if not c.empty:
-                d.mocap_pos[0, 1] = -0.072 - 0.218 * ramp(i - support_ms, 480.0)
+                d.mocap_pos[0, 1] = -0.072 - descent * ramp(i - support_ms, 480.0)
             if i == stop:
                 m.opt.disableflags &= ~OFF
                 # Only measured, delayed encoder data seed the opening.

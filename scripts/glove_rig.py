@@ -16,6 +16,7 @@ from demo import check_commands
 from glove_control import Glove
 from glove_elastic import calibration_path
 from glove_model import OUT, curves, install, vec
+from glove_shapes import OUTLINES, silhouette
 from hand import wave_xml
 from pen_lab import compact
 from spin import HIGH, LOW, SPEED
@@ -56,7 +57,7 @@ class Trial:
     radius: float = 24.0
 
     def __post_init__(self):
-        if self.shape not in (*SHAPES, "cylinder") or self.design not in (
+        if self.shape not in (*SHAPES, "cylinder", *OUTLINES) or self.design not in (
             *CONDITIONS,
             "mass_only",
             "leaf",
@@ -107,6 +108,13 @@ def bar(length, w, h, bevel):
 
 
 def gauge(shape, radius=24.0):
+    if silhouette(shape):
+        from glove_prop191 import gauge as original
+        from glove_shapes import gauge as sized
+
+        if radius != 24.0:
+            raise ValueError("The test profile has a fixed, non-circular grip")
+        return list(original() if shape == "qbz191" else sized(shape))
     if shape == "cylinder":
         return [("grip", handle(radius), [0, 0, 0], 1.0, "coal")]
     if shape == "short":
@@ -152,9 +160,9 @@ def assembly(c, *, visual=False, empty=False):
         world, "body", name="gauge", pos=vec([0.047, 0.0, 0.078 + 0.001 * c.offset])
     )
     ET.SubElement(tool, "freejoint", name="mobile")
-    for name, v, p, f, _ in gauge(c.shape, c.radius):
+    for name, v, p, f, color in gauge(c.shape, c.radius):
         ET.SubElement(root.find("asset"), "mesh", name=name, vertex=vec(v.ravel()))
-        ET.SubElement(
+        piece = ET.SubElement(
             tool,
             "geom",
             type="mesh",
@@ -167,6 +175,14 @@ def assembly(c, *, visual=False, empty=False):
             friction=f"{c.mu} .001 .0002",
             solref=".004 1",
         )
+        if silhouette(c.shape):
+            from glove_prop191 import PAINT
+
+            piece.set("rgba", PAINT[color])
+    if c.shape in ("qbz191", "long191") and visual:
+        from glove_prop191 import style
+
+        style(tool)
     bench = ET.SubElement(
         world, "body", name="bench", mocap="true", pos=".047 -.072 .078"
     )
@@ -185,7 +201,18 @@ def assembly(c, *, visual=False, empty=False):
             solref=".003 1",
         )
 
-    support("platen", "0 0 .078", ".12 .006 .195")
+    if silhouette(c.shape):
+        # Two independent bearing surfaces on the same descending stage.
+        # Leave the curved lower part of the solid free to hang between them.
+        support("platen", "0 0 -.012", ".05 .006 .046")
+        rest = OUTLINES[c.shape]
+        support(
+            "cradle",
+            vec([rest.offset * 0.001, 0.065, rest.rest * 0.001]),
+            vec([rest.halfwidth * 0.001, 0.065, rest.halfspan * 0.001]),
+        )
+    else:
+        support("platen", "0 0 .078", ".12 .006 .195")
     if c.shape in ("near", "far"):
         # Separate outboard rest on the same table. Both supports leave
         # with the table before the instrumented holding interval.
@@ -196,7 +223,7 @@ def assembly(c, *, visual=False, empty=False):
         name="floor",
         type="plane",
         size=".6 .6 .01",
-        pos="0 -.34 0",
+        pos="0 -1.10 0" if silhouette(c.shape) else "0 -.34 0",
         quat="1 -1 0 0",
         friction=".75 .0008 .0001",
     )
