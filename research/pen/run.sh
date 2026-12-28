@@ -164,8 +164,12 @@ case "${1:-help}" in
             python3 research/pen/paired_load.py "$OUT/evidence"
             python3 research/pen/opposite_funnel.py --root "$OUT"
         fi
+        if [[ "$1" == evidence ]]; then python3 research/pen/relief_diagnostic.py --root "$OUT"; fi
         "$py" scripts/desk_wrist.py --root "$OUT"
         python3 research/pen/validate.py "$OUT/evidence"
+        ;;
+    relief-first)
+        python3 research/pen/relief_diagnostic.py --root "$OUT"
         ;;
     funnel)
         python3 research/pen/opposite_funnel.py --root "$OUT"
@@ -191,6 +195,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   validate [FOLDER]   check the published paired CSVs using standard Python
   setup               provision the frozen models and simulation dependencies
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
+  relief-first        compare first-turn sensor permission on matched valid starts
   relief-clock [--out FOLDER]    pace the response replay at 1 kHz on two Linux CPU cores
   relief-edge [response|relief]    check the optional relief correction from saved RGB and angles
   pair --x-mm X --y-mm Y --yaw-deg A   one custom matched pair (see pair --help)
