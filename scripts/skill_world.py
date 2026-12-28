@@ -61,8 +61,8 @@ class Sample:
         return {"card": 0.2, "coin": 2.1}[self.kind]
 
 
-def build(sample, *, visual=False, backdrop=False):
-    root = assemble("empty", visual, dual=False)
+def build(sample, *, visual=False, backdrop=False, dual=False):
+    root = assemble("empty", visual, dual=dual, wrists=dual)
     root.find("option").attrib.update(
         timestep=str(1e-6 * sample.step_us),
         integrator="implicit",
@@ -128,7 +128,7 @@ def build(sample, *, visual=False, backdrop=False):
     m = compile_xml(root)
     if visual and sample.kind == "card":
         texture(m)
-    assert m.nu == 58 and m.nq == 65 + (
+    assert m.nu == (73 if dual else 58) and m.nq == m.nu + 7 + (
         sample.panels - 1 if sample.kind == "card" else 0
     )
     assert not (m.neq or m.nsensor)
@@ -138,11 +138,12 @@ def build(sample, *, visual=False, backdrop=False):
 
 def initial(m, sample, robot):
     d = mj.MjData(m)
-    d.qpos[:58] = robot
-    d.qpos[58:61] = world(
+    i = m.nu
+    d.qpos[:i] = robot
+    d.qpos[i : i + 3] = world(
         [sample.x, sample.y, sample.height + sample.thickness * 0.5 + 0.005]
     )
-    d.qpos[61:65] = quat(W @ euler("z", sample.yaw))
+    d.qpos[i + 3 : i + 7] = quat(W @ euler("z", sample.yaw))
     mj.mj_forward(m, d)
     if d.ncon:
         raise ValueError("Initial contact")
