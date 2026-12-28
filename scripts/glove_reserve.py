@@ -91,8 +91,17 @@ def collect(
     diagnose=None,
     reference_law=None,
     test_spring=None,
+    restore_plan=None,
 ):
     seq = FixedReserve(c, percent, kind == "active")
+    if restore_plan is not None:
+        if not c.off or restore_plan != "unmodified":
+            raise ValueError(
+                "Restoration options apply only following a full power cut"
+            )
+        # Keep the collision-checked path intact. The powered handover
+        # requires no blending when the previous drive was fully disabled.
+        seq.method = "step"
     if clearance is not None:
         seq.step_clearance = clearance
     x, r = simulate(

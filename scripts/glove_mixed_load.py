@@ -76,7 +76,7 @@ def checkpoints(c, x, r):
     return item
 
 
-def run(job, *, diagnose=observe):
+def run(job, *, diagnose=observe, restore_plan=None):
     i, spec, method = job
     unit = i % N
     hold = method if method in ("sudden", "fade") else "powered"
@@ -104,6 +104,7 @@ def run(job, *, diagnose=observe):
         50 if plain else 0,
         clearance=None if c.off else True,
         diagnose=diagnose,
+        restore_plan=restore_plan,
         reference_law=model,
         test_spring=None if plain else Glove(law, viscous=1.0),
     )
@@ -139,6 +140,85 @@ def review(jobs):
     for k, v in rows.items():
         print(k, v["first_orientation_ms"], v["rotation_deg"], v["hold_Nm2s"])
     write_json(DEST / "incident.json", rows)
+
+
+def release_timing(c, x, r):
+    if not c.off or c.ramp_ms != 400:
+        raise ValueError("Measure the original 400 ms power restore")
+    row = observe(c, x, r)
+    b = r["stop"]
+    first = b + c.ramp_ms
+    force = r["inter"].sum(1)
+    crossed = np.flatnonzero(force[b:] > 0.1)
+    post = r["inter"][b:]
+    last_load = b + int(x["clear_ms"])
+    row["inter_timing"] = {
+        "before_restore_N": float(force[b - 1]),
+        "restore_peak_N": float(force[b:first].max()),
+        "stroke_peak_N": float(force[first:].max()),
+        "clear_peak_N": float(force[last_load:].max(initial=0.0)),
+        "first_gt_ms": int(crossed[0]) if len(crossed) else None,
+        "last_gt_ms": int(crossed[-1]) if len(crossed) else None,
+        "duration_gt_ms": len(crossed),
+        "before_restore_ms": int(np.count_nonzero(force[CUT:b] > 0.1)),
+        "dark_peak_N": float(force[CUT:b].max()),
+        "onset_dark_ms": int(np.argmax(force[CUT:b] > 0.1))
+        if np.any(force[CUT:b] > 0.1)
+        else None,
+        **{
+            k: float(v)
+            for k, v in zip(
+                (
+                    "thumb_index_N",
+                    "thumb_middle_N",
+                    "thumb_ring_N",
+                    "thumb_small_N",
+                    "other_pairs_N",
+                ),
+                post.max(0),
+                strict=True,
+            )
+        },
+    }
+    return row
+
+
+def inspect_restore(job):
+    k, v = run(job, diagnose=release_timing)
+    details = v.pop("inter_timing")
+    if v != json.loads((DEST / (k + ".json")).read_text()):
+        raise ValueError(f"Mismatch in {k}")
+    return {
+        "index": v["index"],
+        "unit": v["unit"],
+        "mode": v["mode"],
+        "posture_sha256": v["posture_sha256"],
+        "command_sha256": v["command_sha256"],
+        "release_drive_sha256": v["release_drive_sha256"],
+        "clear_ms": v["clear_ms"],
+        **details,
+    }
+
+
+def examine(jobs):
+    tasks = [
+        (i, c, mode)
+        for i, c in block("cylinder", 72, SEED)
+        for mode in ("sudden", "fade")
+    ]
+    data = []
+    with get_context("spawn").Pool(jobs) as pool:
+        for row in pool.imap(inspect_restore, tasks):
+            print(
+                row["index"],
+                row["mode"],
+                row["last_gt_ms"],
+                row["stroke_peak_N"],
+                row["clear_peak_N"],
+                flush=True,
+            )
+            data.append(row)
+    write_json(DEST / "restore.json", data)
 
 
 def main(jobs):
@@ -177,6 +257,8 @@ def main(jobs):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
-    p.add_argument("--review", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--review", action="store_true")
+    mode.add_argument("--restore", action="store_true")
     args = p.parse_args()
-    (review if args.review else main)(args.jobs)
+    (review if args.review else examine if args.restore else main)(args.jobs)
