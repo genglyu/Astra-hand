@@ -103,8 +103,10 @@ case "${1:-help}" in
     media)
         .venv/bin/python research/pen/media.py --root "$OUT"
         ;;
-    evidence)
-        "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence"
+    evidence|core)
+        scope=()
+        if [[ "$1" == core ]]; then scope=(--core); fi
+        "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence" "${scope[@]}"
         python3 research/pen/validate.py "$OUT/evidence"
         ;;
     site)
@@ -124,7 +126,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | grips [ARM]
-  film | media | evidence | site
+  film | media | core | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

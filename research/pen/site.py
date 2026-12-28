@@ -25,7 +25,7 @@ NAMES = {
     "response/relieve": "执行器测试 · 仅减夹",
     "forget": "清除重试记忆",
     "slow": "关闭快速修正",
-    "pulse": "动作权重对照",
+    "pulse": "附加 20 ms 关节修正",
 }
 GROUPS = {
     "opposite": "固定参数反配重",
@@ -234,7 +234,11 @@ def build(root, publish=None, partial=False):
         "JSON": json.dumps(details, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
-        "STATUS": "核验中 · 阶段性数据" if partial else "已完成 · 配对仿真",
+        "STATUS": "核验中 · 阶段性数据"
+        if partial
+        else "主试验 · 已完成"
+        if meta["scope"] == "core"
+        else "已完成 · 配对仿真",
         "CARDS": sample_table(desk),
         "VIDEOS": "".join(
             f'<button type="button" data-film="{i}" aria-pressed="{str(i == 0).lower()}">{f["caption"]}</button>'
