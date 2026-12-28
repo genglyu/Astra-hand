@@ -43,7 +43,7 @@ def fit(unit, mode):
 def samples(q, seed):
     rng = np.random.default_rng(seed)
     offset = rng.normal(0, 0.00025, 22)
-    raw = q[:-1:2, :22] + offset + rng.normal(0, 0.00045, (MS // 2, 22))
+    raw = q[:-1:2, :22] + offset + rng.normal(0, 0.00045, q[:-1:2, :22].shape)
     return np.rint(raw / QUANTUM) * QUANTUM
 
 
