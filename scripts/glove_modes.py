@@ -12,10 +12,11 @@ import mujoco as mj
 import numpy as np
 from glove_accuracy import calibration, pose, reference_model, simulate
 from glove_hysteresis import Spiral
+from glove_hysteresis import nominal as law
 from glove_isolation import OUT
 from glove_model import write_json
 from glove_precision import protocol, reduce
-from glove_servo import CAPPED, PREDICT, Local
+from glove_servo import BALANCED, CAPPED, PREDICT, Local
 from glove_torsion import ASSISTED, D
 
 
@@ -48,7 +49,7 @@ def response(
     tab, inertias, friction, drag = properties()
     step = 0.001
     period = 2 * step
-    ctl = Local(tab, "drive", gains, dt=period)
+    ctl = Local({**tab, "law": law("memory", 1.0)}, "drive", gains, dt=period)
     # Two 1 ms velocity-implicit steps with a held extra torque. The
     # requested feed uses the calibrated gain. The stiffness in the plant
     # is the actual gain. The passive callback uses the previous velocity.
@@ -115,7 +116,7 @@ def main():
     # scene-specific conditions or poses are sent to the two controllers.
     c = replace(list(protocol(28, 936160224, "challenge"))[-1][1], estimate_ms=6)
     result = {}
-    for name, g in [("project", PREDICT), ("capped", CAPPED)]:
+    for name, g in [("project", PREDICT), ("capped", CAPPED), ("balanced", BALANCED)]:
         simulation, r = simulate(c, "drive", g, damper=1.0, spiral=Spiral())
         w = simulation["windows"][-1]
         model = crossing(

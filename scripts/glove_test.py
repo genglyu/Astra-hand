@@ -19,7 +19,16 @@ from glove_plan import Clearance, spline
 from glove_precision import protocol, reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE, CAPPED, DAMPED, GUARDED, PREDICT, TORSION
+from glove_servo import (
+    ADAPTIVE,
+    BALANCED,
+    CAPPED,
+    DAMPED,
+    GUARDED,
+    PREDICT,
+    TORSION,
+    Local,
+)
 from glove_torsion import REST, K
 from spin import HIGH, LOW
 
@@ -270,6 +279,35 @@ class SpringTests(unittest.TestCase):
         self.assertTrue(reduce(score)["pass"])
         self.assertLess(np.rad2deg(np.ptp(r["q"][-601:-1, 7])), 0.06)
         self.assertEqual(float(abs(r["passive"][:, 5:9]).max()), 0.0)
+
+    def test_independent_damping_budget(self):
+        tab = tracking.calibration(True, True)
+        for damping in (0.0, 1.0):
+            tab["law"] = nominal("memory", damping)
+            ctl = Local(tab, "drive", BALANCED)
+            expected = np.zeros(22)
+            expected[ASSISTED] = 0.75 * tab["law"]["Ns"] / tab["kd"][ASSISTED]
+            np.testing.assert_allclose(ctl.extra_p, expected)
+            np.testing.assert_array_equal(ctl.extra_p[5:9], 0.0)
+            self.assertTrue(np.all(ctl.hold_kp <= 0.45 + expected))
+        self.assertEqual(crossing(7, CAPPED), crossing(7, BALANCED))
+        c = Cycle(
+            system="spiral",
+            damper=1.0,
+            close="guard",
+            release="recover",
+            feedback_ms=230,
+            blend_ms=150,
+            fade_ms=520,
+            shape="cylinder",
+            init="ready",
+            control="balanced",
+        )
+        x, r = trial(c)
+        self.assertTrue(x["retained"])
+        self.assertEqual(x["test"]["control"], "balanced")
+        self.assertFalse(r["tau"][c.dark : int(r["stop"])].any())
+        self.assertLess(x["reopen_pp_all_deg"], 0.1)
 
     def test_dorsal_envelope(self):
         base = Cycle()
