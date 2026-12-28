@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Explicit, opt-in experiments. Each named phase owns a different result path.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+workers=${JOBS:-3}
+
+precision_trial() {
+    local run=$1 law=$2 phase=$3 n=$4 seed=$5
+    shift 5
+    ./run.sh glove-isolation "$phase" --n "$n" --seed "$seed" --spiral "$law" \
+        --damper 1 --jobs "$workers" --run "$run" "$@"
+}
+cycle_trial() {
+    local run=$1 damper=$2 n=$3 seed=$4
+    shift 4
+    ./run.sh glove-cycles --system spiral --run "$run" --damper "$damper" --n "$n" \
+        --seed "$seed" --feedback-ms 230 --blend-ms 150 --fade-ms 520 --jobs "$workers" "$@"
+}
+case "${1:-smoke}" in
+    smoke)
+        ./run.sh glove-test -v
+        precision_trial smoke memory challenge 4 112706 --project
+        ;;
+    verify)
+        for model in memory elastic linear; do
+            precision_trial verify_"$model" "$model" challenge 512 936160224 --project
+        done
+        precision_trial verify_memory memory isolate 16 936160225 --project
+        precision_trial verify_memory memory edge 96 936160226 --project
+        precision_trial verify_memory memory dwell 1 936160227 --project
+        ;;
+    develop)
+        for method in margin split project; do
+            short=fluid_memory
+            long=holdold_memory
+            if [[ $method == split ]]; then short=split_memory; long=holdout_memory; fi
+            if [[ $method == project ]]; then short=project_memory; long=projectB_memory; fi
+            precision_trial "$short" memory challenge 128 37913170 --"$method"
+            precision_trial "$long" memory challenge 512 91136082 --"$method"
+        done
+        ./run.sh glove-isolation challenge --spiral memory --margin --n 512 --seed 1714207 \
+            --run robust --jobs "$workers"
+        ;;
+    order)
+        cycle_trial loops 0 32 84044673 --modes sync-sync last-thumb guard-plan
+        cycle_trial direct 0 32 84044673 --fade-ms 0 --modes guard-plan --groups demo fist cylinder
+        for spec in damped recover safer; do
+            mode=guard-recover
+            damper=1
+            if [[ $spec == damped ]]; then mode=guard-plan; fi
+            if [[ $spec == recover ]]; then damper=0; fi
+            cycle_trial "$spec" "$damper" 32 84044673 --modes "$mode" --groups demo fist cylinder blackout passive
+        done
+        cycle_trial confirmed 1 64 10971544 --modes guard-recover
+        cycle_trial firmcheck 1 64 10971544 --modes guard-recover --solver firmer
+        ;;
+    fingers)
+        for method in baseline anchor; do
+            ./run.sh glove-coupling --system spiral --policy "$method" --run load_"$method" \
+                --n 64 --seed 5913789 --jobs "$workers" --damper 1 --dwell-ms 4200
+        done
+        ;;
+    hold)
+        ./run.sh glove-support --run grip --n 32 --seconds 30 --jobs "$workers"
+        ./run.sh glove-support --run nominal --n 0 --seconds 120 --jobs "$workers"
+        ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|develop|order|fingers|hold' >&2; exit 2 ;;
+esac

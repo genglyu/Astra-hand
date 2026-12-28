@@ -44,6 +44,7 @@ class Gains:
     bias_reserve: float = 0.0
     extra_trim_deg: float = 0.0
     split_rate: bool = False
+    project_trim: bool = False
 
 
 STEADY = Gains(
@@ -70,6 +71,7 @@ INDEPENDENT = replace(TORSION, bias_reserve=0.36)
 # actuator and position limits remain unchanged, including while in contact.
 SPIRAL = replace(INDEPENDENT, extra_trim_deg=6.5)
 DAMPED = replace(SPIRAL, split_rate=True, adapt_speed=0.0)
+PREDICT = replace(DAMPED, project_trim=True)
 
 
 class Local:
@@ -116,6 +118,7 @@ class Local:
         self.bias = np.zeros(22)
         self.err = np.zeros(22)
         self.rate_bias = np.zeros(22)
+        self.error_lag = np.zeros(22)
         self.stroke = np.zeros(22)
         self.slow_prop = np.zeros(22)
         self.n = 0
@@ -184,11 +187,27 @@ class Local:
                             (reference_when_sampled - self.past) / (2.0 * elapsed)
                         ).clip(-1.75, 1.75)
                     future = (rate / 2.0).clip(-1.75, 1.75)
-                    norm = 0.20 + observed**2
+                    # A second low-pass estimates trend without taking a
+                    # derivative of noisy encoder readings. Limit prediction
+                    # to one filter interval. Only the split trim path sees it.
+                    base = 0.20
+                    if g.project_trim:
+                        tau = 0.040
+                        self.error_lag += (1.0 - np.exp(-self.dt / tau)) * (
+                            e - self.error_lag
+                        )
+                        horizon = min(age_s + g.filter_s, tau)
+                        forecast = e + horizon / tau * (e - self.error_lag)
+                        corrected = np.sign(forecast) * np.maximum(
+                            abs(forecast) - np.deg2rad(g.quiet_deg), 0.0
+                        )
+                        step = (ki * corrected).clip(-g.rate, g.rate) * self.dt
+                        base = 1.0
+                    norm = base + observed**2
                     inc = (step * observed / norm).clip(
                         -2.0 * g.rate * self.dt, 2.0 * g.rate * self.dt
                     )
-                    step *= 0.20 / norm
+                    step *= base / norm
                     if force_mask is not None:
                         inc[force_mask] = 0.0
                     inc[self.clips] = 0.0
