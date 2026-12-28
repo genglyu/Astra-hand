@@ -11,7 +11,15 @@ from pathlib import Path
 
 import numpy as np
 from glove_results import compare, describe, load, pick, save, summarize
-from glove_sizing_report import THUMB_FIELDS, buffer, clearance, reserve, sizing
+from glove_sizing_report import (
+    THUMB_FIELDS,
+    buffer,
+    clearance,
+    duration,
+    margin,
+    reserve,
+    sizing,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "outputs/glove/clamped/preload"
@@ -675,6 +683,78 @@ def releases(src, dst):
     return summary
 
 
+SIZED_PULSES = ("plain_seated", "plain_pad", "buffered_seated", "buffered_pad")
+
+
+def sized_pulses(rows, dst):
+    # Aggregate first within each independently drawn hand. A joint pulse is
+    # one repeated observation of that hand, not an independent hardware draw.
+    groups = {name: {} for name in SIZED_PULSES}
+    for v in rows:
+        if v["run"] in groups:
+            groups[v["run"]].setdefault(v["seed"], {})[v["axis"], v["sign"]] = v
+    hands = []
+    for seed in sorted(groups["plain_seated"]):
+        batch = {arm: group[seed] for arm, group in groups.items()}
+        keys = set.intersection(*(set(r) for r in batch.values()))
+        contact = {
+            k
+            for k in keys
+            if all(b[k]["target_before_N"] > 0.1 for b in batch.values())
+        }
+        if len(keys) != 44 or not contact:
+            raise ValueError("Incomplete matched probes")
+        for name, block in batch.items():
+            u = [block[k] for k in sorted(contact)]
+            hands.append(
+                {
+                    "run": name,
+                    "seed": seed,
+                    "common_n": len(u),
+                    "in_band": sum(0.8 <= v["actual_deg"] <= 1.2 for v in u),
+                    "all_past_stop": sum(
+                        v["past_stop_deg"] > 1e-6 for v in block.values()
+                    ),
+                    "all_buffer_active": sum(
+                        v["buffer_peak_Nm"] > 0 for v in block.values()
+                    ),
+                    **{
+                        k: float(np.median([v[k] for v in u]))
+                        for k in (
+                            "peak_other_deg",
+                            "raw_peak_other_deg",
+                            "delta_object_mm",
+                        )
+                    },
+                    "worst_other_deg": max(v["peak_other_deg"] for v in u),
+                    "worst_axis_error_deg": max(abs(v["actual_deg"] - 1) for v in u),
+                }
+            )
+    save(dst, "coupling_by_hand", hands)
+    tests = (
+        ("plain_seated", "plain_pad"),
+        ("buffered_seated", "buffered_pad"),
+        ("plain_seated", "buffered_seated"),
+        ("plain_pad", "buffered_pad"),
+    )
+    summary = {}
+    for a, b in tests:
+        first, second = [
+            {r["seed"]: r for r in hands if r["run"] == name} for name in (a, b)
+        ]
+        summary[f"{a}_to_{b}"] = {
+            k: compare(first, second, k)
+            for k in (
+                "peak_other_deg",
+                "worst_other_deg",
+                "delta_object_mm",
+                "worst_axis_error_deg",
+                "in_band",
+            )
+        }
+    return summary
+
+
 def loaded(src, dst):
     rows, summary, matched = [], {}, {}
     for run, n in (
@@ -688,14 +768,28 @@ def loaded(src, dst):
         ("unseen_seated", 528),
         ("unseen_pad", 528),
         ("unseen_learned", 528),
+        *((name, 528) for name in SIZED_PULSES),
     ):
+        sized = run in SIZED_PULSES
+        family = run.split("_")[0] if sized else "legacy"
         group = load(src / run / "coupling/metrics.json", n)
+        ratios = load(REPO / "models/glove/reserve.json")["ratio"] if sized else None
         for key, v in group.items():
             trial = v["trial"]
             j = v.get("axis", 9)
+            if sized and (
+                trial["ratios"] != ratios
+                or trial["buffer"] != (family == "buffered")
+                or not trial["springs"]
+                or trial["thumb"] != 0.5
+                or trial["control"] != "capped"
+                or trial["system"] != "spiral"
+                or v["policy"] != run.split("_")[1]
+            ):
+                raise ValueError(f"Different spring probe for {run}/{key}")
             if n == 528 or run in ("seated", "tangent", "pad", "pad_local"):
                 value = (trial, v["target_before_N"], v["sign"], v["idle_600ms_pp_deg"])
-                comparison = (n, run == "pad_local", key)
+                comparison = (family, n, run == "pad_local", key)
                 if matched.setdefault(comparison, value) != value:
                     raise ValueError(f"Unpaired contact state {key}")
             if n == 64 and matched.setdefault(key, trial) != trial:
@@ -722,6 +816,15 @@ def loaded(src, dst):
                     controller=trial.get("control", "guarded"),
                     helper_deg=float(np.linalg.norm(helper)),
                     **pick(v, LOADED),
+                    **{
+                        k: v.get(k)
+                        for k in (
+                            "buffer_peak_Nm",
+                            "buffer_quiet_peak_Nm",
+                            "past_stop_deg",
+                            "largest_other_axis",
+                        )
+                    },
                     **{
                         k: v.get(k)
                         for k in (
@@ -759,7 +862,8 @@ def loaded(src, dst):
                     a, b = [group[f"{2 * i + offset:03}_{j:02}"] for offset in (0, 1)]
                     if (
                         a["trial"] != b["trial"]
-                        or a["trial"]["seed"] != 74136905 + 101 * i
+                        or a["trial"]["seed"]
+                        != (50937417 if sized else 74136905) + 101 * i
                         or a["sign"] != -b["sign"]
                         or a["target_before_N"] != b["target_before_N"]
                     ):
@@ -804,7 +908,7 @@ def loaded(src, dst):
                     ),
                 }
     save(dst, "coupling", rows)
-    return summary
+    return summary, sized_pulses(rows, dst)
 
 
 def bench(src, dst):
@@ -940,18 +1044,23 @@ def main():
     src = opt.source / "torsion"
     dst.mkdir(parents=True, exist_ok=True)
     trials, comparisons = tracking(src, dst)
+    coupling, paired_by_hand = loaded(src, dst)
     report = {
         "tracking": trials,
         "comparisons": comparisons,
         "exercises": exercises(src, dst),
         "cycles": cycles(opt.source / "cycles", dst),
         "hold": hold(src, dst),
-        "coupling": loaded(src, dst),
+        "coupling": coupling,
+        "coupling_by_hand": paired_by_hand,
         "release": releases(src, dst),
         "reserve": reserve(src, dst),
         "sizing": sizing(src, dst),
         "clearance": clearance(src, dst),
         "buffer": buffer(src, dst),
+        "buffer_motion": margin(src, dst),
+        "buffer_feed": margin(src, dst, feed=True),
+        "duration": duration(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),

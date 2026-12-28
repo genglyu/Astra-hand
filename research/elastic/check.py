@@ -11,10 +11,18 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "reports/elastic"
 sys.path.insert(0, str(ROOT / "scripts"))
-from glove_digest import FINGERS, FLAGS, RELEASE, RMS
+from glove_digest import FINGERS, FLAGS, RELEASE, RMS, SIZED_PULSES
 from glove_response import WEIGHTS, read_weights
 from glove_results import describe, paired
-from glove_sizing_report import BUFFER, CLEARANCE, ENDPOINTS, RESERVE, RESERVE_COSTS
+from glove_sizing_report import (
+    BUFFER,
+    CLEARANCE,
+    ENDPOINTS,
+    MARGIN_SIGNALS,
+    RESERVE,
+    RESERVE_COSTS,
+    TIME_SIGNALS,
+)
 
 
 def data(name, n):
@@ -38,7 +46,7 @@ def grouped(rows, *keys):
     return groups
 
 
-def check_pair(first, second, key, target):
+def check_pair(first, second, key, target, *, reduction=True):
     def index(items):
         a = {int(row["seed"]): float(row[key]) for row in items}
         assert len(a) == len(items)
@@ -47,7 +55,7 @@ def check_pair(first, second, key, target):
     x, y = index(first), index(second)
     assert x.keys() == y.keys()
     ids = sorted(x)
-    stats = paired([x[k] for k in ids], [y[k] for k in ids], reduction=True)
+    stats = paired([x[k] for k in ids], [y[k] for k in ids], reduction=reduction)
     assert stats.keys() == target.keys()
     for k, v in stats.items():
         np.testing.assert_allclose(v, target[k], rtol=1e-10, atol=1e-10)
@@ -432,6 +440,192 @@ def check_buffer(report):
         assert np.isclose(gaps.min(), float(ref["min_gap_deg"]))
 
 
+def check_duration(report):
+    raw = data("duration", 128)
+    limits = data("duration_limits", 512)
+    results = report["duration"]
+    pair = grouped(raw, "arm")
+    assert len(pair) == 8
+    for (seed,), batch in grouped(raw, "seed").items():
+        assert int(seed) == 40978111 + 101 * int(batch[0]["case"])
+        assert len(batch) == 8
+        for key in (
+            "mass",
+            "mu",
+            "radius",
+            "wrist",
+            "initial_sha256",
+            "reference_sha256",
+        ):
+            assert len({v[key] for v in batch}) == 1
+    for (arm,), batch in pair.items():
+        r = results["arms"][arm]
+        assert len(batch) == r["n"] == 16
+        for k in ENDPOINTS:
+            assert sum(v[k] == "True" for v in batch) == r[k]
+        for v in batch:
+            if v["mode"] in ("fade", "sudden"):
+                assert (
+                    float(v["motor_peak_all_dark_Nm"]) == float(v["hold_Nm2s"]) == 0.0
+                )
+            assert float(v["travel_excess_deg"]) == max(
+                float(v[k + "_excess_deg"]) for k in ("close", "hold", "release")
+            )
+        assert r["travel_excess_deg_events"] == sum(
+            float(v["travel_excess_deg"]) > 1e-6 for v in batch
+        )
+    for name, entry in results["comparisons"].items():
+        a, b = name.split("_to_")
+        ids = set.intersection(
+            *({v["case"] for v in pair[k,] if v["aligned"] == "True"} for k in (a, b))
+        )
+        assert sorted(ids) == entry["cases"]
+        if ids:
+            first, second = [[v for v in pair[k,] if v["case"] in ids] for k in (a, b)]
+            for k in RESERVE_COSTS:
+                check_pair(first, second, k, entry[k])
+    refs = {(v["arm"], v["case"]): v for v in raw}
+    for tag, group in grouped(limits, "arm", "case").items():
+        assert [int(v["second"]) for v in group] == [30, 60, 90, 120]
+        r = refs[tag]
+        for k in TIME_SIGNALS + ("retained", "aligned"):
+            assert group[-1][k] == r[k]
+        for k in ("drift_mm", "rotation_deg", "support_peak_N"):
+            assert np.all(np.diff([float(v[k]) for v in group]) >= 0)
+        for v in group:
+            held = (
+                float(v["min_normal_N"]) > 1
+                and float(v["support_peak_N"]) <= 0.01
+                and float(v["drift_mm"]) < 35
+            )
+            assert held == (v["retained"] == "True")
+            assert (
+                held and float(v["rotation_deg"]) <= 10 and float(v["drift_mm"]) <= 10
+            ) == (v["aligned"] == "True")
+            for k, signal in (
+                ("first_position_ms", "drift_mm"),
+                ("first_orientation_ms", "rotation_deg"),
+            ):
+                assert (bool(r[k]) and int(r[k]) <= 1000 * int(v["second"])) == (
+                    float(v[signal]) > 10
+                )
+    for (arm, sec), group in grouped(limits, "arm", "second").items():
+        r = results["times"][arm + "_" + sec]
+        assert len(group) == r["n"] == 16
+        for k in TIME_SIGNALS:
+            check_stats(group, k, r)
+        for k in ("retained", "aligned"):
+            assert sum(v[k] == "True" for v in group) == r[k]
+        for k, field in (
+            ("position_over", "drift_mm"),
+            ("orientation_over", "rotation_deg"),
+        ):
+            assert sum(float(v[field]) > 10 for v in group) == r[k]
+
+
+def check_margin(report):
+    for name, seed0, n in (("margin", 29716532, 128), ("feed", 73256710, 384)):
+        feed = name == "feed"
+        arms = grouped(data(name, n), "setting")
+        results = report["buffer_feed"]["settings"] if feed else report["buffer_motion"]
+        assert len(arms) == len(results) == n // 32
+        for (setting,), batch in arms.items():
+            r = results[setting]
+            assert len(batch) == r["n"] == 32
+            assert {int(v["seed"]) for v in batch} == {
+                seed0 + 101 * i for i in range(32)
+            }
+            for v in batch:
+                assert int(v["seed"]) == seed0 + 101 * int(v["case"])
+                assert int(v["axis"]) == 17
+                assert int(v["sign"]) == (-1 if setting.endswith("_enter") else 1)
+                if feed:
+                    pct, on, _ = setting.split("_")
+                    assert float(v["factor"]) == int(pct) / 100 and (
+                        v["compensate"] == "True"
+                    ) == bool(int(on))
+                assert (float(v["buffer_peak_Nm"]) > 0) == (v["buffer"] == "True")
+                passed = (
+                    0.8 <= float(v["amplitude_deg"]) <= 1.2
+                    and float(v["last_max_deg"]) <= 0.25
+                    and float(v["last_pp_deg"]) <= 0.2
+                )
+                assert (v["pass"] == "True") == passed
+            for k in MARGIN_SIGNALS:
+                check_stats(batch, k, r)
+            assert sum(v["pass"] == "True" for v in batch) == r["pass"]
+            assert sum(int(v["command_clips"]) > 0 for v in batch) == r["clipped"]
+            assert (
+                sum(float(v["torque_ratio"]) >= 1 - 1e-6 for v in batch)
+                == r["saturated"]
+            )
+        if feed:
+            for pair, stats in report["buffer_feed"]["paired"].items():
+                pct, move = pair.split("_")
+                for k, m in stats.items():
+                    check_pair(
+                        arms[f"{pct}_0_{move}",],
+                        arms[f"{pct}_1_{move}",],
+                        k,
+                        m,
+                        reduction=False,
+                    )
+
+
+def check_common_pulses(report, loaded):
+    hands = data("coupling_by_hand", 48)
+    for (seed,), batch in grouped(hands, "seed").items():
+        assert len(batch) == 4
+        groups = {
+            name: {v["case"]: v for v in loaded[name,] if v["seed"] == seed}
+            for name in SIZED_PULSES
+        }
+        assert all(len(g) == 44 for g in groups.values())
+        same = [
+            k
+            for k in groups["plain_pad"]
+            if all(float(g[k]["target_before_N"]) > 0.1 for g in groups.values())
+        ]
+        for setup in ("plain", "buffered"):
+            for key, a in groups[setup + "_seated"].items():
+                b = groups[setup + "_pad"][key]
+                assert a["target_before_N"] == b["target_before_N"]
+                assert a["buffer_quiet_peak_Nm"] == b["buffer_quiet_peak_Nm"]
+        for row in batch:
+            group = groups[row["run"]]
+            assert int(row["common_n"]) == len(same)
+            subset = [group[k] for k in same]
+            assert int(row["in_band"]) == sum(
+                0.8 <= float(v["actual_deg"]) <= 1.2 for v in subset
+            )
+            for k in ("peak_other_deg", "raw_peak_other_deg", "delta_object_mm"):
+                assert float(row[k]) == np.median([float(v[k]) for v in subset])
+            assert float(row["worst_other_deg"]) == max(
+                float(v["peak_other_deg"]) for v in subset
+            )
+            assert float(row["worst_axis_error_deg"]) == max(
+                abs(float(v["actual_deg"]) - 1) for v in subset
+            )
+            assert int(row["all_past_stop"]) == sum(
+                float(v["past_stop_deg"]) > 1e-6 for v in group.values()
+            )
+            assert int(row["all_buffer_active"]) == sum(
+                float(v["buffer_peak_Nm"]) > 0 for v in group.values()
+            )
+            if row["run"].startswith("plain"):
+                assert not int(row["all_buffer_active"])
+            for v in group.values():
+                assert float(v["buffer_peak_Nm"]) <= 0.05285001
+                axis = int(v["largest_other_axis"])
+                assert FINGERS[axis] != int(v["digit"])
+                assert v[f"response_{axis:02}_deg"] == v["peak_other_deg"]
+    arms = grouped(hands, "run")
+    for name, r in report["coupling_by_hand"].items():
+        a, b = name.split("_to_")
+        for k, target in r.items():
+            check_pair(arms[a,], arms[b,], k, target, reduction=False)
+
+
 def check_digits(report):
     read_weights()
     with np.load(WEIGHTS, allow_pickle=False) as m:
@@ -448,7 +642,8 @@ def check_digits(report):
                 k,
                 {k: dict(zip(("min", "median", "p95", "max"), summary, strict=True))},
             )
-    loaded = grouped(data("coupling", 128 + 5 * 176 + 3 * 528), "run")
+    loaded = grouped(data("coupling", 128 + 5 * 176 + 7 * 528), "run")
+    check_common_pulses(report, loaded)
     for (name,), items in loaded.items():
         s = report["coupling"][name]
         assert len(items) == s["n"] and len({v["case"] for v in items}) == len(items)
@@ -463,7 +658,7 @@ def check_digits(report):
             )
             assert peak == float(row["peak_other_deg"])
             assert float(row["helper_deg"]) <= 2.50001
-        if not name.startswith("unseen_"):
+        if not name.startswith("unseen_") and name not in SIZED_PULSES:
             continue
         assert len(items) == 528
         assert not training.intersection(int(v["seed"]) for v in items)
@@ -553,6 +748,8 @@ def main():
         check_reserve,
         check_clearance,
         check_buffer,
+        check_margin,
+        check_duration,
         check_replays,
     ):
         fn(report)

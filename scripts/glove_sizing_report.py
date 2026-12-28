@@ -534,3 +534,178 @@ def buffer(src, dst):
     save(dst, "buffer", rows)
     result["trace_rows"] = buffer_trace(src, dst)
     return result
+
+
+MARGIN_SIGNALS = (
+    "amplitude_deg",
+    "adjacent_paired_deg",
+    "adjacent_raw_deg",
+    "other_feed_change_Nm",
+    "last_max_deg",
+    "last_pp_deg",
+    "min_gap_deg",
+    "buffer_peak_Nm",
+    "contact_ms",
+    "torque_ratio",
+    "depth_mm",
+    "command_clips",
+    "motion_clips",
+    "peak_seated_mNm",
+    "minimum_during_motion_deg",
+)
+TIME_SIGNALS = (
+    "drift_mm",
+    "rotation_deg",
+    "min_normal_N",
+    "support_peak_N",
+    "static_cost_Nm2",
+)
+DURATION_KEYS = (
+    "first_position_ms",
+    "first_orientation_ms",
+    "first_support_ms",
+    "first_lost_contact_ms",
+    "final_slope_mm_s",
+)
+
+
+def margin(src, dst, feed=False):
+    name = "feed" if feed else "margin"
+    trials = load(src / f"buffer/{name}/metrics.json", 384 if feed else 128)
+    rows = []
+    groups = {}
+    for key, v in trials.items():
+        if feed:
+            case, pct, ctl, direction = key.split("_")
+            buf = "1"
+            label = f"{pct}_{ctl}_{direction}"
+            if (
+                pct not in ("80", "100", "120")
+                or ctl not in ("0", "1")
+                or v["factor"] != int(pct) / 100
+                or v["compensate"] != bool(int(ctl))
+            ):
+                raise ValueError(f"Wrong assumed or actual buffer {key}")
+        else:
+            case, buf, direction = key.split("_")
+            label = buf + "_" + direction
+        if (
+            v["case"] != int(case)
+            or v["buffer"] != bool(int(buf))
+            or v["seed"] != (73256710 if feed else 29716532) + 101 * v["case"]
+            or v["axis"] != 17
+            or v["digit"] != 4
+            or v["sign"] != (-1 if direction == "enter" else 1)
+            or max(v["max_shift_per_joint_deg"][:17]) != v["adjacent_paired_deg"]
+        ):
+            raise ValueError(f"Mismatched stop test {key}")
+        row = {
+            "setting": label,
+            **{k: x for k, x in v.items() if k != "max_shift_per_joint_deg"},
+        }
+        rows.append(row)
+        groups.setdefault(row["setting"], []).append(row)
+    save(dst, name, rows)
+    summaries = {
+        name: {
+            **summarize(batch, MARGIN_SIGNALS),
+            "pass": sum(v["pass"] for v in batch),
+            "clipped": sum(v["command_clips"] > 0 for v in batch),
+            "saturated": sum(v["torque_ratio"] >= 1 - 1e-6 for v in batch),
+        }
+        for name, batch in groups.items()
+    }
+    if not feed:
+        return summaries
+    tests = {}
+    for pct in (80, 100, 120):
+        for move in ("enter", "leave"):
+            a, b = [
+                {v["case"]: v for v in groups[f"{pct}_{use}_{move}"]} for use in (0, 1)
+            ]
+            tests[f"{pct}_{move}"] = {
+                k: compare(a, b, k)
+                for k in ("last_max_deg", "last_pp_deg", "amplitude_deg")
+            }
+    return {"settings": summaries, "paired": tests}
+
+
+def duration(src, dst):
+    """Record cumulative limits rather than scoring only the four snapshots."""
+    trials = load(src / "buffer/duration/metrics.json", 128)
+    ratio = load(FOLDER / "reserve.json")["ratio"]
+    rows, points = [], []
+    group, ends = {}, {}
+    for key, v in trials.items():
+        case, solver, mode = key.split("_")
+        bare = mode == "stock"
+        off = mode in ("sudden", "fade")
+        t = v["test"]
+        base = trials[case + "_native_stock"]
+        fixed = {"system", "mode", "solver", "springs", "ratios", "buffer", "fade_ms"}
+        if (
+            t["seed"] != 40978111 + 101 * int(case)
+            or t["duration"] != 120
+            or t["solver"] != solver
+            or t["control"] != "capped"
+            or t["mode"] != ("soft_cut" if off else "powered")
+            or t["fade_ms"] != (520 if mode == "fade" else 0)
+            or t["ratios"] != (None if bare else ratio)
+            or t["system"] != ("stock" if bare else "spiral")
+            or t["springs"] == bare
+            or t["buffer"] == bare
+            or v["percent"] != (50 if bare else 0)
+            or v["external"]
+            or v["actuator_replay_error_Nm"] > 1e-10
+            or any(v[k] != base[k] for k in LINKS[:2])
+            or any(t[k] != base["test"][k] for k in t if k not in fixed)
+            or (off and (v["motor_peak_all_dark_Nm"] or v["hold_Nm2s"]))
+            or (not off and not v["fast"])
+        ):
+            raise ValueError(f"Hold protocol changed for {key}")
+        title = solver + "_" + mode
+        tags = {
+            "case": case,
+            "solver": solver,
+            "mode": mode,
+            "arm": title,
+            **pick(t, DETAILS),
+        }
+        rows.append(
+            {
+                **tags,
+                **pick(
+                    v,
+                    LINKS
+                    + ENDPOINTS
+                    + RESERVE
+                    + BUFFER
+                    + DURATION_KEYS
+                    + ("travel_axis",),
+                ),
+                "motor_peak_all_dark_Nm": v.get("motor_peak_all_dark_Nm"),
+            }
+        )
+        ends.setdefault(title, {})[case] = v
+        for s in ("30", "60", "90", "120"):
+            u = v["checkpoints"][s]
+            if s == "120" and any(v[k] != x for k, x in u.items()):
+                raise ValueError(f"Final point inconsistent {key}")
+            points.append({**tags, "second": s, **u})
+            group.setdefault(title + "_" + s, []).append(u)
+    save(dst, "duration", rows)
+    save(dst, "duration_limits", points)
+    stats = summarize_arms(
+        ends, [(s + "_stock", s + "_powered") for s in ("native", "tangent")], 16
+    )
+    stats["times"] = {
+        k: {
+            **summarize(batch, TIME_SIGNALS),
+            "aligned": sum(v["aligned"] for v in batch),
+            "retained": sum(v["retained"] for v in batch),
+            "position_over": sum(v["drift_mm"] > 10 for v in batch),
+            "orientation_over": sum(v["rotation_deg"] > 10 for v in batch),
+        }
+        for k, batch in group.items()
+    }
+    return stats
