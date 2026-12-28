@@ -4,6 +4,8 @@
 
 [已有裸指取币](../../MAGIC.md)从距桌沿 20 mm 处起步，[双手交接](../../DUAL.md)和[弹性牌对捻](../../FRICTION.md)从预夹持起步。本实验让同一只手先把道具移到桌边，再松手、换向、夹取、试提、持稳。单手版本的终点是两指捏住道具的两面。接币版本继续由左手夹住币缘，移动到[原演示的左手交接点](#从桌面接入双手交接)。回传版本再把同一枚币交回右手，进入[原演示的右手起姿](#接回右手持币的原始起姿)，并[接着完成第三次交接](#进入原演示后再做一次交接)。尚未处理整副取牌和双牌换握。
 
+[单张牌与一枚币](../../reports/skills/entry.mp4) · [低抓力推币](../../reports/skills/recovery.mp4) · [首次交接](../../reports/skills/handoff.mp4) · [转腕与第三次交接](../../reports/skills/follow.mp4) · [核对表格](#只核对表格)
+
 [![从桌面取得同一枚硬币并连续交接三次](../../reports/skills/continuation.png)](../../reports/skills/continuation.mp4)
 
 [三次交接实速回放](../../reports/skills/continuation.mp4)选用双向交接随机试验的[常规第 0 组](#随机首组的三次连续交接)，从桌面初态连续运行 28.84 秒。看 14.04 秒右手将硬币交给左手，21.42 秒左手交回，23.92 秒从原演示起姿继续。26.16 秒的特写中，四个指腹仍在受力，右手刚开始松开。这里只展示一组动作，[32 组的阶段结果](#新初态双向交接)另列。**影片使用 125 µs 积分。把该步长加倍或减半，片中的同一初态均停在回传前，见[步长复查](#三次交接对积分步长的敏感性)。**
@@ -270,11 +272,13 @@ scripts/skill_run.sh incidents
 scripts/skill_run.sh outcomes
 ```
 
-生成的原始轨迹在 `outputs/skills/cycles_brake_fusion_oriented/`。每次运行均保存完整决策日志，失败组、两种条件的首组和实际发生转腕校正的组还保存逐步 `.npz`。中断后使用相同参数附加 `--resume`。异常接触脚本默认从上述本地目录读取材料。汇总图默认从 Git 跟踪的两批记录生成。
+生成的原始轨迹在 `outputs/skills/cycles_brake_fusion_oriented/`。每次运行均保存完整决策日志，失败组、两种条件的首组和实际发生转腕校正的组还保存逐步 `.npz`。本次为全部 24 次失败和 3 次成功保留了这些数组，共 5,196,000 个积分步。其余 5 次成功保留决策日志与逐步状态、控制及图像的摘要。中断后使用相同参数附加 `--resume`。异常接触脚本默认从上述本地目录读取材料。汇总图默认从 Git 跟踪的两批记录生成。
 
 ### 转腕角度和制动时刻的实测
 
-![低抓力第 8 组，右手按双腕图像调整夹点和夹持方向](../../reports/skills/follow.png)
+[![低抓力第 8 组，右手按双腕图像调整夹点和夹持方向](../../reports/skills/follow.png)](../../reports/skills/follow.mp4)
+
+[转腕与闭合制动的实速回放](../../reports/skills/follow.mp4)按每秒 25 帧采样，从第 20 ms 到第 28,700 ms，共 718 帧。看 19.96 秒双目校正、21.28 秒左手松开、23.58 秒恢复原演示起姿和 25.34 秒左手再次合指。右栏显示控制器已收到的最新腕部或俯视图像，力和共夹时长为事后复核。
 
 [低抓力第 8 组](../../reports/skills/follow_slippery_coin_08.json)是独立批次中唯一实际转腕并完成三次交接的样本，按结果选作动作特写。其余 7 组成功样本的偏斜量都没有触发转腕。该例距桌沿 113.03 mm，横向偏移 −30.87 mm，从桌面到左手带走硬币连续运行 28.70 秒。三段四指共夹 459.25、396.875、225 ms，左手最后将币带离 91.60 mm。复演核对了 229,600 个积分步、58 个曝光时刻和 17 项故障测试。
 
@@ -287,6 +291,7 @@ record=outputs/skills/cycles_brake_fusion_oriented/slippery_coin_08.json
 audit=reports/skills/follow_slippery_coin_08.json
 scripts/skill_run.sh handoff --record "$record" --audit
 scripts/skill_run.sh readback
+scripts/skill_run.sh transfer-film --record "$record" --audit "$audit" --out outputs/skills/film/follow.mp4
 scripts/skill_run.sh transfer-film --record "$record" --audit "$audit" --still-ms 20380 --out outputs/skills/film/follow.png
 ```
 
