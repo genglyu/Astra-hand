@@ -19,3 +19,38 @@
 为验证简化序列可否替代存档 RGB，逐一核对各层首对的相机时间戳、双端拟合、控制器逐毫秒输出与估计，并比较 `Monitor` 加 `PropertyMemory` 的在线结果和批量计算。所有宣称复现的首对都必须通过这些检查。每次重新拿笔时先建立新记忆，之后只按同一握持段内的第 1 至 3 轮取固定权重。
 
 观察到原始随机握姿第 49 号场在 60、80 ms 两次错向后，补充统计从 240 或 720 ms 起每个握持段内是否仍出现错误，以及连续错误的区间。这里只增加事后定位，不用截断后的数值代替预先约定的全程误判率。拍间有缺帧的时段也照常计入。角度评分要求预测时刻和目标均落在同一动作阶段，单列开始 240 ms、随后运动段和 2640 ms 起的制动段。物性比较在记忆实际出值的相同场次上进行，控制器包括读不到探测时使用的默认数值。
+
+## 复现
+
+[原始事件、逐拍记录与失败定位](../../reports/vision/handover/README.md)和[补充方向的独立验证方案](RECOVERY.md)分开保存。只检查分段、缺测、反向、重复曝光、未来输入和已提交的小表，不读大档案、不渲染、不加载 PyTorch 时运行
+
+```bash
+research/vision/run.sh desk-test
+.venv/bin/python -B research/vision/desk_verify.py --archived
+```
+
+完整原始复核需要 `outputs/v5/grips/{nominal,random}`、`outputs/v5/corner_spin/{base,guard}` 和 `outputs/v5/sweep/planned` 各自的 `protocol.json`、`results.jsonl` 及原始首对 NPZ。控制提交的原样快照从本地 Git 对象临时解包，不切换分支、不覆盖控制代码或权重。建立好根目录的模型、仿真资源、CPU 依赖和软件 EGL 后，可在未生成复验的独立工作树逐项运行
+
+```bash
+git cat-file -e '00dd64a58ef2c3bd79d02659527126bac2b16c7d^{commit}'
+JOBS=6 research/vision/replay_desk.sh planned
+JOBS=6 research/vision/replay_desk.sh nominal
+JOBS=6 research/vision/replay_desk.sh random
+research/vision/run.sh handover
+research/vision/run.sh fixed-pose
+JOBS=6 research/vision/recovery_replay.sh
+research/vision/run.sh recovery
+research/vision/run.sh desk-charts
+research/vision/run.sh desk-check
+```
+
+`JOBS` 是仿真并行数，可取 1 至 6。记录存放在 `.cache/vision/transfer/` 下的 `sweep/planned`、`grips/nominal`、`grips/random` 和 `recovery/frozen`。全程只用软件 EGL。原始 NVIDIA 存档与这些输出逐场比较。保留集只运行冻结控制器，独立旁路在完成后按时钟回放。若已有上述缓存，只需运行分析、制图和检查，勿重复提交同一初态。
+
+已停止的整桌和两组握姿可用 `JOBS=6 research/vision/replay_desk.sh planned resume` 接续，握姿将 `planned` 换为 `nominal` 或 `random`。每次接续保留已有分片和未完成的存档，检查原协议与已完成的每一场，按完整场次编号排除重复。两组握姿使用原始协议及空任务清单按相同调度运行。新留出集采用控制器自带的静态分片，不与这三批共享输入。
+
+## 记录含义
+
+- `*_events` 是全部场景的控制器估计及停机记录，`*_segments` 按重新交接分段。原停机的保留判断用了其历史速度通道，单列参考。新停机只用关节角差分和历史请求，`old_angles` 是在同一角度保留规则下运行原观察器。
+- `*_readout` 是未更改动作的逐拍复查。每个窗口只有当前带噪关节读数、4 ms 前的原始需求值、此前图像和当时已可用的估计。时间 0 以当前角度替代旧需求。所有标签在预测完成后才评分。未保存的轨迹不计入真正拒报。方向错误按一场中任何一次错向计，误停看首次批准。局部未合格优先计入局部错误，同时前置未合格时另记录交集。
+- `*_backends` 要求完整起姿、扰动和冻结权重一致。电机和位置签名覆盖到原始首次批准或轨迹结束。图像额外要求绝对曝光时刻、裁剪窗口或手和轴序相同。若还要求状态相同，必须满足此前全部广义位置相同且近景安装参数相同。
+- `fixed-pose` 单独取各个原始首对第一轮的相同运动状态，首轮 −100 到 260 ms 每 40 ms 一张，另取 700、1660、2660、3300 ms 四张。只检查图像和双端拟合对渲染的敏感性。没有模型读取这些补绘图片，也不补任何遗失帧。对照用 Mesa 自己的第 0 号存档，要求重新渲染逐字节相同。
