@@ -356,7 +356,11 @@ def check(root):
         else:
             assert old["score"] == new["score"]
     assert not pending
-    check_alignment(root, fusion)
+    oriented = skill_cycles.check(root, fusion=True, orient=True)
+    print("right angle", skill_cycles.compare(fusion, oriented))
+    assert check_alignment(root, fusion) == next(
+        row for row in oriented if row["id"] == "slippery_coin_00"
+    )
     random = json.loads((root / "return_random.json").read_text())
     assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
     for key, field in (("qpos", "state"), ("rgb", "camera")):
