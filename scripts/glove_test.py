@@ -15,7 +15,7 @@ from glove_control import Glove
 from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
-from glove_hysteresis import Spiral, nominal, table, thumb_variant
+from glove_hysteresis import Spiral, damping_only, nominal, table, thumb_variant
 from glove_identify import FIELDS, history, identify, pack, read
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
@@ -23,6 +23,7 @@ from glove_phase import DIGIT, EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
 from glove_precision import protocol, reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
+from glove_reserve import FixedReserve, Spec
 from glove_response import FINGER, fit, read_weights, verify
 from glove_runtime import Servo
 from glove_servo import (
@@ -206,6 +207,38 @@ class SpringTests(unittest.TestCase):
         for f in (-0.2, np.nan, 1.2):
             with self.assertRaises(ValueError):
                 thumb_variant(full, f)
+
+    def test_damping_ablation_and_motor_emulation(self):
+        cfg = Spec(system="spiral", control="capped", thumb=0.5)
+        law = nominal("memory", 1.0)
+        plain = damping_only(law)
+        damper = Glove(plain, viscous=1.0)
+        for q in (EXTENDED, FIST, EXTENDED):
+            v = np.linspace(-0.3, 0.5, 22)
+            np.testing.assert_allclose(damper.torque(q, v), -law["Ns"] * v[ASSISTED])
+            np.testing.assert_array_equal(damper.torque(q, np.zeros(22)), 0.0)
+            self.assertEqual(damper.stored(q), 0.0)
+        self.assertTrue(np.any(law["Nm"]) and np.any(law["plateau"]))
+        ctl = Local(tracking.calibration(True, True), "drive", CAPPED)
+        y = EXTENDED.copy()
+        start = 0.25 * FIST + 0.75 * y
+        bias = np.full(22, 0.05)
+        for p in (0, 50, 100):
+            seq = FixedReserve(cfg, p, False)
+            for t in (0, 640, 1200):
+                cmd, ff, _ = seq.maintain(ctl, y, CUT + t, t, start, bias, None)
+                f = 1.0 if not t else p / 100
+                np.testing.assert_allclose(cmd, start * f + (1 - f) * y)
+                np.testing.assert_allclose(ff, bias * f)
+        # Only the encoder of a single assisted axis is changed.
+        seq = FixedReserve(cfg, 0, True)
+        seq.closing(y)
+        seq.update(y, CUT, seq.nominal.copy())
+        before = seq.emulated.copy()
+        y[9] += np.deg2rad(0.2)
+        seq.update(y, CUT + 2, seq.nominal.copy())
+        np.testing.assert_array_equal(np.flatnonzero(seq.emulated - before), [9])
+        np.testing.assert_array_equal(seq.emulated[[3, 5, 6, 7, 8, 17]], 0.0)
 
     def test_spiral_cut(self):
         c = Cycle(

@@ -11,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "reports/elastic"
 sys.path.insert(0, str(ROOT / "scripts"))
-from glove_digest import FINGERS, FLAGS, RELEASE, RMS, describe, paired
+from glove_digest import FINGERS, FLAGS, RELEASE, RESERVE_COSTS, RMS, describe, paired
 from glove_response import WEIGHTS, read_weights
 
 
@@ -184,6 +184,67 @@ def check_cycle_costs(report, run, n, arms):
             check_pair(variants["stock"], trial, k, s["reduction_percent_" + k])
 
 
+def check_reserve(report):
+    record = report["reserve"]
+    rows = data("reserve", 480)
+    arms = grouped(rows, "arm")
+    assert len(arms) == len(record["arms"]) == 10
+    for seed, batch in grouped(rows, "seed").items():
+        assert len(batch) == 10
+        for k in (
+            "case",
+            "mass",
+            "mu",
+            "radius",
+            "wrist",
+            "solver",
+            "initial_sha256",
+            "reference_sha256",
+        ):
+            assert len({v[k] for v in batch}) == 1
+        assert int(seed[0]) == 60095417 + 101 * int(batch[0]["case"])
+        for group in (("damped", "active"), ("stock",), ("passive",)):
+            assert len({v["close_sha256"] for v in batch if v["policy"] in group}) == 1
+    for (key,), batch in arms.items():
+        s = record["arms"][key]
+        assert len(batch) == s["n"] == 48
+        for v in batch:
+            check_load(v)
+            peak = [float(v[f"emulation_{j:02}_Nm"]) for j in range(22)]
+            assert bool(max(peak)) == (key == "active000")
+            assert not any(peak[j] for j in (3, 5, 6, 7, 8, 17))
+            assert np.isclose(
+                sum(float(v[q + "_Nm2s"]) for q in ("close", "hold", "reopen")),
+                float(v["cycle_Nm2s"]),
+                rtol=1e-12,
+            )
+        for k in ("retained", "aligned", "released", "opened"):
+            assert sum(v[k] == "True" for v in batch) == s[k]
+        for k in (
+            "travel_excess_deg",
+            "firmware_violations",
+            "saturated",
+            "feed_clips",
+        ):
+            assert sum(float(v[k]) > 1e-6 for v in batch) == s[k + "_events"]
+        subset = [v for v in batch if v["aligned"] == "True"]
+        assert (s["pose_ok"] is None) == (not subset)
+        if subset:
+            for k in RESERVE_COSTS:
+                check_stats(subset, k, s["pose_ok"])
+    for key, t in record["comparisons"].items():
+        a, b = key.split("_to_")
+        ids = [{v["case"] for v in arms[p,] if v["aligned"] == "True"} for p in (a, b)]
+        common = ids[0] & ids[1]
+        assert sorted(common) == t["cases"]
+        pair = [[v for v in arms[p,] if v["case"] in common] for p in (a, b)]
+        if not common:
+            assert set(t) == {"cases"}
+            continue
+        for k in RESERVE_COSTS:
+            check_pair(*pair, k, t[k])
+
+
 def check_release(report):
     trials = data("unload", 32 * 5 + 12 * 6 + 32 * 4)
     by_arm = grouped(trials, "run", "policy", "thumb_percent", "method")
@@ -344,6 +405,7 @@ def main():
         check_cycles,
         check_holds,
         check_release,
+        check_reserve,
         check_replays,
     ):
         fn(report)

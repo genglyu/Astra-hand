@@ -99,7 +99,26 @@ def thumb_variant(law, fraction):
     return result
 
 
-def plant(c, config, damper=0.0, *, thumb=1.0):
+def size_elements(law, ratios):
+    """Scale spring and slider effort on each local axis, preserving damping."""
+    if ratios is None:
+        return law
+    scale = np.asarray(ratios, dtype=float)
+    if scale.shape != law["joints"].shape or not np.all((scale >= 0) & (scale <= 1)):
+        raise ValueError("Expected one finite 0..1 coefficient for each assisted joint")
+    result = {**law, "Nm": law["Nm"] * scale[:, None], "J": law["J"] * scale[:, None]}
+    if "plateau" in law:
+        result["plateau"] = law["plateau"] * scale[None, :]
+    return result
+
+
+def damping_only(law):
+    """Remove stored spring and slider torque but preserve viscous effort."""
+    zeros = {k: np.zeros_like(law[k]) for k in ("Nm", "J", "plateau") if k in law}
+    return {**law, **zeros}
+
+
+def plant(c, config, damper=0.0, *, thumb=1.0, springs=True, ratios=None):
     # Parameters are randomized once per physical unit. None are passed
     # to the nominal controller, including the initial static friction state.
     rng = np.random.default_rng(c.seed + 8473)
@@ -121,4 +140,5 @@ def plant(c, config, damper=0.0, *, thumb=1.0):
         damper * (1.0 + c.damping),
         init,
     )
-    return Glove(thumb_variant(spec, thumb), viscous=1.0)
+    law = thumb_variant(spec, thumb) if springs else damping_only(spec)
+    return Glove(size_elements(law, ratios), viscous=1.0)
