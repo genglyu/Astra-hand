@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from opposite_funnel import first_phase, gate_failures, stage_at
-from relief_diagnostic import agreement
+from relief_diagnostic import agreement, novelty
 from relief_replay import FRAME, LAG, WINDOW, check_inputs
 
 
@@ -66,6 +66,21 @@ class FirstTurnChecks(unittest.TestCase):
             gate_failures(f | {"min_radius": 0.08, "brake_contact": 0.95}),
             ["min_radius", "brake_contact"],
         )
+
+    def test_reversed_load_is_not_a_new_material(self):
+        row = {
+            "x_mm": 400,
+            "y_mm": 100,
+            "yaw_rad": 1,
+            "mass_g": 14,
+            "com_mm": 14,
+            "mu": 0.7,
+        }
+        opposite = row | {"com_mm": -14}
+        output = novelty([row, opposite], [opposite | {"x_mm": 410}])
+        self.assertEqual(output["table_xy_yaw"]["exact_overlap"], 0)
+        self.assertEqual(output["mass_absolute_offset_friction"]["unique"], 1)
+        self.assertEqual(output["mass_absolute_offset_friction"]["exact_overlap"], 1)
 
     def test_matched_vote_counts(self):
         result = agreement([True, True, False, False], [True, False, True, False])
