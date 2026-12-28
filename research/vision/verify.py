@@ -22,6 +22,7 @@ from property_filter import (
     evidence,
     load_weights,
 )
+from short_view import MAX_SPAN_MS, short_view
 from spin_camera import BAND_WIDTH_MM, FOCAL, PRINCIPAL, RADIUS, T
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -107,7 +108,7 @@ class TestMonitor(unittest.TestCase):
             self.assertEqual(data["observer_sha256"], digest(WEIGHTS))
             self.assertEqual(data["frozen_sha256"], digest(PRIOR))
             self.assertEqual(data["rgb_calibration_sha256"], digest(PARAMETERS))
-        for s in ("pose", "stops", "partial", "properties"):
+        for s in ("pose", "stops", "partial", "properties", "deadlines"):
             ElementTree.parse(REPORT / (s + ".svg"))
 
     def test_case_trace(self):
@@ -266,8 +267,77 @@ class TestMonitor(unittest.TestCase):
         self.assertEqual(result["signed_ticks"], rule["reported_ticks"])
         self.assertLess(max(result["max_difference_on_common_outputs"]), 0.0003)
 
+    def test_quarter_turn(self):
+        self.assertEqual(MAX_SPAN_MS, 120)
+        frames = dict.fromkeys([20, 40, 80])
+        for age, accepted in (
+            (None, []),
+            (-20, []),
+            (0, []),
+            (20, [20, 40, 80]),
+            (40, [20, 40, 80]),
+            (60, [20, 40]),
+            (80, [20, 40]),
+            (100, [20]),
+            (120, []),
+            (260, []),
+        ):
+            packet = {"forecasts": frames, "age_ms": age}
+            short = short_view(packet)
+            self.assertEqual(list(short), accepted)
+            self.assertEqual(list(frames), [20, 40, 80])
+        records = read("deadline_diagnostics")
+        self.assertEqual(records["shifted"]["standard"]["20"]["reversals"], 4)
+        self.assertEqual(records["shifted"]["quarter_turn"]["20"]["reversals"], 0)
+        self.assertEqual(records["example"]["id"], 254)
+
+    def test_deadline_records(self):
+        result = read("long_gap")["long_gap"]
+        stats = result["deadlines"]
+        with (REPORT / "long_gap_coverage.csv").open() as f:
+            cases = list(csv.DictReader(f))
+        with (REPORT / "long_gap_axes.csv").open() as f:
+            errors = list(csv.DictReader(f))
+        self.assertEqual(len(cases), 240)
+        for phase in range(0, 480, 40):
+            self.assertEqual(sum(int(r["phase_ms"]) == phase for r in cases), 20)
+        self.assertTrue(
+            all(int(r["short_reports"]) <= int(r["total_reports"]) for r in cases)
+        )
+        for name, col, flag in (
+            ("standard", "total_reports", "ever_wrong"),
+            ("quarter_turn", "short_reports", "short_ever_wrong"),
+        ):
+            rule = stats[name]
+            total = sum(int(r[col]) for r in cases)
+            reported = sum(rule[h]["reported"] for h in ("20", "40", "80"))
+            self.assertEqual(total, reported)
+            self.assertEqual(sum(int(r[flag]) for r in cases), rule["ever_wrong"])
+            bad = [r for r in errors if name == "standard" or int(r["short_allowed"])]
+            self.assertEqual(len({r["id"] for r in bad}), rule["ever_wrong"])
+            for h in ("20", "40", "80"):
+                self.assertEqual(
+                    sum(r["lead_ms"] == h for r in bad), rule[h]["reversals"]
+                )
+                self.assertEqual(
+                    rule[h]["possible"], rule[h]["reported"] + rule[h]["silent"]
+                )
+        for r in errors:
+            self.assertEqual(
+                int(r["age_ms"]) + int(r["lead_ms"]) <= MAX_SPAN_MS,
+                bool(int(r["short_allowed"])),
+            )
+
     def test_outcomes(self):
-        for name in ("desk", "closed", "guard", "pilot", "partial", "shifted"):
+        for name in (
+            "desk",
+            "closed",
+            "guard",
+            "pilot",
+            "partial",
+            "shifted",
+            "long_gap",
+        ):
             if not (REPORT / (name + ".json")).exists():
                 self.fail(f"Missing result: {name}")
             data = read(name)
@@ -283,13 +353,13 @@ class TestMonitor(unittest.TestCase):
                     )
                     self.assertEqual(r["correct_full"] + r["false_full"], r["called"])
                     self.assertLessEqual(2 * r["both_full"], r["correct_full"])
-                if name in ("pilot", "partial", "guard", "shifted"):
+                if name in ("pilot", "partial", "guard", "shifted", "long_gap"):
                     for v in item["pose"].values():
                         for k in ("near", "away"):
                             self.assertLessEqual(
                                 v["current_" + k]["windows"], v["basic_" + k]["windows"]
                             )
-            if name in ("pilot", "partial", "shifted"):
+            if name in ("pilot", "partial", "shifted", "long_gap"):
                 with (REPORT / (name + "_placements.csv")).open() as f:
                     rows = list(csv.DictReader(f))
                 for mode in {r["mode"] for r in rows}:

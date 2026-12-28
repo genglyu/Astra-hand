@@ -135,6 +135,19 @@ def score():
             d, sign.reshape(-1, STEPS), "long_gap", "agreement", offsets
         ),
     }
+    result["continuous_sign"]["change_pp"] = {}
+    original = signed_offset(y).reshape(d.n, -1)
+    revised = sign.reshape(d.n, -1)
+    truth = np.sign(d.z[::3, 1, None])
+    for key, a, b in (
+        ("any_report", (revised != 0).any(1), (original != 0).any(1)),
+        ("ever_wrong", (revised * truth < 0).any(1), (original * truth < 0).any(1)),
+    ):
+        delta = 100 * (a.astype(float) - b)
+        result["continuous_sign"]["change_pp"][key] = [
+            rounded(delta.mean()),
+            *d.interval(delta),
+        ]
     result["first_720"] = at_tick(
         d, y, d.z[::3], x, valid, estimate, sign, 0, 720 // STEP, np.ones(d.n, bool)
     )

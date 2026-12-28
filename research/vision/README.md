@@ -2,7 +2,7 @@
 
 这项研究只允许一台标定单目、带噪关节角、控制时钟和刚发出的关节目标。物体参数、真值姿态、接触、关节力矩、仿真关节速度及试验结果只用于离线监督和评分。已有策略及 `models/turn_sense.npz` 冻结。新估计器放在本目录，单独评测。实验不改原有 V5 记录或策略。
 
-[结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
+[结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [遮挡时限](../../reports/vision/deadlines.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
 
 ## 快速回归检查
 
@@ -61,6 +61,10 @@
 
 新种子 61298743，从扩围物性分布重新取 120 对起姿，12 个遮挡相位各 10 对。每次只放一次，连续三轮，每 480 ms 遮左半幅 280 ms，使用双端定位。逐拍记录所有三个时距的朝向误差，主指标为对任一时距曾报告误差超过 90° 的放笔数。共同报告各时距的可用窗口数、错向时间、未报告数和每次放笔的动作结果。复查三份组合的偏心符号、首轮 720 ms 物性与每种停机规则。专门考察较难场景，不把结果与其他组简单合并。
 
+### 扩围结果
+
+长遮挡组的 20、40 ms 预判没有发现报告反向，80 ms 在两种期限下均有同一次错误，短时限使可报告比例下降 14.01 个百分点。保留为可选输出。配重同向判断将曾报错的放笔从 18/240 降至 1/240，另有 40 次始终暂缓。错误的同号初估会在连续多轮内延续，不能单凭该读数修改动作。详见[逐笔统计与失败分析](../../reports/vision/README.md)。
+
 ## 运行与复核
 
 在仓库根目录使用本目录的 [run.sh](run.sh)。它只调用独立脚本。开发或复测的原始记录在 `.cache/vision/`，压缩模型在 `research/vision/`，统计和图表在 `reports/vision/`。安装步骤见 [PEN_RUN.md](../../PEN_RUN.md)。仅做下列快速检查时无需 MuJoCo、PyTorch、原始影像或训练数据。
@@ -70,12 +74,13 @@ research/vision/run.sh smoke
 research/vision/run.sh check
 ```
 
-使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。三组独立实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，应在另一份工作树保存新数据。
+使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。四组独立实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，应在另一份工作树保存新数据。
 
 ```bash
 JOBS=2 research/vision/run.sh closed
 JOBS=2 research/vision/run.sh partial
 JOBS=2 research/vision/run.sh shifted
+JOBS=2 research/vision/run.sh long_gap
 research/vision/run.sh properties
 research/vision/run.sh figures
 research/vision/run.sh trace
@@ -87,6 +92,7 @@ research/vision/run.sh trace
 research/vision/run.sh desk
 research/vision/run.sh guard
 research/vision/run.sh continuous
+research/vision/run.sh deadlines
 research/vision/run.sh figures
 ```
 
@@ -123,6 +129,16 @@ local_stop = reader.finish()["rgb"]
 
 若已有冻结的动作策略，使用 `load(dual=True)` 并在每次 `update` 后调用 `reader.after_action(t, estimate)`。传入该时刻策略自身从历史传感器得到的四维估计，顺序是质量 g、轴向偏心 mm、摩擦系数和回转半径 mm，不能传入仿真真值。完成后 `finish()` 会额外报告 `fusion`。两个布尔量均为本轮动作的旁路证据。上游转交失败、轨迹约束、硬件保护和掉落处理仍由集成系统单独执行。这个接口不会向电机发送指令。
 
+### 给预判增加更短的时限
+
+用 [short_view](short_view.py) 读取同一拍的 `packet` 即可。返回时距到预判的映射。20、40、80 ms 的预判分别要求最后一张可信图像曝光于 100、80、40 ms 以内。仅从已有预测中筛选，不会改写原始输出。`offset_sign` 和 `finish()` 仍按原规则工作，单端推算不会重置曝光时钟。
+
+```python
+from short_view import short_view
+
+forecasts = short_view(packet)
+near_target = forecasts.get(20)
+```
 
 ### 跨轮保留物性判断
 

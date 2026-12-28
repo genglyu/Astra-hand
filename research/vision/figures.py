@@ -347,6 +347,112 @@ def properties():
     graph.save("properties")
 
 
+def deadlines():
+    raw = read("deadline_diagnostics")["example"]
+    test = read("long_gap")
+    d = test["long_gap"]
+    bound = test["deadline_ms"]
+    data = d["deadlines"]
+    chart = Chart(
+        "末次可靠曝光之后，预判能用多久？",
+        "上图回看先前的一次失败。下表在新一批扩围试验上比较两种显示期限，其他条件和动作相同。",
+        878,
+    )
+    chart.text(
+        42, 184, "已知失败　/　编号 254，首轮，预判 20 ms 后的有向轴", 19, weight=600
+    )
+    chart.key(692, 184, AFTER, "两者都报告")
+    chart.key(874, 184, GOLD, "仅原规则报告")
+    chart.key(1053, 184, GRAY, "均暂缓")
+    left = 115
+    pixels = 1018
+    base = 462
+    scale = 1.69
+    chart.rect(left, base - 120 * scale, pixels, 30 * scale, "#321f27")
+    for deg in (0, 30, 60, 90, 120):
+        y = base - scale * deg
+        chart.text(98, y + 5, f"{deg}°", 15, RED if deg == 90 else DIM, "end")
+        chart.rect(left, y, pixels, 1, RED if deg == 90 else LINE)
+    chart.text(
+        left + pixels - 12, base - scale * 111 + 7, "误差超过 90°", 15, RED, "end"
+    )
+    h = 20
+    ticks = raw["issued_ms"]
+    coords = []
+    for i, (t, angle, allowed, age) in enumerate(
+        zip(
+            ticks,
+            raw[str(h)]["error_deg"],
+            raw[str(h)]["shown"],
+            raw["age_ms"],
+            strict=True,
+        )
+    ):
+        x = left + pixels * i / (len(ticks) - 1)
+        y = base - scale * angle
+        color = GRAY if not allowed else AFTER if age + h <= bound else GOLD
+        coords.append((x, y, color))
+        if i % 4 == 0:
+            chart.text(x, 488, f"{t}", 15, DIM, "middle")
+        if t in (760, 860):
+            label = "末次定位到达" if t == 760 else "短期限开始暂缓"
+            chart.rect(x, 247, 1, base - 247, BEFORE)
+            chart.text(x, 235, label, 16, BEFORE, "middle")
+    points = " ".join(f"{x:.2f},{y:.2f}" for x, y, _ in coords)
+    chart.lines.append(
+        f'<polyline points="{points}" fill="none" stroke="{DIM}" stroke-width="1.5"/>'
+    )
+    for x, y, c in coords:
+        chart.lines.append(
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5.5" fill="{c}" stroke="{BG}" stroke-width="1.5"/>'
+        )
+    chart.text(623, 515, "发出预判的时刻 / ms", 15, DIM, "middle")
+    chart.rect(42, 541, 1116, 1, LINE)
+    chart.text(
+        42,
+        582,
+        f"独立验证　/　{d['pairs']} 对起姿，左半幅每 480 ms 遮挡 280 ms",
+        19,
+        weight=600,
+    )
+    chart.text(42, 632, "曝光至目标的时限", 17, DIM)
+    for x, h in ((471, 20), (711, 40), (950, 80)):
+        chart.text(x, 632, f"预判 {h} ms　报告 / 报反", 16, DIM, "end")
+    chart.text(1140, 632, "曾报反的放笔", 16, DIM, "end")
+    for i, (key, label, c) in enumerate(
+        (
+            ("standard", "原规则　260 ms", BEFORE),
+            ("quarter_turn", f"缩短到　{bound} ms", AFTER),
+        )
+    ):
+        y = 682 + 48 * i
+        chart.text(42, y, label, 19, c, weight=600)
+        for x, h in ((471, 20), (711, 40), (950, 80)):
+            r = data[key][str(h)]
+            chart.text(
+                x, y, f"{r['reported']:,} / {r['reversals']:,}", 19, c, "end", 600
+            )
+        chart.text(
+            1140, y, f"{data[key]['ever_wrong']} / {d['placements']}", 19, c, "end", 600
+        )
+    chart.rect(42, 763, 1116, 1, LINE)
+    chart.text(
+        42,
+        804,
+        "报告和报反按时刻计。右列按放笔计，同一支笔多个时距或多轮中出现过一次报反就记一次。",
+        16,
+        DIM,
+    )
+    chart.text(
+        42,
+        835,
+        "缩短时限只会隐藏过期预判，不会修正错误轨迹或让滑脱的笔回到手中。",
+        16,
+        DIM,
+    )
+    chart.save("deadlines")
+
+
 if __name__ == "__main__":
     pose()
     stops()
@@ -354,3 +460,7 @@ if __name__ == "__main__":
         partial()
     if (BASE / "shifted.json").exists():
         properties()
+    if (BASE / "deadline_diagnostics.json").exists() and (
+        BASE / "long_gap.json"
+    ).exists():
+        deadlines()
