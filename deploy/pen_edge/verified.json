@@ -1,0 +1,93 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "balance_mm": -13.15778,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 2,
+      "balance_mm": -13.74569,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 3,
+      "balance_mm": -13.6561,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 4,
+      "balance_mm": 14.29164,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 5,
+      "balance_mm": 13.96818,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 6,
+      "balance_mm": 14.1224,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 7,
+      "balance_mm": -15.33658,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 8,
+      "balance_mm": -14.81454,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 9,
+      "balance_mm": -14.87314,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 10,
+      "balance_mm": 14.56624,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 11,
+      "balance_mm": 14.6209,
+      "exact": true,
+      "error_rad": 0.0
+    },
+    {
+      "trial": 12,
+      "balance_mm": 14.01063,
+      "exact": true,
+      "error_rad": 0.0
+    }
+  ],
+  "timings": {
+    "frame_ms": {
+      "p50": 0.63532,
+      "p95": 0.96662,
+      "p99": 1.40411,
+      "max": 4.73441
+    },
+    "block_ms": {
+      "p50": 0.12316,
+      "p95": 0.28223,
+      "p99": 0.31132,
+      "max": 0.46536
+    }
+  },
+  "repeats": 12,
+  "steps_per_trial": 1680,
+  "no_dynamics_or_torch": true
+}

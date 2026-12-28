@@ -1,0 +1,436 @@
+{
+  "weights": "703a6deb1e5e7d01acbf2ea8552d25bdca82eb3efc2bf73f8b7c3666665e2ce2",
+  "joint_names": [
+    "right_thumb_CMC_FE",
+    "right_thumb_CMC_AA",
+    "right_thumb_MCP_FE",
+    "right_thumb_MCP_AA",
+    "right_thumb_IP",
+    "right_index_MCP_FE",
+    "right_index_MCP_AA",
+    "right_index_PIP",
+    "right_index_DIP",
+    "right_middle_MCP_FE",
+    "right_middle_MCP_AA",
+    "right_middle_PIP",
+    "right_middle_DIP",
+    "right_ring_MCP_FE",
+    "right_ring_MCP_AA",
+    "right_ring_PIP",
+    "right_ring_DIP",
+    "right_pinky_CMC",
+    "right_pinky_MCP_FE",
+    "right_pinky_MCP_AA",
+    "right_pinky_PIP",
+    "right_pinky_DIP"
+  ],
+  "encoder_time_ms": [
+    0,
+    60,
+    100,
+    140,
+    180,
+    220,
+    240,
+    260,
+    300,
+    340,
+    380,
+    420,
+    460,
+    660,
+    720,
+    1140,
+    1200,
+    1620,
+    1680,
+    2100,
+    2160
+  ],
+  "camera_time_ms": [
+    0,
+    60,
+    100,
+    140,
+    180,
+    220,
+    260,
+    300,
+    340,
+    380,
+    420,
+    460,
+    580,
+    620,
+    660,
+    700,
+    1060,
+    1100,
+    1140,
+    1180,
+    1540,
+    1580,
+    1620,
+    1660,
+    2020,
+    2060,
+    2100,
+    2140
+  ],
+  "camera_latency_ms": 20,
+  "policy_time_ms": [
+    0,
+    240,
+    720,
+    1200,
+    1680,
+    2160,
+    2640
+  ],
+  "output_period_ms": 2,
+  "initial_frame": "available before release",
+  "camera": "RGB uint8 480 x 360",
+  "joint_units": "radians",
+  "reinitialize": "Set prior=None at the start of each new object.",
+  "complete": {
+    "encoder_ms": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      140,
+      160,
+      180,
+      200,
+      220,
+      240,
+      260,
+      280,
+      300,
+      320,
+      340,
+      360,
+      380,
+      400,
+      420,
+      440,
+      460,
+      480,
+      500,
+      520,
+      540,
+      560,
+      580,
+      600,
+      620,
+      640,
+      660,
+      680,
+      700,
+      720,
+      1140,
+      1200,
+      1620,
+      1680,
+      2100,
+      2160,
+      2580,
+      2640
+    ],
+    "exposure_ms": [
+      -20,
+      60,
+      100,
+      140,
+      180,
+      220,
+      260,
+      300,
+      340,
+      380,
+      420,
+      460,
+      580,
+      620,
+      660,
+      700,
+      1060,
+      1100,
+      1140,
+      1180,
+      1540,
+      1580,
+      1620,
+      1660,
+      2020,
+      2060,
+      2100,
+      2140,
+      2500,
+      2540,
+      2580,
+      2620
+    ],
+    "internal_index_ms": [
+      0,
+      60,
+      100,
+      140,
+      180,
+      220,
+      260,
+      300,
+      340,
+      380,
+      420,
+      460,
+      580,
+      620,
+      660,
+      700,
+      1060,
+      1100,
+      1140,
+      1180,
+      1540,
+      1580,
+      1620,
+      1660,
+      2020,
+      2060,
+      2100,
+      2140,
+      2500,
+      2540,
+      2580,
+      2620
+    ],
+    "gates_ms": [
+      0,
+      240,
+      720,
+      1200,
+      1680,
+      2160,
+      2640
+    ],
+    "attempts": 3,
+    "attempt_ms": 3360,
+    "sha256": "452a3c7f17ad736cfb0a46405556b93a2723fd060ea7d8634b6e3087c1f0841f",
+    "memory_order": [
+      "mass_g",
+      "offset_mm",
+      "sliding_coefficient",
+      "radius_of_gyration_mm"
+    ]
+  },
+  "chain": {
+    "gates_ms": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "exposure_ms": [
+      [
+        -20
+      ],
+      [
+        20,
+        60
+      ],
+      [
+        100,
+        140
+      ],
+      [
+        260,
+        300
+      ]
+    ],
+    "sensor_age_min_ms": 20,
+    "reference_motor_lag_ms": 6,
+    "ready_ms": 340,
+    "cycle_ms": 760,
+    "sha256": "dc76dc34019aa5d224ebd1a01d5141a35b1703be60358c6cf1caad745cab759d",
+    "readout_sha256": "783d47c38893bf2ae7f36af3855bbef18b87f6f3c46898e5d6bca8d5a0a7c9c6",
+    "readout_used_by_controller": false
+  },
+  "restart": {
+    "encoder_ms": [
+      0,
+      240,
+      660,
+      720,
+      1140,
+      1200,
+      1620,
+      1680,
+      2100,
+      2160
+    ],
+    "exposure_ms": [
+      -20,
+      140,
+      180,
+      220,
+      580,
+      620,
+      660,
+      700,
+      1060,
+      1100,
+      1140,
+      1180,
+      1540,
+      1580,
+      1620,
+      1660,
+      2020,
+      2060,
+      2100,
+      2140
+    ],
+    "attempts": 3,
+    "gap_ms": 0,
+    "sha256": "c9652dd18e0b8015b41bdeef9c2fabab5de5bdb9835fc8ebe01c536fc91b465b"
+  },
+  "landing": {
+    "gates_ms": [
+      0,
+      80,
+      160,
+      320
+    ],
+    "exposure_ms": [
+      [
+        -20
+      ],
+      [
+        20,
+        60
+      ],
+      [
+        100,
+        140
+      ],
+      [
+        260,
+        300
+      ]
+    ],
+    "sha256": "08c202f47c177de8b346064a944e3f84ba2e8e170e2b538220948b08dbacba11"
+  },
+  "turn_camera": {
+    "position_in_hand_m": [
+      0.21,
+      0.34,
+      0.505
+    ],
+    "hand_to_camera_rotation": [
+      [
+        -0.8360479108370626,
+        0.5486564414868225,
+        0.0
+      ],
+      [
+        0.37196597922861063,
+        0.5668053016816923,
+        -0.7351007143800277
+      ],
+      [
+        -0.40331774208616694,
+        -0.6145794165122543,
+        -0.6779579188400806
+      ]
+    ],
+    "focal_px": 955.0,
+    "center_px": [
+      240,
+      180
+    ],
+    "axes": "right, down, forward"
+  },
+  "catch_camera": {
+    "position_in_hand_m": [
+      0.411,
+      -0.30000000000000004,
+      0.27599999999999997
+    ],
+    "hand_to_camera_rotation": [
+      [
+        0.6298019584212193,
+        0.7767557487195037,
+        -0.0
+      ],
+      [
+        0.22333944580078882,
+        -0.18108603713577476,
+        -0.9577720705386316
+      ],
+      [
+        -0.7439549617538641,
+        0.6032067257463763,
+        -0.2875285392724393
+      ]
+    ],
+    "focal_px": 940.0,
+    "center_px": [
+      240,
+      180
+    ],
+    "axes": "right, down, forward"
+  },
+  "bands_mm": [
+    -60.0,
+    -43.0,
+    -27.0,
+    27.0,
+    43.0,
+    60.0
+  ],
+  "turn_prelude": {
+    "ms": 80,
+    "exposure_ms": [
+      -20,
+      20,
+      60
+    ],
+    "encoder_ms": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80
+    ],
+    "instructions": "Preshot is stationary. Use the +60 ms exposure again for t=0 in the 3360 ms rotation."
+  },
+  "catch": {
+    "ready_ms": 340,
+    "cycle_ms": 760,
+    "exposure_ms": [
+      -20,
+      20,
+      60
+    ],
+    "encoder_ms": [
+      0,
+      80
+    ],
+    "gates_ms": [
+      0,
+      80
+    ]
+  },
+  "balance_sha256": "a434744379276998928b33b3cb01c56c3bc0b6ef13f0aa5dd05650ffa526759a",
+  "catch_sha256": "1dd50a98b144735cde30de48cfd3b34322b9a4f98192670c5352ff0915a942da"
+}
