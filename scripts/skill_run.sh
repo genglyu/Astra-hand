@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Standalone CPU-only entry for the tabletop sleight-of-hand experiments.
+set -euo pipefail
+cd "$(dirname "$0")"/..
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES="" MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+case "${1:-}" in
+  trials) shift; exec .venv/bin/python scripts/skill_trials.py "$@" ;;
+  card|coin) exec .venv/bin/python scripts/skill_entry.py "$@" ;;
+  *) echo "Usage: scripts/skill_run.sh {card|coin|trials} [--check] [--out DIR]" >&2; exit 2 ;;
+esac
