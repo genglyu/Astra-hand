@@ -40,6 +40,14 @@ def unpack(frame):
     return {"left": left, "right": right}
 
 
+def planar(frame):
+    """Pack each native channel contiguously for the repeated color tests."""
+    return {
+        key: np.ascontiguousarray(value.transpose(2, 0, 1)).transpose(1, 2, 0)
+        for key, value in unpack(frame).items()
+    }
+
+
 @lru_cache
 def start_pose():
     """Recreate the references used by pass_plan.plan, without its object initializer."""
@@ -105,7 +113,7 @@ def tilted_reach(axes, xyz, delta, readings):
 
 
 class Return(Exchange):
-    def observe(self, reply, stage, *, solo=False):
+    def expose(self, frame, stage, *, pixels=planar):
         read = observe
         if self.log.get("refine") and stage != "ready":
             # Reuse the old constrained RGB fit only after the ordinary
@@ -113,27 +121,40 @@ class Return(Exchange):
             from pass_refine import refit
 
             read = refit
+        images = pixels(frame)
+        solo = stage in ("ret_away", "ret_back", "ready")
+        sides = ("right",) if solo else ("right", "left")
+        m = kinematic()
+        obs = {side: read(images[side], side) for side in sides}
+        row = {
+            "stage": stage,
+            "ms": frame.t,
+            "reading": obs,
+            "gap_mm": aperture(m, frame.q, "right"),
+        }
+        if not solo:
+            row["comparison"] = consistent(m, frame.q, obs)
+            row["fit"] = fit(m, frame.q, images, obs)
+        return row
+
+    def measurements(self, reply, stage):
+        # The independent replay constructs packets without precomputed data.
+        # It must regenerate each observation, including after fault injection.
+        rows = reply.measurements or tuple(self.expose(f, stage) for f in reply.frames)
+        assert len(rows) == 2 and all(
+            row["stage"] == stage and row["ms"] == f.t and f.t <= reply.tick - 40
+            for f, row in zip(reply.frames, rows, strict=True)
+        )
+        return [row | {"used_ms": reply.tick} for row in rows]
+
+    def observe(self, reply, stage, *, solo=False):
         inputs = [unpack(f) for f in reply.frames]
         sides = ("right",) if solo else ("right", "left")
-        evidence = []
-        m = kinematic()
-        for f, images in zip(reply.frames, inputs, strict=True):
-            obs = {side: read(images[side], side) for side in sides}
-            row = {
-                "stage": stage,
-                "ms": f.t,
-                "used_ms": reply.tick,
-                "reading": obs,
-                "gap_mm": aperture(m, f.q, "right"),
-            }
-            if not solo:
-                row["comparison"] = consistent(m, f.q, obs)
-                row["fit"] = fit(m, f.q, images, obs)
-            evidence.append(row)
+        evidence = self.measurements(reply, stage)
         if self.log.get("fusion") and not solo:
             from skill_fusion import retry
 
-            retry(m, reply.frames, inputs, evidence)
+            retry(kinematic(), reply.frames, inputs, evidence)
         self.log["return"].extend(evidence)
         for side in sides:
             a, b = (e["reading"][side] for e in evidence)

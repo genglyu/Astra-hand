@@ -11,6 +11,8 @@ import skill_coins
 import skill_cycles
 import skill_pairs
 import skill_probe
+import skill_timestep
+import skill_timing
 import skill_trials
 from skill_audit import FAULTS
 from skill_entry import automatic
@@ -289,6 +291,8 @@ def check(root):
     check_continuation(root, "continuation_brake")
     check_continuation(root, "continuation_random", "return_random")
     check_progression(root)
+    skill_timestep.check(root, json.loads((root / "timestep.json").read_text()))
+    skill_timing.check(root, json.loads((root / "timing.json").read_text()))
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
     pairs = skill_pairs.check(root)

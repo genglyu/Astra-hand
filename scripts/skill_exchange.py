@@ -360,7 +360,9 @@ def run(
 ):
     cycle = cycle or resume is not None
     policy = policy_for(correct, early, cycle, resume, refine, fusion, balance, orient)
-    dev = Drive(sample, policy.plan.robot, eyes, middle=True)
+    dev = Drive(
+        sample, policy.plan.robot, eyes, middle=True, prepare_brake=resume == "brake"
+    )
     clips = {}
 
     def execute(block):
@@ -375,7 +377,7 @@ def run(
                 block.stage.startswith(("ret_", "demo_")) or block.stage == "ready"
             )
         eyes.wrist = block.stage in WRIST_STAGES or (cycle and eyes.both)
-        return dev.execute(block)
+        return dev.execute(block, policy.expose if cycle and eyes.both else None)
 
     times, digest = stream(policy, execute)
     clips.update(all=dev.clips)

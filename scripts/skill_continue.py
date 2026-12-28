@@ -12,7 +12,7 @@ from skill_drive import Block
 from skill_handoff import Approach, finger_ok
 from skill_policy import require
 from skill_receive import kinematic
-from skill_return import Return, start_pose, unpack
+from skill_return import Return, planar, start_pose, unpack
 from t800_dual import AL, AR, HEAD, LH, NQ, RH
 from wrist_coin import unit
 from wrist_profile import DIAMETER
@@ -83,26 +83,31 @@ class NextPass(Return):
             self.brake = Settings()
             self.log["left_brake"] = self.brake._asdict()
 
+    def expose(self, frame, stage, *, pixels=planar):
+        if not stage.startswith("demo_"):
+            return super().expose(frame, stage, pixels=pixels)
+        dual = stage in ("demo_align", "demo_fit", "demo_rim", "demo_settle")
+        sides = SIDES if dual else ("left",)
+        rgb = pixels(frame)
+        reading = {side: observe(rgb[side], side) for side in sides}
+        row = {
+            "stage": stage,
+            "ms": frame.t,
+            "reading": reading,
+            "gap_mm": aperture(kinematic(), frame.q, "left"),
+        }
+        if dual:
+            row["comparison"] = consistent(kinematic(), frame.q, reading)
+            if stage in ("demo_align", "demo_fit") and self.adjust:
+                from pass_stereo import fit
+
+                row["fit"] = fit(kinematic(), frame.q, rgb, reading)
+        return row
+
     def gate(self, reply, stage, i):
         sides = SIDES if i < 3 else ("left",)
         images = [unpack(frame) for frame in reply.frames]
-        rows = []
-        for f, rgb in zip(reply.frames, images, strict=True):
-            reading = {side: observe(rgb[side], side) for side in sides}
-            row = {
-                "stage": stage,
-                "ms": f.t,
-                "used_ms": reply.tick,
-                "reading": reading,
-                "gap_mm": aperture(kinematic(), f.q, "left"),
-            }
-            if i < 3:
-                row["comparison"] = consistent(kinematic(), f.q, reading)
-                if i == 1 and self.adjust:
-                    from pass_stereo import fit
-
-                    row["fit"] = fit(kinematic(), f.q, rgb, reading)
-            rows.append(row)
+        rows = self.measurements(reply, stage)
         self.log["demo"].extend(rows)
         for side in sides:
             require(

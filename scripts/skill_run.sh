@@ -8,6 +8,8 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 case "${1:-}" in
   transfer-film) shift; exec .venv/bin/python scripts/skill_exchange_film.py "$@" ;;
   closure) shift; exec .venv/bin/python scripts/skill_closure.py "$@" ;;
+  timestep) shift; exec .venv/bin/python scripts/skill_timestep.py "$@" ;;
+  timing) shift; exec .venv/bin/python scripts/skill_timing.py "$@" ;;
   handoff) shift; exec .venv/bin/python scripts/skill_exchange.py "$@" ;;
   probe) shift; exec .venv/bin/python scripts/skill_probe.py "$@" ;;
   cycles) shift; exec .venv/bin/python scripts/skill_cycles.py "$@" ;;
@@ -20,5 +22,5 @@ case "${1:-}" in
   film) shift; exec .venv/bin/python scripts/skill_film.py "$@" ;;
   trials) shift; exec .venv/bin/python scripts/skill_trials.py "$@" ;;
   card|coin|auto) exec .venv/bin/python scripts/skill_entry.py "$@" ;;
-  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|cycles|probe|transfer-film|closure|check} [--check] [--out DIR]" >&2; exit 2 ;;
+  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|cycles|probe|transfer-film|closure|timestep|timing|check} [--check] [--out DIR]" >&2; exit 2 ;;
 esac
