@@ -66,7 +66,7 @@ def worker(items):
                 continue
             row, data = episode(m, d, camera, model, scene, sign, mode)
             with np.load(SOURCE / dest.name) as z:
-                assert row == json.loads(str(z["meta"]))
+                assert json.dumps(row, allow_nan=False) == str(z["meta"])
                 for k, values in data.items():
                     np.testing.assert_array_equal(values, z[k])
             v = np.stack(camera.recorded).reshape(3, len(TIMES), 6, 8)
