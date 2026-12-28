@@ -232,14 +232,16 @@ class EndStops:
     signs at the two ends. No friction term and no coupling across axes.
     """
 
-    def __init__(self, glove, m):
+    def __init__(self, glove, m, scale=1.0):
+        if not 0.8 <= scale <= 1.2:
+            raise ValueError("Invalid end stop tolerance")
         self.base = glove
         self.axes = np.sort(np.r_[glove.indices, StopBuffer.axis])
         if len(np.unique(self.axes)) != len(self.axes):
             raise ValueError("Duplicate travel stop")
         self.low, self.high = m.jnt_range[self.axes].T.copy()
-        self.cap = np.minimum(0.13, 0.5 * m.actuator_forcerange[self.axes, 1])
-        self.width = StopBuffer.travel
+        self.cap = np.minimum(0.13, 0.5 * m.actuator_forcerange[self.axes, 1]) * scale
+        self.width = StopBuffer.travel * scale
         if np.any(self.high - self.low <= 2 * self.width) or np.any(self.cap <= 0):
             raise ValueError("Invalid travel or stop effort")
         self.last = np.zeros(22)
@@ -250,6 +252,18 @@ class EndStops:
             np.maximum(self.low + self.width - q, 0)
             - np.maximum(q - self.high + self.width, 0)
         ) / self.width
+
+    def compensate(self, q, lead, kp, ticks):
+        """Subtract the nominal stop reaction at planned opening setpoints only.
+
+        The lookup covers both ends in 0.1-degree increments. No measured
+        joint state, contact signal, or sample-specific stop parameters.
+        """
+        grid = np.linspace(-1, 1, 21)
+        values = grid * abs(grid) * (3 - 2 * abs(grid))
+        selection = np.ix_(ticks, self.axes)
+        fraction = np.interp(self.normalized(q[selection]), grid, values)
+        lead[selection] -= fraction * self.cap / kp[self.axes]
 
     def torque(self, q):
         x = np.clip(self.normalized(q), -1, 1)

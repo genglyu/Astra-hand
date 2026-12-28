@@ -32,9 +32,11 @@ def measurements(c, x, r):
         StopBuffer.moment * z * z * (3 - 2 * z) if c.buffer else np.zeros_like(effort)
     )
     if getattr(c, "end_stops", False):
+        factor = getattr(c, "stop_scale", 1.0)
+        z = (1 - gap[:-1] / (factor * StopBuffer.travel)).clip(0, 1)
         upper = limits[j, 1] - q[:-1, j]
-        other = (1 - upper / StopBuffer.travel).clip(0, 1)
-        cap = min(0.13, 0.5 * r["limit"][j])
+        other = (1 - upper / (factor * StopBuffer.travel)).clip(0, 1)
+        cap = min(0.13, 0.5 * r["limit"][j]) * factor
         expected = cap * (z * z * (3 - 2 * z) - other * other * (3 - 2 * other))
     # Simulator reads the pre-integration configuration at each 1 ms step.
     np.testing.assert_allclose(effort, expected, rtol=0, atol=1e-12)

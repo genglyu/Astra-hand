@@ -301,6 +301,24 @@ class SpringTests(unittest.TestCase):
                 out = stops.torque(q)
                 np.testing.assert_array_equal(np.flatnonzero(out), [i])
                 self.assertAlmostEqual(out[i], sign * stops.cap[i] / 2, places=12)
+        # Nominal compensation follows the planned positions and is limited
+        # to the stored ticks and profiles. No other motor may see an offset.
+        ticks = np.arange(0, 37, 2)
+        goals = np.zeros((37, 22))
+        goals[np.ix_(ticks, stops.axes)] = (
+            stops.low + np.linspace(0, 1.2, len(ticks))[:, None] * stops.width
+        )
+        gains = np.arange(1, 23, dtype=float)
+        lead = np.zeros_like(goals)
+        stops.compensate(goals, lead, gains, ticks)
+        np.testing.assert_allclose(
+            -lead[np.ix_(ticks, stops.axes)] * gains[stops.axes],
+            stops.torque(goals[np.ix_(ticks, stops.axes)]),
+            atol=0.001,
+        )
+        self.assertFalse(lead[:, [3, 5, 6, 7, 8]].any())
+        self.assertFalse(lead[1::2].any())
+        self.assertFalse(lead[-1].any())
         # Check the force actually installed in MuJoCo. No new command,
         # position constraint or contact-dependent spring input is involved.
         data = mj.MjData(m)
