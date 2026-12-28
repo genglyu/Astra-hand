@@ -83,7 +83,7 @@ def evaluate(sample, m, tape, log, times, clips):
     if "start_mm" in log:
         result["start_error_mm"] = float(np.linalg.norm(xyz[0, :2] - log["start_mm"]))
     if "turn" in times:
-        a = times["drag"] * n
+        a = times.get("probe", times["drag"]) * n
         b = times["withdraw"] * n
         t = times["turn"] * n
         slide = f[a:b, 2]
@@ -210,10 +210,14 @@ def save(path, report, tape):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=("card", "coin"))
-    parser.add_argument("--out", type=Path, default=OUT / "demo")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--mode", choices=("fixed", "predict", "guard"), default="predict"
+    )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    path = args.out / args.kind
+    root = OUT if args.mode == "predict" else OUT / args.mode
+    path = (args.out or root / "demo") / args.kind
     if args.check:
         report = json.loads(path.with_suffix(".json").read_text())
         with np.load(path.with_suffix(".npz")) as src:
@@ -221,7 +225,7 @@ def main():
     else:
         eyes = Eyes()
         try:
-            report, tape = run(Sample(kind=args.kind), eyes)
+            report, tape = run(Sample(kind=args.kind), eyes, mode=args.mode)
         finally:
             eyes.close()
         save(path, report, tape)

@@ -49,7 +49,7 @@ def motion(arm, hand, start, end):
 
 class Policy:
     def __init__(self, mode="predict"):
-        if mode not in ("fixed", "predict"):
+        if mode not in ("fixed", "predict", "guard"):
             raise ValueError("Unknown tabletop policy")
         self.plan = Plan()
         self.mode = mode
@@ -84,11 +84,41 @@ class Policy:
         low, high = (1.55, 2.4) if s.kind == "coin" else (0.04, 0.50)
         require(low < width < high, "encoder_gap")
 
+    def traction(self, r, s, goal):
+        """Require early visual progress and bound slip before the pad runs off."""
+        pair = self.see(r, s)
+        obs = {"ms": r.tick}
+        self.log["probe"] = obs
+        if not all(pair):
+            return "no_slide_evidence"
+        u = (goal - s.xy) / np.linalg.norm(goal - s.xy)
+        tip = np.array([self.plan.contact_xy(frame.q) - s.xy for frame in r.frames])
+        obj = np.array([read.xy - s.xy for read in pair])
+        progress = obj @ u
+        slip = np.linalg.norm(tip - obj, axis=1)
+        obs.update(
+            tip_progress_mm=(tip @ u).tolist(),
+            progress_mm=progress.tolist(),
+            slip_mm=slip.tolist(),
+        )
+        if progress[-1] < 0.9 or slip[-1] > 3.6:
+            return "lost_traction"
+        return None
+
     def drag(self, s, goal):
         plan = self.plan
         arm, hand = plan.stroke(goal)
         duration = len(hand) * 2
         start = 0
+        if self.mode == "guard":
+            start = plan.probe_cut(duration)
+            r = yield Block("probe", motion(arm, hand, 0, start), EXPOSURES)
+            refusal = self.traction(r, s, goal)
+            if refusal:
+                yield Block("brake", plan.brake(arm, hand, start))
+                self.log["probe"]["stop_xy_mm"] = plan.end[:2].tolist()
+                yield Block("withdraw", plan.withdraw(early=True))
+                raise Stop(refusal)
         for rest in (360, 240, 120):
             cut = duration - rest
             r = yield Block("drag", motion(arm, hand, start, cut), EXPOSURES)
@@ -105,7 +135,7 @@ class Policy:
             expected = plan.end[:2] + slip[1] + limit(velocity * 80, 1.2)
             delta = limit(0.78 * (goal - expected), rest * 0.022)
             delta[0] = max(delta[0], 1.7 - plan.end[0])
-            if self.mode != "predict" or np.linalg.norm(delta) < 0.1:
+            if self.mode == "fixed" or np.linalg.norm(delta) < 0.1:
                 delta[:] = 0
             if np.any(delta):
                 arm = plan.displace(arm, start, delta)

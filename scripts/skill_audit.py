@@ -30,13 +30,20 @@ def reconstruct(report, tape, eyes):
     frames = {int(t) * n: j for j, t in enumerate(tape["camera_ms"])}
     assert len(frames) == len(tape["rgb"])
     rng = np.random.default_rng(sample.seed)
+    aux = np.random.default_rng([sample.seed, 211])
+    times = report["times_ms"]
+    probe = times.get("probe")
+    probe_end = times.get("drag", times.get("brake"))
     wrench = np.empty(6)
     for k, u in enumerate(tape["ctrl"]):
         check["qpos"][k] = d.qpos
         if k in frames:
             rgb = eyes.read(sample, d.qpos)
             if sample.rgb_sigma:
-                noise = rng.normal(0.0, sample.rgb_sigma, rgb.shape)
+                camera = (
+                    aux if probe is not None and probe * n <= k < probe_end * n else rng
+                )
+                noise = camera.normal(0.0, sample.rgb_sigma, rgb.shape)
                 rgb = np.clip(np.rint(rgb + noise), 0, 255).astype(np.uint8)
             check["rgb"][frames[k]] = rgb
         d.ctrl[:] = u
