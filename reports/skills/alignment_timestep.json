@@ -1,0 +1,1339 @@
+{
+  "center_first": [
+    {
+      "joint_stages": [],
+      "id": "center_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 250.0,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "confirmed",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "ret_open": 20840,
+        "ret_away": 21260,
+        "ret_back": 22320,
+        "ready": 23140,
+        "end": 23340
+      },
+      "reference_sha256": "de24a84a07b826525fe8a0ff1e56cc9fa26246905202c0b9775446c0ae0dd18b",
+      "offset_mm": [
+        -0.8158570030083894,
+        -0.5010980294501515,
+        0.3385892231419305
+      ],
+      "residual_mm": [
+        -0.08287860571900296,
+        -0.04057707195502047,
+        -0.026440898810577096
+      ],
+      "gap_mm": [
+        27.839504944082,
+        27.83878581509346
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": true,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.388354728413034,
+              -0.030942375931835842,
+              75.93674759740078
+            ],
+            "final_lift_mm": 74.88174759740086,
+            "tilt_final_deg": 0.4586080528782205,
+            "tilt_peak_deg": 0.9937445850744054,
+            "peak_digit_n": 1.0572374022051,
+            "overlap_mm": [
+              0.0244138228626678,
+              0.06001001022340262,
+              0.0969555991806661,
+              0.0,
+              0.022149100152532755
+            ],
+            "speed_ratio": 0.6903575703418865,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "ddf62a96b632db8dab43f1913455a8af0d66de64349ef22ec6a499483920a793",
+            "state_sha256": "2003c48ed2351e039f7cd22739de008b75e1b2dd9cdfca99499b191dc641fc4c",
+            "camera_sha256": "d26d4d95f15b0825bffc612c6b9dc5b4fccf4116c02048275ac577d5f49d535b",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              681,
+              593
+            ],
+            "push_together_ms": 593,
+            "stroke_duty": [
+              0.9745042492917847
+            ],
+            "edge_mm": [
+              3.0607672034892883,
+              49.52341153032591
+            ],
+            "edge_error_mm": 0.48497202769981623,
+            "travel_mm": 57.751546953021496,
+            "drag_duty_ms": 0.9745042492917847,
+            "drag_duty_raw": 0.9362606232294618,
+            "both_duty": 1.0,
+            "settling_mm": 0.06222651933884049,
+            "final_error_mm": 0.16201297475982945,
+            "carry_drift_mm": 0.210276070362153,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.870604029908433,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0572374022051,
+          "overlap_mm": [
+            0.0244138228626678,
+            0.07220950491751688,
+            0.0969555991806661,
+            0.0,
+            0.022149100152532755,
+            0.07952730551060681,
+            0.07865502714829588
+          ],
+          "steps": 69600,
+          "peak_receiver_n": 0.7534580495853417,
+          "peak_right_after_lift_n": 0.9356292995871025,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "b5f5a66ea7ea30ce9ef9cd84e2a0edb58b8986cb91bf121e9116d4fc55c19726",
+          "control_sha256": "3fe20a92268b2b5ebd414901a2748da16449dd0d48d10afa00bc3994d8e28bf6",
+          "camera_sha256": "a8b6e5f479de99d1537319482fb48c47529e57572e639028c4c26d4f4ef1d770",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13179.5,
+            13633.5
+          ],
+          "shared_ms": 454.0,
+          "left_min_n": 0.5417322033768337,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.2306590677302,
+            -1.017310044512821,
+            1317.257245426879
+          ],
+          "error_mm": 0.7057300962093885,
+          "normal_deg": 0.8808401757482193,
+          "settling_mm": 0.0751807875571526,
+          "solo_travel_mm": 59.96749981655339,
+          "left_arm_error_rad": 4.504312142707134e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 93360,
+        "frames": 42,
+        "wrist_pairs": 14,
+        "speed_ratio": 0.870604029908433,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.2374465354977024,
+        "overlap_mm": [
+          0.0244138228626678,
+          0.07692639132874216,
+          0.0969555991806661,
+          0.0,
+          0.022149100152532755,
+          0.07952730551060681,
+          0.07865502714829588
+        ],
+        "peak_receiver_n": 1.2374465354977024,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20559.5,
+          20970.25
+        ],
+        "shared_ms": 410.75,
+        "state_sha256": "ebe869dd156fc7a06325922d83462892bd3ed0926dfb0b6aaae572989f464e06",
+        "control_sha256": "7fdb293b3e68fe0316d682db83b1757f03e179cc9308c672204bcb51ecd09a0c",
+        "camera_sha256": "52ac298761f4e93fee1fc14cf934f5535a43dcb321a2bb486112a5559955a9e6",
+        "right_min_n": 0.26145964762458557,
+        "left_max_n": 0.0,
+        "target_mm": [
+          441.8792227334001,
+          -1.1752641871181453,
+          1317.8485135221135
+        ],
+        "final_mm": [
+          441.55115370914154,
+          -1.2057196076437877,
+          1317.3757481949708
+        ],
+        "error_mm": 0.5762498345906392,
+        "normal_deg": 0.7182208371289852,
+        "settling_mm": 0.08198276189350481,
+        "body_error_rad": 3.297232885340895e-05,
+        "hand_command_error_rad": 0.0,
+        "right_finger_error_rad": 0.003976435905993059,
+        "left_finger_error_rad": 0.0009680953601447495,
+        "passed": true,
+        "failures": []
+      }
+    },
+    {
+      "joint_stages": [
+        "ret_align"
+      ],
+      "id": "center_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 125.0,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "ret_rim_gap",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "end": 20840
+      },
+      "reference_sha256": "3f9d79e99c25242730b18b7662222f7f38cc868705705a1d694e2dc5a5823a13",
+      "offset_mm": [
+        -0.9551188113739641,
+        -0.5706741306444343,
+        0.2717249919697551
+      ],
+      "residual_mm": [
+        -0.054057205366092376,
+        -0.04888120754873171,
+        -0.006808151574325905
+      ],
+      "gap_mm": [
+        27.59507396886905,
+        27.592382468589722
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": false,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.3504804717057,
+              -0.04297303849963649,
+              75.92558385169714
+            ],
+            "final_lift_mm": 74.87058385169722,
+            "tilt_final_deg": 0.4933286307101297,
+            "tilt_peak_deg": 1.0116550176517811,
+            "peak_digit_n": 1.0605693981266162,
+            "overlap_mm": [
+              0.025313142689720184,
+              0.05939057038778351,
+              0.0971346602900006,
+              0.0,
+              0.024727876641667836
+            ],
+            "speed_ratio": 0.6903964884303334,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "dd3c34f796b020be60b6c7a830df7c55c19562ed02bc2e388fcf053307e15233",
+            "state_sha256": "8c21a9d8331139da0cb30e7dba7d2fe0bc1f8d372abfba214dff077f58dcd320",
+            "camera_sha256": "ede48197fa70862a74cf394e0da402fddfdbd7e0a3d9cd7c3c4d62b62f984c01",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              700,
+              653
+            ],
+            "push_together_ms": 653,
+            "stroke_duty": [
+              0.9929178470254958
+            ],
+            "edge_mm": [
+              3.0923258657017305,
+              49.505214065637965
+            ],
+            "edge_error_mm": 0.4650641426189878,
+            "travel_mm": 57.72007608843711,
+            "drag_duty_ms": 0.9929178470254958,
+            "drag_duty_raw": 0.9789305949008499,
+            "both_duty": 1.0,
+            "settling_mm": 0.07163220965182106,
+            "final_error_mm": 0.19920378846236628,
+            "carry_drift_mm": 0.2204447536939364,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.8706354162811887,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0605693981266162,
+          "overlap_mm": [
+            0.025313142689720184,
+            0.0719470247068322,
+            0.0971346602900006,
+            0.0,
+            0.024727876641667836,
+            0.07910976368212626,
+            0.0780153876431755
+          ],
+          "steps": 139200,
+          "peak_receiver_n": 0.7561890494627037,
+          "peak_right_after_lift_n": 0.9447512024005711,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "7854a7a872aff76432592e3c708e9d22dce161d48b013d87e97935073b945d30",
+          "control_sha256": "7ef238fb19bd628bf22dd130dbad10d837b2a19f0195061b092cbff560d451e5",
+          "camera_sha256": "f4ba39a2e2b57f80537207ac1e2b02559420a95a9a3006492824563efe1cb508",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13186.5,
+            13634.375
+          ],
+          "shared_ms": 447.875,
+          "left_min_n": 0.5342139717736041,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.25913476442656,
+            -1.0328726813557856,
+            1317.1409219234524
+          ],
+          "error_mm": 0.8156557869148542,
+          "normal_deg": 3.3206747335097826,
+          "settling_mm": 0.07429168503977489,
+          "solo_travel_mm": 59.79160167461821,
+          "left_arm_error_rad": 4.505080681886653e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 166720,
+        "frames": 34,
+        "wrist_pairs": 6,
+        "speed_ratio": 0.8706354162811887,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.0605693981266162,
+        "overlap_mm": [
+          0.025313142689720184,
+          0.073001698364536,
+          0.0971346602900006,
+          0.0,
+          0.024727876641667836,
+          0.07910976368212626,
+          0.0780153876431755
+        ],
+        "peak_receiver_n": 0.6398711299228063,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20595.75,
+          20840.0
+        ],
+        "shared_ms": 244.25,
+        "state_sha256": "dd70db5321bcaf35ffed28fd4d57263b4fb8fdc4181fdf825c408fb0f99b8155",
+        "control_sha256": "f1b4ff9bd889b054b2899615745c4b3914adf2c278ca43f5305697f1ad256801",
+        "camera_sha256": "b00ed75859eccdcfe89b8842ed75a85f9f05b3ae81c2477102c5139018ee4f98",
+        "passed": false,
+        "failures": [
+          "ret_rim_gap"
+        ]
+      }
+    },
+    {
+      "joint_stages": [
+        "ret_aim"
+      ],
+      "id": "center_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 62.5,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "ret_rim_gap",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "end": 20840
+      },
+      "reference_sha256": "22b0b034249ad0d93262e269668e6032678d42bf3c7f1e95a949de92869e540e",
+      "offset_mm": [
+        -0.8441480041989706,
+        -0.5280825400583709,
+        0.3124235960696211
+      ],
+      "residual_mm": [
+        -0.046538336436512395,
+        -0.04753553942949651,
+        0.006886949210141324
+      ],
+      "gap_mm": [
+        27.659167429734875,
+        27.6574801675224
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": false,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.277808585316556,
+              -0.026991077677369617,
+              75.93252406139119
+            ],
+            "final_lift_mm": 74.87752406139127,
+            "tilt_final_deg": 0.5021939398004743,
+            "tilt_peak_deg": 0.9867992690564267,
+            "peak_digit_n": 1.0654222540267824,
+            "overlap_mm": [
+              0.025962349166297475,
+              0.05999954036787248,
+              0.09735256894028649,
+              0.0,
+              0.025614397454602193
+            ],
+            "speed_ratio": 0.6904320874160139,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "f38d7d0549b504e156a4c71de7ab74b6ddcd82808c86a8d39b17eaad99f11a92",
+            "state_sha256": "45ba33bef7d0c8f8b7fd737a3441ec11cf80f04ac87fa1ee0140a872fc19125b",
+            "camera_sha256": "712909d1016c972b9857ad261b255a2672f3807bff7c25c510c72c2f8d894886",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              706,
+              666
+            ],
+            "push_together_ms": 666,
+            "stroke_duty": [
+              1.0
+            ],
+            "edge_mm": [
+              3.156639816528697,
+              49.495821610024365
+            ],
+            "edge_error_mm": 0.4150601819435448,
+            "travel_mm": 57.65581036840902,
+            "drag_duty_ms": 1.0,
+            "drag_duty_raw": 0.99796388101983,
+            "both_duty": 1.0,
+            "settling_mm": 0.0684927903355577,
+            "final_error_mm": 0.2527808125337753,
+            "carry_drift_mm": 0.22162040101400737,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.8706511260768205,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0654222540267824,
+          "overlap_mm": [
+            0.025962349166297475,
+            0.07203256998573793,
+            0.09735256894028649,
+            0.0,
+            0.025614397454602193,
+            0.07920641894475512,
+            0.07783481316479385
+          ],
+          "steps": 278400,
+          "peak_receiver_n": 0.7081094345883718,
+          "peak_right_after_lift_n": 0.9431647156871265,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "e42954b338123c9b80d29896b51e92977016c8bce2b2ce5c97ffc6c50bde58b3",
+          "control_sha256": "84661f6e33950a14ffd867625bb2d7c386b2e061d6ab4c4e4da1e23ebcb8828b",
+          "camera_sha256": "ea55bd9b3663bbf69a9dca7f67b94f99da77bbc619a73eaa98d93a49af05df0a",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13187.625,
+            13634.1875
+          ],
+          "shared_ms": 446.5625,
+          "left_min_n": 0.533194411851392,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.2488984087411,
+            -0.9925084977886885,
+            1317.2218995315643
+          ],
+          "error_mm": 0.7501365476185926,
+          "normal_deg": 2.90151056059509,
+          "settling_mm": 0.0710295045266567,
+          "solo_travel_mm": 59.863763731728305,
+          "left_arm_error_rad": 4.503980957239195e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 333440,
+        "frames": 34,
+        "wrist_pairs": 6,
+        "speed_ratio": 0.8706511260768205,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.0654222540267824,
+        "overlap_mm": [
+          0.025962349166297475,
+          0.07401856573493981,
+          0.09735256894028649,
+          0.0,
+          0.025614397454602193,
+          0.07920641894475512,
+          0.07783481316479385
+        ],
+        "peak_receiver_n": 0.6582080822649151,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20586.1875,
+          20840.0
+        ],
+        "shared_ms": 253.8125,
+        "state_sha256": "56352f2dedbaaab2b3e3fe9373442193b4a7d0a557d37d756227ed032d4a32ce",
+        "control_sha256": "8d57b74b32806005f099266c4289da18102c4e875f26b9c862bd880523ec21e4",
+        "camera_sha256": "cf5e2bb29aa77651ce1f25cbcd6000191bd33d2636e9195863acd7e8adb0d385",
+        "passed": false,
+        "failures": [
+          "ret_rim_gap"
+        ]
+      }
+    }
+  ],
+  "orient_first": [
+    {
+      "tilt": {
+        "observed_deg": [
+          0.007456627908801789,
+          -0.06728428493188132
+        ],
+        "rim_error_mm": -0.007309326859580169,
+        "applied_deg": 0.0,
+        "estimated_speed_ratio": 0.015114609025700264
+      },
+      "joint_stages": [],
+      "id": "orient_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 250.0,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "confirmed",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "ret_open": 20840,
+        "ret_away": 21260,
+        "ret_back": 22320,
+        "ready": 23140,
+        "end": 23340
+      },
+      "reference_sha256": "de24a84a07b826525fe8a0ff1e56cc9fa26246905202c0b9775446c0ae0dd18b",
+      "offset_mm": [
+        -0.8158570030083894,
+        -0.5010980294501515,
+        0.3385892231419305
+      ],
+      "residual_mm": [
+        -0.08287860571900296,
+        -0.04057707195502047,
+        -0.026440898810577096
+      ],
+      "gap_mm": [
+        27.839504944082,
+        27.83878581509346
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": true,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.388354728413034,
+              -0.030942375931835842,
+              75.93674759740078
+            ],
+            "final_lift_mm": 74.88174759740086,
+            "tilt_final_deg": 0.4586080528782205,
+            "tilt_peak_deg": 0.9937445850744054,
+            "peak_digit_n": 1.0572374022051,
+            "overlap_mm": [
+              0.0244138228626678,
+              0.06001001022340262,
+              0.0969555991806661,
+              0.0,
+              0.022149100152532755
+            ],
+            "speed_ratio": 0.6903575703418865,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "ddf62a96b632db8dab43f1913455a8af0d66de64349ef22ec6a499483920a793",
+            "state_sha256": "2003c48ed2351e039f7cd22739de008b75e1b2dd9cdfca99499b191dc641fc4c",
+            "camera_sha256": "d26d4d95f15b0825bffc612c6b9dc5b4fccf4116c02048275ac577d5f49d535b",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              681,
+              593
+            ],
+            "push_together_ms": 593,
+            "stroke_duty": [
+              0.9745042492917847
+            ],
+            "edge_mm": [
+              3.0607672034892883,
+              49.52341153032591
+            ],
+            "edge_error_mm": 0.48497202769981623,
+            "travel_mm": 57.751546953021496,
+            "drag_duty_ms": 0.9745042492917847,
+            "drag_duty_raw": 0.9362606232294618,
+            "both_duty": 1.0,
+            "settling_mm": 0.06222651933884049,
+            "final_error_mm": 0.16201297475982945,
+            "carry_drift_mm": 0.210276070362153,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.870604029908433,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0572374022051,
+          "overlap_mm": [
+            0.0244138228626678,
+            0.07220950491751688,
+            0.0969555991806661,
+            0.0,
+            0.022149100152532755,
+            0.07952730551060681,
+            0.07865502714829588
+          ],
+          "steps": 69600,
+          "peak_receiver_n": 0.7534580495853417,
+          "peak_right_after_lift_n": 0.9356292995871025,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "b5f5a66ea7ea30ce9ef9cd84e2a0edb58b8986cb91bf121e9116d4fc55c19726",
+          "control_sha256": "3fe20a92268b2b5ebd414901a2748da16449dd0d48d10afa00bc3994d8e28bf6",
+          "camera_sha256": "a8b6e5f479de99d1537319482fb48c47529e57572e639028c4c26d4f4ef1d770",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13179.5,
+            13633.5
+          ],
+          "shared_ms": 454.0,
+          "left_min_n": 0.5417322033768337,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.2306590677302,
+            -1.017310044512821,
+            1317.257245426879
+          ],
+          "error_mm": 0.7057300962093885,
+          "normal_deg": 0.8808401757482193,
+          "settling_mm": 0.0751807875571526,
+          "solo_travel_mm": 59.96749981655339,
+          "left_arm_error_rad": 4.504312142707134e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 93360,
+        "frames": 42,
+        "wrist_pairs": 14,
+        "speed_ratio": 0.870604029908433,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.2374465354977024,
+        "overlap_mm": [
+          0.0244138228626678,
+          0.07692639132874216,
+          0.0969555991806661,
+          0.0,
+          0.022149100152532755,
+          0.07952730551060681,
+          0.07865502714829588
+        ],
+        "peak_receiver_n": 1.2374465354977024,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20559.5,
+          20970.25
+        ],
+        "shared_ms": 410.75,
+        "state_sha256": "ebe869dd156fc7a06325922d83462892bd3ed0926dfb0b6aaae572989f464e06",
+        "control_sha256": "7fdb293b3e68fe0316d682db83b1757f03e179cc9308c672204bcb51ecd09a0c",
+        "camera_sha256": "52ac298761f4e93fee1fc14cf934f5535a43dcb321a2bb486112a5559955a9e6",
+        "right_min_n": 0.26145964762458557,
+        "left_max_n": 0.0,
+        "target_mm": [
+          441.8792227334001,
+          -1.1752641871181453,
+          1317.8485135221135
+        ],
+        "final_mm": [
+          441.55115370914154,
+          -1.2057196076437877,
+          1317.3757481949708
+        ],
+        "error_mm": 0.5762498345906392,
+        "normal_deg": 0.7182208371289852,
+        "settling_mm": 0.08198276189350481,
+        "body_error_rad": 3.297232885340895e-05,
+        "hand_command_error_rad": 0.0,
+        "right_finger_error_rad": 0.003976435905993059,
+        "left_finger_error_rad": 0.0009680953601447495,
+        "passed": true,
+        "failures": []
+      }
+    },
+    {
+      "tilt": {
+        "observed_deg": [
+          5.868583885442352,
+          5.896787847066127
+        ],
+        "rim_error_mm": 1.4348872188828916,
+        "applied_deg": 5.882685866254239,
+        "estimated_speed_ratio": 0.6360424336448111
+      },
+      "joint_stages": [
+        "ret_align",
+        "ret_rim"
+      ],
+      "id": "orient_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 125.0,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "confirmed",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "ret_open": 20840,
+        "ret_away": 21260,
+        "ret_back": 22320,
+        "ready": 23140,
+        "end": 23340
+      },
+      "reference_sha256": "5fd4d4a4b6ac7552f02c630891330034c085ffdc63e5bd27ce443e0e518f9051",
+      "offset_mm": [
+        -0.9551188113739641,
+        -0.5706741306444343,
+        0.2717249919697551
+      ],
+      "residual_mm": [
+        -0.028531400489050895,
+        -0.04394708053056817,
+        0.010747953939095112
+      ],
+      "gap_mm": [
+        27.84579441053106,
+        27.846153829900953
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": true,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.3504804717057,
+              -0.04297303849963649,
+              75.92558385169714
+            ],
+            "final_lift_mm": 74.87058385169722,
+            "tilt_final_deg": 0.4933286307101297,
+            "tilt_peak_deg": 1.0116550176517811,
+            "peak_digit_n": 1.0605693981266162,
+            "overlap_mm": [
+              0.025313142689720184,
+              0.05939057038778351,
+              0.0971346602900006,
+              0.0,
+              0.024727876641667836
+            ],
+            "speed_ratio": 0.6903964884303334,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "dd3c34f796b020be60b6c7a830df7c55c19562ed02bc2e388fcf053307e15233",
+            "state_sha256": "8c21a9d8331139da0cb30e7dba7d2fe0bc1f8d372abfba214dff077f58dcd320",
+            "camera_sha256": "ede48197fa70862a74cf394e0da402fddfdbd7e0a3d9cd7c3c4d62b62f984c01",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              700,
+              653
+            ],
+            "push_together_ms": 653,
+            "stroke_duty": [
+              0.9929178470254958
+            ],
+            "edge_mm": [
+              3.0923258657017305,
+              49.505214065637965
+            ],
+            "edge_error_mm": 0.4650641426189878,
+            "travel_mm": 57.72007608843711,
+            "drag_duty_ms": 0.9929178470254958,
+            "drag_duty_raw": 0.9789305949008499,
+            "both_duty": 1.0,
+            "settling_mm": 0.07163220965182106,
+            "final_error_mm": 0.19920378846236628,
+            "carry_drift_mm": 0.2204447536939364,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.8706354162811887,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0605693981266162,
+          "overlap_mm": [
+            0.025313142689720184,
+            0.0719470247068322,
+            0.0971346602900006,
+            0.0,
+            0.024727876641667836,
+            0.07910976368212626,
+            0.0780153876431755
+          ],
+          "steps": 139200,
+          "peak_receiver_n": 0.7561890494627037,
+          "peak_right_after_lift_n": 0.9447512024005711,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "7854a7a872aff76432592e3c708e9d22dce161d48b013d87e97935073b945d30",
+          "control_sha256": "7ef238fb19bd628bf22dd130dbad10d837b2a19f0195061b092cbff560d451e5",
+          "camera_sha256": "f4ba39a2e2b57f80537207ac1e2b02559420a95a9a3006492824563efe1cb508",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13186.5,
+            13634.375
+          ],
+          "shared_ms": 447.875,
+          "left_min_n": 0.5342139717736041,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.25913476442656,
+            -1.0328726813557856,
+            1317.1409219234524
+          ],
+          "error_mm": 0.8156557869148542,
+          "normal_deg": 3.3206747335097826,
+          "settling_mm": 0.07429168503977489,
+          "solo_travel_mm": 59.79160167461821,
+          "left_arm_error_rad": 4.505080681886653e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 186720,
+        "frames": 42,
+        "wrist_pairs": 14,
+        "speed_ratio": 0.8706354162811887,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.0605693981266162,
+        "overlap_mm": [
+          0.025313142689720184,
+          0.0790270093379207,
+          0.0971346602900006,
+          0.0,
+          0.024727876641667836,
+          0.07910976368212626,
+          0.0780153876431755
+        ],
+        "peak_receiver_n": 0.7013962502958517,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20551.875,
+          20971.625
+        ],
+        "shared_ms": 419.75,
+        "state_sha256": "fd7e92fc2be732220ffc88dd263e6860c6128467d0dee4345ee3a36cb2600423",
+        "control_sha256": "507e61b9cd9a40b366fa1319b32c8bfbd71860fb3d9e6b6e0083212903f4fe7c",
+        "camera_sha256": "5d941e3a5387a81100c72c7b19f0d4b938d6184070c0a15cea30322c7e97c3cd",
+        "right_min_n": 0.25710080618941245,
+        "left_max_n": 0.0,
+        "target_mm": [
+          441.8792227334001,
+          -1.1752641871181453,
+          1317.8485135221135
+        ],
+        "final_mm": [
+          441.54018114573347,
+          -1.1095710693260576,
+          1317.4334715880484
+        ],
+        "error_mm": 0.5399301722679477,
+        "normal_deg": 1.7015803445336233,
+        "settling_mm": 0.08699201084619278,
+        "body_error_rad": 3.298112126803865e-05,
+        "hand_command_error_rad": 0.0,
+        "right_finger_error_rad": 0.004609088431014152,
+        "left_finger_error_rad": 0.0009684565945087265,
+        "passed": true,
+        "failures": []
+      }
+    },
+    {
+      "tilt": {
+        "observed_deg": [
+          4.944135848648634,
+          5.080393360938584
+        ],
+        "rim_error_mm": 1.2231657750207978,
+        "applied_deg": 5.012264604793609,
+        "estimated_speed_ratio": 0.5418128302828757
+      },
+      "joint_stages": [
+        "ret_open",
+        "ret_rim"
+      ],
+      "id": "orient_first",
+      "sample": {
+        "kind": "coin",
+        "x": 60.81169090887162,
+        "y": 49.791714795590224,
+        "yaw": -112.68934164018515,
+        "surface": 0.43928964996027325,
+        "pad": 0.44721961207432287,
+        "modulus": 3.0,
+        "mass_ratio": 1.0917052570826664,
+        "panels": 9,
+        "step_us": 62.5,
+        "height": -2.9534501664171375,
+        "offset_x": 0.6071965974999345,
+        "offset_y": -0.061164041021859905,
+        "rgb_sigma": 0.8645761491782131,
+        "seed": 1857356326
+      },
+      "outcome": "confirmed",
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 1914,
+        "withdraw": 2620,
+        "turn": 4300,
+        "pinch": 5020,
+        "proof": 6480,
+        "present": 6960,
+        "transfer": 8520,
+        "align_left": 10900,
+        "trim": 12140,
+        "rim": 12660,
+        "open": 13460,
+        "back": 13880,
+        "clear": 14740,
+        "restore": 15580,
+        "ret_wait": 17400,
+        "ret_align": 18500,
+        "ret_aim": 19520,
+        "ret_rim": 20040,
+        "ret_open": 20840,
+        "ret_away": 21260,
+        "ret_back": 22320,
+        "ready": 23140,
+        "end": 23340
+      },
+      "reference_sha256": "2d68d7f21b6f71d79dabb5221fa74bd7bedf784f9578991608c7b6067f76a277",
+      "offset_mm": [
+        -0.8441480041989706,
+        -0.5280825400583709,
+        0.3124235960696211
+      ],
+      "residual_mm": [
+        -0.011408819343159848,
+        -0.038597885755201844,
+        0.030779204327593845
+      ],
+      "gap_mm": [
+        27.85690076471677,
+        27.855850264760953
+      ],
+      "pickup_passed": true,
+      "handoff_passed": true,
+      "right_released": true,
+      "left_released": true,
+      "score": {
+        "handoff": {
+          "pickup": {
+            "initial_mm": [
+              60.811690908871654,
+              49.79171479559025,
+              1.0549999999999282
+            ],
+            "final_mm": [
+              -41.277808585316556,
+              -0.026991077677369617,
+              75.93252406139119
+            ],
+            "final_lift_mm": 74.87752406139127,
+            "tilt_final_deg": 0.5021939398004743,
+            "tilt_peak_deg": 0.9867992690564267,
+            "peak_digit_n": 1.0654222540267824,
+            "overlap_mm": [
+              0.025962349166297475,
+              0.05999954036787248,
+              0.09735256894028649,
+              0.0,
+              0.025614397454602193
+            ],
+            "speed_ratio": 0.6904320874160139,
+            "excess_rad": 0.0,
+            "soft_errors": 0,
+            "torque_clips": 0,
+            "max_hinge_deg": 0.0,
+            "control_sha256": "f38d7d0549b504e156a4c71de7ab74b6ddcd82808c86a8d39b17eaad99f11a92",
+            "state_sha256": "45ba33bef7d0c8f8b7fd737a3441ec11cf80f04ac87fa1ee0140a872fc19125b",
+            "camera_sha256": "712909d1016c972b9857ad261b255a2672f3807bff7c25c510c72c2f8d894886",
+            "height_error_mm": -0.02851856727371116,
+            "camera_offset_error_mm": 0.0015594233723840749,
+            "start_error_mm": 0.07201937726409567,
+            "push_ms": [
+              706,
+              666
+            ],
+            "push_together_ms": 666,
+            "stroke_duty": [
+              1.0
+            ],
+            "edge_mm": [
+              3.156639816528697,
+              49.495821610024365
+            ],
+            "edge_error_mm": 0.4150601819435448,
+            "travel_mm": 57.65581036840902,
+            "drag_duty_ms": 1.0,
+            "drag_duty_raw": 0.99796388101983,
+            "both_duty": 1.0,
+            "settling_mm": 0.0684927903355577,
+            "final_error_mm": 0.2527808125337753,
+            "carry_drift_mm": 0.22162040101400737,
+            "passed": true,
+            "failures": []
+          },
+          "speed_ratio": 0.8706511260768205,
+          "excess_rad": 0.0,
+          "soft_errors": 0,
+          "peak_digit_n": 1.0654222540267824,
+          "overlap_mm": [
+            0.025962349166297475,
+            0.07203256998573793,
+            0.09735256894028649,
+            0.0,
+            0.025614397454602193,
+            0.07920641894475512,
+            0.07783481316479385
+          ],
+          "steps": 278400,
+          "peak_receiver_n": 0.7081094345883718,
+          "peak_right_after_lift_n": 0.9431647156871265,
+          "frames": 28,
+          "clips": 0,
+          "state_sha256": "e42954b338123c9b80d29896b51e92977016c8bce2b2ce5c97ffc6c50bde58b3",
+          "control_sha256": "84661f6e33950a14ffd867625bb2d7c386b2e061d6ab4c4e4da1e23ebcb8828b",
+          "camera_sha256": "ea55bd9b3663bbf69a9dca7f67b94f99da77bbc619a73eaa98d93a49af05df0a",
+          "unsupported_steps": 0,
+          "shared_window_ms": [
+            13187.625,
+            13634.1875
+          ],
+          "shared_ms": 446.5625,
+          "left_min_n": 0.533194411851392,
+          "right_max_n": 0.0,
+          "target_mm": [
+            441.8792227334001,
+            -1.1752641871181453,
+            1317.8485135221135
+          ],
+          "final_mm": [
+            442.2488984087411,
+            -0.9925084977886885,
+            1317.2218995315643
+          ],
+          "error_mm": 0.7501365476185926,
+          "normal_deg": 2.90151056059509,
+          "settling_mm": 0.0710295045266567,
+          "solo_travel_mm": 59.863763731728305,
+          "left_arm_error_rad": 4.503980957239195e-05,
+          "passed": true,
+          "failures": []
+        },
+        "steps": 373440,
+        "frames": 42,
+        "wrist_pairs": 14,
+        "speed_ratio": 0.8706511260768205,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "clips": 0,
+        "peak_digit_n": 1.2212164671824601,
+        "overlap_mm": [
+          0.025962349166297475,
+          0.08679666369986465,
+          0.09735256894028649,
+          0.0,
+          0.025614397454602193,
+          0.07920641894475512,
+          0.07783481316479385
+        ],
+        "peak_receiver_n": 1.2212164671824601,
+        "unsupported_steps": 0,
+        "shared_window_ms": [
+          20554.875,
+          20969.25
+        ],
+        "shared_ms": 414.375,
+        "state_sha256": "956188babaf8d27d17e8c77dcdc4f8a9be0c32fe6cadfec306f8d63ae1204161",
+        "control_sha256": "4461be8ae4dcd9ee9e7b09295334f9408b91ee8c5e1c6885d277cc93eef476e4",
+        "camera_sha256": "936a70be85ae7e136f268439b0698237175c670c5c885abacc7e21ead5947427",
+        "right_min_n": 0.2538385223187946,
+        "left_max_n": 0.0,
+        "target_mm": [
+          441.8792227334001,
+          -1.1752641871181453,
+          1317.8485135221135
+        ],
+        "final_mm": [
+          441.53641951312613,
+          -1.1135349470320322,
+          1317.4585525202954
+        ],
+        "error_mm": 0.5268683080700353,
+        "normal_deg": 1.659450882891541,
+        "settling_mm": 0.09161158856644211,
+        "body_error_rad": 3.317172619646258e-05,
+        "hand_command_error_rad": 0.0,
+        "right_finger_error_rad": 0.004318190444125847,
+        "left_finger_error_rad": 0.0009686475986885323,
+        "passed": true,
+        "failures": []
+      }
+    }
+  ]
+}

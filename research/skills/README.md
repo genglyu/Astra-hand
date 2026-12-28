@@ -171,7 +171,19 @@ scripts/skill_run.sh cycles --fusion --jobs 3
 scripts/skill_run.sh cycles --fusion --orient --jobs 3
 scripts/skill_run.sh alignment
 scripts/skill_run.sh handoff --record outputs/skills/cycles_fusion_oriented/slippery_coin_00.json --audit
+scripts/skill_run.sh timestep --alignment --jobs 2
+scripts/skill_run.sh timestep --alignment --check --report reports/skills
 ```
+
+[同一初态的步长复查](../../reports/skills/alignment_timestep.json)固定了两种策略的起点、曝光、控制周期和放手判据。另跑的四条轨迹均从桌面开始，用原始图像和关节角重算指令，再逐步复演动力学。下表中指距取右手合指后 760 ms 的读数。最后两列只看启用角度校正的试验。
+
+| 积分步长 | 只校正币心，mm | 启用转腕，mm | 实际转角 | 右手独持最小指腹法向力 |
+| --- | ---: | ---: | ---: | ---: |
+| 250 µs | 27.839，通过 | 27.839，通过 | 0° | 0.261 N |
+| 125 µs | 27.592，未放手 | 27.846，通过 | 5.88° | 0.257 N |
+| 62.5 µs | 27.657，未放手 | 27.856，通过 | 5.01° | 0.254 N |
+
+250 µs 时估计的币缘偏移只有 0.007 mm，未触发转腕，两种策略的整段轨迹、控制和照片摘要相同。六次自试提起均有成对接触。这里仅比较该初态能否完成两次交接。动作对步长仍然敏感，这六条记录也没有进入第三次交接。
 
 ## 进入原演示后再做一次交接
 
@@ -220,6 +232,22 @@ scripts/skill_run.sh closure --check
 三次共夹分别持续 463.125、410.125 和 233 ms。末次交接后左手将硬币带离 91.74 mm，币心距左手夹点的最大偏差为 0.669 mm，右手完全离开，左手两指最小法向力为 0.245 N。第三次交接段的最大接触重叠为 0.0793 mm，全程最大 0.0953 mm。共 28.84 秒，复演核对了 230,720 步、58 个曝光时刻和 17 项决策故障测试。这是对双交接第一组的接续，不计为新抽到的一组条件。
 
 [影片](../../reports/skills/continuation.mp4)包含从 0 到 28.84 秒的 722 帧，每帧间隔 40 ms，含首尾帧，容器时长 28.88 秒。主视角从动力学状态渲染，腕部画面来自控制器用过的同步曝光。图中指腹力取此前 5 ms 平均值，只用于离线复核。影片用 `hold`，上面的制动图比较另两次标称运行。
+
+### 第三次松手后为何停止
+
+![前两组常规与低抓力试验在第三次松手后 410 ms 内的左腕照片、指距和受力](../../reports/skills/separation.png)
+
+[图中四组](../../reports/skills/separation.json)取新种子 91532704 的常规、低抓力各前两个初态。从右手开始松开起计时，两次曝光在 290 和 370 ms，控制器在 410 ms 决定是否继续。左图为第二次曝光的左腕原始画面，四张图裁取相同区域。曲线中每个 1 ms 窗口取左手两指法向力的最小值、右手两指法向力的最大值，只用于动作结束后的复核。右手最后有接触力的时间为 140.75–145.50 ms。
+
+* 两种条件的第 0 组都进入左手独持搬运。常规组从桌边向内 141.69 mm 处开始，三次共夹 459.125、412.75、234.375 ms。低抓力组距桌边 20.39 mm，三次共夹 462.375、408、367.75 ms。两组最后都移动约 91.75 mm。第三次交接段的最大重叠分别为 0.0760、0.0854 mm，后者超过旧预夹持试验的 0.08 mm。
+* [常规第 1 组](../../reports/skills/follow_random_coin_01.json)的左腕两次识别都通过。左手指距仅 27.725 和 27.727 mm，均小于 27.75 mm 下限。右手松开后 330–410 ms 内左手最小指腹法向力为 0.350 N。
+* [低抓力第 1 组](../../reports/skills/follow_slippery_coin_01.json)的左手指距为 27.836、27.838 mm。两帧均被原视觉识别器判为不在夹持区，最后 80 ms 左手最小指腹法向力为 0.433 N。两种拒绝均保留失败评分。
+
+```bash
+scripts/skill_run.sh cycles --continue brake --fusion --orient --jobs 4
+scripts/skill_run.sh separation
+scripts/skill_run.sh handoff --record outputs/skills/cycles_brake_fusion_oriented/random_coin_01.json --audit
+```
 
 ### 三次交接对积分步长的敏感性
 

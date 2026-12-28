@@ -140,6 +140,7 @@ def worker(task):
 
 def summary(rows, seed, count):
     assert len(rows) == len(SUITES) * count
+    assert len({r["id"] for r in rows}) == len(rows)
     for row, (key, sample) in zip(rows, conditions(seed, count), strict=True):
         assert row["id"] == key and row["sample"] == asdict(sample)
         score = row["score"]
@@ -170,6 +171,21 @@ def summary(rows, seed, count):
             assert third["start_passed"] == ("return" in score and second["passed"])
             assert third["released"] == ("demo_open" in t)
             assert third["waited"] == ("demo_settle" in t)
+            assert ("demo_align" in t) == ("return" in score)
+            if "return" in score:
+                assert t["demo_align"] == t["ready"] + 200
+                assert second["steps"] * sample.step_us == t["demo_align"] * 1000
+                assert second["passed"] == (not second["failures"])
+                assert score["duration_ms"] == t["end"] - t["ready"]
+                assert score["extra_hold_ms"] == 150 * third["waited"]
+                assert score["extra_fit_ms"] == 520 * ("demo_fit" in t)
+                assert score["within_old_0.08_mm"] == (score["demo_overlap_mm"] < 0.08)
+                assert all(
+                    "prior_" + reason in score["failures"]
+                    for reason in second["failures"]
+                )
+                if third["released"]:
+                    assert "demo_rim" in t and t["demo_open"] > t["demo_rim"]
             if score["passed"]:
                 assert third["start_passed"] and third["released"] and "demo_show" in t
                 assert score["unsupported_steps"] == 0 and score["shared_ms"] > 100
@@ -179,7 +195,11 @@ def summary(rows, seed, count):
                     and score["error_mm"] < 1.5
                     and score["settling_mm"] < 0.2
                 )
-                assert score["within_old_0.08_mm"] == (score["demo_overlap_mm"] < 0.08)
+                assert (
+                    score["duration_ms"]
+                    == 4600 + score["extra_hold_ms"] + score["extra_fit_ms"]
+                )
+                assert score["donor_min_n"] > 0.05 and score["peak_receiver_n"] <= 2.75
         assert score["passed"] == (not score["failures"])
         assert score["steps"] * sample.step_us == t["end"] * 1000
         assert (
