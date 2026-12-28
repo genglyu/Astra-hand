@@ -1,6 +1,6 @@
 # Astra Hand · 灵巧手与人形机器人接触仿真
 
-**[四条并行研究线与复核命令](research/README.md)** · [独立卷簧](research/elastic/README.md) · [桌面取笔与连续转笔](research/pen/README.md) · [视觉预测与遮挡](research/vision/README.md) · [平桌取牌与取币](research/skills/README.md) · [备份和恢复](BACKUP.md)
+**[四项研究的仿真结果与限制](research/RESULTS.md)** · [工作目录与并行复核](research/README.md) · [关节往返力矩图](reports/elastic/curves.html) · [独立卷簧](research/elastic/README.md) · [桌面取笔与连续转笔](research/pen/README.md) · [视觉预测与遮挡](research/vision/README.md) · [平桌取牌与取币](research/skills/README.md) · [备份和恢复](BACKUP.md)
 
 从整合版运行 `python3 research/parallel.py` 可同时检查四条研究线。以下画面是相关任务的历次演示，当前的泛化测试和未通过样本以各研究报告为准。
 

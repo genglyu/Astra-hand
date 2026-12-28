@@ -1,5 +1,7 @@
 # 灵巧手并行研究
 
+**[四项研究的主要结果与当前限制](RESULTS.md)** · [关节力矩](../reports/elastic/curves.html) · [转笔逐场记录](../reports/pen/index.html) · [视觉逐拍记录](../reports/vision/trace.html) · [双手交接](../reports/skills/follow.mp4)
+
 项目共用一份 Git 历史。主目录 `Astra-hand` 的 `main` 用于交叉核验和整合，实验各有分支、代码目录和独立的输出目录。可以在四个终端同时改代码、跑实验、提交和回滚。不同工作树不会互相切换分支。训练和评测都在本机完成。
 
 | 研究 | 要验证的问题 | 本机同级工作目录和分支 | 复现入口 |
@@ -20,7 +22,7 @@ python3 research/parallel.py --strict           # 用整合源码复核，要求
 python3 research/parallel.py --trees --tracks elastic vision  # 只查弹性与视觉
 ```
 
-也可以组合 `--trees --strict` 核对四个目录的提交。在有其他人在运行实验或编辑时，省略 `--strict` 仍会记录改动。整合版还复算[图像迟帧和控制时序](TIMING.md)。
+也可以组合 `--trees --strict` 核对四个目录的提交。在有其他人在运行实验或编辑时，省略 `--strict` 仍会记录改动。整合版还复算[图像迟帧和控制时序](TIMING.md)、[制动时的编码器估速和物体稳定性](ENCODER.md)。
 
 检查时使用 CPU 与 Mesa EGL，避免多条研究线同时占用显存。每次调用在 `outputs/research/` 下新建带时间戳的目录，四份日志、命令、退出码、开始和结束时的提交号以及新生成的取牌取币记录都在其中。任何分支检查失败都会让本次命令以非零状态返回。这个快速检查不重复训练或重跑全部批次。
 
