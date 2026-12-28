@@ -145,10 +145,13 @@ scripts/skill_run.sh cycles --refine --check --report reports/skills
 | [原方法](../../reports/skills/cycles.json) | 5 / 5 / 4 | 13 / 12 / 10 | — | — |
 | [单目重试](../../reports/skills/cycles_refined.json) | 5 / 5 / 4 | 13 / 12 / 10 | 0 | 0 |
 | [切换左手持币预载](../../reports/skills/cycles_balanced.json) | 10 / 5 / 5 | 12 / 10 / 9 | 3 | 3 |
+| [双腕联合重试](../../reports/skills/cycles_fusion.json) | 5 / 5 / 4 | 13 / 12 / 10 | 0 | 0 |
 
 每列条件有 16 组。松手指实际发出左手松开命令。通过要求从桌面开始的整段物理轨迹都符合要求。最后两列在同一批 32 组上与原方法逐组比较。
 
 [改预载的 32 条记录](../../reports/skills/cycles_balanced.jsonl)中，`random_coin_01` 的末段法向偏差从 15.19° 降到 1.48°。`random_coin_05` 和 `slippery_coin_12` 也恢复通过。但原本通过的三组在切换后失败，`random_coin_07` 回位时指距不足，`slippery_coin_04` 和 `slippery_coin_14` 在合指后被腕部图像检查拒绝。整程通过数仍为 14/32，松开左手后未通过的记录从 4 组增至 8 组。没有检出双方同时失去成对接触的积分步。后续角度校正保留原左手握力时序。可用 `scripts/skill_run.sh cycles --balance --jobs 3` 复现此对照。
+
+[双腕联合重试的 32 条完整运行摘要](../../reports/skills/cycles_fusion.jsonl)由 `scripts/skill_run.sh cycles --fusion --jobs 3` 生成。原来停在双腕检查的 13 组里，确有 6 组继续执行，与逐组离线预测一致。4 组在接着合指后因指距不足停止，1 组在合指后图像检查停止，1 组在回传后的右手持币检查停止，均未增加全程通过数。其余 19 组的轨迹、控制与图像摘要全部保持不变。`random_coin_03` 在合指后的两帧中，右手指距仅 27.114 和 27.090 mm，已经接近空夹响应，不能仅凭图像允许松手。
 
 ## 进入原演示后再做一次交接
 
