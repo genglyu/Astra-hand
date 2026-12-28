@@ -75,6 +75,13 @@ case "${1:-smoke}" in
         ./run.sh glove-bus --spiral --n 96 --seed 108700632 --jobs "$workers"
         ./run.sh glove-bus --spiral --balanced --n 96 --seed 108700632 --jobs "$workers"
         ;;
+    replay)
+        data=outputs/glove/clamped/preload/torsion
+        for i in 0 1 2 3 4 5; do
+            ./run.sh glove-compact --identified "$data/bench/unit_0$i/memory.npz" \
+                --unit-seed "$((20174401 + i))" --dest "$data/replay/unit_0$i"
+        done
+        ;;
     develop)
         for method in margin split project; do
             short=fluid_memory
@@ -201,5 +208,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|hold' >&2; exit 2 ;;
 esac

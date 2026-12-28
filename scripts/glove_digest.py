@@ -6,6 +6,7 @@ Each row is a whole virtual hand, or an explicitly labeled probe of one axis.
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -896,6 +897,62 @@ def bench(src, dst):
     return result
 
 
+def replays(src, dst):
+    """Check that each portable replay actually embeds its own fitted table."""
+    rows = []
+    for unit in range(6):
+        key = f"unit_{unit:02}"
+        folder = src / "replay" / key
+        fit = src / "bench" / key / "memory.npz"
+        package = folder / "calibration.npz"
+        m = load(folder / "manifest.json")
+        log = load(folder.with_suffix(".runtime.json"))
+        descriptor = m["fit"]
+        if (
+            descriptor["sha256"] != hashlib.sha256(fit.read_bytes()).hexdigest()
+            or descriptor["virtual_bench_seed"] != 20174401 + unit
+            or descriptor["plant"] != "asymmetric_bench"
+            or descriptor["sliders"] != 4
+            or not log["numpy_only"]
+            or package.stat().st_size != log["calibration_bytes"]
+            or set(m["tests"]) != set(log["tests"])
+        ):
+            raise ValueError(f"Invalid calibration provenance for {key}")
+        with (
+            np.load(fit, allow_pickle=False) as law,
+            np.load(package, allow_pickle=False) as data,
+        ):
+            for field, value in law.items():
+                np.testing.assert_array_equal(data["law_" + field], value)
+        for name, test in log["tests"].items():
+            n = m["tests"][name]["n"]
+            if (
+                test["max_abs_rad"] > 1e-9
+                or test["max_abs_Nm"] > 1e-9
+                or test["samples"] != n * 3
+            ):
+                raise ValueError(f"Failed portable replay for {key} {name}")
+            rows.append(
+                {
+                    "unit": unit,
+                    "test": name,
+                    "sha256": descriptor["sha256"],
+                    "bytes": log["calibration_bytes"],
+                    "ticks": n,
+                    "repeats": 3,
+                    **pick(test, ("samples", "max_abs_rad", "max_abs_Nm", "over_2ms")),
+                    "max_us": test["us_p50_p95_p99_max"][-1],
+                }
+            )
+    save(dst, "replays", rows)
+    return {
+        "units": 6,
+        "total_samples": sum(row["samples"] for row in rows),
+        "over_2ms": sum(row["over_2ms"] for row in rows),
+        **summarize(rows, ("max_abs_rad", "max_abs_Nm", "max_us", "bytes")),
+    }
+
+
 def modes(src, dst):
     records = load(src / "modes/summary.json")
     rows = [
@@ -950,6 +1007,7 @@ def main():
         "duty_long": ablation(src, dst, "duty_long", 6),
         "stability": modes(src, dst),
         "bench": bench(src, dst),
+        "replays": replays(src, dst),
         "communication": load(src / "portable/bus/summary.json"),
         "communication_balanced": load(src / "portable/bus_balanced/summary.json"),
         "runtime": load(src / "portable/runtime.json"),
