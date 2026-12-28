@@ -231,7 +231,9 @@ def replay(policy, q, n, camera_ms, rgb, fault=None, *, commands=None, dual=Fals
     frames = dict(zip(camera_ms.tolist(), rgb, strict=True))
     tick = 0
 
-    fingers = FingerLoop(q[0], RH if dual else HAND)
+    fingers = FingerLoop(
+        q[0], RH if dual else HAND, prepare_brake="left_brake" in policy.log
+    )
 
     def execute(block):
         nonlocal tick

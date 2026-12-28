@@ -30,6 +30,7 @@ class Reply:
     tick: int
     frames: tuple
     q: np.ndarray
+    measurements: tuple = ()
 
 
 class Eyes:
@@ -140,11 +141,15 @@ class Trace:
 class FingerLoop:
     """Bounded position correction from the preceding 2 ms encoder packet."""
 
-    def __init__(self, robot, right=HAND):
+    def __init__(self, robot, right=HAND, *, prepare_brake=False):
         self.joints = right[5:13]
         self.previous = robot[self.joints].copy()
         self.trim = np.zeros(8)
         self.brake = None
+        if prepare_brake:
+            from skill_gap import ClosingBrake
+
+            self.brake = ClosingBrake()
 
     def advance(self, robot, nominal, target, left_brake=None):
         aim = 0.0
@@ -155,9 +160,7 @@ class FingerLoop:
         command = nominal.copy()
         command[5:13] += self.trim
         if left_brake is not None and self.brake is None:
-            from skill_gap import ClosingBrake
-
-            self.brake = ClosingBrake()
+            raise RuntimeError("Initialize the left brake before starting the motion")
         if self.brake is not None:
             self.brake.step(robot, command, left_brake)
         return command
@@ -166,7 +169,7 @@ class FingerLoop:
 class Drive:
     """Native T800 PD with robot-only gravity and inertia feedforward, Wave at 500 Hz."""
 
-    def __init__(self, sample, robot, eyes, *, middle=False):
+    def __init__(self, sample, robot, eyes, *, middle=False, prepare_brake=False):
         self.sample = sample
         self.rng = np.random.default_rng(sample.seed)
         # Optional early observations must not shift the paired noise sequence.
@@ -194,9 +197,9 @@ class Drive:
         self.tick = 0
         self.trace = Trace(m, sample, middle=middle)
         self.last = robot[self.native].copy()
-        self.fingers = FingerLoop(robot, right)
+        self.fingers = FingerLoop(robot, right, prepare_brake=prepare_brake)
 
-    def execute(self, block):
+    def execute(self, block, on_exposure=None):
         m, d, N = self.m, self.d, self.N
         native_joints = self.native
         arm, hand = block.path
@@ -213,6 +216,7 @@ class Drive:
         shots = {(duration - s) * N for s in block.photos}
         assert all(40 <= s <= duration for s in block.photos)
         frames = []
+        measurements = []
         self.trace.start(n, block.stage, self.tick)
         desired = np.zeros(m.nv)
         inertia = np.zeros(m.nv)
@@ -226,6 +230,10 @@ class Drive:
                 f = Frame(self.tick + i // N, d.qpos[: m.nu].copy(), rgb)
                 self.trace.views.append(f)
                 frames.append(f)
+                if on_exposure is not None:
+                    # Only synchronized RGB and robot angles leave the simulator.
+                    # Each pair of wrist views can be processed as it arrives.
+                    measurements.append(on_exposure(f, block.stage))
             self.trace.q[i] = d.qpos
             desired[native_joints] = target[2, i]
             mj.mj_mulM(m, d, inertia, desired)
@@ -256,4 +264,9 @@ class Drive:
         ):
             raise RuntimeError("Invalid dynamics")
         # Encoder packets at a two-millisecond delay. Never expose a prop coordinate.
-        return Reply(self.tick, tuple(frames), self.trace.q[-2 * N, : m.nu].copy())
+        return Reply(
+            self.tick,
+            tuple(frames),
+            self.trace.q[-2 * N, : m.nu].copy(),
+            tuple(measurements),
+        )

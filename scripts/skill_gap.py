@@ -3,9 +3,11 @@
 from functools import lru_cache
 from typing import NamedTuple
 
+import mujoco as mj
 import numpy as np
 from dual_pass import aperture
 from dual_trial import MIRROR
+from magic_drop_plan import EDGE
 from pass_plan import controls, frames
 from skill_receive import kinematic
 
@@ -27,10 +29,29 @@ def response():
 
 class ClosingBrake:
     def __init__(self):
+        # Load the calibration and allocate a separate robot-only FK workspace
+        # before the first 500 Hz command, including in decision replay.
+        self.direction = response()
+        self.robot = kinematic()
+        self.data = mj.MjData(self.robot)
+        self.pads = tuple(
+            self.data.body("left_" + k + "_DP") for k in ("thumb", "index")
+        )
         self.prior = None
         self.width = None
         self.rate = 0.0
         self.relief = 0.0
+
+    def aperture(self, encoder):
+        if encoder.shape != (73,):
+            raise ValueError("Expected the 73 robot encoder channels")
+        self.data.qpos[:] = encoder
+        mj.mj_kinematics(self.robot, self.data)
+        thumb, index = [
+            body.xpos * 1e3 + body.xmat.reshape(3, 3) @ MIRROR @ EDGE[i]
+            for i, body in enumerate(self.pads)
+        ]
+        return float(np.linalg.norm(index - thumb))
 
     def step(self, encoder, command, config):
         # A 500 Hz exchange has one packet of delay. Read only the older copy.
@@ -43,7 +64,7 @@ class ClosingBrake:
             self.prior = encoder.copy()
             if prior is None:
                 return
-            width = aperture(kinematic(), prior, "left")
+            width = self.aperture(prior)
             if self.width is not None:
                 self.rate = 0.8 * self.rate + 0.2 * (width - self.width) / 2
             self.width = width
@@ -52,14 +73,13 @@ class ClosingBrake:
                 (config.width_mm - predicted) * config.gain_n_mm, 0.0, config.limit_n
             )
             self.relief = 0.7 * self.relief + 0.3 * demand
-        command[22:44] -= self.relief * response()
+        command[22:44] -= self.relief * self.direction
 
 
 def empty(step_us):
     """Close the empty left slot on the same schedule with the right hand parked."""
     from copy import copy
 
-    import mujoco as mj
     from dual_pass import BALANCED_EMPTY_MM, aperture_ok
     from dual_trial import NATIVE_GAIN
     from pass_plan import MEETING
@@ -83,7 +103,7 @@ def empty(step_us):
     d.qpos[LH], d.qpos[RH] = controls(left[2] @ MIRROR)[2], controls(right[2])[2]
     d.qpos[HEAD] = [-0.14, -0.88]
     mj.mj_forward(m, d)
-    hand = FingerLoop(d.qpos, RH)
+    hand = FingerLoop(d.qpos, RH, prepare_brake=True)
     position = d.qpos[NATIVE].copy()
     kp, kd = (v[NATIVE_GAIN] for v in gains())
     _, trajectory = references()
