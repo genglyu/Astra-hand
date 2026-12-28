@@ -8,25 +8,42 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
+from zipfile import BadZipFile
 
 import mujoco
 import numpy as np
 import scipy
 from skill_coins import SUITES, conditions
 from skill_entry import save
-from skill_exchange import run
+from skill_exchange import continuation, run
 from skill_return import BothEyes
 from skill_world import OUT
 
 SEED = 5270281
+FOLLOW_SEED = 91532704
 COUNT = 16
 
 
 def compact(key, record):
     log = record["policy"]
     score = record["score"]
-    first = score.get("handoff", score)
+    second = score.get("return", score)
+    first = second.get("handoff", second)
     extra = {}
+    if "demo" in log:
+        extra["third"] = {
+            "mode": continuation(log),
+            "start_passed": "return" in score and second["passed"],
+            "released": "demo_open" in record["times_ms"],
+            "waited": "demo_settle" in record["times_ms"],
+            "last_gap_mm": [r["gap_mm"] for r in log["demo"][-2:]],
+        }
+    if log.get("balance"):
+        extra["balance"] = True
+    if log.get("fusion"):
+        extra["joint_stages"] = sorted(
+            {row["stage"] for row in log["return"] if "original" in row}
+        )
     if log.get("refine"):
         extra["refit_frames"] = sum(
             observation.get("restart", False)
@@ -52,7 +69,7 @@ def compact(key, record):
 
 
 def worker(task):
-    selected, out, resume, refine = task
+    selected, out, resume, refine, fusion, balance, follow = task
     eyes = BothEyes()
     try:
         for key, sample in selected:
@@ -62,18 +79,36 @@ def worker(task):
                 saved = json.loads(log.read_text())
                 assert saved["sample"] == asdict(sample) and saved["policy"]["correct"]
                 assert saved["policy"].get("refine", False) == refine
+                assert saved["policy"].get("fusion", False) == fusion
+                assert saved["policy"].get("balance", False) == balance
                 assert (
                     "return" in saved["policy"]
-                    and "demo" not in saved["policy"]
+                    and continuation(saved["policy"]) == follow
                     and "standoff_mm" not in saved["policy"]
                 )
                 if saved["score"]["passed"] and not key.endswith("_00"):
                     continue
                 if stem.with_suffix(".npz").exists():
-                    with np.load(stem.with_suffix(".npz")) as src:
-                        assert len(src["qpos"]) == saved["score"]["steps"] + 1
-                    continue
-            record, tape = run(sample, eyes, cycle=True, refine=refine)
+                    try:
+                        with np.load(stem.with_suffix(".npz")) as src:
+                            assert len(src["qpos"]) == saved["score"]["steps"] + 1
+                    except (BadZipFile, EOFError, ValueError):
+                        print(
+                            key,
+                            "incomplete tape, rerunning from the same initial condition",
+                            flush=True,
+                        )
+                    else:
+                        continue
+            record, tape = run(
+                sample,
+                eyes,
+                cycle=True,
+                refine=refine,
+                fusion=fusion,
+                balance=balance,
+                resume=follow,
+            )
             score = record["score"]
             save(
                 stem,
@@ -97,8 +132,24 @@ def summary(rows, seed, count):
     for row, (key, sample) in zip(rows, conditions(seed, count), strict=True):
         assert row["id"] == key and row["sample"] == asdict(sample)
         score = row["score"]
-        first = score.get("handoff", score)
+        second = score.get("return", score)
+        first = second.get("handoff", second)
         t = row["times_ms"]
+        if "third" in row:
+            third = row["third"]
+            assert third["start_passed"] == ("return" in score and second["passed"])
+            assert third["released"] == ("demo_open" in t)
+            assert third["waited"] == ("demo_settle" in t)
+            if score["passed"]:
+                assert third["start_passed"] and third["released"] and "demo_show" in t
+                assert score["unsupported_steps"] == 0 and score["shared_ms"] > 100
+                assert score["left_min_n"] > 0.05 and score["right_max_n"] == 0
+                assert (
+                    score["translation_mm"] > 80
+                    and score["error_mm"] < 1.5
+                    and score["settling_mm"] < 0.2
+                )
+                assert score["within_old_0.08_mm"] == (score["demo_overlap_mm"] < 0.08)
         assert score["passed"] == (not score["failures"])
         assert score["steps"] * sample.step_us == t["end"] * 1000
         assert (
@@ -110,26 +161,26 @@ def summary(rows, seed, count):
         )
         if score["passed"]:
             assert (
-                "handoff" in score
+                "handoff" in second
                 and first["passed"]
                 and first["pickup"]["passed"]
                 and row["outcome"] == "confirmed"
             )
-            assert t["end"] == t["ready"] + 200
+            assert t.get("demo_align", t["end"]) == t["ready"] + 200
             assert (
-                score["unsupported_steps"] == 0
-                and score["shared_ms"] >= 100
+                second["unsupported_steps"] == 0
+                and second["shared_ms"] >= 100
                 and first["shared_ms"] >= 100
             )
-            assert score["right_min_n"] > 0.03 and score["left_max_n"] == 0
+            assert second["right_min_n"] > 0.03 and second["left_max_n"] == 0
             assert (
-                score["error_mm"] <= 2.5
-                and score["normal_deg"] <= 8
-                and score["settling_mm"] <= 0.35
+                second["error_mm"] <= 2.5
+                and second["normal_deg"] <= 8
+                and second["settling_mm"] <= 0.35
             )
             assert (
-                score["body_error_rad"] <= 0.002
-                and score["hand_command_error_rad"] <= 1e-13
+                second["body_error_rad"] <= 0.002
+                and second["hand_command_error_rad"] <= 1e-13
             )
     results = {}
     for suite in SUITES:
@@ -151,15 +202,21 @@ def summary(rows, seed, count):
             confirmed=sum(r["outcome"] == "confirmed" for r in group),
             failures=dict(Counter(k for r in group for k in r["score"]["failures"])),
         )
+        fields = ["error_mm", "shared_ms", "peak_digit_n"]
+        if "third" in rows[0]:
+            values.update(
+                start_passed=sum(r["third"]["start_passed"] for r in group),
+                last_released=sum(r["third"]["released"] for r in group),
+                waited=sum(r["third"]["waited"] for r in group),
+                passed_below_008=sum(r["score"]["within_old_0.08_mm"] for r in passed),
+            )
+            fields.extend(
+                ["left_min_n", "translation_mm", "demo_overlap_mm", "settling_mm"]
+            )
+        else:
+            fields.extend(["normal_deg", "right_min_n", "body_error_rad"])
         if passed:
-            for field in (
-                "error_mm",
-                "normal_deg",
-                "shared_ms",
-                "right_min_n",
-                "body_error_rad",
-                "peak_digit_n",
-            ):
+            for field in fields:
                 x = [r["score"][field] for r in passed]
                 values[field] = {
                     "min": min(x),
@@ -179,21 +236,39 @@ def compare(raw, refined):
         if a == b:
             result["same"] += 1
         else:
-            assert not a["passed"] and new["refit_frames"] > 0
+            if base.get("balance") == new.get("balance"):
+                assert not a["passed"] and (
+                    new.get("refit_frames", 0) > 0 or new.get("joint_stages")
+                )
             result["changed"].append(new["id"])
         if a["passed"] != b["passed"]:
             result["new_pass" if b["passed"] else "lost_pass"].append(new["id"])
     return result
 
 
-def check(dest, refine=False):
-    name = "cycles_refined" if refine else "cycles"
+def title(refine, fusion, balance, follow):
+    return (
+        ("cycles_" + follow if follow else "cycles")
+        + ("_refined" if refine else "")
+        + ("_fusion" if fusion else "")
+        + ("_balanced" if balance else "")
+    )
+
+
+def check(dest, refine=False, fusion=False, balance=False, follow=None):
+    name = title(refine, fusion, balance, follow)
     meta = json.loads((dest / (name + ".json")).read_text())
     text = (dest / (name + ".jsonl")).read_text()
     assert hashlib.sha256(text.encode()).hexdigest() == meta["rows_sha256"]
     rows = [json.loads(line) for line in text.splitlines()]
     assert meta["summary"] == summary(rows, meta["seed"], meta["count"])
-    assert all(("refit_frames" in r) == refine for r in rows)
+    assert all(
+        ("refit_frames" in r) == refine
+        and ("joint_stages" in r) == fusion
+        and ("balance" in r) == balance
+        and r.get("third", {}).get("mode") == follow
+        for r in rows
+    )
     for k, s in meta["summary"].items():
         print(k, s["pickup_passed"], s["handoff_passed"], s["passed"], "/", s["n"])
     return rows
@@ -202,6 +277,16 @@ def check(dest, refine=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
+    p.add_argument(
+        "--balance",
+        action="store_true",
+        help="use the static preload for the left donor",
+    )
+    p.add_argument(
+        "--fusion",
+        action="store_true",
+        help="fit both outlines jointly at an uncertain return check",
+    )
     p.add_argument(
         "--refine",
         action="store_true",
@@ -212,13 +297,21 @@ def main():
         action="store_true",
         help="continue an interrupted run using identical trial conditions",
     )
-    p.add_argument("--seed", type=int, default=SEED)
+    p.add_argument(
+        "--continue",
+        dest="follow",
+        choices=("hold", "brake"),
+        help="evaluate all three transfers on fresh conditions",
+    )
+    p.add_argument("--seed", type=int)
     p.add_argument("--count", type=int, default=COUNT)
     p.add_argument("--jobs", type=int, choices=(1, 2, 3, 4), default=3)
     p.add_argument("--out", type=Path)
     p.add_argument("--report", type=Path)
     args = p.parse_args()
-    name = "cycles_refined" if args.refine else "cycles"
+    if args.seed is None:
+        args.seed = FOLLOW_SEED if args.follow else SEED
+    name = title(args.refine, args.fusion, args.balance, args.follow)
     if not args.out:
         args.out = OUT / name
     dest = args.report or args.out / "summary"
@@ -228,7 +321,15 @@ def main():
         cases = list(conditions(args.seed, args.count))
         ordered = sorted(cases, key=lambda z: z[0].rsplit("_", 1)[1])
         tasks = [
-            (ordered[j :: args.jobs], args.out, args.resume, args.refine)
+            (
+                ordered[j :: args.jobs],
+                args.out,
+                args.resume,
+                args.refine,
+                args.fusion,
+                args.balance,
+                args.follow,
+            )
             for j in range(args.jobs)
         ]
         with ProcessPoolExecutor(
@@ -257,7 +358,7 @@ def main():
         (dest / (name + ".json")).write_text(
             json.dumps(result, indent=2, allow_nan=False) + "\n"
         )
-    check(dest, args.refine)
+    check(dest, args.refine, args.fusion, args.balance, args.follow)
 
 
 if __name__ == "__main__":

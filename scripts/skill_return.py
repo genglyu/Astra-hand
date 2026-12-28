@@ -80,6 +80,10 @@ class Return(Exchange):
                 row["comparison"] = consistent(m, f.q, obs)
                 row["fit"] = fit(m, f.q, images, obs)
             evidence.append(row)
+        if self.log.get("fusion") and not solo:
+            from skill_fusion import retry
+
+            retry(m, reply.frames, inputs, evidence)
         self.log["return"].extend(evidence)
         for side in sides:
             a, b = (e["reading"][side] for e in evidence)
@@ -110,7 +114,13 @@ class Return(Exchange):
         yield from super().task()
         rec = self.plan
         approach, parked, hold, open_left, grab = start_pose()
-        yield rec.move("ret_wait", 940, 160, ar=approach, right=grab[0])
+        donor = None
+        if self.log.get("balance"):
+            # Grip transfer is complete. Remove the closing bias from the
+            # receiver during the existing approach, before the next release.
+            left_axes, _ = frames(kinematic())
+            donor = controls(left_axes[2] @ MIRROR, grip=0.38)[0]
+        yield rec.move("ret_wait", 940, 160, ar=approach, right=grab[0], left=donor)
         r = yield rec.move("ret_align", 880, 140, ar=MEETING[7:], look=True)
         delta = self.observe(r, "ret_align")
         self.log["return_shift_mm"] = delta.tolist()

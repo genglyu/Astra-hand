@@ -108,6 +108,22 @@ scripts/skill_run.sh handoff --seed 5270281 --return --audit
 
 [常规第 0 组复核](../../reports/skills/return_random.json)的币心距桌边 125.26 mm，横向偏置 18.78 mm，转角 −36.94°，桌面高度偏移 −2.90 mm。右手接近时，双腕测得的右手夹点偏差从 1.16 mm 降至 0.09 mm。21.140–21.550125 秒四指共同受力，回传后右手最小指腹法向力为 0.260 N。最后 200 ms 币心最大偏差 0.583 mm，法向偏差 1.67°。
 
+### 回传中断时两腕分别看到了什么
+
+```bash
+scripts/skill_run.sh cycles --jobs 3
+scripts/skill_run.sh probe
+scripts/skill_run.sh probe --check --report reports/skills
+scripts/skill_run.sh cycles --refine --jobs 3
+scripts/skill_run.sh cycles --refine --check --report reports/skills
+```
+
+[离线复核](../../scripts/skill_probe.py)选取新初态中在双腕观测阶段停止的全部 13 组，包含 3 组因合指后的右手指距而停止的样本。只取拒绝前同一时刻的两腕画面与对应 73 个关节角，使用[联合估计](../../scripts/skill_fusion.py)将两幅轮廓的 96 个支撑方向同时拟合到一个带倒角圆盘。给定共同法向后，每幅图单独估计中心，再核对两只手各自拟合的方向和两次曝光间的稳定性。仅在这些计算完成后对照硬币真值。
+
+[26 次曝光的全部结果](../../reports/skills/fusion_probe.jsonl)中币心误差最大 0.116 mm，法向误差最大 0.803°。13 组里 8 组达到光学要求，加上原指距门限后有 6 组。这里只检查停止时能否得到可用的观测，不能从这些数字推断后续能否安全交接。以 `random_coin_08` 为例，左手回到交接点时硬币法向偏差为 4.37°。等右手靠近，离线测得偏差已经达到 12.91°，联合拟合值为 12.67°。估计足够接近，实际硬币已经明显倾斜。
+
+[同样 32 组的单目重试](../../reports/skills/cycles_refined.jsonl)从桌面初态重新运行。仅在原识别器拒绝时，启用已有的 `pass_refine.refit`。第一次交接之前的逐步状态和指令摘要全部相同。5 帧触发重试，只有两次改变了后续决策。`random_coin_06` 和 `random_coin_15` 越过原先的图像检查，但合指后的指距未通过，左手都没有放开。[整程结果](../../reports/skills/cycles_refined.json)仍是常规 4/16、低抓力 10/16，逐组通过和失败完全一致。
+
 ## 进入原演示后再做一次交接
 
 ```bash

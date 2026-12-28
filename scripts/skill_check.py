@@ -10,6 +10,7 @@ import numpy as np
 import skill_coins
 import skill_cycles
 import skill_pairs
+import skill_probe
 import skill_trials
 from skill_audit import FAULTS
 from skill_entry import automatic
@@ -256,6 +257,13 @@ def check(root):
     coins = skill_coins.check(root)
     pairs = skill_pairs.check(root)
     cycles = skill_cycles.check(root)
+    refined = skill_cycles.check(root, refine=True)
+    print("alternate contour fit", skill_cycles.compare(cycles, refined))
+    probes = [
+        json.loads(line)
+        for line in (root / "fusion_probe.jsonl").read_text().splitlines()
+    ]
+    skill_probe.check(probes, cycles)
     random = json.loads((root / "return_random.json").read_text())
     assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
     for key, field in (("qpos", "state"), ("rgb", "camera")):
