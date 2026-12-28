@@ -82,11 +82,26 @@ def run(args):
     return f"{i:03}_{kind}{percent:03}", result
 
 
-def collect(c, kind, percent, *, clearance=None, diagnose=None):
+def collect(
+    c,
+    kind,
+    percent,
+    *,
+    clearance=None,
+    diagnose=None,
+    reference_law=None,
+    test_spring=None,
+):
     seq = FixedReserve(c, percent, kind == "active")
     if clearance is not None:
         seq.step_clearance = clearance
-    x, r = simulate(c, sequence=seq, record=Monitor)
+    x, r = simulate(
+        c,
+        sequence=seq,
+        record=Monitor,
+        reference_law=reference_law,
+        test_spring=test_spring,
+    )
     a, b = CUT, int(r["stop"])
     hold = r["tau"][a + 1500 : b]
     cost = float(np.mean((hold**2).sum(1)))

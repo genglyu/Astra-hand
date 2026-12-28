@@ -215,7 +215,29 @@ class Gauge:
         return contact, stops
 
 
-def prepare(c):
+def prepare(c, *, reference_law=None, test_spring=None):
+    if reference_law is not None or test_spring is not None:
+        if reference_law is None or test_spring is None or c.system != "spiral":
+            raise ValueError(
+                "Provide both a calibrated controller and a separate spiral plant"
+            )
+        if (
+            not getattr(c, "springs", True)
+            or getattr(c, "ratios", None) is not None
+            or getattr(c, "thumb", 1.0) != 1.0
+            or c.spring != 1.0
+            or c.scatter
+            or c.viscous
+        ):
+            raise ValueError(
+                "Supplied tables must already contain all element scaling and damping"
+            )
+        if not np.array_equal(reference_law["joints"], ASSISTED) or not np.array_equal(
+            test_spring.indices, ASSISTED
+        ):
+            raise ValueError("Expected the calibrated order of 16 assisted axes")
+        if getattr(test_spring, "previous", None) is not None:
+            raise ValueError("Reset physical memory before starting a new episode")
     if mj.get_mjcb_passive():
         raise RuntimeError("Process already has a passive callback")
     case = c.readings
@@ -247,16 +269,22 @@ def prepare(c):
             thumb_variant,
         )
 
-        cfg = Spiral(model=getattr(c, "model", "memory"), scatter=bool(c.scatter))
-        damper = getattr(c, "damper", 0.0)
-        thumb = getattr(c, "thumb", 1.0)
-        tab["law"] = thumb_variant(nominal(cfg.model, damper), thumb)
-        springs = getattr(c, "springs", True)
-        if not springs:
-            tab["law"] = damping_only(tab["law"])
-        ratios = getattr(c, "ratios", None)
-        tab["law"] = size_elements(tab["law"], ratios)
-        physical = plant(case, cfg, damper, thumb=thumb, springs=springs, ratios=ratios)
+        if reference_law is not None:
+            tab["law"] = reference_law
+            physical = test_spring
+        else:
+            cfg = Spiral(model=getattr(c, "model", "memory"), scatter=bool(c.scatter))
+            damper = getattr(c, "damper", 0.0)
+            thumb = getattr(c, "thumb", 1.0)
+            tab["law"] = thumb_variant(nominal(cfg.model, damper), thumb)
+            springs = getattr(c, "springs", True)
+            if not springs:
+                tab["law"] = damping_only(tab["law"])
+            ratios = getattr(c, "ratios", None)
+            tab["law"] = size_elements(tab["law"], ratios)
+            physical = plant(
+                case, cfg, damper, thumb=thumb, springs=springs, ratios=ratios
+            )
         if getattr(c, "end_stops", False):
             from glove_hysteresis import EndStops
 
@@ -345,7 +373,7 @@ def track(ctl, y, goal, lead, j, sample, case, warm, *, blend=0):
     return u, ff, int(np.count_nonzero(ctl.clips))
 
 
-def simulate(c, *, sequence=None, record=None):
+def simulate(c, *, sequence=None, record=None, reference_law=None, test_spring=None):
     """Execute one continuous trial. A sequence sees only encoder samples.
 
     An optional recorder gets diagnostic contacts *after* stepping. Its
@@ -370,7 +398,9 @@ def simulate(c, *, sequence=None, record=None):
         raise ValueError(c)
     if sequence is None and c.empty and not c.mode.endswith("start_off"):
         raise ValueError("No squeezing into a closed empty hand")
-    tab, m, d, physical = prepare(c)
+    tab, m, d, physical = prepare(
+        c, reference_law=reference_law, test_spring=test_spring
+    )
     obs = Gauge(m, c.empty)
     drive_mode = c.interface == "drive"
     gains = CONTACT_GAINS[getattr(c, "control", "guarded")]
