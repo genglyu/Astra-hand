@@ -34,6 +34,7 @@ case "${1:-check}" in
         if [[ $MUJOCO_GL == egl && -r "$mesa" && -z "${__EGL_VENDOR_LIBRARY_FILENAMES:-}" ]]; then
             export __EGL_VENDOR_LIBRARY_FILENAMES="$mesa" LP_NUM_THREADS=1 LIBGL_ALWAYS_SOFTWARE=1
         fi
+        "$py" -B scripts/glove_panel.py --folder "$base/reference"
         "$py" -B scripts/glove_bench_film.py --folder "$base/reference"
         ;;
     *)

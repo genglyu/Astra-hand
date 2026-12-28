@@ -83,9 +83,10 @@ class View:
             [np.maximum.accumulate(a) for a in (self.mm, self.deg)]
         )
         self.m = visual(self.row)
-        self.studio = Studio(w, h, self.m)
+        self.studio = Studio(w, h, self.m, backdrop=1.45)
         self.studio.has_item = False
-        self.m.geom("floor").rgba[:] = [0.14, 0.20, 0.26, 1]
+        self.m.geom("floor").rgba[:] = [0.22, 0.31, 0.39, 1]
+        self.m.geom("floor").size[:2] = 0.0
         self.shape = shape
         self.size = OUTLINES[shape].length
         self.aspect = w / h
@@ -110,12 +111,16 @@ class View:
         offset = self.q[t, 22:25] - self.q[0, 22:25]
         slip = np.linalg.norm(offset)
         turn = self.deg[max(0, t - self.at)]
-        extent = min(1.0, max(0.0, turn - 7) / 61) * self.size * 0.001
+        extent = min(1.0, max(0.0, turn - 7) / 65) * self.size * 0.001
         aim = base + 0.47 * offset
-        aim[1] -= (0.087 if mid > 0.06 else 0.023) * min(1.0, extent / 0.3)
-        covered = max(span, extent * 1.26 + 0.14)
+        aim[1] -= (0.080 if mid > 0.06 else 0.023) * min(1.0, extent / 0.3)
+        covered = max(span, extent * 1.11 + 0.16)
         self.studio.view(
-            eye=EYE, up=UP, aim=aim, span=covered + 1.07 * slip, distance=2.55
+            eye=EYE,
+            up=UP,
+            aim=aim,
+            span=min(1.72, covered + 1.15 * slip),
+            distance=2.55,
         )
         self.studio.d.mocap_pos[0, 1] = -0.072 - 0.82 * ramp(t - LIFT, 480.0)
         return self.studio.frame(self.q[t])
@@ -130,13 +135,15 @@ class View:
         a, b = self.maxima[k]
         if np.any(self.external[self.at : stop] > 0.01):
             status, tint = "再次接触外部支撑", RED
-        elif np.any(self.hand[self.at : stop] <= 1) or a >= 35:
-            status, tint = "超出保持条件", RED
+        elif a >= 35:
+            status, tint = "位移达到 35 mm", RED
+        elif np.any(self.hand[self.at : stop] <= 1):
+            status, tint = "接触曾不足 1 N", RED
         elif a > 10 or b > 10:
             status, tint = "姿态越界", AMBER
         elif t == END:
             status, tint = (
-                ("全程稳定", TEAL) if self.row["success"] else ("运动检查未过", AMBER)
+                ("离托后稳定", TEAL) if self.row["success"] else ("运动检查未过", AMBER)
             )
         else:
             status, tint = "姿态在限值内", TEAL
@@ -175,7 +182,7 @@ def frame(views, count, index, t):
         label(im, (x + 855, 767), value, 28, tint, "Medium", "rm")
         label(im, (x + 23, 820), "电机力矩平方和   ·   近 100 ms", 24, MUTED)
         label(im, (x + 855, 820), f"{cost:.4f}  N²·m²", 26, TEXT, "Medium", "rm")
-        label(im, (x + 23, 875), "全部 18 只手   /   全程稳定", 24, MUTED)
+        label(im, (x + 23, 875), "全部 18 只手   /   离托后稳定", 24, MUTED)
         passed = count.get((shape, g, arm))
         label(
             im,
