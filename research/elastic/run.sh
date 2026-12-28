@@ -229,7 +229,11 @@ case "${1:-smoke}" in
     margin)
         .venv/bin/python -B scripts/glove_buffer_motion.py --jobs "$workers"
         ;;
-    restore-edge|restore-guard|restore-validation)
+    restore-trace)
+        .venv/bin/python -B scripts/glove_restore_trace.py --capture
+        .venv/bin/python -B scripts/glove_restore_trace.py
+        ;;
+    restore-edge|restore-guard|restore-validation|restore-rebound|restore-replicate)
         .venv/bin/python -B scripts/glove_restore.py --jobs "$workers" --phase "${1#restore-}"
         ;;
     restore-pairs)
@@ -315,5 +319,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|duration|margin|feed|end-pilot|end-pairs|reopen|settle-tune|settle-test|neighbor|paths|original-paths|path-trace|cross|cross6|mixed|mixed-load|mixed-review|mixed-restore|restore-pairs|restore-edge|restore-guard|restore-validation|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|duration|margin|feed|end-pilot|end-pairs|reopen|settle-tune|settle-test|neighbor|paths|original-paths|path-trace|cross|cross6|mixed|mixed-load|mixed-review|mixed-restore|restore-pairs|restore-edge|restore-guard|restore-validation|restore-replicate|restore-rebound|restore-trace|hold' >&2; exit 2 ;;
 esac
