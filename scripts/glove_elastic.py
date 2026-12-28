@@ -7,11 +7,22 @@ Flexion rotates s toward -h. This module has no rendering or robot state.
 
 from dataclasses import dataclass
 from pathlib import Path
+
 import numpy as np
 from scipy.optimize import root
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/glove"
+
+
+# Small reference inputs for reproducible controller trials from a clean clone.
+def calibration_path(path):
+    """Prefer newly generated laws, fall back to the versioned calibration."""
+    if path.is_file():
+        return path
+    return ROOT / "models/glove" / path.relative_to(OUT)
+
+
 DIGITS = ("index", "middle", "ring", "pinky")
 FE = np.array([5, 9, 13, 18])
 AA = FE + 1
@@ -76,14 +87,14 @@ class Leaf:
         energy = 0.5 * self.EI * (self.length * k0**2 - 2 * k0 * q + A * peak)
         moment = self.EI * (k0 - peak * np.sqrt(C) + 0.5 * peak**2 * (h * C - a * S))
         stress = 0.5 * self.E * self.gauge * np.maximum(abs(peak - k0), abs(k0))
-        return dict(
-            torque=moment * 0.001,
-            energy=energy * 0.001,
-            span=length,
-            tail=self.length - self.grip - length,
-            peak=peak,
-            stress=stress,
-        )
+        return {
+            "torque": moment * 0.001,
+            "energy": energy * 0.001,
+            "span": length,
+            "tail": self.length - self.grip - length,
+            "peak": peak,
+            "stress": stress,
+        }
 
     def total(self, q):
         a = [self.bend(q, k) for k in range(self.count)]
@@ -205,20 +216,20 @@ class Spring:
         res = root(evaluate, x0, jac=True, tol=1.0e-10)
         if np.max(abs(res.fun)) > 1.0e-7:
             raise RuntimeError("Spiral equilibrium failed")
-        delta, edges, error, rate, f = evaluate(res.x, True)
+        _delta, edges, error, rate, f = evaluate(res.x, True)
         du = -rate[0] + f @ perpendicular(rotated + 0.5 * edges[0])
         energy = self.EI * (rate**2 @ length)
         points = rotated + np.vstack([np.zeros(2), edges.cumsum(0)])
-        return dict(
-            torque=-2 * self.EI * du * 0.001,
-            energy=energy * 0.001,
-            stress=0.5 * self.E * self.radial * abs(rate).max(),
-            residual=np.linalg.norm(error),
-            center=points,
-            length=length.sum(),
-            reaction=self.EI * np.linalg.norm(f),
-            curvature=rate,
-        )
+        return {
+            "torque": -2 * self.EI * du * 0.001,
+            "energy": energy * 0.001,
+            "stress": 0.5 * self.E * self.radial * abs(rate).max(),
+            "residual": np.linalg.norm(error),
+            "center": points,
+            "length": length.sum(),
+            "reaction": self.EI * np.linalg.norm(f),
+            "curvature": rate,
+        }
 
 
 SPIRAL = Spring()

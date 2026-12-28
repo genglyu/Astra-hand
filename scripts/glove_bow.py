@@ -1,14 +1,15 @@
 """Fixed-clamp outward arches. Dimensional stacks, energy, stress and branch checks."""
 
 import argparse
-from dataclasses import dataclass, replace, asdict
-from functools import lru_cache
 import json
-from pathlib import Path
+from dataclasses import asdict, dataclass, replace
+from functools import lru_cache
 from multiprocessing import get_context
+from pathlib import Path
+
 import numpy as np
 from glove_arch import Arch
-from glove_elastic import OUT
+from glove_elastic import OUT, calibration_path
 
 BASE = OUT / "clamped"
 
@@ -123,7 +124,7 @@ PACKS = (ROOT, MIDDLE, THUMB, TIP, BASAL)
 @lru_cache(maxsize=10)
 def bank(pack):
     path = BASE / "law" / (pack.key + ".npz")
-    with np.load(path, allow_pickle=False) as data:
+    with np.load(calibration_path(path), allow_pickle=False) as data:
         if data["spec"].item() != pack.spec():
             raise ValueError(f"Rebuild {pack.key} after changing geometry")
         return dict(data)
@@ -145,12 +146,11 @@ def curve(pack, n=96, step=1.0):
         np.linspace(
             pack.minimum,
             pack.maximum,
-            1 + int(round((pack.maximum - pack.minimum) / step)),
+            1 + round((pack.maximum - pack.minimum) / step),
         )
     )
     stored = []
     seeds = [None] * pack.count
-    extremes = {}
     for k, q in enumerate(angles):
         states = []
         profiles = []
@@ -172,20 +172,20 @@ def curve(pack, n=96, step=1.0):
             ]
         )
         stored.append(
-            dict(
-                positions=[s["xy"] for s in states],
-                torques=[s["torque"] for s in states],
-                energies=[s["energy"] for s in states],
-                stress=[np.max(s["stress"]) for s in states],
-                curvature=[s["curvature"] for s in states],
-                load=[s["force"] for s in states],
-                margin=[s["margin"] for s in states],
-                gap=gaps,
-                apex=[s["apex"] for s in states],
-                residual=[s["residual"] for s in states],
-                end_moment=[s["end_moment_Nmm"] for s in states],
-                out_min=[s["rise"] for s in states],
-            )
+            {
+                "positions": [s["xy"] for s in states],
+                "torques": [s["torque"] for s in states],
+                "energies": [s["energy"] for s in states],
+                "stress": [np.max(s["stress"]) for s in states],
+                "curvature": [s["curvature"] for s in states],
+                "load": [s["force"] for s in states],
+                "margin": [s["margin"] for s in states],
+                "gap": gaps,
+                "apex": [s["apex"] for s in states],
+                "residual": [s["residual"] for s in states],
+                "end_moment": [s["end_moment_Nmm"] for s in states],
+                "out_min": [s["rise"] for s in states],
+            }
         )
     data = {k: np.stack([r[k] for r in stored]) for k in stored[0]}
     data["angles"] = angles
@@ -204,28 +204,28 @@ def overview(pack, x):
     i = np.argmin(abs(q))
     bend_error = abs(x["out_min"]).max()
     idx = np.linspace(0, len(q) - 1, 6).round().astype(int)
-    return dict(
-        spec=asdict(pack),
-        n=int(x["n"]),
-        peak_MPa=float(np.max(x["stress"])),
-        min_stability=float(np.min(x["margin"])),
-        min_gap_mm=float(np.min(x["gap"])),
-        gap_at_deg=float(np.rad2deg(q[k])),
-        gap_pair=[int(j + 1), int(j + 2)],
-        peak_force_N=float(np.max(x["load"].sum(1))),
-        peak_end_moment_Nmm=float(np.max(np.sum(abs(x["end_moment"]), 1))),
-        max_inward_mm=float(bend_error),
-        residual=float(x["residual"].max()),
-        arch_height_mm=[float(x["apex"].min()), float(x["apex"].max())],
-        release_J=float(x["energy"][i] - x["energy"][-1]),
-        zero_Nm=float(t[i]),
-        angles_deg=np.rad2deg(q[idx]).tolist(),
-        torques_Nm=t[idx].tolist(),
-        torque_range_Nm=[float(t.min()), float(t.max())],
-        min_tangent_stiffness=float(np.min(-np.diff(t) / np.diff(q))),
-        fixed_span_mm=[pack.layer(j).length for j in range(pack.count)],
-        cut_mm=[pack.layer(j).length + pack.grip * 2 for j in range(pack.count)],
-    )
+    return {
+        "spec": asdict(pack),
+        "n": int(x["n"]),
+        "peak_MPa": float(np.max(x["stress"])),
+        "min_stability": float(np.min(x["margin"])),
+        "min_gap_mm": float(np.min(x["gap"])),
+        "gap_at_deg": float(np.rad2deg(q[k])),
+        "gap_pair": [int(j + 1), int(j + 2)],
+        "peak_force_N": float(np.max(x["load"].sum(1))),
+        "peak_end_moment_Nmm": float(np.max(np.sum(abs(x["end_moment"]), 1))),
+        "max_inward_mm": float(bend_error),
+        "residual": float(x["residual"].max()),
+        "arch_height_mm": [float(x["apex"].min()), float(x["apex"].max())],
+        "release_J": float(x["energy"][i] - x["energy"][-1]),
+        "zero_Nm": float(t[i]),
+        "angles_deg": np.rad2deg(q[idx]).tolist(),
+        "torques_Nm": t[idx].tolist(),
+        "torque_range_Nm": [float(t.min()), float(t.max())],
+        "min_tangent_stiffness": float(np.min(-np.diff(t) / np.diff(q))),
+        "fixed_span_mm": [pack.layer(j).length for j in range(pack.count)],
+        "cut_mm": [pack.layer(j).length + pack.grip * 2 for j in range(pack.count)],
+    }
 
 
 def create(job):

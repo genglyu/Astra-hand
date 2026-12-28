@@ -16,6 +16,7 @@ run_simulation_script() {
 case "$cmd" in
     setup) exec scripts/setup.sh "$@" ;;
     setup-t800) exec scripts/setup_t800.sh "$@" ;;
+    glove-test|glove-contact|glove-precision) run_simulation_script "$@" ;;
     card-sheet) exec /usr/bin/python3 scripts/card_sheet.py "$@" ;;
     chop-trial|chopsticks) exec .venv/bin/python scripts/chop_record.py "$@" ;;
     chop-demo)

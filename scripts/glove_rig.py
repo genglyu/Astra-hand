@@ -5,19 +5,21 @@ sources. A sealed short gauge and two identical balance beams with the same
 mass but different ballast locations. Motion after release is gravity only.
 """
 
+import json
 from dataclasses import dataclass
 from functools import lru_cache
 from xml.etree import ElementTree as ET
-import json
-import numpy as np
+
 import mujoco as mj
-from glove_model import OUT, install, vec, curves
+import numpy as np
+from demo import check_commands
 from glove_control import Glove
+from glove_elastic import calibration_path
+from glove_model import OUT, curves, install, vec
 from hand import wave_xml
 from pen_lab import compact
-from spring_bench import GRIP, OPEN, OFF, ramp
-from spin import SPEED, LOW, HIGH
-from demo import check_commands
+from spin import HIGH, LOW, SPEED
+from spring_bench import GRIP, OFF, OPEN, ramp
 
 SHAPES = ("short", "near", "far")
 CONDITIONS = ("stock", "full", "center", "free")
@@ -71,7 +73,9 @@ class Trial:
 def masses(name, system="slide"):
     if system != "slide":
         return json.loads(
-            (OUT / "clamped" / "model" / f"right_{name}_{system}.json").read_text()
+            calibration_path(
+                OUT / "clamped" / "model" / f"right_{name}_{system}.json"
+            ).read_text()
         )
     return json.loads((OUT / "model" / ("right_" + name + ".json")).read_text())
 
@@ -82,7 +86,9 @@ def handle(radius=24.0):
     return (
         np.vstack(
             [
-                np.column_stack([radius * np.cos(a), np.full(40, y), radius * np.sin(a)])
+                np.column_stack(
+                    [radius * np.cos(a), np.full(40, y), radius * np.sin(a)]
+                )
                 for y in [-66.0, 58.0]
             ]
         )
@@ -100,7 +106,7 @@ def bar(length, w, h, bevel):
     return np.array(v) * 0.001
 
 
-def gauge(shape, radius=24.):
+def gauge(shape, radius=24.0):
     if shape == "cylinder":
         return [("grip", handle(radius), [0, 0, 0], 1.0, "coal")]
     if shape == "short":
@@ -146,7 +152,7 @@ def assembly(c, *, visual=False, empty=False):
         world, "body", name="gauge", pos=vec([0.047, 0.0, 0.078 + 0.001 * c.offset])
     )
     ET.SubElement(tool, "freejoint", name="mobile")
-    for name, v, p, f, _ in gauge(c.shape,c.radius):
+    for name, v, p, f, _ in gauge(c.shape, c.radius):
         ET.SubElement(root.find("asset"), "mesh", name=name, vertex=vec(v.ravel()))
         ET.SubElement(
             tool,
@@ -180,7 +186,7 @@ def assembly(c, *, visual=False, empty=False):
         )
 
     support("platen", "0 0 .078", ".12 .006 .195")
-    if c.shape in ("near","far"):
+    if c.shape in ("near", "far"):
         # Separate outboard rest on the same table. Both supports leave
         # with the table before the instrumented holding interval.
         support("cradle", "0 .06499 .188", ".031 .06499 .006")
@@ -367,22 +373,22 @@ def run(c, *, law=None, model=None):
         assert not tau[start:stop].any()
     assert not any(w.number for w in d.warning)
     assert not (d.qfrc_applied.any() or d.xfrc_applied.any())
-    a = dict(
-        qpos=q,
-        qvel=v,
-        qacc=accel,
-        commands=u,
-        torque=tau,
-        passive=passive,
-        normal=load,
-        depth=depth,
-        com=com,
-        table=table,
-        index=tip,
-        clips=clips,
-        start=start,
-        stop=stop,
-    )
+    a = {
+        "qpos": q,
+        "qvel": v,
+        "qacc": accel,
+        "commands": u,
+        "torque": tau,
+        "passive": passive,
+        "normal": load,
+        "depth": depth,
+        "com": com,
+        "table": table,
+        "index": tip,
+        "clips": clips,
+        "start": start,
+        "stop": stop,
+    }
     return report(c, m, a), a
 
 
@@ -390,15 +396,15 @@ def summarize(a, i):
     dq = np.diff(a["qpos"][:, :22], axis=0)[i]
     tau = a["torque"][i]
     rms = np.sqrt((tau**2).mean(0))
-    return dict(
-        sum_mean_Nm2=float(rms @ rms),
-        joint_rms_Nm=rms.tolist(),
-        sum_rms_Nm=float(rms.sum()),
-        peak_Nm=float(abs(tau).max()),
-        power_proxy_Nm2s=float((tau**2).sum() * 0.001),
-        positive_work_J=float(np.maximum(tau * dq, 0.0).sum()),
-        abs_work_J=float(np.abs(tau * dq).sum()),
-    )
+    return {
+        "sum_mean_Nm2": float(rms @ rms),
+        "joint_rms_Nm": rms.tolist(),
+        "sum_rms_Nm": float(rms.sum()),
+        "peak_Nm": float(abs(tau).max()),
+        "power_proxy_Nm2s": float((tau**2).sum() * 0.001),
+        "positive_work_J": float(np.maximum(tau * dq, 0.0).sum()),
+        "abs_work_J": float(np.abs(tau * dq).sum()),
+    }
 
 
 def rotation_error(x, ref):
@@ -427,40 +433,40 @@ def report(c, m, a):
     free = forces[:, 6].max() < 0.001
     pos_all = 1000.0 * np.linalg.norm(q[T0 : u + 1, 22:25] - q[0, 22:25], axis=1)
     angle_all = rotation_error(q[T0 : u + 1, 25:], q[0, 25:])
-    return dict(
-        trial=vars(c),
-        duration_s=(u - t) * 0.001,
-        weight_g=m.body("gauge").mass[0] * 1000.0,
-        added_g=masses(c.index, c.system)["grams"] if c.design != "stock" else 0.0,
-        com_mm=(1000.0 * m.body("gauge").ipos).tolist(),
-        start_shift_mm=float(lead),
-        start_deg=float(yaw),
-        steady_held=bool(held.all() and free),
-        aligned=bool(lead < 12.0 and yaw < 12.0),
-        held=bool(held.all() and lead < 12.0 and yaw < 12.0 and free),
-        support_free=bool(free),
-        exit_s=None if not len(loss) else float((loss[0] + T0 - t) * 0.001),
-        drift_mm=float(travel.max()),
-        rotation_deg=float(turn.max()),
-        total_mm=float(pos_all.max()),
-        total_deg=float(angle_all.max()),
-        max_joint_drift_deg=float(np.rad2deg(err.max())),
-        mean_hand_deg=np.rad2deg(q[sl, :22].mean(0)).tolist(),
-        index_excursion_mm=float(transfer.max()),
-        index_peak_N=float(a["normal"][1350:u, 2].max()),
-        normal_N=dict(zip(LABELS, a["normal"][sl].mean(0).tolist())),
-        grip_N=float(a["normal"][sl, :6].sum(1).mean()),
-        close=summarize(a, slice(0, 1350)),
-        finger=summarize(a, slice(1350, 2250)),
-        hold=summarize(a, sl),
-        open=summarize(a, slice(u, u + RETURN)),
-        idle=summarize(a, slice(-200, None)),
-        all=summarize(a, slice(None)),
-        depth_mm=float(a["depth"][:u].max()),
-        peak_speed_ratio=float(vratio[:u].max()),
-        post_peak_ratio=float(vratio[u:].max()),
-        clips=int(a["clips"].sum()),
-        command_violations=violations,
-        peak_cut_Nm=float(abs(a["torque"][sl]).max()) if c.cut else None,
-        released=bool((q[-1, 23] < -0.055) and a["normal"][-10:, :6].max() < 0.01),
-    )
+    return {
+        "trial": vars(c),
+        "duration_s": (u - t) * 0.001,
+        "weight_g": m.body("gauge").mass[0] * 1000.0,
+        "added_g": masses(c.index, c.system)["grams"] if c.design != "stock" else 0.0,
+        "com_mm": (1000.0 * m.body("gauge").ipos).tolist(),
+        "start_shift_mm": float(lead),
+        "start_deg": float(yaw),
+        "steady_held": bool(held.all() and free),
+        "aligned": bool(lead < 12.0 and yaw < 12.0),
+        "held": bool(held.all() and lead < 12.0 and yaw < 12.0 and free),
+        "support_free": bool(free),
+        "exit_s": None if not len(loss) else float((loss[0] + T0 - t) * 0.001),
+        "drift_mm": float(travel.max()),
+        "rotation_deg": float(turn.max()),
+        "total_mm": float(pos_all.max()),
+        "total_deg": float(angle_all.max()),
+        "max_joint_drift_deg": float(np.rad2deg(err.max())),
+        "mean_hand_deg": np.rad2deg(q[sl, :22].mean(0)).tolist(),
+        "index_excursion_mm": float(transfer.max()),
+        "index_peak_N": float(a["normal"][1350:u, 2].max()),
+        "normal_N": dict(zip(LABELS, a["normal"][sl].mean(0).tolist())),
+        "grip_N": float(a["normal"][sl, :6].sum(1).mean()),
+        "close": summarize(a, slice(0, 1350)),
+        "finger": summarize(a, slice(1350, 2250)),
+        "hold": summarize(a, sl),
+        "open": summarize(a, slice(u, u + RETURN)),
+        "idle": summarize(a, slice(-200, None)),
+        "all": summarize(a, slice(None)),
+        "depth_mm": float(a["depth"][:u].max()),
+        "peak_speed_ratio": float(vratio[:u].max()),
+        "post_peak_ratio": float(vratio[u:].max()),
+        "clips": int(a["clips"].sum()),
+        "command_violations": violations,
+        "peak_cut_Nm": float(abs(a["torque"][sl]).max()) if c.cut else None,
+        "released": bool((q[-1, 23] < -0.055) and a["normal"][-10:, :6].max() < 0.01),
+    }

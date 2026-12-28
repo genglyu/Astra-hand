@@ -6,9 +6,21 @@ import os
 from functools import lru_cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
 import numpy as np
-from glove_elastic import OUT, AA, FE, PIP, SPIRAL, SCALE, DEPTH, ROOT_LEAF, MIDDLE_LEAF
-from hand import URDF, LEFT_URDF, wave_xml
+from glove_elastic import (
+    AA,
+    DEPTH,
+    FE,
+    MIDDLE_LEAF,
+    OUT,
+    PIP,
+    ROOT_LEAF,
+    SCALE,
+    SPIRAL,
+    calibration_path,
+)
+from hand import LEFT_URDF, URDF, wave_xml
 
 NS = "urn:astra-hand:glove:v2"
 ET.register_namespace("glove", NS)
@@ -23,7 +35,7 @@ def rotor(q, trim=0.0, source="rotor"):
 
 @lru_cache(maxsize=8)
 def table(source):
-    data = json.loads((OUT / "fea" / (source + ".json")).read_text())
+    data = json.loads(calibration_path(OUT / "fea" / (source + ".json")).read_text())
     assert data["width"] == SPIRAL.radial and data["turns"] == SPIRAL.turns
     rows = np.asarray(
         [[0.0, 0.0, 0.0]]
@@ -131,11 +143,11 @@ def mass_distribution(d):
                 np.eye(3) * np.dot(a, a) - np.outer(a, a)
             )
         assert np.linalg.eigvalsh(tensor).min() > 0.0
-        mounts[d.m.body(b).name] = dict(
-            mass_kg=float(mm * 0.001),
-            center_m=(com * 0.001).tolist(),
-            inertia=(tensor * 1e-9).tolist(),
-        )
+        mounts[d.m.body(b).name] = {
+            "mass_kg": float(mm * 0.001),
+            "center_m": (com * 0.001).tolist(),
+            "inertia": (tensor * 1e-9).tolist(),
+        }
     return {
         "hand": d.side,
         "index": d.index,

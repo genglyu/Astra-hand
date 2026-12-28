@@ -1,0 +1,1664 @@
+{
+  "hand": "right",
+  "index": "center",
+  "grams": 49.27526834912669,
+  "parts": [
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "anchor",
+      "type": "arm",
+      "mass_g": 0.42956534546933106,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "post_-1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "post_1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "floor",
+      "type": "frame",
+      "mass_g": 0.07739221511491362,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "stator",
+      "type": "arm",
+      "mass_g": 0.20282073957795632,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "shield",
+      "type": "cover",
+      "mass_g": 0.06549791975913791,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "spindle",
+      "type": "axle",
+      "mass_g": 0.11525204784304047,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "bearing",
+      "type": "axle",
+      "mass_g": 0.0028367617544798906,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "cap_bearing",
+      "type": "axle",
+      "mass_g": 0.0021359147327848576,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "head",
+      "type": "axle",
+      "mass_g": 0.02081058386574387,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "rocker",
+      "type": "axle",
+      "mass_g": 0.5680501753414959,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "rocker_web",
+      "type": "arm",
+      "mass_g": 0.10406238061719779,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "seat",
+      "type": "carrier",
+      "mass_g": 0.30600144950146135,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "spiral",
+      "type": "rotor",
+      "mass_g": 1.4200618220204926,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "fe",
+      "part": "knuckle",
+      "type": "pad",
+      "mass_g": 0.011129105017808914,
+      "link": "right_index_MCP_VL"
+    },
+    {
+      "finger": 0,
+      "holder": "pp",
+      "part": "saddle",
+      "type": "pad",
+      "mass_g": 0.06962168309427967,
+      "link": "right_index_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "anchor",
+      "type": "arm",
+      "mass_g": 0.42956534546933106,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "post_-1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "post_1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "floor",
+      "type": "frame",
+      "mass_g": 0.07739221511491362,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "stator",
+      "type": "arm",
+      "mass_g": 0.20282073957795632,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "bridge_cap",
+      "type": "arm",
+      "mass_g": 0.14986812148277318,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "spindle",
+      "type": "axle",
+      "mass_g": 0.11525204784304047,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "bearing",
+      "type": "axle",
+      "mass_g": 0.0028367617544798906,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "cap_bearing",
+      "type": "axle",
+      "mass_g": 0.0021359147327848576,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "head",
+      "type": "axle",
+      "mass_g": 0.02081058386574387,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "rocker",
+      "type": "axle",
+      "mass_g": 0.5680501753414959,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "rocker_web",
+      "type": "arm",
+      "mass_g": 0.10406238061719779,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "bridge",
+      "type": "axle",
+      "mass_g": 1.3039292367513498,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "rib",
+      "type": "arm",
+      "mass_g": 0.6312393370418686,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "upper",
+      "type": "carrier",
+      "mass_g": 0.3190543554052776,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "lower",
+      "type": "carrier",
+      "mass_g": 0.11927520740527763,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "spiral",
+      "type": "rotor",
+      "mass_g": 1.4200618220204926,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "knuckle",
+      "type": "pad",
+      "mass_g": 0.010638499034970125,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "saddle",
+      "type": "pad",
+      "mass_g": 0.03879668565437064,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "back",
+      "type": "pad",
+      "mass_g": 0.09846764191526904,
+      "link": "right_hand_C_MC"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "proximal",
+      "type": "pad",
+      "mass_g": 0.050276484925322946,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "mp",
+      "part": "middle",
+      "type": "pad",
+      "mass_g": 0.05989784100458053,
+      "link": "right_middle_MP"
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_prox",
+      "type": "carrier",
+      "mass_g": 0.31573948980274247,
+      "link": "right_hand_C_MC"
+    },
+    {
+      "finger": 1,
+      "holder": "fe",
+      "part": "mc_dist",
+      "type": "carrier",
+      "mass_g": 0.3157394898027423,
+      "link": "right_middle_MCP_VL"
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_01",
+      "type": "root",
+      "mass_g": 0.643628800000014,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.32181440000000044,
+        0.3218143999999962
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_02",
+      "type": "root",
+      "mass_g": 0.6529950399999924,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3264975200000013,
+        0.32649752000000365
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_03",
+      "type": "root",
+      "mass_g": 0.6623612800000047,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.33118064000000447,
+        0.33118064000000447
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_04",
+      "type": "root",
+      "mass_g": 0.6717275199999838,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3358637600000006,
+        0.3358637599999994
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_05",
+      "type": "root",
+      "mass_g": 0.6810937599999692,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3405468800000007,
+        0.3405468799999988
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_06",
+      "type": "root",
+      "mass_g": 0.6904600000000093,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3452299999999975,
+        0.3452300000000006
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_07",
+      "type": "root",
+      "mass_g": 0.6998262400000083,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3499131200000086,
+        0.34991312000000496
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_08",
+      "type": "root",
+      "mass_g": 0.709192480000007,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3545962399999969,
+        0.3545962400000014
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_09",
+      "type": "root",
+      "mass_g": 0.7185587199999842,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3592793600000014,
+        0.35927935999999683
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "base",
+      "part": "mc_strip_10",
+      "type": "root",
+      "mass_g": 0.7279249599999669,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.36396248000000253,
+        0.36396248000000164
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_prox",
+      "type": "carrier",
+      "mass_g": 0.1669970353719376,
+      "link": "right_middle_PP"
+    },
+    {
+      "finger": 1,
+      "holder": "mp",
+      "part": "ip_dist",
+      "type": "carrier",
+      "mass_g": 0.16699703537193722,
+      "link": "right_middle_MP"
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_01",
+      "type": "middle",
+      "mass_g": 0.2715451199999931,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.13577255999999566,
+        0.13577255999999988
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_02",
+      "type": "middle",
+      "mass_g": 0.27528782400000285,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.13764391200000003,
+        0.13764391200000475
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_03",
+      "type": "middle",
+      "mass_g": 0.2790305280000013,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.13951526399999595,
+        0.139515264000002
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_04",
+      "type": "middle",
+      "mass_g": 0.28277323199999826,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.14138661600000177,
+        0.14138661600000382
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_05",
+      "type": "middle",
+      "mass_g": 0.28651593599999514,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.14325796799999396,
+        0.1432579679999998
+      ]
+    },
+    {
+      "finger": 1,
+      "holder": "pp",
+      "part": "ip_strip_06",
+      "type": "middle",
+      "mass_g": 0.2902586399999966,
+      "link": "right_middle_PP",
+      "lumped_split_g": [
+        0.14512931999999948,
+        0.14512932000000192
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "anchor",
+      "type": "arm",
+      "mass_g": 0.42956534546933106,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "post_-1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "post_1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "floor",
+      "type": "frame",
+      "mass_g": 0.07739221511491362,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "stator",
+      "type": "arm",
+      "mass_g": 0.20282073957795632,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "bridge_cap",
+      "type": "arm",
+      "mass_g": 0.14986812148277318,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "spindle",
+      "type": "axle",
+      "mass_g": 0.11525204784304047,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "bearing",
+      "type": "axle",
+      "mass_g": 0.0028367617544798906,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "cap_bearing",
+      "type": "axle",
+      "mass_g": 0.0021359147327848576,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "head",
+      "type": "axle",
+      "mass_g": 0.02081058386574387,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "rocker",
+      "type": "axle",
+      "mass_g": 0.5680501753414959,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "rocker_web",
+      "type": "arm",
+      "mass_g": 0.10406238061719779,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "bridge",
+      "type": "axle",
+      "mass_g": 1.3039292367513498,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "rib",
+      "type": "arm",
+      "mass_g": 0.6312393370418686,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "upper",
+      "type": "carrier",
+      "mass_g": 0.3190543554052776,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "lower",
+      "type": "carrier",
+      "mass_g": 0.11927520740527763,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "spiral",
+      "type": "rotor",
+      "mass_g": 1.4200618220204926,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "knuckle",
+      "type": "pad",
+      "mass_g": 0.009596934104602722,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "saddle",
+      "type": "pad",
+      "mass_g": 0.040440038723625754,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "back",
+      "type": "pad",
+      "mass_g": 0.08105460533356743,
+      "link": "right_hand_C_MC"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "proximal",
+      "type": "pad",
+      "mass_g": 0.051998217404163334,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "mp",
+      "part": "middle",
+      "type": "pad",
+      "mass_g": 0.06046156283113142,
+      "link": "right_ring_MP"
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_prox",
+      "type": "carrier",
+      "mass_g": 0.31573948980274247,
+      "link": "right_hand_C_MC"
+    },
+    {
+      "finger": 2,
+      "holder": "fe",
+      "part": "mc_dist",
+      "type": "carrier",
+      "mass_g": 0.3157394898027423,
+      "link": "right_ring_MCP_VL"
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_01",
+      "type": "root",
+      "mass_g": 0.643628800000014,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.32181439999999456,
+        0.3218143999999962
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_02",
+      "type": "root",
+      "mass_g": 0.6529950399999924,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3264975200000016,
+        0.32649752000000365
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_03",
+      "type": "root",
+      "mass_g": 0.6623612800000047,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.331180640000001,
+        0.33118064000000447
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_04",
+      "type": "root",
+      "mass_g": 0.6717275199999838,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3358637599999964,
+        0.3358637599999994
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_05",
+      "type": "root",
+      "mass_g": 0.6810937599999692,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3405468799999994,
+        0.3405468799999988
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_06",
+      "type": "root",
+      "mass_g": 0.6904600000000093,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3452300000000033,
+        0.3452300000000006
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_07",
+      "type": "root",
+      "mass_g": 0.6998262400000083,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3499131200000014,
+        0.34991312000000496
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_08",
+      "type": "root",
+      "mass_g": 0.709192480000007,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.35459623999999607,
+        0.3545962400000014
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_09",
+      "type": "root",
+      "mass_g": 0.7185587199999842,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.3592793600000017,
+        0.35927935999999683
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "base",
+      "part": "mc_strip_10",
+      "type": "root",
+      "mass_g": 0.7279249599999669,
+      "link": "right_hand_C_MC",
+      "lumped_split_g": [
+        0.36396247999999604,
+        0.36396248000000164
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_prox",
+      "type": "carrier",
+      "mass_g": 0.1669970353719376,
+      "link": "right_ring_PP"
+    },
+    {
+      "finger": 2,
+      "holder": "mp",
+      "part": "ip_dist",
+      "type": "carrier",
+      "mass_g": 0.16699703537193722,
+      "link": "right_ring_MP"
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_01",
+      "type": "middle",
+      "mass_g": 0.2715451199999931,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.13577255999999566,
+        0.13577255999999974
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_02",
+      "type": "middle",
+      "mass_g": 0.27528782400000285,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.13764391200000003,
+        0.1376439120000049
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_03",
+      "type": "middle",
+      "mass_g": 0.2790305280000013,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.13951526399999595,
+        0.13951526400000186
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_04",
+      "type": "middle",
+      "mass_g": 0.28277323199999826,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.14138661600000177,
+        0.14138661600000407
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_05",
+      "type": "middle",
+      "mass_g": 0.28651593599999514,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.14325796799999396,
+        0.14325796799999962
+      ]
+    },
+    {
+      "finger": 2,
+      "holder": "pp",
+      "part": "ip_strip_06",
+      "type": "middle",
+      "mass_g": 0.2902586399999966,
+      "link": "right_ring_PP",
+      "lumped_split_g": [
+        0.14512931999999948,
+        0.14512932000000192
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "anchor",
+      "type": "arm",
+      "mass_g": 0.42956534546933106,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "post_-1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "post_1",
+      "type": "arm",
+      "mass_g": 0.025399325040045117,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "floor",
+      "type": "frame",
+      "mass_g": 0.07739221511491362,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "stator",
+      "type": "arm",
+      "mass_g": 0.20282073957795632,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "bridge_cap",
+      "type": "arm",
+      "mass_g": 0.14986812148277318,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "spindle",
+      "type": "axle",
+      "mass_g": 0.11525204784304047,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "bearing",
+      "type": "axle",
+      "mass_g": 0.0028367617544798906,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "cap_bearing",
+      "type": "axle",
+      "mass_g": 0.0021359147327848576,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "head",
+      "type": "axle",
+      "mass_g": 0.02081058386574387,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "rocker",
+      "type": "axle",
+      "mass_g": 0.5680501753414959,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "rocker_web",
+      "type": "arm",
+      "mass_g": 0.10406238061719779,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "bridge",
+      "type": "axle",
+      "mass_g": 1.3039292367513498,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "rib",
+      "type": "arm",
+      "mass_g": 0.6312393370418686,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "upper",
+      "type": "carrier",
+      "mass_g": 0.3190543554052776,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "lower",
+      "type": "carrier",
+      "mass_g": 0.11927520740527763,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "spiral",
+      "type": "rotor",
+      "mass_g": 1.4200618220204926,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "knuckle",
+      "type": "pad",
+      "mass_g": 0.009037144487386592,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "saddle",
+      "type": "pad",
+      "mass_g": 0.04140428751348945,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "back",
+      "type": "pad",
+      "mass_g": 0.0860152498359398,
+      "link": "right_pinky_MC"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "proximal",
+      "type": "pad",
+      "mass_g": 0.0528537158799842,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "mp",
+      "part": "middle",
+      "type": "pad",
+      "mass_g": 0.06087457212799065,
+      "link": "right_pinky_MP"
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_prox",
+      "type": "carrier",
+      "mass_g": 0.31573948980274247,
+      "link": "right_pinky_MC"
+    },
+    {
+      "finger": 3,
+      "holder": "fe",
+      "part": "mc_dist",
+      "type": "carrier",
+      "mass_g": 0.3157394898027423,
+      "link": "right_pinky_MCP_VL"
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_01",
+      "type": "root",
+      "mass_g": 0.643628800000014,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.3218143999999961,
+        0.32181439999999856
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_02",
+      "type": "root",
+      "mass_g": 0.6529950399999924,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.32649752000000115,
+        0.32649752000000065
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_03",
+      "type": "root",
+      "mass_g": 0.6623612800000047,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.3311806400000032,
+        0.3311806400000041
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_04",
+      "type": "root",
+      "mass_g": 0.6717275199999838,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.33586375999999846,
+        0.33586375999999685
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_05",
+      "type": "root",
+      "mass_g": 0.6810937599999692,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.340546879999998,
+        0.34054687999999983
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_06",
+      "type": "root",
+      "mass_g": 0.6904600000000093,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.3452300000000025,
+        0.3452299999999982
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_07",
+      "type": "root",
+      "mass_g": 0.6998262400000083,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.3499131200000017,
+        0.34991312000000385
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_08",
+      "type": "root",
+      "mass_g": 0.709192480000007,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.354596239999999,
+        0.3545962399999977
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_09",
+      "type": "root",
+      "mass_g": 0.7185587199999842,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.3592793600000005,
+        0.3592793599999986
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "base",
+      "part": "mc_strip_10",
+      "type": "root",
+      "mass_g": 0.7279249599999669,
+      "link": "right_pinky_MC",
+      "lumped_split_g": [
+        0.36396247999999864,
+        0.36396248000000037
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_prox",
+      "type": "carrier",
+      "mass_g": 0.1669970353719376,
+      "link": "right_pinky_PP"
+    },
+    {
+      "finger": 3,
+      "holder": "mp",
+      "part": "ip_dist",
+      "type": "carrier",
+      "mass_g": 0.16699703537193722,
+      "link": "right_pinky_MP"
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_01",
+      "type": "middle",
+      "mass_g": 0.2715451199999931,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.13577255999999754,
+        0.13577255999999965
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_02",
+      "type": "middle",
+      "mass_g": 0.27528782400000285,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.13764391200000003,
+        0.13764391200000625
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_03",
+      "type": "middle",
+      "mass_g": 0.2790305280000013,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.1395152639999958,
+        0.13951526400000153
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_04",
+      "type": "middle",
+      "mass_g": 0.28277323199999826,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.14138661600000105,
+        0.14138661600000396
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_05",
+      "type": "middle",
+      "mass_g": 0.28651593599999514,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.14325796799999474,
+        0.1432579679999992
+      ]
+    },
+    {
+      "finger": 3,
+      "holder": "pp",
+      "part": "ip_strip_06",
+      "type": "middle",
+      "mass_g": 0.2902586399999966,
+      "link": "right_pinky_PP",
+      "lumped_split_g": [
+        0.14512931999999848,
+        0.14512932000000264
+      ]
+    }
+  ],
+  "mounts": {
+    "right_index_MCP_VL": {
+      "mass_kg": 0.00225726579703973,
+      "center_m": [
+        0.0009200163362945355,
+        -0.022302479499823447,
+        -9.27312438817368e-08
+      ],
+      "inertia": [
+        [
+          6.104070731188324e-08,
+          -1.570708305462712e-08,
+          -1.6245967045101088e-10
+        ],
+        [
+          -1.570708305462712e-08,
+          4.509157524198767e-08,
+          -1.9018104158308756e-14
+        ],
+        [
+          -1.6245967045101088e-10,
+          -1.9018104158308756e-14,
+          6.57415276043972e-08
+        ]
+      ]
+    },
+    "right_index_PP": {
+      "mass_kg": 0.0011887709967504832,
+      "center_m": [
+        0.011066392646348037,
+        2.0199572902096925e-07,
+        -0.019135873093277682
+      ],
+      "inertia": [
+        [
+          1.9246134944291708e-08,
+          -4.600987999505692e-14,
+          -2.4045173028990613e-08
+        ],
+        [
+          -4.600987999505692e-14,
+          8.029754546839078e-08,
+          2.4664946681050528e-14
+        ],
+        [
+          -2.4045173028990613e-08,
+          2.4664946681050528e-14,
+          6.56365140530729e-08
+        ]
+      ]
+    },
+    "right_middle_MCP_VL": {
+      "mass_kg": 0.008020937856376495,
+      "center_m": [
+        0.00994101934119246,
+        -0.03642350705943805,
+        -1.854134328759423e-07
+      ],
+      "inertia": [
+        [
+          2.352832148780353e-06,
+          1.008173006495887e-07,
+          -1.6019630378608994e-10
+        ],
+        [
+          1.008173006495887e-07,
+          5.453594192842672e-07,
+          -9.450306585191368e-12
+        ],
+        [
+          -1.6019630378608994e-10,
+          -9.450306585191368e-12,
+          2.8060421565113122e-06
+        ]
+      ]
+    },
+    "right_middle_PP": {
+      "mass_kg": 0.002350253272916916,
+      "center_m": [
+        0.02325559009693281,
+        2.68494343584228e-07,
+        -0.021288316928824873
+      ],
+      "inertia": [
+        [
+          1.492486898127952e-07,
+          -2.6381238926580474e-12,
+          9.952732820952412e-08
+        ],
+        [
+          -2.6381238926580474e-12,
+          6.036876197230162e-07,
+          1.5060461658296987e-12
+        ],
+        [
+          9.952732820952412e-08,
+          1.5060461658296987e-12,
+          4.69272367610909e-07
+        ]
+      ]
+    },
+    "right_hand_C_MC": {
+      "mass_kg": 0.007668770026854329,
+      "center_m": [
+        -0.0488823619102402,
+        -0.0001269529767243516,
+        0.08194018424945136
+      ],
+      "inertia": [
+        [
+          1.1844577286733982e-06,
+          5.35149537900114e-08,
+          6.697084741498204e-07
+        ],
+        [
+          5.35149537900114e-08,
+          2.286702703178953e-06,
+          -2.3219845474800736e-07
+        ],
+        [
+          6.697084741498204e-07,
+          -2.3219845474800736e-07,
+          2.757635341069088e-06
+        ]
+      ]
+    },
+    "right_middle_MP": {
+      "mass_kg": 0.0010696005163765296,
+      "center_m": [
+        0.010259535858265329,
+        -0.02452936431460543,
+        -3.271556006874435e-07
+      ],
+      "inertia": [
+        [
+          1.0456973160390211e-07,
+          -4.55718155153144e-08,
+          -1.0215180067394953e-13
+        ],
+        [
+          -4.55718155153144e-08,
+          2.9666859629964722e-08,
+          -1.974596872202723e-13
+        ],
+        [
+          -1.0215180067394953e-13,
+          -1.974596872202723e-13,
+          1.246035969491792e-07
+        ]
+      ]
+    },
+    "right_ring_MCP_VL": {
+      "mass_kg": 0.008019896291446126,
+      "center_m": [
+        0.009941763410279386,
+        -0.03642695580769882,
+        -1.854301983453435e-07
+      ],
+      "inertia": [
+        [
+          2.3520906130589997e-06,
+          1.0065889493928108e-07,
+          -1.601970476071585e-10
+        ],
+        [
+          1.0065889493928108e-07,
+          5.453178977483623e-07,
+          -9.446763676514371e-12
+        ],
+        [
+          -1.601970476071585e-10,
+          -9.446763676514371e-12,
+          2.805273004579894e-06
+        ]
+      ]
+    },
+    "right_ring_PP": {
+      "mass_kg": 0.0023536183584650116,
+      "center_m": [
+        0.023254914766813878,
+        2.6836636477713114e-07,
+        -0.02127311822508053
+      ],
+      "inertia": [
+        [
+          1.4964261767031117e-07,
+          -2.6387007137067774e-12,
+          9.954238179584273e-08
+        ],
+        [
+          -2.6387007137067774e-12,
+          6.041947325105376e-07,
+          1.5091196752612305e-12
+        ],
+        [
+          9.954238179584273e-08,
+          1.5091196752612305e-12,
+          4.6941390647816905e-07
+        ]
+      ]
+    },
+    "right_ring_MP": {
+      "mass_kg": 0.0010701642382030805,
+      "center_m": [
+        0.010262330352049305,
+        -0.02452132596282418,
+        -3.271346252535917e-07
+      ],
+      "inertia": [
+        [
+          1.0470345156929e-07,
+          -4.5617445512879486e-08,
+          -1.022785081482341e-13
+        ],
+        [
+          -4.5617445512879486e-08,
+          2.96858470205305e-08,
+          -1.9779191006004777e-13
+        ],
+        [
+          -1.022785081482341e-13,
+          -1.9779191006004777e-13,
+          1.2475127004373141e-07
+        ]
+      ]
+    },
+    "right_pinky_MCP_VL": {
+      "mass_kg": 0.008019336501828902,
+      "center_m": [
+        0.00994200768773249,
+        -0.0364288459777172,
+        4.1338129654200077e-07
+      ],
+      "inertia": [
+        [
+          2.3516942909736526e-06,
+          1.0056879764178786e-07,
+          -1.6355349150829744e-10
+        ],
+        [
+          1.0056879764178786e-07,
+          5.452956751822762e-07,
+          2.5634325305783083e-11
+        ],
+        [
+          -1.6355349150829744e-10,
+          2.5634325305783083e-11,
+          2.804861930266221e-06
+        ]
+      ]
+    },
+    "right_pinky_PP": {
+      "mass_kg": 0.0023554381057306955,
+      "center_m": [
+        0.02325402680345477,
+        -1.5106083863690983e-07,
+        -0.021264982655240235
+      ],
+      "inertia": [
+        [
+          1.4985736739564655e-07,
+          7.072552824792044e-13,
+          9.95628404836269e-08
+        ],
+        [
+          7.072552824792044e-13,
+          6.044725295680393e-07,
+          -9.588659316167934e-13
+        ],
+        [
+          9.95628404836269e-08,
+          -9.588659316167934e-13,
+          4.694922832385423e-07
+        ]
+      ]
+    },
+    "right_pinky_MC": {
+      "mass_kg": 0.003830639139638681,
+      "center_m": [
+        0.05801804537233578,
+        0.004799635191142313,
+        -0.013959196660562152
+      ],
+      "inertia": [
+        [
+          1.6284342117967378e-07,
+          6.916127541169276e-12,
+          -3.2619760528989765e-07
+        ],
+        [
+          6.916127541169276e-12,
+          1.1042717006533858e-06,
+          2.3963846114425075e-12
+        ],
+        [
+          -3.2619760528989765e-07,
+          2.3963846114425075e-12,
+          9.790361829968437e-07
+        ]
+      ]
+    },
+    "right_pinky_MP": {
+      "mass_kg": 0.0010705772474999412,
+      "center_m": [
+        0.010264312819749214,
+        -0.02451565761002085,
+        2.7816280695933e-07
+      ],
+      "inertia": [
+        [
+          1.0480140955819143e-07,
+          -4.5651795802756856e-08,
+          5.179851988565754e-13
+        ],
+        [
+          -4.5651795802756856e-08,
+          2.9700555289723993e-08,
+          1.0797235467622402e-12
+        ],
+        [
+          5.179851988565754e-13,
+          1.0797235467622402e-12,
+          1.2486024793986375e-07
+        ]
+      ]
+    }
+  },
+  "system": "three",
+  "approx": "neutral clamp-to-clamp strips split at midspan"
+}
