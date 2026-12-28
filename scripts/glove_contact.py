@@ -27,7 +27,7 @@ from glove_accuracy import (
     vary,
 )
 from glove_model import write_json
-from glove_preload import ASSISTED, PRE
+from glove_preload import ASSISTED, PRE, TAPER, preload
 from glove_rig import (
     CLOSED,
     LABELS,
@@ -97,7 +97,7 @@ class Test:
     def readings(self):
         return Case(
             seed=self.seed,
-            loaded=self.system == "preload",
+            loaded=self.system in ("preload", "taper"),
             bare=self.system == "stock",
             scale=self.spring,
             scatter=self.scatter,
@@ -217,7 +217,9 @@ def prepare(c):
     if ref:
         m.geom_solref[:, 0] = np.minimum(ref, m.geom_solref[:, 0])
     m.opt.noslip_iterations = noslip
-    physical = vary(m, case)
+    if c.system == "taper":
+        tab["law"] = preload(TAPER)
+    physical = vary(m, case, law=tab["law"])
     assert m.opt.timestep == 0.001 and not m.neq and m.nu == 22
     d = mj.MjData(m)
     initial = OPEN_GAUGE.copy()
@@ -269,6 +271,7 @@ def simulate(c):
         "stock",
         "arch",
         "preload",
+        "taper",
     ):
         raise ValueError(c)
     if c.empty and c.mode != "start_off":
@@ -570,6 +573,38 @@ def cases(name, n, seed):
                     True,
                 )
         yield "cylinder_unpowered", Test(mode="start_off", duration=120.0), True
+    if name == "balance":
+        for init in ("flat", "extended", "ready"):
+            for solver in ("native", "firmer"):
+                for loss in (1.0, 0.0):
+                    for system in ("preload", "taper"):
+                        c = Test(
+                            shape="empty",
+                            system=system,
+                            init=init,
+                            solver=solver,
+                            loss=loss,
+                            duration=30.0,
+                            mode="start_off",
+                        )
+                        yield f"{init}_{solver}_{system}_{int(loss)}", c, True
+        for solver in ("native", "tangent", "noslip"):
+            for loss in (1.0, 0.0):
+                for system in ("preload", "taper"):
+                    c = Test(system=system, solver=solver, loss=loss, duration=30.0)
+                    yield f"cylinder_{solver}_{system}_{int(loss)}", c, True
+    if name in ("trim", "powered"):
+        for label, c, record in cases("random", n, seed):
+            if name == "trim":
+                for solver in ("noslip", "tangent"):
+                    yield label + "_" + solver, replace(c, solver=solver), record
+            else:
+                for kind in ("stock", "preload"):
+                    yield (
+                        label[:3] + "_" + kind,
+                        replace(c, system=kind, mode="powered"),
+                        record,
+                    )
     if name in ("random", "paired"):
         rng = np.random.default_rng(seed)
         for i in range(n):
@@ -630,7 +665,19 @@ def main(o):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("phase", choices=("empty", "bench", "long", "random", "paired"))
+    p.add_argument(
+        "phase",
+        choices=(
+            "empty",
+            "bench",
+            "long",
+            "random",
+            "paired",
+            "balance",
+            "trim",
+            "powered",
+        ),
+    )
     p.add_argument("--seed", type=int, default=134398)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=48)

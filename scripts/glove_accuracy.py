@@ -220,7 +220,7 @@ def precompute(c, ctl, q, v, a):
     return lead
 
 
-def vary(m, c):
+def vary(m, c, *, law=None):
     if c.mass_error:
         # Perturb the model inertia and mass together, never the COM or BVH.
         m.body_mass[1:] *= 1.0 + c.mass_error
@@ -233,7 +233,9 @@ def vary(m, c):
     if g and c.loaded:
         from glove_control import Glove
 
-        g = Glove(preload(), elastic=c.scale, viscous=1.0 + c.damping)
+        g = Glove(
+            preload() if law is None else law, elastic=c.scale, viscous=1.0 + c.damping
+        )
     if g:
         rng = np.random.default_rng(c.seed + 8473)
         k = rng.uniform(1.0 - c.scatter, 1.0 + c.scatter, len(g.indices))

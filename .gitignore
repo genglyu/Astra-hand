@@ -23,3 +23,5 @@ assets/engineai/
 .vscode/
 .idea/
 .DS_Store
+
+/deploy/*.zip

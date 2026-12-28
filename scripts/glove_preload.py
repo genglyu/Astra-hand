@@ -33,9 +33,11 @@ class Target:
     ip: float = 0.060
     retention: float = 0.70
     damping: float = 1.0
+    taper: bool = False
 
 
 DEFAULT = Target()
+TAPER = Target(taper=True)
 
 
 @lru_cache(maxsize=16)
@@ -84,6 +86,12 @@ def preload(target=DEFAULT):
             else:
                 span = target.retention * (base[j] - np.interp(lim, q, base[j]))
             t = residual[j] + span
+            if target.taper and (j in MID or j in TIP or j == 4):
+                # Optional terminal compliance. The force remains positive at
+                # every flexion angle. No state, time or contact trigger.
+                floor = 0.120 if j in MID else (0.024 if j == 4 else 0.010)
+                u = np.clip((np.rad2deg(q - lim) + 11.0) / 10.0, 0.0, 1.0)
+                t = t - (residual[j] - floor) * u * u * (3.0 - 2.0 * u)
         elif j == 1:
             t = base[j] + target.base
         else:
@@ -103,7 +111,9 @@ def preload(target=DEFAULT):
         "dq": q[1] - q[0],
         "Ns": np.array(damping),
         "drag": np.zeros_like(T),
-        "name": "constant residual plus elastic curve",
+        "name": "terminal compliance"
+        if target.taper
+        else "constant residual plus elastic curve",
     }
 
 
