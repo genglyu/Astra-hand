@@ -26,6 +26,10 @@ scripts/skill_run.sh check
 
 ## 从桌面接入双手交接
 
+[![同一枚币从右手夹面到左手夹边，四指同时受力](../../reports/skills/handoff.png)](../../reports/skills/handoff.mp4)
+
+[实速影片](../../reports/skills/handoff.mp4)记录一次标称运行，从悬空手型走到左手独立持币。13.98 秒的画面中，最近交付的左腕照片摄于 13.88 秒，编码器给出的指距为 27.84 mm。右手刚开始松开，双方仍各有两个指腹受力。影片右侧的指距跟随对应照片更新，法向力为画面时刻之前 5 ms 的均值。
+
 ```bash
 scripts/skill_run.sh handoff --empty
 scripts/skill_run.sh handoff --audit
