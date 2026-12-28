@@ -158,15 +158,10 @@ def run(sample, eyes, *, mode="predict"):
     return report, tape
 
 
-def verify(report, tape):
-    """Two independent checks. Policy sees no plant, motor replay sees no decisions."""
-    sample = Sample(**report["sample"])
-    score = report["score"]
-    for k, key in (("qpos", "state"), ("ctrl", "control"), ("rgb", "camera")):
-        assert sha(tape[k]) == score[key + "_sha256"]
-    n = round(0.001 / tape["dt"])
-    q = tape["qpos"][:, :58]
-    frames = dict(zip(tape["camera_ms"].tolist(), tape["rgb"], strict=True))
+def decide(mode, q, n, camera_ms, rgb, fault=None):
+    """Rerun decisions with only the robot's encoder history and its RGB frames."""
+    assert q.ndim == 2 and q.shape[1] == 58
+    frames = dict(zip(camera_ms.tolist(), rgb, strict=True))
     tick = 0
 
     def replay(block):
@@ -176,10 +171,26 @@ def verify(report, tape):
             Frame(t, q[n * t].copy(), frames[t])
             for t in [tick - d for d in block.photos]
         )
-        return Reply(tick, shown, q[(tick - 2) * n].copy())
+        reply = Reply(tick, shown, q[(tick - 2) * n].copy())
+        return reply if fault is None else fault(block.stage, reply)
 
-    policy = Policy(report["policy"]["mode"])
+    policy = Policy(mode)
     stamps, reference = stream(policy, replay)
+    return policy, stamps, reference
+
+
+def verify(report, tape):
+    """Two independent checks. Policy sees no plant, motor replay sees no decisions."""
+    sample = Sample(**report["sample"])
+    score = report["score"]
+    for k, key in (("qpos", "state"), ("ctrl", "control"), ("rgb", "camera")):
+        assert sha(tape[k]) == score[key + "_sha256"]
+    n = round(0.001 / tape["dt"])
+    q = tape["qpos"][:, :58]
+    policy, stamps, reference = decide(
+        report["policy"]["mode"], q.copy(), n, tape["camera_ms"], tape["rgb"]
+    )
+    tick = stamps["end"]
     assert reference == report["reference_sha256"] and stamps == report["times_ms"]
     assert policy.log == report["policy"] and len(q) == n * tick + 1
     m = build(sample)

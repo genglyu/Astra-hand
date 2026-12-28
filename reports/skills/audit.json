@@ -1,0 +1,84 @@
+[
+  {
+    "id": "random_card_00_predict",
+    "steps": 129600,
+    "frames": 14,
+    "sha256": {
+      "qpos": "64df2f87b9fe29f061935f07f64eb6f136008464a74dcb67d2e8da15c398915e",
+      "qvel": "a8d3750851161753f99361bbf56ae75bce85f9efc946ad579765dea774af85a1",
+      "rgb": "9512aa90b3962e418f33604269399a7703ec09930b2f32dd36c9e634e3576162",
+      "force": "d936419453f9411f5a7867a10e017588660e48c62e17a2e1c80e418dae83f016",
+      "depth_mm": "24c24d32fa04cfa542387a7d049838dda358dc797c4730504e15ab0765b5c806",
+      "ctrl": "ad133889c899a70749e42418650e3e3f2b65286813d70d5dfbceb46f022c048c",
+      "reference": "39d5b157ce3019be9824ece943464235475dd12664d16b2a8a220708090f053c"
+    },
+    "faults": {
+      "lost_survey": {
+        "stage": "seek",
+        "ms": 140,
+        "outcome": "no_desk"
+      },
+      "lost_edge": {
+        "stage": "turn",
+        "ms": 4960,
+        "outcome": "no_clean_edge"
+      },
+      "stale_open_fingers": {
+        "stage": "pinch",
+        "ms": 6420,
+        "outcome": "encoder_gap"
+      },
+      "lost_proof": {
+        "stage": "proof",
+        "ms": 6900,
+        "outcome": "no_visible_proof"
+      },
+      "frozen_edge": {
+        "stage": "proof",
+        "ms": 6900,
+        "outcome": "failed_proof"
+      }
+    }
+  },
+  {
+    "id": "random_coin_00_predict",
+    "steps": 61440,
+    "frames": 14,
+    "sha256": {
+      "qpos": "ca6a37a0c63e6fca271d2cf90c14181bbb855413629fcb1d6fbac0aae704eb79",
+      "qvel": "7a151f3fabb6e164fe54645b84597cec097c5c47d0ac23f1e442ce320bdf1630",
+      "rgb": "1749d48a01c5625b8842f096d7ee43d1026528061f957cc2ea2727890862420c",
+      "force": "fcba405c62022ed85b0264e57b80ab9b069d44fd323e0c14a1781b877d16b33d",
+      "depth_mm": "5306097af35f1339be13c4832f4857a84479fbdf34d5929a96a0bc465bf2ec66",
+      "ctrl": "7cb1f6a9d7b9acc1fb87b9fba4f147b1cc346489ea82f11b8930bcf1937b0be6",
+      "reference": "ad436b73a0a96347878f553d65a84079fa2ff253cdf6ca8e7b5d283f104918ac"
+    },
+    "faults": {
+      "lost_survey": {
+        "stage": "seek",
+        "ms": 140,
+        "outcome": "no_desk"
+      },
+      "lost_edge": {
+        "stage": "turn",
+        "ms": 4540,
+        "outcome": "no_clean_edge"
+      },
+      "stale_open_fingers": {
+        "stage": "pinch",
+        "ms": 6000,
+        "outcome": "encoder_gap"
+      },
+      "lost_proof": {
+        "stage": "proof",
+        "ms": 6480,
+        "outcome": "no_visible_proof"
+      },
+      "frozen_edge": {
+        "stage": "proof",
+        "ms": 6480,
+        "outcome": "failed_proof"
+      }
+    }
+  }
+]
