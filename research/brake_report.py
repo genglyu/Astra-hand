@@ -11,7 +11,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "deploy/hand_edge"))
-from encoder_brake import AngleBrake
+from encoder_brake import AngleBrake, guarded
 from pass_policy import END, Retention
 
 SOURCES = {"sweep/sensor": 10, "response/relieve": 10, "relief/relieve": 4}
@@ -62,7 +62,7 @@ def reference(angles, requests, speed):
     return test.report()
 
 
-def extract(base, destination, sources):
+def extract(base, destination, sources, targeted=None):
     """Rebuild measured and reference arrays separately using the original immutable episode IDs."""
     destination.mkdir(parents=True, exist_ok=True)
     summaries, records, angles, requests, velocities = [], [], [], [], []
@@ -72,15 +72,22 @@ def extract(base, destination, sources):
         selected = [
             a
             for a in map(json.loads, results.read_text().splitlines())
-            if a["case"]["pair"] == 0
+            if targeted is not None or a["case"]["pair"] == 0
         ]
         assert len(selected) == n and len({a["id"] for a in selected}) == n
-        scenarios = {(v["case"]["group"], v["case"]["sign"]) for v in selected}
-        assert len(scenarios) == n and all((g, -s) in scenarios for g, s in scenarios)
+        scenarios = {
+            (v["case"]["group"], v["case"]["pair"], v["case"]["sign"]) for v in selected
+        }
+        assert len(scenarios) == n and all(
+            (g, p, -s) in scenarios for g, p, s in scenarios
+        )
+        if targeted is not None:
+            expected = {x["id"]: x["case"] for x in targeted[name]["plans"]}
+            assert expected == {r["id"]: r["case"] for r in selected}
         for row in sorted(selected, key=lambda r: r["id"]):
             case = row["case"]
             assert not row["binary"]
-            src = folder / f"{case['group']}_0_{case['sign']:+d}.npz"
+            src = folder / f"{case['group']}_{case['pair']}_{case['sign']:+d}.npz"
             with np.load(src, allow_pickle=False) as raw:
                 q, v, u = (raw[k] for k in ("encoders", "v", "demand"))
             assert q.shape == u.shape == (len(v), 73)
@@ -129,6 +136,11 @@ def extract(base, destination, sources):
                         "end_ms": end,
                         "side": side,
                         "visual": event["forecast"]["approved"],
+                        **(
+                            {"t": event["t"], "probe_ms": event["probe_ms"]}
+                            if targeted is not None
+                            else {}
+                        ),
                         **check,
                     }
                 )
@@ -212,6 +224,7 @@ def verify(destination, sources):
                         )
                     },
                     "width": width,
+                    "guard": guarded(test) if width == 11 else "",
                     "actual_rad_s": orig["brake_speed"],
                     "estimated_rad_s": test["brake_speed"],
                     "abs_error_rad_s": abs(test["brake_speed"] - orig["brake_speed"]),
@@ -242,8 +255,53 @@ def verify(destination, sources):
     return rows
 
 
-def report(rows, destination, write):
-    csv_file = destination / "decisions.csv"
+def prior_match(destination, targeted, write):
+    manifest = json.loads((destination / "manifest.json").read_text())
+    entries = manifest["windows"]
+    rows = []
+    old_keys = ("t", "side", "probe_ms", "brake_speed", "brake_load_mrad", "retained")
+    for name, study in targeted.items():
+        assert len(study["veto"]) * 2 == len(study["plans"])
+        for capture in study["plans"]:
+            i = capture["id"]
+            new = [
+                {k: r[k] for k in old_keys}
+                for r in entries
+                if r["source"] == name and r["episode"] == i
+            ]
+            old = capture["old"]
+            veto = any(u["brake_speed"] >= 0.28 for u in old)
+            assert veto == (i in study["veto"])
+            assert any(
+                episode["source"] == name and episode["episode"] == i
+                for episode in manifest["episodes"]
+            )
+            rows.append(
+                {
+                    "source": name,
+                    "episode": i,
+                    "old_speed_veto": veto,
+                    "new_speed_veto": any(u["brake_speed"] >= 0.28 for u in new),
+                    "identical_brakes": old == new,
+                    "old_attempts": len(old),
+                    "new_attempts": len(new),
+                }
+            )
+    print("Speed vetoes, repeated from table")
+    for veto in (False, True):
+        chosen = [v for v in rows if v["old_speed_veto"] == veto]
+        print(
+            veto,
+            len(chosen),
+            "same",
+            sum(v["identical_brakes"] for v in chosen),
+            "speed veto",
+            sum(v["new_speed_veto"] for v in chosen),
+        )
+    table(destination / "replication.csv", rows, write)
+
+
+def table(csv_file, rows, write):
     if write:
         with csv_file.open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
@@ -258,6 +316,21 @@ def report(rows, destination, write):
                         assert np.isclose(x, float(saved[key]), rtol=1e-10, atol=1e-10)
                     else:
                         assert str(x) == saved[key]
+
+
+def report(rows, destination, write):
+    table(destination / "decisions.csv", rows, write)
+    decision = [r for r in rows if r["width"] == 11]
+    for verdict in ("keep", "uncertain", "reject"):
+        chosen = [v for v in decision if v["guard"] == verdict]
+        print(
+            verdict,
+            len(chosen),
+            "orig retained",
+            sum(v["ref_retained"] for v in chosen),
+            "orig speed veto",
+            sum(v["actual_rad_s"] >= 0.28 for v in chosen),
+        )
     for width in WIDTHS:
         batch = [r for r in rows if r["width"] == width]
         print(
@@ -289,16 +362,29 @@ if __name__ == "__main__":
     )
     args.add_argument("--dir", type=Path, default=DEST)
     args.add_argument("--write", action="store_true")
-    args.add_argument(
+    subset = args.add_mutually_exclusive_group()
+    subset.add_argument(
+        "--stress",
+        action="store_true",
+        help="Speed vetoes and opposing internal weights",
+    )
+    subset.add_argument(
         "--others", action="store_true", help="Replay the other archived first pairs"
     )
     opts = args.parse_args()
     sources = OTHERS if opts.others else SOURCES
     if opts.others:
         opts.dir = opts.dir / "others"
+    targeted = None
+    if opts.stress:
+        targeted = json.loads((opts.dir / "stress.json").read_text())
+        sources = {name: len(v["plans"]) for name, v in targeted.items()}
+        opts.dir = opts.dir / "stress"
     if opts.extract:
         if not opts.write:
             args.error("Re-extraction requires --write")
-        extract(opts.extract, opts.dir, sources)
+        extract(opts.extract, opts.dir, sources, targeted)
+    if targeted is not None:
+        prior_match(opts.dir, targeted, opts.write)
     report(verify(opts.dir, sources), opts.dir, opts.write)
     assert {"torch", "mujoco", "scipy"}.isdisjoint(sys.modules)

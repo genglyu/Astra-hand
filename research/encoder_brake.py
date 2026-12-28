@@ -58,3 +58,26 @@ class AngleBrake:
         if self.fault or self.valid < 40:
             raise ValueError("Insufficient consecutive brake observations")
         return self.monitor.report()
+
+
+def guarded(estimate, *, sigma=0.00036):
+    """Three-way diagnostic for the 11-point estimator, never authorizes a motor."""
+    load = np.asarray(estimate["brake_load_mrad"]) / 1000
+    rate = estimate["brake_speed"]
+    if (
+        not np.isfinite(rate)
+        or rate < 0
+        or sigma < 0
+        or not np.isfinite(sigma)
+        or load.shape != (2,)
+        or not np.isfinite(load).all()
+    ):
+        raise ValueError("Invalid retention output")
+    if not (min(load) > 0.014 and 0.06 < load.sum() < 0.255):
+        return "reject"
+    guard = 3.0 * sigma * 1000 / np.sqrt(110)
+    if rate + guard < 0.28:
+        return "keep"
+    if rate - guard >= 0.28:
+        return "reject"
+    return "uncertain"

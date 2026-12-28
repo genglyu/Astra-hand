@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "deploy/hand_edge"))
-from encoder_brake import AngleBrake
+from encoder_brake import AngleBrake, guarded
 
 
 class BrakeTests(unittest.TestCase):
@@ -61,6 +61,22 @@ class BrakeTests(unittest.TestCase):
                 c.observe(42, good, good)
             with self.assertRaises(ValueError):
                 c.report()
+
+    def test_three_way_signal(self):
+        ok = {"brake_load_mrad": [45, 55]}
+        for rate, output in (
+            (0.13, "keep"),
+            (0.246, "uncertain"),
+            (0.29, "uncertain"),
+            (0.4, "reject"),
+        ):
+            self.assertEqual(guarded({**ok, "brake_speed": rate}), output)
+        self.assertEqual(
+            guarded({"brake_load_mrad": [4, 40], "brake_speed": 0.12}), "reject"
+        )
+        for rate in (-0.12, np.inf, np.nan):
+            with self.assertRaises(ValueError):
+                guarded({**ok, "brake_speed": rate})
 
     def test_bad_width(self):
         for n in (True, 0, 1, 11.0, 22):
