@@ -15,6 +15,7 @@ class Block:
     path: tuple
     photos: tuple = ()  # ms before the end, newest last
     finger_target: np.ndarray | None = None  # optional index/middle position loop
+    left_brake: tuple | None = None  # optional delayed left aperture loop
 
 
 @dataclass(frozen=True)
@@ -143,8 +144,9 @@ class FingerLoop:
         self.joints = right[5:13]
         self.previous = robot[self.joints].copy()
         self.trim = np.zeros(8)
+        self.brake = None
 
-    def advance(self, robot, nominal, target):
+    def advance(self, robot, nominal, target, left_brake=None):
         aim = 0.0
         if target is not None:
             aim = np.clip(2.2 * (target - self.previous), -0.015, 0.040)
@@ -152,6 +154,12 @@ class FingerLoop:
         self.previous = robot[self.joints].copy()
         command = nominal.copy()
         command[5:13] += self.trim
+        if left_brake is not None and self.brake is None:
+            from skill_gap import ClosingBrake
+
+            self.brake = ClosingBrake()
+        if self.brake is not None:
+            self.brake.step(robot, command, left_brake)
         return command
 
 
@@ -231,7 +239,10 @@ class Drive:
             d.ctrl[self.width :] = np.clip(tau, -self.limit, self.limit)
             if i % (2 * N) == 0:
                 command = self.fingers.advance(
-                    d.qpos[: m.nu], hand[i // (2 * N)], block.finger_target
+                    d.qpos[: m.nu],
+                    hand[i // (2 * N)],
+                    block.finger_target,
+                    block.left_brake,
                 )
             d.ctrl[: self.width] = command
             mj.mj_step(m, d)

@@ -277,26 +277,61 @@ def cycle_score(sample, m, tape, log, times, clips):
     return result
 
 
-def policy_for(correct, early, cycle):
-    if cycle:
+def policy_for(correct, early, cycle, resume=None, refine=False):
+    if resume:
+        from skill_continue import EarlyNext, NextPass
+
+        policy = (EarlyNext if early else NextPass)(correct, mode=resume)
+    elif cycle:
         from skill_return import EarlyReturn, Return
 
-        return (EarlyReturn if early else Return)(correct)
-    return (Approach if early else Exchange)(correct)
+        policy = (EarlyReturn if early else Return)(correct)
+    else:
+        if refine:
+            raise ValueError("The alternate outline fit applies only to the return")
+        return (Approach if early else Exchange)(correct)
+    if refine:
+        policy.log["refine"] = True
+    return policy
+
+
+def continuation(log):
+    if "demo" not in log:
+        return None
+    if "left_brake" in log:
+        return "brake"
+    if log.get("use_donor_hold"):
+        return "hold"
+    if log.get("track_left"):
+        return "track"
+    return "wait" if log.get("allow_settling") else "original"
 
 
 def recorded_policy(report):
     log = report["policy"]
-    return policy_for(log["correct"], "standoff_mm" in log, "return" in log)
+    return policy_for(
+        log["correct"],
+        "standoff_mm" in log,
+        "return" in log,
+        continuation(log),
+        log.get("refine", False),
+    )
 
 
 def assess(sample, m, tape, log, times, clips):
+    if "demo" in log:
+        from skill_continue import continuation_score
+
+        return continuation_score(sample, m, tape, log, times, clips)
     fn = cycle_score if "return" in log else score
     return fn(sample, m, tape, log, times, clips)
 
 
-def run(sample, eyes, *, correct=True, early=False, cycle=False):
-    policy = policy_for(correct, early, cycle)
+def run(
+    sample, eyes, *, correct=True, early=False, cycle=False, resume=None, refine=False
+):
+    cycle = cycle or resume is not None
+    policy = policy_for(correct, early, cycle, resume, refine)
     dev = Drive(sample, policy.plan.robot, eyes, middle=True)
     clips = {}
 
@@ -305,8 +340,12 @@ def run(sample, eyes, *, correct=True, early=False, cycle=False):
             clips["pickup"] = dev.clips
         if block.stage == "ret_wait":
             clips["handoff"] = dev.clips
+        if block.stage == "demo_align":
+            clips["return"] = dev.clips
         if cycle:
-            eyes.both = block.stage.startswith("ret_") or block.stage == "ready"
+            eyes.both = (
+                block.stage.startswith(("ret_", "demo_")) or block.stage == "ready"
+            )
         eyes.wrist = block.stage in WRIST_STAGES or (cycle and eyes.both)
         return dev.execute(block)
 
@@ -383,6 +422,18 @@ def faults(report, tape):
                 ("ready", "frozen", "ready_rgb"),
             ]
         )
+    if "demo" in report["policy"]:
+        for stage in (
+            "demo_align",
+            "demo_fit",
+            "demo_rim",
+            "demo_settle",
+            "demo_open",
+            "demo_show",
+        ):
+            if stage in report["times_ms"]:
+                cases.append((stage, "wrist", stage + "_rgb"))
+        cases.append(("demo_rim", "encoders", "demo_rim_gap"))
     for stage, field, expected in cases:
         q = tape["qpos"][:, :NQ].copy()
         n = round(0.001 / tape["dt"])
@@ -428,6 +479,8 @@ def faults(report, tape):
         }
         if cycle:
             results[stage + "_" + field]["left_opened"] = "ret_open" in stamps
+        if "demo" in report["policy"]:
+            results[stage + "_" + field]["last_opened"] = "demo_open" in stamps
     return results
 
 
@@ -436,7 +489,13 @@ def audit(report, tape, eyes):
 
     verify(report, tape)
     checks = reconstruct(report, tape, eyes, dual=True)
+    extra = {}
+    if "demo" in report["policy"]:
+        from skill_continue import match_demo
+
+        extra["demo_references"] = match_demo()
     return {
+        **extra,
         "reconstructed": checks,
         "faults": faults(report, tape)
         if report["policy"]["outcome"] == "confirmed"
@@ -486,6 +545,11 @@ def main():
     )
     p.add_argument("--slippery", action="store_true")
     p.add_argument(
+        "--refine",
+        action="store_true",
+        help="use the existing constrained silhouette fit on uncertain return images",
+    )
+    p.add_argument(
         "--return",
         dest="cycle",
         action="store_true",
@@ -496,6 +560,12 @@ def main():
         action="store_true",
         help="estimate receiver offset before the left thumb enters the pinch",
     )
+    p.add_argument(
+        "--continue",
+        dest="resume",
+        choices=("original", "wait", "track", "hold", "brake"),
+        help="continue from the donor hold into the old left-hand pass",
+    )
     p.add_argument("--out", type=Path, default=OUT / "exchange/demo")
     p.add_argument(
         "--report",
@@ -505,9 +575,15 @@ def main():
     args = p.parse_args()
     if args.index < 0 or (args.index and args.seed is None):
         p.error("--index requires a nonnegative number and --seed")
+    if args.resume:
+        args.cycle = True
+    if args.refine and not args.cycle:
+        p.error("--refine requires --return or --continue")
     if args.empty:
         if (
-            args.check
+            args.refine
+            or (args.resume and args.resume != "brake")
+            or args.check
             or args.audit
             or args.record
             or args.still
@@ -516,7 +592,11 @@ def main():
             or args.slippery
         ):
             p.error("--empty does not use a recording or sample")
-        if args.cycle:
+        if args.resume == "brake":
+            from skill_gap import empty as empty_brake
+
+            record = [empty_brake(dt) for dt in (250, 125, 62.5)]
+        elif args.cycle:
             from skill_return import empty_right
 
             record = [empty_right(dt) for dt in (250, 125, 62.5)]
@@ -552,11 +632,15 @@ def main():
         key += "_early" if args.early else ""
         key += "_still" if args.still else "_servo"
         key += "_return" if args.cycle else ""
+        key += "_refined" if args.refine else ""
+        key += "_" + args.resume if args.resume else ""
         path = args.record or args.out / key
         if args.check or args.record:
             report = json.loads(path.with_suffix(".json").read_text())
             cycle = "return" in report["policy"]
             if not args.record:
+                assert args.resume == continuation(report["policy"])
+                assert args.refine == report["policy"].get("refine", False)
                 assert args.cycle == cycle and args.early == (
                     "standoff_mm" in report["policy"]
                 )
@@ -578,7 +662,13 @@ def main():
                     tape = dict(src)
             else:
                 report, tape = run(
-                    sample, eyes, correct=not args.still, early=args.early, cycle=cycle
+                    sample,
+                    eyes,
+                    correct=not args.still,
+                    early=args.early,
+                    cycle=cycle,
+                    resume=args.resume,
+                    refine=args.refine,
                 )
                 save(path, report, tape)
             record = {"report": report}

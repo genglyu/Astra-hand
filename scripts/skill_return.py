@@ -56,12 +56,19 @@ def start_pose():
 
 class Return(Exchange):
     def observe(self, reply, stage, *, solo=False):
+        read = observe
+        if self.log.get("refine") and stage != "ready":
+            # Reuse the old constrained RGB fit only after the ordinary
+            # detector rejects a possible grasp. Keep the old donor gate.
+            from pass_refine import refit
+
+            read = refit
         inputs = [unpack(f) for f in reply.frames]
         sides = ("right",) if solo else ("right", "left")
         evidence = []
         m = kinematic()
         for f, images in zip(reply.frames, inputs, strict=True):
-            obs = {side: observe(images[side], side) for side in sides}
+            obs = {side: read(images[side], side) for side in sides}
             row = {
                 "stage": stage,
                 "ms": f.t,

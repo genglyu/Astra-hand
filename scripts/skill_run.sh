@@ -8,6 +8,7 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 case "${1:-}" in
   transfer-film) shift; exec .venv/bin/python scripts/skill_exchange_film.py "$@" ;;
   handoff) shift; exec .venv/bin/python scripts/skill_exchange.py "$@" ;;
+  cycles) shift; exec .venv/bin/python scripts/skill_cycles.py "$@" ;;
   pairs) shift; exec .venv/bin/python scripts/skill_pairs.py "$@" ;;
   check) shift; exec .venv/bin/python scripts/skill_check.py "$@" ;;
   coins) shift; exec .venv/bin/python scripts/skill_coins.py "$@" ;;
@@ -17,5 +18,5 @@ case "${1:-}" in
   film) shift; exec .venv/bin/python scripts/skill_film.py "$@" ;;
   trials) shift; exec .venv/bin/python scripts/skill_trials.py "$@" ;;
   card|coin|auto) exec .venv/bin/python scripts/skill_entry.py "$@" ;;
-  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|transfer-film|check} [--check] [--out DIR]" >&2; exit 2 ;;
+  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|cycles|transfer-film|check} [--check] [--out DIR]" >&2; exit 2 ;;
 esac
