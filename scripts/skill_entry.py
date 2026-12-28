@@ -42,18 +42,25 @@ def evaluate(sample, m, tape, log, times, clips):
     excess = float(max(0, np.max(q[:, :58] - hi), np.max(lo - q[:, :58])))
     bad = check_commands([m.joint(j).name for j in HAND], u[:, :22], q[:, HAND])
     depth = tape["depth_mm"].max(0)
-    force = f[:, 1:3].max()
+    rim = "slide_goal_mm" in log
+    channels = [1, 2, 4] if rim else [1, 2]
+    force = f[:, channels].max()
     card = sample.kind == "card"
     reason = []
     if log["outcome"] != "confirmed":
         reason.append(log["outcome"])
     if ratio > 1.0 or excess > 1e-5 or bad or clips:
         reason.append("actuator_limits")
-    if depth[3] > 0 or f[:, 3].max() > 0:
+    # Middle-finger contact is only allowed for a push, before the wrist turn.
+    extra = False
+    if f.shape[1] == 5:
+        k = times.get("turn", len(f) // n) * n if rim else 0
+        extra = bool(np.any(f[k:, 4]) or np.any(tape["depth_mm"][k:, 4]))
+    if depth[3] > 0 or f[:, 3].max() > 0 or extra:
         reason.append("unexpected_contact")
     if (
         force > 2.75
-        or depth[1:3].max() > (0.055 if card else 0.16)
+        or depth[channels].max() > (0.055 if card else 0.16)
         or depth[0] > (0.05 if card else 0.13)
     ):
         reason.append("contact_limit")
@@ -87,11 +94,22 @@ def evaluate(sample, m, tape, log, times, clips):
         b = times["withdraw"] * n
         t = times["turn"] * n
         slide = f[a:b, 2]
+        if rim:
+            # Exclude the freely traversed 1.8 mm lead-in. Check that both
+            # pushing pads participated and preserve their separate contacts.
+            slide = slide + f[a:b, 4]
+            touch = f[a:b][:, [2, 4]].reshape(-1, n, 2).mean(1) > 0.02
+            result["push_ms"] = touch.sum(0).tolist()
+            result["push_together_ms"] = int(touch.all(1).sum())
+            if min(result["push_ms"]) < 30:
+                reason.append("incomplete_push")
         edge = xyz[t, :2]
         duty = float(np.mean(slide.reshape(-1, n).mean(1) > 0.02))
         result.update(
             edge_mm=edge.tolist(),
-            edge_error_mm=float(np.linalg.norm(edge - log["goal_mm"])),
+            edge_error_mm=float(
+                np.linalg.norm(edge - log.get("slide_goal_mm", log["goal_mm"]))
+            ),
             travel_mm=float(np.linalg.norm(xyz[0, :2] - edge)),
             drag_duty_ms=duty,
             drag_duty_raw=float(np.mean(slide > 0.005)),
@@ -108,7 +126,11 @@ def evaluate(sample, m, tape, log, times, clips):
         error = float(np.linalg.norm(xyz[-1] - goal))
         # During withdrawal and presentation the commanded palm rotation is fixed.
         start = times["present"] * n
-        drift = float(np.linalg.norm(xyz[-1] - xyz[start] - [-33, 0, 63]))
+        drift = float(
+            np.linalg.norm(
+                xyz[-1] - xyz[start] - [-33, log.get("recenter_mm", 0.0), 63]
+            )
+        )
         result.update(
             both_duty=duty,
             settling_mm=settled,
@@ -144,7 +166,7 @@ def stream(policy, execute):
 
 def run(sample, eyes, *, mode="predict"):
     policy = Policy(mode)
-    device = Drive(sample, policy.plan.robot, eyes)
+    device = Drive(sample, policy.plan.robot, eyes, middle=mode == "push")
     times, reference = stream(policy, device.execute)
     tape = device.trace.finish(device.d)
     scores = evaluate(sample, device.m, tape, policy.log, times, device.clips)
@@ -212,7 +234,7 @@ def main():
     parser.add_argument("kind", choices=("card", "coin"))
     parser.add_argument("--out", type=Path)
     parser.add_argument(
-        "--mode", choices=("fixed", "predict", "guard"), default="predict"
+        "--mode", choices=("fixed", "predict", "guard", "push"), default="predict"
     )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

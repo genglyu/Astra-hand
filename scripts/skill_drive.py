@@ -59,7 +59,7 @@ class Eyes:
 class Trace:
     """Write-only during execution. Audit all contacts, including hidden table collisions."""
 
-    def __init__(self, m, sample):
+    def __init__(self, m, sample, *, middle=False):
         self.parts = []
         self.views = []
         self.m = m
@@ -67,7 +67,9 @@ class Trace:
         table = m.geom("surface").id
         ids = np.where(m.body_rootid[m.geom_bodyid] == self.root)[0]
         pads = []
-        for digit in ("thumb", "index"):
+        self.channels = 5 if middle else 4
+        digits = ("thumb", "index", "middle") if middle else ("thumb", "index")
+        for digit in digits:
             k = m.body(f"right_{digit}_DP").id
             candidates = [
                 g
@@ -75,9 +77,11 @@ class Trace:
                 if m.geom_contype[g] and m.geom(g).name.startswith("piece_")
             ]
             pads.append(candidates[-1])
-        # 0 = paper/coin on desk, 1/2 = thumb/index on prop, 3 = illegal.
+        # 0 = desk, 1/2 = thumb/index, 3 = illegal, 4 = optional middle finger.
         self.lookup = np.full((m.ngeom, m.ngeom), 3, dtype=int)
-        for j, g in enumerate([table, *pads]):
+        for j, g in zip(
+            [0, 1, 2, 4] if middle else [0, 1, 2], [table, *pads], strict=True
+        ):
             self.lookup[g, ids] = j
             self.lookup[ids, g] = j
         assert m.opt.cone == mj.mjtCone.mjCONE_ELLIPTIC
@@ -86,8 +90,8 @@ class Trace:
         self.q = np.empty((n, self.m.nq))
         self.vel = np.empty((n, 58))
         self.ctrl = np.empty((n, 58))
-        self.force = np.zeros((n, 4))
-        self.depth = np.zeros((n, 4))
+        self.force = np.zeros((n, self.channels))
+        self.depth = np.zeros((n, self.channels))
         self.parts.append(
             (name, tick, (self.q, self.vel, self.ctrl, self.force, self.depth))
         )
@@ -103,7 +107,7 @@ class Trace:
         active = contact.efc_address
         # In the elliptic cone model the first constraint entry is the normal.
         forces = np.where(active >= 0, d.efc_force[active], 0.0)
-        self.force[i] = np.bincount(kind, forces, minlength=4)
+        self.force[i] = np.bincount(kind, forces, minlength=self.channels)
         np.maximum.at(self.depth[i], kind, -contact.dist * 1000.0)
 
     def finish(self, d):
@@ -127,7 +131,7 @@ class Trace:
 class Drive:
     """Native T800 PD with robot-only gravity and inertia feedforward, Wave at 500 Hz."""
 
-    def __init__(self, sample, robot, eyes):
+    def __init__(self, sample, robot, eyes, *, middle=False):
         self.sample = sample
         self.rng = np.random.default_rng(sample.seed)
         # Optional early observations must not shift the paired noise sequence.
@@ -143,7 +147,7 @@ class Drive:
         self.limit = m.actuator_forcerange[22:, 1]
         self.clips = 0
         self.tick = 0
-        self.trace = Trace(m, sample)
+        self.trace = Trace(m, sample, middle=middle)
         self.last = robot[RBT].copy()
 
     def execute(self, block):
