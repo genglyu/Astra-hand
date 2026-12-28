@@ -488,6 +488,90 @@ def isolation(report):
     im.save(TARGET / "independence.png")
 
 
+def duration(report):
+    im, d = frame(
+        "握住时省下的出力，松手时可能又花掉",
+        "32 组配对   /   持握 30 秒   /   完整周期 36.32 秒",
+        "MOTOR LOAD",
+        11,
+    )
+    title(im, (103, 237), "与原手相比，电机出力降低了多少")
+    styles = [("static_cost_Nm2", "静止阶段", TEAL), ("cycle_Nm2s", "整个动作", AMBER)]
+    for i, (_, word, color) in enumerate(styles):
+        xx = 119 + 220 * i
+        point(d, xx, 309, color, 7)
+        label(im, (xx + 18, 309), word, 25, color)
+    label(im, (938, 309), "点为中位数，线为 95% 区间", 23, MUTED, anchor="rm")
+
+    def x(u):
+        return 303 + (u + 60) * (876 - 303) / 140
+
+    for tick in range(-60, 81, 20):
+        d.line(
+            [(x(tick), 366), (x(tick), 802)], fill=TEXT if tick == 0 else LINE, width=2
+        )
+        label(im, (x(tick), 835), f"{tick}%", 21, MUTED, anchor="mm", mono=True)
+    vals = report["duty"]
+    for i, num in enumerate((0, 50, 100)):
+        yy = 438 + 142 * i
+        label(im, (112, yy), f"拇指 {num}%", 26, TEXT, "Medium")
+        ratios = vals[f"transfer{num:03}"]
+        for step, (k, _, color) in enumerate(styles):
+            item = ratios["reduction_percent_" + k]
+            y = yy - 27 + step * 54
+            lo, hi = item["median_ci95"]
+            mid = item["median"]
+            d.line([(x(lo), y), (x(hi), y)], fill=color, width=4)
+            for xx in [x(lo), x(hi)]:
+                d.line([(xx, y - 7), (xx, y + 7)], fill=color, width=3)
+            point(d, x(mid), y, color, 9)
+            xx, anchor = (x(max(hi, 0)) + 17, "lm") if hi < 55 else (x(lo) - 17, "rm")
+            label(im, (xx, y), f"{mid:+.1f}%", 23, color, anchor=anchor, mono=True)
+    label(
+        im,
+        (112, 909),
+        "正值表示负担减轻，负值表示增加。每组分别与原手配对。",
+        23,
+        MUTED,
+    )
+    title(im, (1065, 237), "各阶段的力矩平方积分  /  N²·m²·s")
+    label(im, (1065, 307), "同一组长指弹簧，分别调节拇指的四根助力轴。", 24, MUTED)
+    keys = ["stock", "transfer000", "transfer050", "transfer100"]
+    labels = ["原手", "拇指 0%", "拇指 50%", "拇指 100%"]
+    for xx, word in zip(
+        [1065, 1352, 1498, 1640, 1812],
+        ["方案", "取物", "持握", "再张开", "全程"],
+        strict=True,
+    ):
+        label(im, (xx, 389), word, 24, MUTED, anchor="lm" if xx == 1065 else "rm")
+    for i, (key, word) in enumerate(zip(keys, labels, strict=True)):
+        y = 459 + 75 * i
+        d.line([(1065, y - 36), (1812, y - 36)], fill=LINE, width=2)
+        label(im, (1065, y), word, 25, BLUE if i == 0 else TEXT, "Medium")
+        for xx, metric, color in zip(
+            [1352, 1498, 1640, 1812],
+            ["close", "hold", "reopen", "cycle"],
+            [TEXT, TEAL, TEXT, AMBER],
+            strict=True,
+        ):
+            v = vals[key][metric + "_Nm2s"]["median"]
+            label(im, (xx, y), f"{v:.2f}", 27, color, mono=True, anchor="rm")
+    d.line([(1065, 724), (1812, 724)], fill=LINE, width=2)
+    label(im, (1065, 777), "每列分别取中位数，分段数值不能直接相加。", 23, MUTED)
+    u, v = [
+        vals["transfer050"]["reduction_percent_" + k]["lower_in_second"]
+        for k, _, _ in styles
+    ]
+    label(im, (1065, 849), f"拇指 50% 时，{u}/32 组静态出力下降。", 25, TEAL)
+    label(im, (1065, 905), f"计入取物和张开，{v}/32 组的全程积分下降。", 25, AMBER)
+    footer(
+        im,
+        "静止阶段从持握第 1.5 秒开始。各弹簧组保留独立阻尼，0% 仅移除拇指弹力和滞回。",
+        "仿真出力   /   未测电耗",
+    )
+    im.save(TARGET / "duty.png")
+
+
 if __name__ == "__main__":
     result = load(TARGET / "summary.json")
     precision(result)
@@ -495,3 +579,4 @@ if __name__ == "__main__":
     stability(result)
     calibration(result)
     isolation(result)
+    duration(result)

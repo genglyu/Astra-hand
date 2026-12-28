@@ -461,9 +461,16 @@ THUMB_FIELDS = (
 )
 
 
-def ablation(src, dst):
+def ablation(src, dst, run="thumb", hands=12):
     """Compare single-digit assistance under a complete pick/hold/release schedule."""
-    records = load(src / "thumb/support/metrics.json", 120)
+    pilot = run == "thumb"
+    long = run == "duty_long"
+    arms = 4 if long else 10
+    records = load(src / run / "support/metrics.json", hands * arms)
+    extensions = () if pilot else ("travel_excess_deg",)
+    # Compare repeated subsets to the same load and timing without pooling
+    # durations, solvers, or development and validation trials.
+    native = {} if pilot else load(src / "duty/support/metrics.json", 320)
     previous = {
         **load(src / "matched/support/metrics.json", 128),
         **load(src / "bracing/support/metrics.json", 64),
@@ -474,12 +481,29 @@ def ablation(src, dst):
         trial = v["test"]
         scale = trial["thumb"]
         p = v["policy"]
-        control = previous[f"{case}_{p}"]
-        if control["test"] != {k: z for k, z in trial.items() if k != "thumb"}:
-            raise ValueError(f"Changed condition in {key}")
+        if pilot:
+            control = previous[f"{case}_{p}"]
+            if control["test"] != {k: z for k, z in trial.items() if k != "thumb"}:
+                raise ValueError(f"Changed condition in {key}")
+        else:
+            if (
+                trial["seed"] != 8717308 + 101 * int(case)
+                or trial["control"] != "balanced"
+            ):
+                raise ValueError("Unrecognized generalization trial")
+            common = native[case + "_stock"]["test"]
+            allowed = {"system", "mode", "fade_ms", "thumb", "solver", "duration"}
+            if any(z != common[k] for k, z in trial.items() if k not in allowed):
+                raise ValueError("Changed input in full-cycle study")
+            if trial["solver"] != ("tangent" if run == "duty_tangent" else "native"):
+                raise ValueError("Wrong contact solver")
         if level != ("stock" if p == "stock" else f"{p}{round(100 * scale):03}"):
             raise ValueError(f"Wrong spring strength label in {key}")
-        if scale == 1.0 and any(v[k] != z for k, z in control.items() if k != "test"):
+        if (
+            pilot
+            and scale == 1.0
+            and any(v[k] != z for k, z in control.items() if k != "test")
+        ):
             raise ValueError(f"Nonreproducible reference arm {key}")
         np.testing.assert_allclose(
             sum(v[k] for k in ("close_Nm2s", "hold_Nm2s", "reopen_Nm2s")),
@@ -488,7 +512,11 @@ def ablation(src, dst):
         )
         if v["external"] or v["actuator_replay_error_Nm"] > 1e-10:
             raise ValueError(f"Motor reconstruction failed in {key}")
-        if v["duration_s"] != (36.72 if p == "off" else 36.32):
+        duration = 90 if long else 30
+        if (
+            trial["duration"] != duration
+            or abs(v["duration_s"] - duration - (6.72 if p == "off" else 6.32)) > 1e-10
+        ):
             raise ValueError(f"Unexpected cycle duration {key}")
         rows.append(
             dict(
@@ -496,21 +524,33 @@ def ablation(src, dst):
                 seed=trial["seed"],
                 policy=p,
                 scale=scale,
+                **pick(trial, ("mass", "mu", "radius", "solver", "duration")),
                 **pick(
-                    v, HOLD + THUMB_FIELDS + ("max_joint", "released", "final_normal_N")
+                    v,
+                    HOLD
+                    + THUMB_FIELDS
+                    + extensions
+                    + ("max_joint", "released", "final_normal_N"),
                 ),
                 **{f"rms_{j:02}_Nm": x for j, x in enumerate(v["motor_rms_Nm"])},
             )
         )
         groups.setdefault(level, {})[case] = v
-    if len(groups) != 10 or any(len(g) != 12 for g in groups.values()):
+    if len(groups) != arms or any(len(g) != hands for g in groups.values()):
         raise ValueError("Incomplete thumb ablation")
-    save(dst, "thumb", rows)
+    save(dst, run, rows)
     output = {}
     for name, block in groups.items():
         data = list(block.values())
         output[name] = {
-            **summarize(data, HOLD[2:] + THUMB_FIELDS + ("final_normal_N",)),
+            **summarize(
+                data, HOLD[2:] + THUMB_FIELDS + extensions + ("final_normal_N",)
+            ),
+            **(
+                {}
+                if pilot
+                else {"past_stop": sum(v["travel_excess_deg"] > 1e-6 for v in data)}
+            ),
             **{k: sum(v[k] for v in data) for k in ("retained", "aligned", "released")},
             **{
                 f"reduction_percent_{k}": compare(
@@ -745,6 +785,9 @@ def main():
         "hold": hold(src, dst),
         "coupling": loaded(src, dst),
         "thumb": ablation(src, dst),
+        "duty": ablation(src, dst, "duty", 32),
+        "duty_tangent": ablation(src, dst, "duty_tangent", 16),
+        "duty_long": ablation(src, dst, "duty_long", 6),
         "stability": modes(src, dst),
         "bench": bench(src, dst),
         "communication": load(src / "portable/bus/summary.json"),
