@@ -81,3 +81,16 @@ def guarded(estimate, *, sigma=0.00036):
     if rate - guard >= 0.28:
         return "reject"
     return "uncertain"
+
+
+def terminal_guard(estimate, latest, *, sigma=0.00036):
+    """A last-window surge can abstain, never override a previous refusal."""
+    if not AngleBrake.packet(latest):
+        raise ValueError("Invalid rate vector")
+    base = guarded(estimate, sigma=sigma)
+    if (
+        base == "keep"
+        and np.max(np.abs(latest[13:])) + 3.0 * sigma * 1000 / np.sqrt(110) >= 0.28
+    ):
+        return "uncertain"
+    return base
