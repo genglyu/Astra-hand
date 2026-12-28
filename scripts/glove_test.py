@@ -988,6 +988,52 @@ class SpringTests(unittest.TestCase):
         seq.advance_from_limits(y, *(p.copy() for p in path))
         self.assertAlmostEqual(np.rad2deg(seq.advance[17]), 0.6)
 
+    def test_rebound_probe_is_not_a_command(self):
+        from types import SimpleNamespace
+
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        seq.edge_only = seq.guard_extra = True
+        low, high = seq.travel.T
+        y = (low + high) / 2
+        y[17] = low[17] + np.deg2rad(0.5)
+        move = np.zeros(22)
+        move[17] = np.deg2rad(3.5)
+        path = [
+            v * move for v in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+        ]
+        path[0] += y
+        # At a proximal angle of 2 degrees the reference still clears.
+        # A nearby ring segment is only exposed during the first 400 ms.
+        path[0][:, 13] += np.deg2rad(np.clip((np.arange(1001) - 400) / 600, 0, 1))
+        gradient = np.zeros(22)
+        gradient[17] = -60
+
+        def clearance(q, threshold):
+            if q[13] > y[13] or q[17] <= low[17] + np.deg2rad(2.5):
+                return {}
+            return {(1, 0): (0.4, gradient)}
+
+        seq.model = SimpleNamespace(
+            rows=clearance, palm=[False, False], thumb=[False, False]
+        )
+
+        def test_pose():
+            return seq.advance_from_limits(y, *(p.copy() for p in path))
+
+        direct = test_pose()
+        self.assertAlmostEqual(np.rad2deg(direct[0][280, 17]), 2)
+        seq.allow_rebound = True
+        corrected = test_pose()
+        self.assertAlmostEqual(np.rad2deg(corrected[0][280, 17]), 1)
+        mask = np.arange(22) != 17
+        for a, b in zip(direct, corrected, strict=True):
+            np.testing.assert_array_equal(a[:, mask], b[:, mask])
+            np.testing.assert_allclose(a[[0, -1]], b[[0, -1]], atol=1e-12)
+        seq.model.rows = lambda q, threshold: {}
+        for a, b in zip(direct, test_pose(), strict=True):
+            np.testing.assert_array_equal(a, b)
+
     def test_dorsal_envelope(self):
         base = Cycle()
         _, plain, _, _ = prepare(base)

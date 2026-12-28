@@ -11,8 +11,27 @@ from glove_cycles import block
 from glove_mixed_load import DEST, SEED, release_timing, run
 from glove_model import write_json
 
-PATHS = {"paired": "unmodified", "edge": "buffer", "guard": "guard"}
-GROUPS = {"reviewed": (72, SEED), "fresh": (36, 19854735)}
+PLANS = {
+    "advance": None,
+    "planned": "unmodified",
+    "buffer": "buffer",
+    "guard": "guard",
+    "rebound": "rebound",
+}
+PHASES = {
+    "paired": ("advance", "planned", ("reviewed", "fresh")),
+    "edge": ("advance", "buffer", ("reviewed", "fresh")),
+    "validation": ("advance", "buffer", ("validation",)),
+    "guard": ("buffer", "guard", ("reviewed", "fresh", "validation")),
+    "replicate": ("advance", "guard", ("final",)),
+    "rebound": ("guard", "rebound", ("reviewed", "fresh", "validation", "final")),
+}
+GROUPS = {
+    "reviewed": (72, SEED),
+    "fresh": (36, 19854735),
+    "validation": (72, 32640971),
+    "final": (72, 70195613),
+}
 
 
 def one(job, *, phase):
@@ -25,11 +44,9 @@ def one(job, *, phase):
             raise ValueError("Restricted to backed stops and local settling")
         return release_timing(case, x, r)
 
-    ref_rule = "buffer" if phase == "guard" else "advance"
-    base = "buffer" if phase == "guard" else None
-    first_key, old = run((i, c, mode), diagnose=inspect, restore_plan=base)
-    variant = "planned" if phase == "paired" else PATHS[phase]
-    _, new = run((i, c, mode), diagnose=inspect, restore_plan=PATHS[phase])
+    ref_rule, variant, _ = PHASES[phase]
+    first_key, old = run((i, c, mode), diagnose=inspect, restore_plan=PLANS[ref_rule])
+    _, new = run((i, c, mode), diagnose=inspect, restore_plan=PLANS[variant])
     if group == "reviewed" and ref_rule == "advance":
         source = json.loads((DEST / (first_key + ".json")).read_text())
         if any(old[k] != v for k, v in source.items()):
@@ -116,11 +133,7 @@ def one(job, *, phase):
 
 def main(jobs, phase):
     directory = DEST / phase
-    cohorts = dict(GROUPS)
-    if phase == "guard":
-        cohorts["validation"] = (72, 32640971)
-    if phase == "validation":
-        cohorts = {"validation": (72, 32640971)}
+    cohorts = {g: GROUPS[g] for g in PHASES[phase][2]}
     tasks = [
         (name, i, c, mode)
         for name, (n, seed) in cohorts.items()
@@ -129,9 +142,7 @@ def main(jobs, phase):
     ]
     pairs = {}
     with get_context("spawn").Pool(jobs) as pool:
-        for key, rows in pool.imap_unordered(
-            partial(one, phase="edge" if phase == "validation" else phase), tasks
-        ):
+        for key, rows in pool.imap_unordered(partial(one, phase=phase), tasks):
             pairs[key] = rows
             write_json(directory / (key + ".json"), rows)
             print(
@@ -158,6 +169,6 @@ def main(jobs, phase):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
-    p.add_argument("--phase", choices=(*PATHS, "validation"), default="paired")
+    p.add_argument("--phase", choices=tuple(PHASES), default="paired")
     args = p.parse_args()
     main(args.jobs, args.phase)

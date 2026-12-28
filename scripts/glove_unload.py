@@ -21,6 +21,7 @@ class Relax(Support):
     step_clearance = False
     edge_only = False
     guard_extra = False
+    allow_rebound = False
 
     def __init__(self, c, policy, method):
         super().__init__(round(1000 * c.duration), timing=c, policy=policy)
@@ -59,16 +60,20 @@ class Relax(Support):
             for q, row in zip(path[ticks], scale, strict=True):
                 point = q + row * distance
                 addition = row * (distance - edge)
-                for (a, b), (gap, normal) in self.model.rows(point, 1.3).items():
-                    if self.model.palm[a] or self.model.palm[b]:
-                        continue
-                    margin = (
-                        1.3
-                        if self.model.thumb[a] != self.model.thumb[b]
-                        else 0.55 * 1.3
-                    )
-                    if gap < margin:
-                        veto |= normal * addition < -1e-10
+                # The extrapolated pose is checked in the replica only.
+                # It is never sent as a command or used as a joint reading.
+                probes = (point, point + addition) if self.allow_rebound else (point,)
+                for probe in probes:
+                    for (a, b), (gap, normal) in self.model.rows(probe, 1.3).items():
+                        if self.model.palm[a] or self.model.palm[b]:
+                            continue
+                        margin = (
+                            1.3
+                            if self.model.thumb[a] != self.model.thumb[b]
+                            else 0.55 * 1.3
+                        )
+                        if gap < margin:
+                            veto |= normal * addition < -1e-10
             if not np.any(veto):
                 break
             distance[veto] = edge[veto]
