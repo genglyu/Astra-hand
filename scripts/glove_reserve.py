@@ -82,7 +82,7 @@ def run(args):
     return f"{i:03}_{kind}{percent:03}", result
 
 
-def collect(c, kind, percent, *, clearance=None):
+def collect(c, kind, percent, *, clearance=None, diagnose=None):
     seq = FixedReserve(c, percent, kind == "active")
     if clearance is not None:
         seq.step_clearance = clearance
@@ -150,6 +150,8 @@ def collect(c, kind, percent, *, clearance=None):
             speed_release_ratio=float((abs(r["vel"][b:]) / SPEED).max()),
             inter_after_400ms_N=float(r["inter"][b + 400 :].sum(1).max()),
         )
+    if diagnose is not None:
+        result.update(diagnose(c, x, r))
     if c.off:
         result["motor_peak_all_dark_Nm"] = x["motor_peak_all_dark_Nm"]
     return result

@@ -151,3 +151,39 @@ def plant(c, config, damper=0.0, *, thumb=1.0, springs=True, ratios=None):
     )
     law = thumb_variant(spec, thumb) if springs else damping_only(spec)
     return Glove(size_elements(law, ratios), viscous=1.0)
+
+
+class StopBuffer:
+    """Optional compressive element at the lower pinky metacarpal stop.
+
+    The material response uses just this joint angle. No virtual spring
+    connects two fingers. Neither command nor simulation limits are changed.
+    """
+
+    axis = 17
+    travel = np.deg2rad(1.0)
+    moment = 0.05285
+
+    def __init__(self, glove):
+        if self.axis in glove.indices:
+            raise ValueError("Stop buffer expects an unassisted metacarpal")
+        self.base = glove
+        self.last = np.zeros(22)
+
+    @classmethod
+    def torque(cls, angle):
+        z = max(0.0, min(1.0, 1.0 - angle / cls.travel))
+        return cls.moment * z * z * (3.0 - 2.0 * z)
+
+    @classmethod
+    def energy(cls, angle):
+        z = 1.0 - angle / cls.travel
+        u = max(0.0, min(1.0, z))
+        return cls.moment * cls.travel * (u**3 - 0.5 * u**4 + max(0.0, z - 1.0))
+
+    def passive(self, m, d):
+        self.base.passive(m, d)
+        j = self.axis
+        self.last[:] = self.base.last
+        self.last[j] = self.torque(d.qpos[j] - m.jnt_range[j, 0])
+        d.qfrc_passive[j] += self.last[j]

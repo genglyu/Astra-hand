@@ -216,6 +216,12 @@ case "${1:-smoke}" in
             .venv/bin/python -B scripts/glove_balance.py "$phase" --n 16 --jobs "$workers"
         done
         ;;
+    buffer-pilot)
+        .venv/bin/python -B scripts/glove_buffer.py pilot --jobs "$workers"
+        ;;
+    buffer-check)
+        .venv/bin/python -B scripts/glove_buffer.py confirm --jobs "$workers"
+        ;;
     retention)
         for spec in validation validation_tangent extended; do
             count=64
@@ -240,5 +246,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|hold' >&2; exit 2 ;;
 esac
