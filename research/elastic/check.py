@@ -23,6 +23,7 @@ from glove_sizing_report import (
     RESERVE_COSTS,
     TIME_SIGNALS,
 )
+from glove_stop_report import STOP_SIGNALS
 
 
 def data(name, n):
@@ -440,6 +441,54 @@ def check_buffer(report):
         assert np.isclose(gaps.min(), float(ref["min_gap_deg"]))
 
 
+def check_end_stops(report):
+    rows = data("end_stops", 168)
+    for v in rows:
+        base = 40978111 if v["phase"] == "end_pilot" else 21378260
+        assert int(v["seed"]) == base + 101 * int(v["case"])
+        assert v["aligned"] == v["pose_120"]
+        flags = [v[f"pose_{s}"] == "True" for s in (30, 60, 90, 120)]
+        assert flags == sorted(flags, reverse=True)
+        if v["mode"] != "powered":
+            assert (
+                float(v["motor_peak_all_dark_Nm"])
+                == float(v["hold_peak_torque_Nm"])
+                == float(v["hold_Nm2s"])
+                == 0.0
+            )
+        native = np.array([float(v[f"native_peak_Nm_{j:02}"]) for j in range(22)])
+        assert native.max() == float(v["joint_stop_Nm"])
+        for j in range(22):
+            peak = float(v[f"local_peak_Nm_{j:02}"])
+            ms = int(v[f"local_stop_ms_{j:02}"])
+            assert 0 <= peak <= 0.130000001 and bool(peak) == bool(ms)
+            if j in (3, 5, 6, 7, 8) or (j != 17 and v["stop"] == "single"):
+                assert peak == 0
+    for (phase,), records in grouped(rows, "phase").items():
+        d = report["end_stops"][phase]
+        blocks = grouped(records, "arm")
+        for (arm,), group in blocks.items():
+            check_endpoints(group, d["arms"][arm], STOP_SIGNALS)
+            assert len(group) == (4 if phase == "end_pilot" else 12)
+        if phase == "end_pairs":
+            for pair in grouped(records, "case", "solver", "mode").values():
+                assert len(pair) == 2 and {v["stop"] for v in pair} == {"all", "single"}
+                for k in (
+                    "seed",
+                    "mass",
+                    "radius",
+                    "wrist",
+                    "mu",
+                    "initial_sha256",
+                    "reference_sha256",
+                ):
+                    assert pair[0][k] == pair[1][k]
+            for k, tests in d["paired"].items():
+                a = blocks[k.removesuffix("_all") + "_single",]
+                for metric, stats in tests.items():
+                    check_pair(a, blocks[k,], metric, stats, reduction=False)
+
+
 def check_duration(report):
     raw = data("duration", 128)
     limits = data("duration_limits", 512)
@@ -750,6 +799,7 @@ def main():
         check_buffer,
         check_margin,
         check_duration,
+        check_end_stops,
         check_replays,
     ):
         fn(report)
