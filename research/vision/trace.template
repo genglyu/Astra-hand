@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Hand · 遮挡和短时预判</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1017;--ink:#f2f6f9;--soft:#abc1d0;--teal:#5de3c5;--orange:#f5c07c;--line:#263d50}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;margin:0}
+main{width:min(1110px,94%);margin:32px auto}h1{margin:14px 0 5px;font-size:clamp(24px,3vw,37px)}p{margin:0;color:var(--soft)}small,a{color:var(--teal)}small{font:600 14px monospace}
+.controls,.legend,.readout,.status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.controls{margin:22px 0 8px}.legend{justify-content:flex-start;font-size:14px;color:var(--soft);margin:8px 0}.group{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;background:#122231;color:var(--ink);border:1px solid #314859;border-radius:7px;padding:7px 13px;cursor:pointer}
+button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:#14322f}
+svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+input{display:block;width:100%;accent-color:var(--teal);cursor:pointer;margin:8px 0}
+.readout{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:16px 0}
+.readout div{flex:1 1 135px;color:var(--soft);font-size:14px}.readout b{display:block;font-size:21px;color:var(--ink);font-weight:550}
+.status{font-size:15px;color:var(--soft);justify-content:flex-start}.status strong{color:var(--orange)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;font-size:14px;color:var(--soft)}
+@media(max-width:650px){main{margin:16px auto}.readout{gap:8px}.readout div{flex:1 1 90px}.readout b{font-size:17px}button{font-size:14px;padding:6px 8px}.plot{overflow-x:auto}svg{min-width:710px}}
+</style>
+<main>
+<small>ASTRA HAND　/　单端色环　/　固定腕仿真</small>
+<h1>看不全笔时，哪些预测还可信？</h1>
+<p>按编号固定展示独立试验第 1 对、负偏心一侧的首轮。每个条件都重新执行了动作。拖动时间轴可逐拍查看。</p>
+<div class="controls">
+<div id="mode" class="group" role="group" aria-label="控制输入"><button>缺帧处理</button><button>遮左半幅，允许推算</button><button>仅一端色号，允许推算</button></div>
+<div id="lead" class="group" role="group" aria-label="预测时距"><button>20 ms</button><button>40 ms</button><button>80 ms</button></div>
+</div>
+<div class="legend"><span style="color:#5de3c5">● 直接定位</span><span style="color:#f5c07c">● 推算线索</span><span>○ 缺测</span><span>▧ 遮挡时段</span><span style="color:#5de3c5">━ 可报告</span><span>┄ 暂缓报告</span></div>
+<div class="plot"><svg id="plot" viewBox="0 0 1080 393" role="img" aria-label="图像输入、中心误差和有向轴角度误差随时间变化"></svg></div>
+<input type="range" min="0" max="164" step="1" value="28" aria-label="预判发出时刻">
+<div class="readout" aria-live="polite"></div>
+<div class="status"><strong id="result"></strong><span id="explain"></span></div>
+<footer>误差由仿真真实姿态事后计算。灰色虚线保留当时没有向外报告的预测。推算不能更新可信曝光时间或单独确认成功。时间范围取三个时距都有有效目标的 0–3,280 ms。图中只有一例，汇总和失败记录见 <a href="README.md">实验报告</a>。</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=x=>document.querySelector(x);
+const plot=$('#plot'), slider=$('input'), mint='#5de3c5', orange='#f5c07c', muted='#abc1d0';
+let mode=2, lead=0;
+const left=116, span=930, at=i=>left+i*span/164;
+function txt(x,y,s,anchor='start',c=muted,size=15){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>'}
+function draw(){
+ const d=data[mode],h=[20,40,80][lead],y=d[h],k=+slider.value;
+ let g='';
+ for(let i=0;i<d.blocked.length;i++)if(d.blocked[i])g+='<rect x="'+(at(i)-span/328)+'" y="14" height="333" width="'+(span/164+0.1)+'" fill="#33291f"/>';
+ for(let t=0;t<3300;t+=480){let x=at(t/20);g+='<path d="M'+x+' 14V349" stroke="#263d50"/>'+txt(x,375,t,'middle')}
+ g+=txt(16,375,'时刻 / ms')+txt(16,46,'图像到达');
+ d.input.forEach((v,i)=>{if(v>=0)g+='<circle cx="'+at(i)+'" cy="41" r="3.4" stroke="'+(v===2?orange:v===1?mint:muted)+'" fill="'+(v===2?orange:v===1?mint:'#0a1017')+'"/>'});
+ for(let f=0;f<2;f++){
+   const key=f===0?'mm':'deg', arr=y[key],base=200+f*147, high=Math.max(5,Math.ceil(Math.max(...data.flatMap(d=>[20,40,80].flatMap(h=>d[h][key])))/5)*5), ordinate=i=>base-112*arr[i]/high;
+   g+=txt(16,base-93,f===0?'中心 / mm':'轴向 / °');
+   for(const a of [0,.5,1])g+='<path d="M116 '+(base-112*a)+'H1046" stroke="#263d50"/>'+txt(106,base-112*a+5,a*high,'end');
+   for(let i=1;i<arr.length;i++)g+='<path d="M'+at(i-1)+' '+ordinate(i-1)+'L'+at(i)+' '+ordinate(i)+'" fill="none" stroke-width="2" stroke="'+(y.show[i]?mint:muted)+'" '+(y.show[i]?'':'stroke-dasharray="3 3"')+'/>';
+   g+='<circle cx="'+at(k)+'" cy="'+ordinate(k)+'" r="4.5" fill="white"/>';
+ }
+ g+='<path d="M'+at(k)+' 13V350" stroke="white" stroke-width="1.3" opacity="0.7"/>';
+ plot.innerHTML=g;
+ const fields=[['发出 → 目标',k*20+' → '+(k*20+h)+' ms'],['本拍图像',['无曝光到达','缺测','直接定位','单端推算'][d.input[k]+1]],['可信曝光年龄',d.age[k]>9999?'未见':d.age[k]+' ms'],['中心误差',y.mm[k].toFixed(2)+' mm'],['轴向误差',y.deg[k].toFixed(2)+'°'],['预判',y.show[k]?'可报告':'已暂缓']];
+ $('.readout').innerHTML=fields.map(v=>'<div>'+v[0]+'<b>'+v[1]+'</b></div>').join('');
+ $('#result').textContent=d.passed?'该轮通过五圈和停稳判据':'该轮未通过　'+d.reasons.join('、');
+ $('#explain').textContent='本轮可报告 '+y.show.reduce((a,b)=>a+b,0)+' / '+y.show.length+' 个预测，动作参考用了 '+d.input.filter(x=>x===2).length+' 个单端推算。';
+ for(const [name,index] of [['mode',mode],['lead',lead]]) Array.from($('#'+name).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+}
+for(const name of ['mode','lead'])Array.from($('#'+name).children).forEach((b,i)=>b.onclick=()=>{if(name==='mode')mode=i;else lead=i;draw()});
+slider.oninput=draw;
+plot.onpointerdown=e=>{let b=plot.getBoundingClientRect();slider.value=Math.round((((e.clientX-b.left)/b.width)*1080-left)*164/span);draw()};
+draw();
+</script>
+</html>
