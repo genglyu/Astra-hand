@@ -106,7 +106,7 @@ def check_desk(label, rows, stats):
         stop = (
             label in ("stop", "sweep/sensor")
             or label.startswith(
-                ("response/", "grips/", "probe/", "corner_spin/", "relief/")
+                ("response/", "grips/", "probe/", "corner_spin/", "relief/", "late/")
             )
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
@@ -141,7 +141,7 @@ def check_desk(label, rows, stats):
                     "sweep/planned",
                     "sweep/sensor",
                 )
-        if label.startswith(("sweep/", "relief/")):
+        if label.startswith(("sweep/", "relief/", "late/")):
             check_landings(a, s["landing"])
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
@@ -270,6 +270,44 @@ def same_initial(a, b):
             assert a[k] == b[k]
 
 
+def check_contrast(candidate, reference, scores):
+    """Recount changes directly from paired trial rows, without NumPy."""
+
+    def measurements(rows):
+        passed = [int(r["success"]) for r in rows]
+        return {
+            "success": passed,
+            "both": [x * y for x, y in zip(passed[::2], passed[1::2], strict=True)],
+            "confirmed": [int(r["confirmed"]) for r in rows],
+            "safe": [int(r["full_safe"]) for r in rows],
+            "first_full": [
+                r["success"] == "1" and r["turn_pass"].startswith("1") for r in rows
+            ],
+            "second_prefix": [
+                r["turn_pass"][1:2] == r["prefix_safe"][1:2] == "1" for r in rows
+            ],
+            "shaft_violation": ["shaft" in r["violations"].split("|") for r in rows],
+            "elapsed_ms": [int(r["elapsed_ms"]) for r in rows],
+        }
+
+    a, b = map(measurements, (candidate, reference))
+    assert set(a) == set(b) == set(scores)
+    for name, stats in scores.items():
+        x, y = a[name], b[name]
+        n = len(x)
+        assert n == len(y) == stats["n"]
+        d = sum(x) - sum(y)
+        if name == "elapsed_ms":
+            assert [sum(x) / n, sum(y) / n] == stats["values"]
+            assert d / n == stats["mean_difference"]
+        else:
+            assert [sum(x), sum(y)] == stats["values"]
+            assert sum(i > j for i, j in zip(x, y, strict=True)) == stats["gains"]
+            assert sum(i < j for i, j in zip(x, y, strict=True)) == stats["losses"]
+            assert 100 * d / n == stats["mean_difference"]
+        assert stats["ci95"][0] <= stats["ci95"][1]
+
+
 def check_sweep(runs, scores):
     planned, sensor = runs["sweep/planned"], runs["sweep/sensor"]
     mismatch = []
@@ -308,14 +346,13 @@ def check_sweep(runs, scores):
                 assert "1" in a["turn_pass"][len(b["turn_pass"]) :]
                 checks["missed_later_pass"].append(i)
         assert checks == paths
-    assert scores["contrast"]["success"]["values"] == [
-        sum(int(r["success"]) for r in rows) for rows in (sensor, planned)
-    ]
+    check_contrast(sensor, planned, scores["contrast"])
 
 
 def check_probe(runs, scores):
     baseline, candidate = (runs["probe/" + name] for name in ("default", "fused"))
     assert len(baseline) == len(candidate) == scores["n"]
+    check_contrast(candidate, baseline, scores["contrast"])
     for a, b in zip(baseline, candidate, strict=True):
         for key in a:
             if key.startswith(("start_", "target_")) or key in (
@@ -387,6 +424,7 @@ def check_response(runs, result):
         stats = result[group]
         count(both, stats["calibrate"])
         count(old, stats["adaptive"])
+        check_contrast(both, old, stats["contrast"])
         check_intervention(both, stats["applied"])
         check_first_decisions(both, stats["first_decisions"]["calibrate"])
         check_first_decisions(old, stats["first_decisions"]["adaptive"])
@@ -431,9 +469,7 @@ def check_relief(runs, scores):
         "identical_prefix": len(original) - len(mismatch),
         "mismatched_ids": mismatch,
     }
-    assert scores["contrast"]["success"]["values"] == [
-        sum(int(r["success"]) for r in a) for a in (candidate, original)
-    ]
+    check_contrast(candidate, original, scores["contrast"])
     check_intervention(candidate, scores["applied"])
     assert scores["applied"]["advance_scenes"] == 0
     check_first_decisions(original, scores["first_decisions"]["adaptive"])
@@ -673,8 +709,22 @@ def validate(folder, partial=False):
     )
     for label, rows in runs.items():
         check_desk(label, rows, meta["groups"][label])
+    if "grips" in meta:
+        check_contrast(
+            runs["grips/random"], runs["grips/nominal"], meta["grips"]["contrast"]
+        )
+    if "corner_spin" in meta:
+        check_contrast(
+            runs["corner_spin/guard"],
+            runs["corner_spin/base"],
+            meta["corner_spin"]["contrast"],
+        )
     check_diagnostics(folder, meta)
     check_wrist(folder, meta, runs)
+    if (folder / "late_probe.csv").exists() or (folder / "late_probe.json").exists():
+        from late_check import validate_late
+
+        validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast)
     if "response" in meta:
         check_response(runs, meta["response"])
     if "corner_spin" in meta:

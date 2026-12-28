@@ -249,7 +249,7 @@ def conditions(meta, key):
     return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场，未开转 {failed} 场。{stop}{extra}"
 
 
-def followup(meta, paired=None, first=None):
+def followup(meta, paired=None, first=None, prefix=""):
     if "grips" not in meta:
         return ""
     rows = []
@@ -303,11 +303,30 @@ def followup(meta, paired=None, first=None):
         block += sweep(meta, paired)
     if "relief" in meta:
         a, b = [meta["groups"]["relief/" + k]["all"] for k in ("adaptive", "relieve")]
-        verified = meta["relief"]["onset"]["identical_prefix"]
+        results = meta["relief"]
+        verified = results["onset"]["identical_prefix"]
+        applied = results["applied"]["relief_scenes"]
+        rows = []
+        for key, title in (
+            ("success", "整场通过"),
+            ("both", "整对通过"),
+            ("confirmed", "许可且通过"),
+            ("shaft_violation", "笔身超限"),
+        ):
+            diff = results["contrast"][key]
+            candidate, original = diff["values"]
+            lo, hi = diff["ci95"]
+            rows.append(
+                f'<tr><th scope="row">{title}</th><td>{diff["n"]}</td><td>{original}</td>'
+                f"<td>{candidate}</td><td>{diff['mean_difference']:+.2f}</td>"
+                f"<td>{lo:+.2f} ～ {hi:+.2f}</td></tr>"
+            )
         block += f"""
-        <h3 class="emplace">夹得过紧时放松一点，有帮助吗？</h3>
-        <p class="lead">单独取 {a["n"] // 2} 对新起点验证减夹，原始策略通过 {a["success"]} 场，减夹通过 {b["success"]} 场。两种策略得到传感许可并整场通过的场数分别为 {a["confirmed"]} 和 {b["confirmed"]}。从开场到首次允许修正时，{verified} / {a["n"]} 场的电机流与位姿逐字节一致。</p>
-        <p class="note">这里使用标准交接，包含执行器扰动和一组强制松指。过度合拢时只修正两个关节的指令。算法读取带噪角度和自身指令，未使用仿真接触力。</p>
+        <h3 class="emplace" id="relief">夹得过紧时放松一点，有帮助吗？</h3>
+        <p class="lead">使用 {a["n"] // 2} 对新起姿单独复核。两版都用标准交接并增加执行器扰动，其中 {a["forced_open"]} 场还会强制松指。减夹版实际在 {applied} / {b["n"]} 场调整了两个侧摆关节。调整依据来自带噪角度和自身指令。</p>
+        <div class="overflow" tabindex="0" aria-label="独立减夹复核，可横向滚动">
+        <table><thead><tr><th>指标</th><th>分母</th><th>原始</th><th>减夹</th><th>差值</th><th>95% 区间</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+        <p class="note emplace">差值为减夹版相对原始版的变化，单位为百分点。笔身超限指手指与笔的穿透达到 1.3 mm，次数越少越好。{verified} / {a["n"]} 场的电机指令与整机位姿在首次允许修正前都一致，未开始转动的场景核对至结束。</p>
         """
         if first:
             votes = first["groups"]["all"]["permit_if_both_valid"]
@@ -315,7 +334,9 @@ def followup(meta, paired=None, first=None):
                 f'<p class="note">首次转动均满足当时全部物理判据的同位场景有 {votes["n"]} 场。'
                 f"两版均发出许可 {votes['both']} 场，仅原版许可 {votes['adaptive_only']} 场，"
                 f"仅减夹版许可 {votes['relieve_only']} 场，两版均未许可 {votes['neither']} 场。"
-                "该子集用于比较结束判据，整场通过率仍用全部起点计算。</p>"
+                "这里只比较首次的结束判据，整场通过率仍用全部起点计算。"
+                f'<a href="{prefix}relief_first.csv">首次判断逐场 CSV</a> · '
+                f'<a href="{prefix}relief_first.json">同位核对与去重</a></p>'
             )
     return block + "</section>"
 
@@ -565,7 +586,7 @@ def build(root, publish=None, partial=False):
         "WRISTLINK": wrist_link,
         "EXTRA": extra,
         "CONDITION": conditions(meta, "desk"),
-        "FOLLOWUP": followup(meta, paired, first),
+        "FOLLOWUP": followup(meta, paired, first, data_prefix),
         "PAIRLINK": f'<a href="{data_prefix}paired_load.csv">重心判断逐对 CSV</a>'
         if paired
         else "",
