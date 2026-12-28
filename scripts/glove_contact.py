@@ -282,7 +282,26 @@ def grip_command(obs, j, ctl, drive_mode):
     )
 
 
-def simulate(c):
+def track(ctl, y, goal, lead, j, sample, case, warm):
+    k = min(len(goal) - 1, j + case.estimate_ms + STEP // 2)
+    blocked = np.full(22, j < warm) | (abs(y - goal[sample]) > np.deg2rad(3.5))
+    u, ff = ctl.update(
+        y,
+        goal[sample],
+        goal[k],
+        lead[k],
+        force_mask=blocked,
+        age_s=0.001 * (case.encoder_ms + case.estimate_ms),
+    )
+    return u, ff, int(np.count_nonzero(ctl.clips))
+
+
+def simulate(c, *, sequence=None, record=None):
+    """Execute one continuous trial. A sequence sees only encoder samples.
+
+    An optional recorder gets diagnostic contacts *after* stepping. Its
+    outputs have no path to the servo or the planner.
+    """
     if c.mode not in (
         "cut",
         "powered",
@@ -298,7 +317,7 @@ def simulate(c):
         "taper",
     ):
         raise ValueError(c)
-    if c.empty and not c.mode.endswith("start_off"):
+    if sequence is None and c.empty and not c.mode.endswith("start_off"):
         raise ValueError("No squeezing into a closed empty hand")
     tab, m, d, physical = prepare(c)
     obs = Gauge(m, c.empty)
@@ -320,7 +339,14 @@ def simulate(c):
     sensors = np.zeros((n, 15))
     clips = np.zeros(n, int)
     noise = readings(c.readings, n)
-    err_id = 0.0
+    diagnostics = record(m, n) if record else None
+    support_ms = 1050 if sequence is None else sequence.support_ms
+    if sequence is not None and c.dark:
+        if not drive_mode:
+            raise ValueError("Ordered cycles use the torque feedforward interface")
+        measured = measure(q[0, :22], noise[0], c.quantum_deg)
+        close, vc, ac = sequence.closing(measured)
+        close_lead = precompute(c.readings, ctl, close, vc, ac)
     lag = c.transmit_ms
     assert lag % STEP == 0
     limit = m.actuator_forcerange[:, 1].copy()
@@ -338,37 +364,34 @@ def simulate(c):
                 d.ctrl[:] = 0.0
                 m.actuator_biasprm[:, 0] = 0.0
             if not c.empty:
-                d.mocap_pos[0, 1] = -0.072 - 0.218 * ramp(i - 1050, 480.0)
+                d.mocap_pos[0, 1] = -0.072 - 0.218 * ramp(i - support_ms, 480.0)
             if i == stop:
                 m.opt.disableflags &= ~OFF
                 # Only measured, delayed encoder data seed the opening.
                 first = max(i - c.encoder_ms, 0)
                 y0 = measure(q[first, :22], noise[i], c.quantum_deg)
-                goal, _v_goal, lead = opening(c, ctl, y0)
+                if sequence is None:
+                    goal, _v_goal, lead = opening(c, ctl, y0)
+                else:
+                    goal, v, acc = sequence.opening(y0)
+                    lead = precompute(setup, ctl, goal, v, acc)
                 ctl.reset()
             if not off and i % STEP == 0:
                 t = max(0, i - c.encoder_ms)
                 y = measure(q[t, :22], noise[i], c.quantum_deg)
-                if i < stop:
+                if i < stop and sequence is not None:
+                    u, ff, count = track(ctl, y, close, close_lead, i, t, setup, 0)
+                    ref[i : i + STEP] = close[i : i + STEP]
+                elif i < stop:
                     u, ff, count = grip_command(y, i, ctl, drive_mode)
                     ref[i : i + STEP] = OPEN_GAUGE + (CLOSED - OPEN_GAUGE) * ramp(
                         i, 700
                     )
                 else:
                     j = i - stop
-                    k = min(len(goal) - 1, j + setup.estimate_ms + STEP // 2)
-                    blocked = np.full(22, j < (c.ramp_ms if c.ramp_ms else 350)) | (
-                        abs(y - goal[max(0, t - stop)]) > np.deg2rad(3.5)
+                    u, ff, count = track(
+                        ctl, y, goal, lead, j, max(0, t - stop), setup, c.ramp_ms or 350
                     )
-                    u, ff = ctl.update(
-                        y,
-                        goal[max(0, t - stop)],
-                        goal[k],
-                        lead[k],
-                        force_mask=blocked,
-                        age_s=0.001 * (c.encoder_ms + setup.estimate_ms),
-                    )
-                    count = int(np.count_nonzero(ctl.clips))
                     ref[i : i + STEP] = goal[j : j + STEP]
                 # Hold the first command through bus delay at power-up.
                 sl = slice(
@@ -392,6 +415,8 @@ def simulate(c):
             if physical:
                 passive[i] = physical.last
             sensors[i], stops[i] = obs.inspect(m, d)
+            if diagnostics is not None:
+                diagnostics.inspect(m, d, i)
             if i % 16 == 0:
                 external = max(
                     external, abs(d.qfrc_applied).max(), abs(d.xfrc_applied).max()
@@ -426,6 +451,8 @@ def simulate(c):
         "limit": limit,
         "authority": strength,
     }
+    if diagnostics is not None:
+        raw.update(diagnostics.data)
     info = analyze(c, m, raw)
     info.update(actuator_replay_error_Nm=err_id, external=external)
     return info, raw

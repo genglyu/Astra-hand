@@ -7,7 +7,10 @@ import mujoco as mj
 import numpy as np
 from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
+from glove_cycles import Cycle, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
+from glove_phase import EXTENDED, FIST, Sequence
+from glove_plan import Clearance, spline
 from glove_precision import reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
 from glove_runtime import Servo
@@ -74,6 +77,50 @@ class SpringTests(unittest.TestCase):
                 self.assertAlmostEqual(m.body("gauge").mass[0], c.mass)
                 return
         self.fail("missing case")
+
+    def test_pair_gradient(self):
+        hand = Clearance()
+        q = EXTENDED * 0.3 + FIST * 0.7
+        hits = hand.rows(q, 0.0)
+        pair = min(hits, key=lambda k: hits[k][0])
+        depth, g = hits[pair]
+        self.assertLess(depth, -2.0)
+        self.assertTrue(any(hand.thumb[b] for b in pair))
+        unit = g / np.linalg.norm(g)
+        a = hand.rows(q + 1.0e-5 * unit)[pair][0]
+        b = hand.rows(q - 1.0e-5 * unit)[pair][0]
+        self.assertAlmostEqual((a - b) / 2.0e-5, g @ unit, delta=0.05 * abs(g @ unit))
+
+    def test_spline(self):
+        rng = np.random.default_rng(5)
+        x = rng.uniform(LOW, HIGH, (9, 22))
+        t = np.arange(-10, 600, dtype=float)
+        q, v, a = spline(x, 40.0, t)
+        self.assertLessEqual(max((q - HIGH).max(), (LOW - q).max()), 1.0e-12)
+        h = 1.0e-3
+        qb, vb, _ = spline(x, 40.0, t + h)
+        qa, va, _ = spline(x, 40.0, t - h)
+        np.testing.assert_allclose((qb - qa) * 0.5e3 / h, v, atol=1.0e-5)
+        np.testing.assert_allclose((vb - va) * 0.5e3 / h, a, atol=0.25)
+        np.testing.assert_allclose(q[0], x[0])
+        np.testing.assert_allclose(q[-1], x[-1])
+
+    def test_order(self):
+        seq = Sequence(True, "last", "plan")
+        ref, _, _ = seq.closing(EXTENDED)
+        np.testing.assert_allclose(ref[-1], FIST)
+        sync, _ = trial(Cycle(close="sync", release="sync"))
+        fixed, f = trial(Cycle(close="last", release="thumb"))
+        plan, r = trial(Cycle(close="last", release="plan"))
+        b = int(r["stop"])
+        np.testing.assert_array_equal(f["q"][: b + 1], r["q"][: b + 1])
+        self.assertTrue(sync["closing"]["peak_N"] > 10.0)
+        self.assertEqual(plan["closing"]["peak_N"], 0.0)
+        self.assertGreater(plan["final_normal_N"], 5.0)
+        self.assertLess(plan["stroke_peak_22_deg"], fixed["stroke_peak_22_deg"] * 0.3)
+        self.assertLess(plan["stroke"]["peak_N"], 0.01)
+        self.assertEqual(plan["saturated"] + plan["firmware_violations"], 0)
+        self.assertLess(plan["reopen_pp_all_deg"], 0.06)
 
     def test_opening_feedback(self):
         for end, mode in [("work", "local"), ("edge", "drive")]:
