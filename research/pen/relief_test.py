@@ -1,7 +1,9 @@
 """Reject privileged data and incomplete optical records before replay."""
 
+import json
 import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 from relief_replay import FRAME, LAG, WINDOW, check_inputs
@@ -38,6 +40,32 @@ class ReplayInputs(unittest.TestCase):
         ):
             with self.subTest(channel=key), self.assertRaises(ValueError):
                 check_inputs(self.samples | {key: value})
+
+
+class ClockTraces(unittest.TestCase):
+    def test_published_absolute_deadlines(self):
+        from relief_clock import MODES, stats
+
+        folder = Path(__file__).resolve().parents[2] / "reports/pen"
+        record = json.loads((folder / "response_clock.json").read_text())
+        with np.load(folder / "response_clock.npz", allow_pickle=False) as traces:
+            self.assertEqual(len(traces.files), 4 * 10)
+            for mode in MODES:
+                rows = [r for r in record["rows"] if r["mode"] == mode]
+                control, camera = [], []
+                for i, row in enumerate(rows):
+                    p = traces[f"{mode}_{i}_control"]
+                    f = traces[f"{mode}_{i}_camera"]
+                    self.assertEqual(p.shape, (WINDOW, 2))
+                    self.assertEqual(f.shape, (WINDOW // FRAME, 2))
+                    self.assertTrue(np.all(p[::FRAME, 1] >= f[:, 1]))
+                    for key, value in stats(p, f, mode).items():
+                        self.assertAlmostEqual(value, row[key])
+                    control.append(p)
+                    camera.append(f)
+                total = stats(np.concatenate(control), np.concatenate(camera), mode)
+                for key, value in total.items():
+                    self.assertAlmostEqual(value, record[mode][key])
 
 
 if __name__ == "__main__":
