@@ -569,6 +569,138 @@ def ablation(src, dst, run="thumb", hands=12):
     return output
 
 
+RESERVE = (
+    "static_cost_Nm2",
+    "hold_force_N",
+    "final_normal_N",
+    "min_normal_N",
+    "support_peak_N",
+    "drift_mm",
+    "rotation_deg",
+    "hold_pp_deg",
+    "release_inter_Ns",
+    "firmware_violations",
+    "saturated",
+    "travel_excess_deg",
+    "feed_clips",
+    "clear_ms",
+) + THUMB_FIELDS
+RESERVE_COSTS = ("static_cost_Nm2", "cycle_Nm2s", "largest_rms_Nm", "final_normal_N")
+
+
+def reserve(src, dst):
+    """Preserve failures and condition effort comparisons on both poses passing."""
+    raw = load(src / "reserve/reserve/metrics.json", 480)
+    groups, rows = {}, []
+    for key, r in raw.items():
+        case, arm = key.split("_")
+        t = r["test"]
+        kind, p = r["plant"], r["percent"]
+        bare = kind == "stock"
+        plant = "damped" if kind == "active" else kind
+        shared = raw[case + "_stock000"]
+        if (
+            t["seed"] != 60095417 + 101 * int(case)
+            or t["springs"] != (kind == "passive")
+            or t["system"] != ("stock" if bare else "spiral")
+            or t["duration"] != 30
+            or t["thumb"] != 0.5
+            or t["control"] != "capped"
+            or any(
+                t[k] != shared["test"][k] for k in t if k not in ("springs", "system")
+            )
+            or arm != f"{kind}{p:03}"
+            or any(r[k] != shared[k] for k in ("initial_sha256", "reference_sha256"))
+            or r["close_sha256"] != raw[f"{case}_{plant}000"]["close_sha256"]
+            or r["external"]
+            or r["actuator_replay_error_Nm"] > 1e-10
+        ):
+            raise ValueError(f"Wrong matched hold setup for {key}")
+        effort = np.array(r["active_peak_Nm"])
+        if (
+            np.any(effort > 0.0) != (kind == "active")
+            or effort[[3, 5, 6, 7, 8, 17]].any()
+        ):
+            raise ValueError(f"Unexpected emulation term for {key}")
+        groups.setdefault(arm, {})[case] = r
+        rows.append(
+            {
+                "case": case,
+                "arm": arm,
+                "policy": kind,
+                "percent": p,
+                **pick(t, ("seed", "mass", "mu", "radius", "wrist", "solver")),
+                **pick(
+                    r,
+                    (
+                        "initial_sha256",
+                        "reference_sha256",
+                        "close_sha256",
+                        "retained",
+                        "aligned",
+                        "opened",
+                        "released",
+                        "travel_axis",
+                        "max_joint",
+                    )
+                    + RESERVE,
+                ),
+                **{
+                    f"rms_{j:02}_Nm": value for j, value in enumerate(r["motor_rms_Nm"])
+                },
+                **{f"emulation_{j:02}_Nm": value for j, value in enumerate(effort)},
+            }
+        )
+    save(dst, "reserve", rows)
+    summaries, comparisons = {}, {}
+    for arm, block in groups.items():
+        if len(block) != 48:
+            raise ValueError("Incomplete matched hold study")
+        batch = list(block.values())
+        aligned = [v for v in batch if v["aligned"]]
+        summaries[arm] = {
+            "n": len(batch),
+            **{
+                k: sum(v[k] for v in batch)
+                for k in ("aligned", "retained", "released", "opened")
+            },
+            **{
+                k + "_events": sum(v[k] > 1e-6 for v in batch)
+                for k in (
+                    "travel_excess_deg",
+                    "firmware_violations",
+                    "feed_clips",
+                    "saturated",
+                )
+            },
+            "pose_ok": summarize(aligned, RESERVE) if aligned else None,
+        }
+    # The last two comparisons change retention and are explicitly exploratory.
+    tests = (
+        [("active000", "passive000")]
+        + [
+            (f"{base}{p:03}", f"passive{p:03}")
+            for p in (0, 50, 100)
+            for base in ("stock", "damped")
+        ]
+        + [("stock050", "passive000"), ("stock100", "passive000")]
+    )
+    for a, b in tests:
+        ids = sorted(
+            k for k in groups[a] if groups[a][k]["aligned"] and groups[b][k]["aligned"]
+        )
+        common = [{k: groups[arm][k] for k in ids} for arm in (a, b)]
+        comparisons[a + "_to_" + b] = {
+            "cases": ids,
+            **(
+                {k: compare(*common, k, reduction=True) for k in RESERVE_COSTS}
+                if ids
+                else {}
+            ),
+        }
+    return {"arms": summaries, "comparisons": comparisons}
+
+
 RELEASE = (
     "pre_excess_deg",
     "release_excess_deg",
@@ -1001,6 +1133,7 @@ def main():
         "hold": hold(src, dst),
         "coupling": loaded(src, dst),
         "release": releases(src, dst),
+        "reserve": reserve(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),
