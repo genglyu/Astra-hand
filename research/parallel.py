@@ -7,7 +7,6 @@ trial data always have a new destination.
 
 import argparse
 import concurrent.futures
-import datetime
 import json
 import os
 import subprocess
@@ -24,13 +23,13 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
 
 
-def locate(separate):
-    roots = dict.fromkeys(TRACKS, ROOT)
+def locate(separate, tracks):
+    roots = dict.fromkeys(tracks, ROOT)
     if separate:
         for record in git(ROOT, "worktree", "list", "--porcelain", "-z").split("\0\0"):
             props = dict(x.split(" ", 1) for x in record.split("\0") if " " in x)
             branch = props.get("branch", "")
-            for track in TRACKS:
+            for track in tracks:
                 if branch == "refs/heads/research/" + track:
                     roots[track] = Path(props["worktree"])
         for name, root in roots.items():
@@ -49,17 +48,11 @@ def commands(track, out):
         ]
     if track == "pen":
         return [
-            [
-                PY,
-                "-B",
-                "scripts/hand_test.py",
-                "--world",
-                "--capture",
-                "deploy/hand_edge/sensors_0.npz",
-            ]
+            ["bash", "research/pen/run.sh", "test"],
+            [PY, "-B", "deploy/hand_edge/hand_runtime.py", "--repeat", "1"],
         ]
     if track == "vision":
-        return [[PY, "-B", "research/vision/smoke.py"]]
+        return [["bash", "research/vision/run.sh", "check"]]
     if track == "skills":
         return [
             ["bash", "scripts/skill_run.sh", k, "--out", str(out)]
@@ -80,6 +73,8 @@ def check(track, root, out):
         "MUJOCO_GL": "egl",
         "LIBGL_ALWAYS_SOFTWARE": "1",
         "CUDA_VISIBLE_DEVICES": "",
+        "PYTHON_BIN": PY,
+        "PEN_GL": "mesa",
     }
     mesa = Path("/usr/share/glvnd/egl_vendor.d/50_mesa.json")
     if mesa.exists():
@@ -127,15 +122,22 @@ def main():
     )
     p.add_argument("--list", action="store_true", help="Only print the source folders")
     p.add_argument("--jobs", type=int, choices=range(1, 5), default=4)
+    p.add_argument(
+        "--tracks",
+        nargs="+",
+        choices=TRACKS,
+        default=TRACKS,
+        help="Check only the selected research projects",
+    )
     opts = p.parse_args()
-    roots = locate(opts.trees)
+    roots = locate(opts.trees, list(dict.fromkeys(opts.tracks)))
     for k, root in roots.items():
         print(k, git(root, "rev-parse", "--short", "HEAD"), root, flush=True)
     if opts.list:
         return
     parent = ROOT / "outputs/research"
     parent.mkdir(parents=True, exist_ok=True)
-    tag = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
+    tag = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     folder = Path(tempfile.mkdtemp(prefix=tag + "-", dir=parent))
     print(folder, flush=True)
     result = {}

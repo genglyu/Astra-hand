@@ -6,7 +6,7 @@
 |---|---|---|---|
 | [关节弹性与控制](elastic/README.md) | 预紧卷簧能否省力，开合时会不会振荡，是否牵动邻指 | `Astra-hand-elastic` · `research/elastic` | `bash research/elastic/run.sh smoke` |
 | [转笔与取笔](pen/README.md) | 从桌上自主取笔，配重相反时三次内能否完成五圈 | `Astra-hand-pen` · `research/pen` | `bash research/pen/run.sh test` |
-| [单目视觉与预判](vision/README.md) | 缺测、遮挡和误认对短时预测及停机的影响 | `Astra-hand-vision` · `research/vision` | `.venv/bin/python -B research/vision/smoke.py` |
+| [单目视觉与预判](vision/README.md) | 缺测、遮挡和误认对短时预测及停机的影响 | `Astra-hand-vision` · `research/vision` | `bash research/vision/run.sh check` |
 | [近景操作与起手](skills/README.md) | 只用相机和关节角，能否把平放的牌和硬币拿到指尖 | `Astra-hand-skills` · `research/skills` | `bash scripts/skill_run.sh card` 或 `coin` |
 
 ## 单次并行复核
@@ -17,6 +17,7 @@
 python3 research/parallel.py --trees --list     # 查四个开发目录和提交号
 python3 research/parallel.py --trees            # 各自用所在工作树的代码
 python3 research/parallel.py                    # 从整合后的同一份源码复核
+python3 research/parallel.py --trees --tracks elastic vision  # 只查弹性与视觉
 ```
 
 检查时使用 CPU 与 Mesa EGL，避免多条研究线同时占用显存。每次调用在 `outputs/research/` 下新建带时间戳的目录，四份日志、命令、退出码、开始和结束时的提交号以及新生成的取牌取币记录都在其中。任何分支检查失败都会让本次命令以非零状态返回。这个快速检查不重复训练或重跑全部批次。
