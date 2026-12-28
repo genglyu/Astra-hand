@@ -138,7 +138,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 </div>
 <p class="lead">下表和位置图使用同一批记录。三次内表示某一次独立完成五圈，并且从桌面开始到实际结束都满足物理限制。未拿起、未交接和未开始的场景全部计入分母。</p>
 <div class="overflow" tabindex="0" aria-label="各组结果，可横向滚动">
-<table><thead><tr><th>初始条件</th><th>总场数</th><th>一次内</th><th>两次内</th><th>三次内</th><th>成功率</th><th>成对都通过</th></tr></thead><tbody id="summary">@@CARDS@@</tbody></table></div>
+<table><thead><tr><th>初始条件</th><th>总场数</th><th>一次内</th><th>两次内</th><th>三次内</th><th>成功率</th><th>负向 / 正向通过</th><th>成对都通过</th></tr></thead><tbody id="summary">@@CARDS@@</tbody></table></div>
 <p class="note emplace" id="condition">@@CONDITION@@</p>
 <details><summary>每一圈如何评分，哪些情况会使整场失败</summary>
 <p>每圈 480 ms。单圈和累计转角容差都是 0.125 圈，笔轴在计数平面的最小投影长度须大于 0.08，每圈均值大于 0.29，接收手支撑超过 90%。腰和接收侧七个手臂关节的最大位移须小于 10 mrad，另一只手不得提供支撑。</p>

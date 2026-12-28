@@ -107,6 +107,10 @@ def check_desk(label, rows, stats):
     for group, s in stats.items():
         a = [r for r in rows if group == "all" or r["group"] == group]
         count(a, s)
+        assert s["by_sign"] == [
+            sum(int(r["success"]) for r in a if int(r["sign"]) == sign)
+            for sign in (-1, 1)
+        ]
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
                 int(r["success"]) and not int(r["placements"]) for r in a

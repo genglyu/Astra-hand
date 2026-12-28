@@ -119,6 +119,7 @@ def sample_table(s):
             f'<tr><th scope="row">{name}</th><td>{g["n"]}</td>'
             + "".join(f"<td>{v}</td>" for v in g["within_full_safe"])
             + f'<td><span class="bar" style="--part:{100 * g["fraction"]:.3f}%">{100 * g["fraction"]:.1f}%</span></td>'
+            + f"<td>{g['by_sign'][0]} / {g['by_sign'][1]}</td>"
             + f"<td>{g['both']} / {g['n'] // 2}</td></tr>"
         )
     return "".join(body)
