@@ -38,12 +38,20 @@ def wait_until(target):
     return perf_counter_ns()
 
 
+def process_info():
+    return {
+        "nice": os.getpriority(os.PRIO_PROCESS, 0),
+        "affinity": sorted(os.sched_getaffinity(0)),
+        "scheduler": os.sched_getscheduler(0),
+    }
+
+
 def camera(link, file, cpu):
     os.sched_setaffinity(0, {cpu})
     with np.load(file, allow_pickle=False) as z:
         rgb, direction = z["near_rgb"], int(z["direction"])
         exposure = z["exposure_ms"]
-    link.send("ready")
+    link.send(("ready", process_info()))
     anchor = link.recv()
     for i in range(len(rgb)):
         start = wait_until(anchor + (int(exposure[i]) + RAW_LAG) * NS)
@@ -55,7 +63,7 @@ def camera(link, file, cpu):
 @contextmanager
 def worker(file, cpu):
     if cpu is None:
-        yield None
+        yield None, None
         return
     context = mp.get_context("spawn")
     parent, child = context.Pipe()
@@ -63,9 +71,12 @@ def worker(file, cpu):
     process.start()
     child.close()
     try:
-        if not parent.poll(30) or parent.recv() != "ready":
+        if not parent.poll(30):
             raise RuntimeError("Camera worker failed to initialize")
-        yield parent
+        ready, info = parent.recv()
+        if ready != "ready" or info["affinity"] != [cpu]:
+            raise RuntimeError("Camera worker has unexpected CPU affinity")
+        yield parent, info
     finally:
         parent.close()
         process.join(3)
@@ -169,6 +180,8 @@ def benchmark(folder, output=None):
         "python": sys.version.split()[0],
         "numpy": np.__version__,
         "cpus": cpus,
+        "control_process": process_info(),
+        "camera_processes": [],
         "nice": os.getpriority(os.PRIO_PROCESS, 0),
         "manifest_sha256": receipt["manifest_sha256"],
         "raw_after_ms": RAW_LAG,
@@ -184,7 +197,9 @@ def benchmark(folder, output=None):
         samples = runtime.load(folder, file.name)
         check_inputs(samples)
         for mode in MODES[:: 1 if n % 2 == 0 else -1]:
-            with worker(file, cpus[1] if mode == "parallel" else None) as link:
+            with worker(file, cpus[1] if mode == "parallel" else None) as (link, info):
+                if info is not None:
+                    record["camera_processes"].append({"id": item["id"], **info})
                 results, path, frames = run(samples, weights, link)
             key = f"{mode}_{n}"
             traces[key + "_control"] = path
