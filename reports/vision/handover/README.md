@@ -1,6 +1,6 @@
 # 初握改变时，偏心方向能不能信
 
-[冻结方案与复现](../../../research/vision/DESK.md) · [握姿配对](grips_events.json) · [整桌事件](sweep_events.json) · [整桌逐拍样例](sweep_readout.json) · [桌角记录](corners_events.json)
+[冻结方案与复现](../../../research/vision/DESK.md) · [握姿配对](grips_events.json) · [整桌事件](sweep_events.json) · [整桌逐拍样例](sweep_readout.json) · [桌角记录](corners_events.json) · [48 对新起姿的补报](../recovery/README.md)
 
 **随机交接使初握的偏心估计更不准。** 原始两组各 96 场，53 场两组都能在初握时读数。相对标准交接，随机交接的平均绝对误差增加 1.09 mm，配对 95% 区间为 [0.12, 2.07] mm。到 720 ms 时，两组都有读数的 95 场差值为 +0.22 mm，区间为 [−0.15, 0.60] mm。这尚不足以排除小幅变化。两次比较的可用场景集合不同。
 

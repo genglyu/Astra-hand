@@ -1,0 +1,160 @@
+{
+  "outputs/v5/grips/nominal": {
+    "placements": 96,
+    "raw_replayed": 4,
+    "resumes": [],
+    "samples": 0,
+    "physical_replay_ms": 51188,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "c83dc7106f65d3779eb2aee4e81a9e5d268f62b78a7a4b1e777b8e1388403b15",
+    "results_sha256": "e0926c2a99eb6684013a1b2a51566c14de012e3e450cc42241a50cf34d5f66d3",
+    "files": 8,
+    "bytes": 152412942,
+    "sha256_of_sorted_entries": "7c81bd1f013e5d18010200216dd6bc8e9646d5643781f25ff716b902411b60c1"
+  },
+  "outputs/v5/grips/random": {
+    "placements": 96,
+    "raw_replayed": 4,
+    "resumes": [],
+    "samples": 0,
+    "physical_replay_ms": 54548,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "b6096454cb2495891dcf956b39174f32926c0fbd69eb618e157c639a3acf4503",
+    "results_sha256": "1f48a7e231a4197c1ca91a85d94fa7b7a2ea74731d9d0c646b123fdebe641051",
+    "files": 8,
+    "bytes": 164581887,
+    "sha256_of_sorted_entries": "fb4d581b937d1292bc601051ff142bd750de746585e15ac9c66032d88990f36e"
+  },
+  "outputs/v5/corner_spin/base": {
+    "placements": 48,
+    "raw_replayed": 2,
+    "resumes": [],
+    "samples": 0,
+    "physical_replay_ms": 66427,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "c870e309672f00301341964d405d79d9b489b40da465417b2ba974e2c023f745",
+    "results_sha256": "26401d7baab7dce99bbf27aca22392be1c226f8ba3911d979b0542512884d8e4",
+    "files": 6,
+    "bytes": 165843161,
+    "sha256_of_sorted_entries": "2a37a0a56644ea4b88d2556445af93d4113224104c1a5932b2b15a94f576dd9a"
+  },
+  "outputs/v5/corner_spin/guard": {
+    "placements": 48,
+    "raw_replayed": 2,
+    "resumes": [],
+    "samples": 0,
+    "physical_replay_ms": 52970,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "1673f18738c3acb82b43c285c3300ad9c9e87f2ecd739dc9c5499b2d2ea46265",
+    "results_sha256": "32adc3cde548eefb2a2925dd1ced5e7ca9ed3b7ad8b527186445a5068bd0a29e",
+    "files": 6,
+    "bytes": 134388693,
+    "sha256_of_sorted_entries": "775733fdaa1c103de1b048ec3ddcb31adfe19f9f8136b66d210f1a9d2ca8b09d"
+  },
+  "outputs/v5/sweep/planned": {
+    "placements": 192,
+    "raw_replayed": 10,
+    "resumes": [],
+    "samples": 0,
+    "physical_replay_ms": 270513,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "87cba014837a1acad96d1b3b6712e35ddd769bb9338be4ddf2fe75a6ba83fb8a",
+    "results_sha256": "c6515fd89285205f498f67a736bb7893d20eea4e2416717630ed42ada35b8cd1",
+    "files": 15,
+    "bytes": 775006841,
+    "sha256_of_sorted_entries": "4456aeb2cdf679ff4d0899619b0071951d0fd88a13681a10570a994ba2b2d8d4"
+  },
+  ".cache/vision/transfer/sweep/planned": {
+    "placements": 192,
+    "raw_replayed": 10,
+    "resumes": [
+      {
+        "name": "resume_2",
+        "retained": 4,
+        "submitted": 188
+      }
+    ],
+    "samples": 543,
+    "physical_replay_ms": 271256,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "87cba014837a1acad96d1b3b6712e35ddd769bb9338be4ddf2fe75a6ba83fb8a",
+    "results_sha256": "9ce72dd643eaf0fb782811a2c14f404760a3c4a7fb278fe18da516f290402459",
+    "files": 567,
+    "bytes": 938276153,
+    "sha256_of_sorted_entries": "6538dbd01fd5a36f3f3a7430e16f16de2708c89f16e11f12efa7551e0174f345"
+  },
+  ".cache/vision/transfer/grips/nominal": {
+    "placements": 96,
+    "raw_replayed": 4,
+    "resumes": [
+      {
+        "name": "resume_0",
+        "retained": 0,
+        "submitted": 96
+      },
+      {
+        "name": "resume_3",
+        "retained": 72,
+        "submitted": 24
+      }
+    ],
+    "samples": 185,
+    "physical_replay_ms": 51188,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "c83dc7106f65d3779eb2aee4e81a9e5d268f62b78a7a4b1e777b8e1388403b15",
+    "results_sha256": "126f845c3050ea8cf07c5a5ce3ba9f695223de91aeff9cb6b14c13585939b084",
+    "files": 201,
+    "bytes": 206470811,
+    "sha256_of_sorted_entries": "f8bf81683c43313a587b10a211bdcbc1b398c36a14c06218290e1d1d3b2f5495"
+  },
+  ".cache/vision/transfer/grips/random": {
+    "placements": 96,
+    "raw_replayed": 4,
+    "resumes": [
+      {
+        "name": "resume_0",
+        "retained": 0,
+        "submitted": 96
+      }
+    ],
+    "samples": 176,
+    "physical_replay_ms": 51188,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "b6096454cb2495891dcf956b39174f32926c0fbd69eb618e157c639a3acf4503",
+    "results_sha256": "dcbe29b580c661788b5588db7bb2de825dbfa86c5cd092f82dd1d64c4d298563",
+    "files": 188,
+    "bytes": 205009088,
+    "sha256_of_sorted_entries": "78423cc0810335451ae30500961ce2ae7e071d6dbe61dcb012cd3ad82d936de3"
+  },
+  ".cache/vision/transfer/recovery/frozen": {
+    "placements": 96,
+    "raw_replayed": 4,
+    "resumes": [],
+    "samples": 182,
+    "physical_replay_ms": 55334,
+    "max_absolute_error": 0.0,
+    "mujoco": "3.10.0",
+    "world_sha256": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+    "protocol_sha256": "8362a52771e1c4c13668b23c630bf13a2e04b97d9b1dbfade294251ac7d5c1da",
+    "results_sha256": "fcb1b60d7019e24e786904b1d606af5d5b4563db478716d9d3fbc4722d74b417",
+    "files": 190,
+    "bytes": 217629232,
+    "sha256_of_sorted_entries": "9473e7501af09d14589673e17a37b9f48c48091ec06fe7ee10fb0aec1942e4f1"
+  }
+}

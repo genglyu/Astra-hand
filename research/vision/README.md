@@ -4,7 +4,7 @@
 
 [结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [遮挡时限](../../reports/vision/deadlines.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
 
-[随机交接回放方案](DESK.md) · [初握偏心与误停](../../reports/vision/handover/README.md) · [补充方向判断](RECOVERY.md)
+[随机交接回放方案](DESK.md) · [初握偏心与误停](../../reports/vision/handover/README.md) · [补充方向判断](RECOVERY.md) · [48 对新起姿的补报与错向](../../reports/vision/recovery/README.md)
 
 ## 快速回归检查
 

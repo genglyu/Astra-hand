@@ -155,9 +155,27 @@ def recovery(mode):
         if mode == "holdout":
             assert a["placements"] == 96 and a["without_record"] == 0
             assert a["pairs"] == 48 and len(data["cross_checked_prior_scenes"]) >= 5
+            assert total(rows, "early") == a["early"]
+            assert total(rows, "saved") == data["sensor_replay"]["blind_tested"]
+            assert total(rows, "combined_wrong_ticks") == total(
+                data["wrong_intervals"], "wrong_ticks"
+            )
+            for fail in data["wrong_intervals"]:
+                assert (
+                    20 * (fail["wrong_ticks"] - 1) == fail["last_ms"] - fail["first_ms"]
+                )
+                assert int(rows[fail["id"]]["combined_wrong"])
         for k in ("original", "combined", "supplement"):
             assert total(rows, k + "_issued") == a[k]["reported"]
             assert total(rows, k + "_wrong") == a[k]["wrong_once_or_more"]
+            assert total(rows, k + "_wrong_ticks") == a[k]["wrong_ticks"]
+            assert a[k]["both_correct"] == sum(
+                all(
+                    int(x[k + "_issued"] or 0) and not int(x[k + "_wrong"] or 0)
+                    for x in rows[j : j + 2]
+                )
+                for j in range(0, len(rows), 2)
+            )
         assert (
             a["original"]["reported"] + a["newly_covered"] == a["combined"]["reported"]
         )
