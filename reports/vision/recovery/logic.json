@@ -1,0 +1,458 @@
+{
+  "nominal": {
+    "protocol_sha256": "c83dc7106f65d3779eb2aee4e81a9e5d268f62b78a7a4b1e777b8e1388403b15",
+    "results_sha256": "e0926c2a99eb6684013a1b2a51566c14de012e3e450cc42241a50cf34d5f66d3",
+    "supplement_sha256": "9c392a981cc223d38b366b1da5e36ff6d20e0650f80966e72c62016e2e1d5be6",
+    "preregistered_plan_sha256": "a1fa9d7f0cf4dba5f500fbc86bd03689ce78febcec52f9b27490fc6849a5fa1f",
+    "sensor_replay": {
+      "raw_spins": 7,
+      "raw_spin_frames": 596,
+      "raw_command_ticks": 23520,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 7,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "perturbation_check": {
+      "tested_rounds": 7,
+      "late_only_mask_triggers": 0,
+      "all_missing_triggers": 0
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "without_record": 91,
+      "observed": 4,
+      "early": 65,
+      "weak": 3,
+      "armed": 1,
+      "newly_covered": 1,
+      "newly_covered_wrong": 0,
+      "already_covered": 0,
+      "still_silent_after_weak": 2,
+      "ms_from_revision_min_p50_p90_max": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "minimum_exposure_ms": 740,
+      "original": {
+        "reported": 1,
+        "silent_observed": 3,
+        "no_report_including_empty": 4,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "combined": {
+        "reported": 2,
+        "silent_observed": 2,
+        "no_report_including_empty": 3,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 1,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "supplement": {
+        "reported": 1,
+        "silent_observed": 3,
+        "no_report_including_empty": 4,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      }
+    },
+    "round_end_status": {
+      "eligible_initial": 1,
+      "repeat": 3,
+      "triggered": 1,
+      "small_revision": 2
+    },
+    "non_triggering_weak_grips": {
+      "small_revision": 2
+    }
+  },
+  "random": {
+    "protocol_sha256": "b6096454cb2495891dcf956b39174f32926c0fbd69eb618e157c639a3acf4503",
+    "results_sha256": "1f48a7e231a4197c1ca91a85d94fa7b7a2ea74731d9d0c646b123fdebe641051",
+    "supplement_sha256": "9c392a981cc223d38b366b1da5e36ff6d20e0650f80966e72c62016e2e1d5be6",
+    "preregistered_plan_sha256": "a1fa9d7f0cf4dba5f500fbc86bd03689ce78febcec52f9b27490fc6849a5fa1f",
+    "sensor_replay": {
+      "raw_spins": 8,
+      "raw_spin_frames": 680,
+      "raw_command_ticks": 26880,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 8,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "perturbation_check": {
+      "tested_rounds": 8,
+      "late_only_mask_triggers": 0,
+      "all_missing_triggers": 0
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "without_record": 91,
+      "observed": 4,
+      "early": 66,
+      "weak": 3,
+      "armed": 1,
+      "newly_covered": 1,
+      "newly_covered_wrong": 0,
+      "already_covered": 0,
+      "still_silent_after_weak": 2,
+      "ms_from_revision_min_p50_p90_max": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "minimum_exposure_ms": 740,
+      "original": {
+        "reported": 1,
+        "silent_observed": 3,
+        "no_report_including_empty": 4,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "combined": {
+        "reported": 2,
+        "silent_observed": 2,
+        "no_report_including_empty": 3,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 1,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "supplement": {
+        "reported": 1,
+        "silent_observed": 3,
+        "no_report_including_empty": 4,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      }
+    },
+    "round_end_status": {
+      "eligible_initial": 1,
+      "triggered": 1,
+      "repeat": 4,
+      "small_revision": 2
+    },
+    "non_triggering_weak_grips": {
+      "small_revision": 2
+    }
+  },
+  "base": {
+    "protocol_sha256": "c870e309672f00301341964d405d79d9b489b40da465417b2ba974e2c023f745",
+    "results_sha256": "26401d7baab7dce99bbf27aca22392be1c226f8ba3911d979b0542512884d8e4",
+    "supplement_sha256": "9c392a981cc223d38b366b1da5e36ff6d20e0650f80966e72c62016e2e1d5be6",
+    "preregistered_plan_sha256": "a1fa9d7f0cf4dba5f500fbc86bd03689ce78febcec52f9b27490fc6849a5fa1f",
+    "sensor_replay": {
+      "raw_spins": 2,
+      "raw_spin_frames": 172,
+      "raw_command_ticks": 6720,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 2,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "perturbation_check": {
+      "tested_rounds": 2,
+      "late_only_mask_triggers": 0,
+      "all_missing_triggers": 0
+    },
+    "all": {
+      "placements": 48,
+      "pairs": 24,
+      "no_spin": 9,
+      "without_record": 37,
+      "observed": 2,
+      "early": 22,
+      "weak": 1,
+      "armed": 0,
+      "newly_covered": 0,
+      "newly_covered_wrong": 0,
+      "already_covered": 0,
+      "still_silent_after_weak": 1,
+      "ms_from_revision_min_p50_p90_max": null,
+      "minimum_exposure_ms": null,
+      "original": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 11,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "combined": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 11,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "supplement": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 11,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      }
+    },
+    "round_end_status": {
+      "eligible_initial": 1,
+      "small_revision": 1
+    },
+    "non_triggering_weak_grips": {
+      "small_revision": 1
+    }
+  },
+  "guard": {
+    "protocol_sha256": "1673f18738c3acb82b43c285c3300ad9c9e87f2ecd739dc9c5499b2d2ea46265",
+    "results_sha256": "32adc3cde548eefb2a2925dd1ced5e7ca9ed3b7ad8b527186445a5068bd0a29e",
+    "supplement_sha256": "9c392a981cc223d38b366b1da5e36ff6d20e0650f80966e72c62016e2e1d5be6",
+    "preregistered_plan_sha256": "a1fa9d7f0cf4dba5f500fbc86bd03689ce78febcec52f9b27490fc6849a5fa1f",
+    "sensor_replay": {
+      "raw_spins": 2,
+      "raw_spin_frames": 172,
+      "raw_command_ticks": 6720,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 2,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "perturbation_check": {
+      "tested_rounds": 2,
+      "late_only_mask_triggers": 0,
+      "all_missing_triggers": 0
+    },
+    "all": {
+      "placements": 48,
+      "pairs": 24,
+      "no_spin": 4,
+      "without_record": 42,
+      "observed": 2,
+      "early": 25,
+      "weak": 1,
+      "armed": 0,
+      "newly_covered": 0,
+      "newly_covered_wrong": 0,
+      "already_covered": 0,
+      "still_silent_after_weak": 1,
+      "ms_from_revision_min_p50_p90_max": null,
+      "minimum_exposure_ms": null,
+      "original": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 6,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "combined": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 6,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "supplement": {
+        "reported": 0,
+        "silent_observed": 2,
+        "no_report_including_empty": 6,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      }
+    },
+    "round_end_status": {
+      "eligible_initial": 1,
+      "small_revision": 1
+    },
+    "non_triggering_weak_grips": {
+      "small_revision": 1
+    }
+  },
+  "planned": {
+    "protocol_sha256": "87cba014837a1acad96d1b3b6712e35ddd769bb9338be4ddf2fe75a6ba83fb8a",
+    "results_sha256": "c6515fd89285205f498f67a736bb7893d20eea4e2416717630ed42ada35b8cd1",
+    "supplement_sha256": "9c392a981cc223d38b366b1da5e36ff6d20e0650f80966e72c62016e2e1d5be6",
+    "preregistered_plan_sha256": "a1fa9d7f0cf4dba5f500fbc86bd03689ce78febcec52f9b27490fc6849a5fa1f",
+    "sensor_replay": {
+      "raw_spins": 30,
+      "raw_spin_frames": 2540,
+      "raw_command_ticks": 100800,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 2.288818359375e-05,
+      "blind_tested": 30,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "perturbation_check": {
+      "tested_rounds": 30,
+      "late_only_mask_triggers": 0,
+      "all_missing_triggers": 0
+    },
+    "all": {
+      "placements": 192,
+      "pairs": 96,
+      "no_spin": 7,
+      "without_record": 175,
+      "observed": 10,
+      "early": 0,
+      "weak": 5,
+      "armed": 2,
+      "newly_covered": 2,
+      "newly_covered_wrong": 0,
+      "already_covered": 0,
+      "still_silent_after_weak": 3,
+      "ms_from_revision_min_p50_p90_max": [
+        120.0,
+        580.0,
+        948.0,
+        1040.0
+      ],
+      "minimum_exposure_ms": 740,
+      "original": {
+        "reported": 4,
+        "silent_observed": 6,
+        "no_report_including_empty": 13,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 1,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "combined": {
+        "reported": 6,
+        "silent_observed": 4,
+        "no_report_including_empty": 11,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 3,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      },
+      "supplement": {
+        "reported": 2,
+        "silent_observed": 8,
+        "no_report_including_empty": 15,
+        "wrong_once_or_more": 0,
+        "first_wrong": 0,
+        "last_wrong": 0,
+        "both_correct": 0,
+        "wrong_ticks": 0,
+        "longest_wrong_run": 0,
+        "wrong_ids": []
+      }
+    },
+    "round_end_status": {
+      "triggered": 2,
+      "repeat": 20,
+      "eligible_initial": 5,
+      "small_revision": 3
+    },
+    "non_triggering_weak_grips": {
+      "small_revision": 3
+    }
+  }
+}

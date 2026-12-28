@@ -17,8 +17,9 @@ GROUPS = {
     "grips": ("grips/nominal", "grips/random"),
     "corners": ("corner_spin/base", "corner_spin/guard"),
     "sweep": ("sweep/planned",),
+    "recovery": ("recovery/frozen",),
 }
-EXPECTED = {"grips": 96, "corners": 48, "sweep": 192}
+EXPECTED = {"grips": 96, "corners": 48, "sweep": 192, "recovery": 96}
 ACTOR = ROOT / "models/desk_spin.npz"
 SENSE = ROOT / "models/turn_sense.npz"
 END = 3360
@@ -56,9 +57,29 @@ def paths(scope):
 def validate(folder, scope):
     proto = json.loads((folder / "protocol.json").read_text())
     assert proto["actor"] == digest(ACTOR) and proto["observer"] == digest(SENSE)
+    assert proto["pick"] == digest(ROOT / "models/pinch.npz")
+    assert proto["carry_prior"] == digest(ROOT / "models/carry_prior.npz")
+    assert not proto["binary"] and proto["guidance"] == "predict"
     assert proto["isolated_planner"] and proto["policy"] == "adaptive"
     assert not proto.get("probe_load") and not proto["moving"]
     assert proto["attempts"] == 3 and proto["pickups"] == 3
+    if scope == "mesa_recovery":
+
+        def canonical(value):
+            source = json.dumps(
+                value, sort_keys=True, allow_nan=False, separators=(",", ":")
+            )
+            return hashlib.sha256(source.encode()).hexdigest()
+
+        assert proto["seed"] == 69129517 and proto["grip_seed"] == 69129518
+        assert (
+            canonical(proto["cases"])
+            == "cdabcd00136ac86e81ef24501dda05b5d85b6a7787004f6ecff96e7acd53e228"
+        )
+        assert (
+            canonical(proto["grip_delta_mm_deg"])
+            == "ed723e64467cb74f429c8c13c367f99d511bafda0b9521b7d2daee9918835f1d"
+        )
     if scope.endswith("sweep"):
         assert (
             proto["case_file"]

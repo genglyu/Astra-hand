@@ -69,10 +69,17 @@ def compact(file, serial, spin):
         for key in ("side", "probe_ms"):
             assert z[key].item() == spin.event[key]
         assert z["sign"].item() == spin.event["direction"]
+        photos = z["px"]
+        if spin.first:
+            # Probe exposures arrive at -80, -40 and 0 ms. The last photo
+            # is also used by the actor as its frame-zero estimate.
+            assert (
+                np.isfinite(photos[1:4]).all((1, 2)).sum() == spin.event["probe_valid"]
+            )
         x = z["q"][TICKS]
         u = z["u"][TICKS - 1]
         u[0] = x[0]
-        return Packet(serial, spin, x, u, z["px"][3:87].reshape(-1, 4), z["estimates"])
+        return Packet(serial, spin, x, u, photos[3:87].reshape(-1, 4), z["estimates"])
 
 
 @cache
