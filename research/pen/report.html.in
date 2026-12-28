@@ -38,8 +38,9 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#0c131b;object-fit:c
 button,select{background:transparent;border:1px solid #aebfba;border-radius:5px;padding:7px 13px;min-height:38px;color:var(--ink);font:500 14px/1.4 var(--sans);cursor:pointer;max-width:100%}
 button:hover,select:hover{border-color:var(--teal);background:#edf5f1}
 button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-figcaption{display:flex;justify-content:space-between;gap:18px;margin-top:11px;flex-wrap:wrap}
+figcaption{display:flex;justify-content:space-between;gap:7px 18px;margin-top:11px;flex-wrap:wrap}
 figcaption a{white-space:nowrap}
+.filmactions{display:flex;gap:10px 22px;flex-wrap:wrap}
 .keyline{display:grid;gap:clamp(15px,3vw,46px);grid-template-columns:repeat(3,1fr);padding:26px 0 33px;border-top:1px solid var(--line)}
 .keyline article+article{border-left:1px solid var(--line);padding-left:clamp(18px,3.4vw,50px)}
 .keyline strong{font:bold clamp(25px,2.4vw,37px)/1.4 var(--mono);letter-spacing:-.05em}
@@ -123,7 +124,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <figure>
 <div class="filmbar"><div>@@VIDEOS@@</div><span class="kicker">1× 原速 &nbsp; / &nbsp; 1080P</span></div>
 <video id="movie" controls preload="metadata" playsinline poster="@@FILM@@.jpg" src="@@FILM@@.mp4" aria-label="配重相反两支笔的整机与手部同步仿真"></video>
-<figcaption><span id="filmnote">@@FILMNOTE@@</span><a id="filmlink" href="@@FILM@@.mp4">打开 MP4 ↗</a></figcaption>
+<figcaption><span id="filmnote">@@FILMNOTE@@</span><span class="filmactions"><a href="#pairs" id="filmdata">核对画面中的两支笔 ↓</a><a id="filmlink" href="@@FILM@@.mp4">打开 MP4 ↗</a></span></figcaption>
 </figure>
 </section>
 <div class="keyline">
@@ -242,6 +243,10 @@ function pairInfo(a,b) {
     }).filter(Boolean)
     if(failed.length)html+='<p class="negative">'+failed.join("，")+'未达标。</p>'
     html+='<p>取笔 '+d.pickup_attempts+' 次 · 拨回 '+d.nudges+' 次 · 放回 '+d.placements+' 次</p>'
+    if(d.adjustment_actions){
+        const names={pinch_draw:"轴向夹拉",rake:"拨回",roll_in:"横滚",tip_draw:"近端夹拉"}
+        html+='<p>调整顺序 '+d.adjustment_actions.split("|").map(k=>names[k]||"移动").join(" → ")+'</p>'
+    }
     if(d.first_violation_stage) {
         html+='<p class="negative">'+(stages[d.first_violation_stage]||"动作")+'期间首次越界，发生在 '+(d.first_violation_ms/1000).toFixed(3)+' s。全场涉及'+d.violations.split('|').map(k=>reasons[k]||"限制").join("、")+'。</p>'
     } else if(d.confirmed) html+='<p class="positive">传感许可结束，整场物理评分通过。</p>'
@@ -282,6 +287,8 @@ function show() {
     const text=document.createElement("p")
     text.id="pairinfo"
     text.textContent=a[5].toFixed(2)+" g · 摩擦 "+a[6].toFixed(3)+" · 位置 ("+a[2].toFixed(1)+", "+a[3].toFixed(1)+") mm"
+    const target=dictionary(a[8])
+    if(target.target_axial_mm!==null)text.textContent+="。交接偏移 ("+[target.target_axial_mm,target.target_lateral_mm,target.target_depth_mm].map(x=>x.toFixed(2)).join(", ")+") mm，角度 ("+[target.target_pitch_deg,target.target_yaw_deg].map(x=>x.toFixed(2)).join(", ")+")°"
     const detail=document.createElement("div")
     detail.className="pairlist"
     detail.append(pairInfo(a,0),pairInfo(a,1))
@@ -328,6 +335,13 @@ for(const [id,step] of [["prev",-1],["next",1]])byId(id).addEventListener("click
     show()
 })
 changeStudy()
+byId("filmdata").addEventListener("click",()=>{
+    const film=data.films[Number(document.querySelector('[data-film][aria-pressed="true"]').dataset.film)]
+    byId("movie").pause()
+    study.value=film.study
+    changeStudy()
+    selectGroup(film.group,0)
+})
 document.querySelectorAll("[data-film]").forEach(button=>button.addEventListener("click",()=>{
     const film=data.films[Number(button.dataset.film)]
     const video=byId("movie")
