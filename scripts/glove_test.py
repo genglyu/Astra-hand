@@ -14,7 +14,7 @@ from glove_control import Glove
 from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
-from glove_hysteresis import Spiral, nominal, table
+from glove_hysteresis import Spiral, nominal, table, thumb_variant
 from glove_identify import FIELDS, history, identify, read
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
@@ -187,6 +187,23 @@ class SpringTests(unittest.TestCase):
         y[9] -= 0.001
         g.torque(y, v)
         self.assertGreater(g.bristle[1, j], 0.0)
+
+    def test_separate_thumb_preload_keeps_the_same_damping(self):
+        full = nominal("memory", 1.0)
+        thumb = full["joints"] < 5
+        for f in (0.0, 0.5, 1.0):
+            law = thumb_variant(full, f)
+            for key in ("Nm", "J", "plateau"):
+                a = full[key].T if key == "plateau" else full[key]
+                b = law[key].T if key == "plateau" else law[key]
+                np.testing.assert_array_equal(a[~thumb], b[~thumb])
+                np.testing.assert_array_equal(a[thumb] * f, b[thumb])
+            for key in ("width", "Ns", "initial", "joints"):
+                np.testing.assert_array_equal(law[key], full[key])
+        self.assertTrue(np.any(full["plateau"][:, thumb] > 0.0))
+        for f in (-0.2, np.nan, 1.2):
+            with self.assertRaises(ValueError):
+                thumb_variant(full, f)
 
     def test_spiral_cut(self):
         c = Cycle(
