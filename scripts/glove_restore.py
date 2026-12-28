@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from functools import partial
 from multiprocessing import get_context
 
 import numpy as np
@@ -14,7 +15,7 @@ OUT = DEST / "paired"
 GROUPS = {"reviewed": (72, SEED), "fresh": (36, 19854735)}
 
 
-def one(job):
+def one(job, *, edge=False):
     group, i, c, mode = job
     poses = []
 
@@ -25,7 +26,10 @@ def one(job):
         return release_timing(case, x, r)
 
     first_key, old = run((i, c, mode), diagnose=inspect)
-    _, new = run((i, c, mode), diagnose=inspect, restore_plan="unmodified")
+    variant = "buffer" if edge else "planned"
+    _, new = run(
+        (i, c, mode), diagnose=inspect, restore_plan="buffer" if edge else "unmodified"
+    )
     if group == "reviewed":
         source = json.loads((DEST / (first_key + ".json")).read_text())
         if any(old[k] != v for k, v in source.items()):
@@ -48,7 +52,7 @@ def one(job):
             raise ValueError(f"Mismatch before opening {key} at {first_key}")
     angle = abs(np.rad2deg(poses[1] - poses[0])).max(0)
     rows = []
-    for name, v, ref in zip(("advance", "planned"), (old, new), poses, strict=True):
+    for name, v, ref in zip(("advance", variant), (old, new), poses, strict=True):
         if v["hold_Nm2s"] != 0 or v["off_peak_Nm"] != 0:
             raise ValueError("Unexpected drive while disabled")
         rows.append(
@@ -110,7 +114,8 @@ def one(job):
     return group + "_" + first_key, rows
 
 
-def main(jobs):
+def main(jobs, edge):
+    directory = DEST / "edge" if edge else OUT
     tasks = [
         (name, i, c, mode)
         for name, (n, seed) in GROUPS.items()
@@ -119,9 +124,9 @@ def main(jobs):
     ]
     pairs = {}
     with get_context("spawn").Pool(jobs) as pool:
-        for key, rows in pool.imap_unordered(one, tasks):
+        for key, rows in pool.imap_unordered(partial(one, edge=edge), tasks):
             pairs[key] = rows
-            write_json(OUT / (key + ".json"), rows)
+            write_json(directory / (key + ".json"), rows)
             print(
                 len(pairs),
                 key,
@@ -138,10 +143,14 @@ def main(jobs):
                 flush=True,
             )
     assert len(pairs) == 216
-    write_json(OUT / "metrics.json", [r for key in sorted(pairs) for r in pairs[key]])
+    write_json(
+        directory / "metrics.json", [r for key in sorted(pairs) for r in pairs[key]]
+    )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
-    main(p.parse_args().jobs)
+    p.add_argument("--edge", action="store_true")
+    args = p.parse_args()
+    main(args.jobs, args.edge)

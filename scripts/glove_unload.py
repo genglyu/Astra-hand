@@ -19,6 +19,7 @@ from spin import SPEED
 
 class Relax(Support):
     step_clearance = False
+    edge_only = False
 
     def __init__(self, c, policy, method):
         super().__init__(round(1000 * c.duration), timing=c, policy=policy)
@@ -47,6 +48,18 @@ class Relax(Support):
             (measured > self.travel[:, 1] - m) & (delta < 0.0)
         )
         distance = delta.clip(-np.deg2rad(4.0), np.deg2rad(4.0))
+        if self.edge_only:
+            # Retreat only as far as the nominal compression zone extends.
+            # Axes without a stop retain their original timing.
+            from glove_hysteresis import StopBuffer
+            from glove_preload import ASSISTED
+
+            lo, hi = self.travel.T
+            width = StopBuffer.travel
+            cap = np.where(delta > 0, lo + width - q[0], q[0] - hi + width)
+            distance = np.sign(delta) * np.minimum(abs(distance), np.maximum(0.0, cap))
+            near &= np.isin(np.arange(len(delta)), np.r_[ASSISTED, StopBuffer.axis])
+            near &= abs(distance) > 1e-10
         self.advance[near] = distance[near]
         frac = distance[near] / delta[near]
         time = np.arange(len(q))[:, None]

@@ -871,6 +871,45 @@ class SpringTests(unittest.TestCase):
         seq.advance_from_limits((high + low) / 2, *before)
         self.assertFalse(seq.advance.any())
 
+    def test_buffer_retreat(self):
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        seq.edge_only = True
+        low, high = seq.travel.T
+        axes = np.r_[ASSISTED, StopBuffer.axis]
+        for start, sign in ((low, 1.0), (high, -1.0)):
+            # Sweep all 22 axes at once. No advance on an unbuffered
+            # joint, beyond the edge, towards a stop or past the endpoint.
+            for gap, move, expected in (
+                (0.4, 9, 0.6),
+                (0.4, 0.3, 0.3),
+                (0.4, -0.2, 0),
+                (1.0, 8, 0),
+                (1.2, 4, 0),
+                (0.5, 0, 0),
+            ):
+                y = start + sign * np.deg2rad(gap)
+                qs = [
+                    v * sign * np.deg2rad(move) * np.ones(22)
+                    for v in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+                ]
+                qs[0] += y
+                old = [t.copy() for t in qs]
+                seq.advance_from_limits(y, *qs)
+                change = np.zeros(22)
+                change[axes] = sign * expected
+                np.testing.assert_allclose(np.rad2deg(seq.advance), change, atol=1e-10)
+                np.testing.assert_allclose(
+                    qs[0][280], y + np.deg2rad(change), atol=1e-13
+                )
+                for orig, altered in zip(old, qs, strict=True):
+                    np.testing.assert_array_equal(
+                        orig[:, change == 0], altered[:, change == 0]
+                    )
+                    np.testing.assert_allclose(
+                        orig[[0, -1]], altered[[0, -1]], atol=1e-12
+                    )
+
     def test_dorsal_envelope(self):
         base = Cycle()
         _, plain, _, _ = prepare(base)
