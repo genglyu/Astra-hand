@@ -91,7 +91,7 @@ case "${1:-help}" in
         ;;
     late)
         shift
-        exec "$py" scripts/desk_late.py "$@"
+        exec "$py" scripts/desk_late.py --root "$OUT" "$@"
         ;;
     relief-clock)
         shift

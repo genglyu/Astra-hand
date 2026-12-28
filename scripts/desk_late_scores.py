@@ -177,6 +177,7 @@ def diagnostics(path, row, mode, actor, sense):
             "request": expected["commands"][PROBE:].copy(),
             "motor": u[origin:stop, 22 * side : 22 * (side + 1)].copy(),
             "angle": q[origin + 1 : stop + 1, MOTORS[side]].copy(),
+            "start_angles": q[origin, MOTORS[side]].copy(),
             "measurements": np.stack([e for _, e in measurements]),
         }
 
@@ -228,7 +229,21 @@ def paired_details(folder, lookup, actor, sense):
             and lookup["late"]["onset_audit"] == lookup[mode]["onset_audit"]
         ):
             assert lookup[mode]["landing_audit"] == lookup["late"]["landing_audit"]
-    return details
+    return details, traces
+
+
+def pilot_trace(a, b):
+    """Envelope at each real timestamp. Joint angles trail their requests by 1 ms."""
+    rows = [{"t_ms": t} for t in range(PROBE, PROBE + END + 1)]
+    for signal in ("request", "motor", "angle"):
+        diff = np.rad2deg(np.abs(a[signal] - b[signal]))
+        if signal == "angle":
+            first = np.rad2deg(np.abs(a["start_angles"] - b["start_angles"]))
+            diff = np.vstack((first, diff))
+        for i, row in enumerate(rows):
+            row[signal + "_deg"] = float(diff[i].max()) if i < len(diff) else None
+            row[signal + "_joint"] = int(diff[i].argmax()) if i < len(diff) else None
+    return rows
 
 
 def notes(rows):
@@ -236,6 +251,18 @@ def notes(rows):
     ret = {
         "n": len(rows),
         "started": len(active),
+        "two_earlier_fits": sum(r["visible_at_80"].startswith("11") for r in active),
+        "two_trusted_fits": sum(r["trusted_1"] == r["trusted_2"] == 1 for r in active),
+        "third_fitted": sum(bool(r["rings_3"]) for r in active),
+        "third_absent_ids": [r["id"] for r in active if not r["rings_3"]],
+        "preview_errors_px": [
+            r["preview_mean_error_px"] for r in active if "preview_mean_error_px" in r
+        ],
+        "changed_first_request": [
+            r["id"]
+            for r in active
+            if r["prefix_match"] and r["vs_ontime_request_first_deg"] > 1e-9
+        ],
         "prefix_match": sum(r["prefix_match"] for r in rows),
         "decision": dict(Counter(r["decision"] for r in rows)),
         "sensor_replay_max_error": max(
@@ -258,7 +285,15 @@ def notes(rows):
     }
     for t in (80, 800):
         estimates = [(r[f"com_{t}ms_mm"], r["com_mm"]) for r in active]
+        correct = [
+            bool(r[f"com_{t}ms_mm"] and r[f"com_{t}ms_mm"] * r["sign"] > 0)
+            for r in rows
+        ]
         ret[str(t)] = {
+            "correct_by_sign": [sum(correct[::2]), sum(correct[1::2])],
+            "both_signs_correct": sum(
+                a and b for a, b in zip(correct[::2], correct[1::2], strict=True)
+            ),
             "signed_correct": sum(x * y > 0 for x, y in estimates),
             "abstained": sum(x == 0 for x, y in estimates),
             "abs_error_mean_mm": float(np.mean([abs(x - y) for x, y in estimates]))
@@ -329,7 +364,10 @@ def report(root, original_only=False):
             record = {k: collection[k][i] for k in MODES}
             if shard == "original":
                 out["historical_match"] = compare_legacy(root, record["ontime"])
-            detail = paired_details(base / shard, record, actor, sense)
+            detail, traces = paired_details(base / shard, record, actor, sense)
+            if shard == "original":
+                series = pilot_trace(traces["ontime"], traces["late"])
+
             for mode in MODES:
                 all_rows.append({"shard": shard, **detail[mode]})
             print(
@@ -356,6 +394,9 @@ def report(root, original_only=False):
             for a, b in (("late", "ontime"), ("preview", "late"), ("preview", "ontime"))
         }
     stem = "late_original" if original_only else "late_probe"
+    trace_path = base / (stem + "_trace.csv")
+    write_table(trace_path, series)
+    out["trace_sha256"] = checksum(trace_path)
     csv_path = base / (stem + ".csv")
     keys = list(dict.fromkeys(k for r in all_rows for k in r))
     write_table(csv_path, [{k: r.get(k) for k in keys} for r in all_rows])

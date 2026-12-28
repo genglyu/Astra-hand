@@ -67,6 +67,33 @@ def inspect(row):
                 assert spans[-1] == 0.0
 
 
+def trace_check(path, meta, late):
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == meta["trace_sha256"]
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert [int(r["t_ms"]) for r in rows] == list(range(80, 3441))
+    for key in ("request", "motor", "angle"):
+        values = rows[1:] if key == "angle" else rows[:-1]
+        for n, field in (
+            (1, "first"),
+            (31, "prearrival"),
+            (240, "settle"),
+            (3360, "turn"),
+        ):
+            peak = max(float(r[key + "_deg"]) for r in values[:n])
+            assert peak == float(late[f"vs_ontime_{key}_{field}_deg"])
+        maximum = max(values, key=lambda r: float(r[key + "_deg"]))
+        assert maximum["t_ms"] == late[f"vs_ontime_{key}_turn_ms"]
+        assert maximum[key + "_joint"] == late[f"vs_ontime_{key}_joint"]
+        assert all(
+            0 <= int(r[key + "_joint"]) < 22 and float(r[key + "_deg"]) >= 0
+            for r in values
+        )
+    if late["prefix_match"] == "1":
+        assert float(rows[0]["angle_deg"]) == 0.0
+    assert not rows[-1]["request_deg"] and not rows[-1]["motor_deg"]
+
+
 def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast):
     meta = json.loads((folder / "late_probe.json").read_text())
     path = folder / "late_probe.csv"
@@ -98,6 +125,7 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
     assert [r["run"] for r in pilot] == list(MODES) and all(
         r["id"] == "81" for r in pilot
     )
+    trace_check(folder / "late_probe_trace.csv", meta, pilot[1])
     reference = runs["response/relieve"][81]
     for row in pilot:
         same_initial(row, reference)
@@ -136,6 +164,28 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
             bool(r["turn_pass"]) for r in current
         )
         assert diag["decision"] == dict(Counter(r["decision"] for r in current))
+        active = [r for r in current if r["turn_pass"]]
+        assert diag["two_earlier_fits"] == sum(
+            r["visible_at_80"].startswith("11") for r in active
+        )
+        assert diag["two_trusted_fits"] == sum(
+            r["trusted_1"] == r["trusted_2"] == "1" for r in active
+        )
+        assert diag["third_fitted"] == sum(bool(r["rings_3"]) for r in active)
+        assert diag["third_absent_ids"] == [
+            int(r["id"]) for r in active if not r["rings_3"]
+        ]
+        assert diag["preview_errors_px"] == [
+            float(r["preview_mean_error_px"])
+            for r in active
+            if r.get("preview_mean_error_px")
+        ]
+        assert diag["changed_first_request"] == [
+            int(r["id"])
+            for r in active
+            if r["prefix_match"] == "1"
+            and float(r["vs_ontime_request_first_deg"]) > 1e-9
+        ]
         assert diag["prefix_match"] == sum(int(r["prefix_match"]) for r in current)
         for key, test in (
             ("id_unconfirmed", lambda r: r["confirmed"] == "0"),
@@ -151,6 +201,16 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
             ]
             assert sum(x > 0 for x in estimates) == diag[str(t)]["signed_correct"]
             assert estimates.count(0) == diag[str(t)]["abstained"]
+            correct = [
+                (float(r[f"com_{t}ms_mm"] or 0) * int(r["sign"]) > 0) for r in current
+            ]
+            assert diag[str(t)]["correct_by_sign"] == [
+                sum(correct[::2]),
+                sum(correct[1::2]),
+            ]
+            assert diag[str(t)]["both_signs_correct"] == sum(
+                a and b for a, b in zip(correct[::2], correct[1::2], strict=True)
+            )
     for bundle in [pilot, *zip(*(groups[m] for m in MODES), strict=True)]:
         a, b, c = bundle
         for alt in (b, c):
