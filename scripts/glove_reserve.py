@@ -98,17 +98,17 @@ def collect(
         if (
             not c.off
             or not getattr(c, "end_stops", False)
-            or restore_plan not in ("unmodified", "buffer")
+            or restore_plan not in ("unmodified", "buffer", "guard")
         ):
             raise ValueError(
                 "Restoration options apply only following a full power cut"
             )
-        # Keep the collision-checked path intact. The powered handover
-        # requires no blending when the previous drive was fully disabled.
+        # These conditions change the timing of the opening spline only.
         if restore_plan == "unmodified":
             seq.method = "step"
         else:
             seq.edge_only = True
+            seq.guard_extra = restore_plan == "guard"
     if clearance is not None:
         seq.step_clearance = clearance
     x, r = simulate(

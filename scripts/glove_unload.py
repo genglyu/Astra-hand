@@ -20,6 +20,7 @@ from spin import SPEED
 class Relax(Support):
     step_clearance = False
     edge_only = False
+    guard_extra = False
 
     def __init__(self, c, policy, method):
         super().__init__(round(1000 * c.duration), timing=c, policy=policy)
@@ -33,6 +34,45 @@ class Relax(Support):
         if self.method not in ("advance", "early", "short"):
             return q, v, a
         return self.advance_from_limits(measured, q, v, a)
+
+    def reserve_clearance(self, path, delta, near, edge, width):
+        """Veto only extra travel that consumes the planned finger clearance.
+
+        Use the same nominal model and time grid as the initial planner.
+        The only options for an eligible axis are the edge of the unloaded
+        stop or up to one more stop width along its own requested motion.
+        """
+        distance = edge.copy()
+        distance[near] += np.sign(delta[near]) * np.minimum(
+            width, abs(delta[near] - edge[near])
+        )
+        ticks = np.arange(0, len(path), 40)
+        # The path is already stationary for much of the tail.
+        ticks = ticks[np.any(path[ticks] != path[-1], axis=1)]
+        scale = np.zeros((len(ticks), len(delta)))
+        scale[:, near] = (
+            minimum_jerk(ticks[:, None], 280.0)[0]
+            - (path[ticks][:, near] - path[0, near]) / delta[near]
+        )
+        while np.any(distance != edge):
+            veto = np.zeros(len(delta), dtype=bool)
+            for q, row in zip(path[ticks], scale, strict=True):
+                point = q + row * distance
+                addition = row * (distance - edge)
+                for (a, b), (gap, normal) in self.model.rows(point, 1.3).items():
+                    if self.model.palm[a] or self.model.palm[b]:
+                        continue
+                    margin = (
+                        1.3
+                        if self.model.thumb[a] != self.model.thumb[b]
+                        else 0.55 * 1.3
+                    )
+                    if gap < margin:
+                        veto |= normal * addition < -1e-10
+            if not np.any(veto):
+                break
+            distance[veto] = edge[veto]
+        return distance
 
     def advance_from_limits(self, measured, q, v, a):
         self.advance.fill(0.0)
@@ -60,6 +100,8 @@ class Relax(Support):
             distance = np.sign(delta) * np.minimum(abs(distance), np.maximum(0.0, cap))
             near &= np.isin(np.arange(len(delta)), np.r_[ASSISTED, StopBuffer.axis])
             near &= abs(distance) > 1e-10
+            if self.guard_extra:
+                distance = self.reserve_clearance(q, delta, near, distance, width)
         self.advance[near] = distance[near]
         frac = distance[near] / delta[near]
         time = np.arange(len(q))[:, None]

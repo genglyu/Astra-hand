@@ -1,4 +1,4 @@
-"""Keep the original collision-checked spline when returning from a power cut."""
+"""Compare grip recovery with axis-local limits on early motion."""
 
 import argparse
 import json
@@ -11,11 +11,11 @@ from glove_cycles import block
 from glove_mixed_load import DEST, SEED, release_timing, run
 from glove_model import write_json
 
-OUT = DEST / "paired"
+PATHS = {"paired": "unmodified", "edge": "buffer", "guard": "guard"}
 GROUPS = {"reviewed": (72, SEED), "fresh": (36, 19854735)}
 
 
-def one(job, *, edge=False):
+def one(job, *, phase):
     group, i, c, mode = job
     poses = []
 
@@ -25,12 +25,12 @@ def one(job, *, edge=False):
             raise ValueError("Restricted to backed stops and local settling")
         return release_timing(case, x, r)
 
-    first_key, old = run((i, c, mode), diagnose=inspect)
-    variant = "buffer" if edge else "planned"
-    _, new = run(
-        (i, c, mode), diagnose=inspect, restore_plan="buffer" if edge else "unmodified"
-    )
-    if group == "reviewed":
+    ref_rule = "buffer" if phase == "guard" else "advance"
+    base = "buffer" if phase == "guard" else None
+    first_key, old = run((i, c, mode), diagnose=inspect, restore_plan=base)
+    variant = "planned" if phase == "paired" else PATHS[phase]
+    _, new = run((i, c, mode), diagnose=inspect, restore_plan=PATHS[phase])
+    if group == "reviewed" and ref_rule == "advance":
         source = json.loads((DEST / (first_key + ".json")).read_text())
         if any(old[k] != v for k, v in source.items()):
             raise ValueError(f"Old result changed: {first_key}")
@@ -52,7 +52,7 @@ def one(job, *, edge=False):
             raise ValueError(f"Mismatch before opening {key} at {first_key}")
     angle = abs(np.rad2deg(poses[1] - poses[0])).max(0)
     rows = []
-    for name, v, ref in zip(("advance", variant), (old, new), poses, strict=True):
+    for name, v, ref in zip((ref_rule, variant), (old, new), poses, strict=True):
         if v["hold_Nm2s"] != 0 or v["off_peak_Nm"] != 0:
             raise ValueError("Unexpected drive while disabled")
         rows.append(
@@ -114,17 +114,24 @@ def one(job, *, edge=False):
     return group + "_" + first_key, rows
 
 
-def main(jobs, edge):
-    directory = DEST / "edge" if edge else OUT
+def main(jobs, phase):
+    directory = DEST / phase
+    cohorts = dict(GROUPS)
+    if phase == "guard":
+        cohorts["validation"] = (72, 32640971)
+    if phase == "validation":
+        cohorts = {"validation": (72, 32640971)}
     tasks = [
         (name, i, c, mode)
-        for name, (n, seed) in GROUPS.items()
+        for name, (n, seed) in cohorts.items()
         for i, c in block("cylinder", n, seed)
         for mode in ("sudden", "fade")
     ]
     pairs = {}
     with get_context("spawn").Pool(jobs) as pool:
-        for key, rows in pool.imap_unordered(partial(one, edge=edge), tasks):
+        for key, rows in pool.imap_unordered(
+            partial(one, phase="edge" if phase == "validation" else phase), tasks
+        ):
             pairs[key] = rows
             write_json(directory / (key + ".json"), rows)
             print(
@@ -142,7 +149,7 @@ def main(jobs, edge):
                 ],
                 flush=True,
             )
-    assert len(pairs) == 216
+    assert len(pairs) == 2 * sum(n for n, _ in cohorts.values())
     write_json(
         directory / "metrics.json", [r for key in sorted(pairs) for r in pairs[key]]
     )
@@ -151,6 +158,6 @@ def main(jobs, edge):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
-    p.add_argument("--edge", action="store_true")
+    p.add_argument("--phase", choices=(*PATHS, "validation"), default="paired")
     args = p.parse_args()
-    main(args.jobs, args.edge)
+    main(args.jobs, args.phase)
