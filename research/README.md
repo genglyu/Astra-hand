@@ -1,5 +1,7 @@
 # 灵巧手并行研究
 
+**[持握和转笔已暂停，查看断点及核验情况](PAUSED.md)** · [固定腕三路回放](../reports/spiral/pen.mp4) · [同尺度实心配重件](../reports/elastic/silhouettes.png)
+
 **[四项研究的主要结果与当前限制](RESULTS.md)** · [关节力矩](../reports/elastic/curves.html) · [转笔逐场记录](../reports/pen/index.html) · [视觉逐拍记录](../reports/vision/trace.html) · [双手交接](../reports/skills/follow.mp4)
 
 项目共用一份 Git 历史。主目录 `Astra-hand` 的 `main` 用于交叉核验和整合，实验各有分支、代码目录和独立的输出目录。可以在四个终端同时改代码、跑实验、提交和回滚。不同工作树不会互相切换分支。训练和评测都在本机完成。

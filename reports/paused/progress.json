@@ -1,0 +1,346 @@
+{
+  "reference": {
+    "protocol": "25067e2f1fba94d7631e80f07ce38a6d5631d50422d624c0a00a7e49e1e8725b",
+    "seed": 93356142,
+    "planned": 972,
+    "saved": 448,
+    "pending": 524,
+    "complete_blocks": 8,
+    "included": 432,
+    "verified_tapes": 54,
+    "counts_in_complete_blocks": {
+      "compact171_2100_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2100_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2100_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2100_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2100_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2100_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "compact171_2800_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3000_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "long191_3100_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3000_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "qbz191_3100_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_matched": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_stock": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "rear05_2200_transfer": {
+        "passed": 0,
+        "total": 8
+      },
+      "short193_700_high_cut": {
+        "passed": 2,
+        "total": 8
+      },
+      "short193_700_matched": {
+        "passed": 6,
+        "total": 8
+      },
+      "short193_700_spring_cut": {
+        "passed": 1,
+        "total": 8
+      },
+      "short193_700_stock": {
+        "passed": 3,
+        "total": 8
+      },
+      "short193_700_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "short193_700_transfer": {
+        "passed": 6,
+        "total": 8
+      },
+      "short92_700_high_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "short92_700_matched": {
+        "passed": 6,
+        "total": 8
+      },
+      "short92_700_spring_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "short92_700_stock": {
+        "passed": 4,
+        "total": 8
+      },
+      "short92_700_stock_cut": {
+        "passed": 0,
+        "total": 8
+      },
+      "short92_700_transfer": {
+        "passed": 6,
+        "total": 8
+      }
+    }
+  },
+  "bench": {
+    "protocol": "51a2d83a0d694cb1cf116e432fda68f81336402870036a470e88d3de34ad9e4e",
+    "seed": 61229107,
+    "planned": 1656,
+    "saved": 1556,
+    "pending": 100,
+    "complete_blocks": 199,
+    "included": 1554,
+    "verified_tapes": 1556,
+    "counts_in_complete_blocks": {
+      "mixed_calibrated": {
+        "passed": 172,
+        "total": 180
+      },
+      "mixed_coil": {
+        "passed": 10,
+        "total": 36
+      },
+      "mixed_damper": {
+        "passed": 25,
+        "total": 36
+      },
+      "mixed_direct": {
+        "passed": 65,
+        "total": 180
+      },
+      "mixed_dryfit": {
+        "passed": 35,
+        "total": 36
+      },
+      "mixed_nominal": {
+        "passed": 29,
+        "total": 36
+      },
+      "mixed_static": {
+        "passed": 30,
+        "total": 36
+      },
+      "mixed_stock": {
+        "passed": 167,
+        "total": 180
+      },
+      "opposite_calibrated": {
+        "passed": 180,
+        "total": 180
+      },
+      "opposite_coil": {
+        "passed": 2,
+        "total": 36
+      },
+      "opposite_damper": {
+        "passed": 29,
+        "total": 36
+      },
+      "opposite_direct": {
+        "passed": 14,
+        "total": 180
+      },
+      "opposite_dryfit": {
+        "passed": 36,
+        "total": 36
+      },
+      "opposite_nominal": {
+        "passed": 33,
+        "total": 36
+      },
+      "opposite_static": {
+        "passed": 25,
+        "total": 36
+      },
+      "opposite_stock": {
+        "passed": 177,
+        "total": 180
+      },
+      "stress_calibrated": {
+        "passed": 15,
+        "total": 38
+      },
+      "stress_direct": {
+        "passed": 3,
+        "total": 38
+      },
+      "stress_stock": {
+        "passed": 20,
+        "total": 38
+      }
+    }
+  },
+  "desk": {
+    "protocol": "9896e52d657bf1698608b15fa997e791e21951f30045f9bcd5759f0c9b0bf308",
+    "seed": 61229111,
+    "planned": 288,
+    "saved": 92,
+    "pending": 196,
+    "complete_blocks": 11,
+    "included": 88,
+    "verified_tapes": 92,
+    "counts_in_complete_blocks": {
+      "opposite_calibrated": {
+        "passed": 18,
+        "total": 22
+      },
+      "opposite_direct": {
+        "passed": 0,
+        "total": 22
+      },
+      "opposite_dryfit": {
+        "passed": 17,
+        "total": 22
+      },
+      "opposite_stock": {
+        "passed": 17,
+        "total": 22
+      }
+    }
+  }
+}
