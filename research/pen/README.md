@@ -46,12 +46,13 @@ done
 research/pen/run.sh core
 research/pen/run.sh response
 research/pen/run.sh grips
+research/pen/run.sh probe
 PEN_GL=mesa research/pen/run.sh corners
 research/pen/run.sh evidence
 research/pen/run.sh site
 ```
 
-也可以在空目录用 `OUT=outputs/v5/another_run PEN_GL=nvidia research/pen/run.sh full` 顺序运行所有阶段。此快捷命令统一使用所选渲染器和默认单进程，适合整套重跑。复核本批次时，优先使用上面按阶段选择的后端和分片。主任务及四个对照、响应与交接姿态试验均使用 NVIDIA EGL，桌角试验使用 Mesa。早期独立取笔、几何难例和跟踪对照未逐个保存 EGL 元数据。更换后端可能改变 RGB 边缘像素，在接触敏感的场景中会影响结果。
+也可以在空目录用 `OUT=outputs/v5/another_run PEN_GL=nvidia research/pen/run.sh full` 顺序运行所有阶段。此快捷命令统一使用所选渲染器和默认单进程，适合整套重跑。复核本批次时，优先使用上面按阶段选择的后端和分片。主任务及四个对照、响应、缺帧回退与交接姿态试验均使用 NVIDIA EGL，桌角试验使用 Mesa。早期独立取笔、几何难例和跟踪对照未逐个保存 EGL 元数据。更换后端可能改变 RGB 边缘像素，在接触敏感的场景中会影响结果。
 
 | 阶段 | 固定种子 | 参数与产物 |
 |---|---:|---|
@@ -65,8 +66,9 @@ research/pen/run.sh site
 | [response](RESPONSE.md) | 39102683 | 经由空载张手估计执行器响应，比较原始、联合修正及两项单独修正 |
 | [corners](CORNERS.md) | 39102737 | 48 对桌角笔，两种必要时拨回的策略，全部保留 |
 | [grips](GRIPS.md) | 39102853、39102854 | 48 对自然交接和随机交接目标对照。通过双手实际运动产生起转姿态 |
+| [fit、probe](PROBE.md) | 39102913、39102914 | 48 对新桌面任务，多处关节角补估重心。总分母保留全部场景 |
 | film、media | 首个 mixed 和 drop 对 | 以 1× 仿真原速渲染并逐帧校验两部中文影片。可用 `media` 单独验证 |
-| core | 沿用主试验 | 校验五组整机试验及独立取笔、跟踪和台架对照，生成不含三个扩展试验的汇总 |
+| core | 沿用主试验 | 校验五组整机试验及独立取笔、跟踪和台架对照，生成不含四个扩展试验的汇总 |
 | evidence、site | 沿用全部记录 | 重算 `evidence/` 下的两份逐场 CSV 和汇总，再生成可离线打开的 `index.html` |
 
 ## 中断与复核

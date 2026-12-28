@@ -11,15 +11,50 @@ from desk_resume import existing
 from hand import ROOT
 from hand_stack import Veto
 from pass_delay import CHANNELS, NOMINAL_MS, CalibratedStream, opening_delay
+from pass_load import LoadController, agree, features, linear
 from pass_path import CENTER, NORMAL, Route, Routes
 from pass_policy import PROBE, Stream
 from pass_variation import BASIS, BOUNDS, VariedRoutes, perturbations
+from pen_condition import Controller
+from pen_response import pre
 from pick_check import cases
 from pick_corner import PAIRS, corner_cases
 from pick_slide import instructions, support_margin
 from table_vision import Sight
 from turn_batch import replay, signals
 from turn_sense import REVISE, STEPS
+
+
+class ProbeFallback(unittest.TestCase):
+    def test_fusion_rejects_disagreement(self):
+        a = np.array([1.0, -4.0, 4.0, 0.0, 17.0])
+        b = np.array([3.0, -12.0, -1.0, -8.0, 15.0])
+        np.testing.assert_array_equal(agree(a, b), [2.0, -8.0, 0.0, 0.0, 15.5])
+        e = np.zeros((1, 11, 22))
+        e[:, :, :13] = 1.0
+        e[:, :, 17] = 2.0
+        np.testing.assert_array_equal(features(e), np.zeros((1, 16)))
+        with self.assertRaises(ValueError):
+            features(e[:, 1:])
+
+    def test_fallback_only_affects_offset_and_missing_images(self):
+        root = ROOT / "models"
+        actor = dict(np.load(root / "desk_spin.npz"))
+        net = actor | dict(np.load(root / "training/probe_load.npz"))
+        bank = np.load(root / "training/desk_starts_v2.npz")
+        seen = set()
+        for p, e in zip(bank["frames"], bank["enc"], strict=True):
+            old = Controller(actor).probe(p, e, extracted=True)
+            updated = LoadController(net).probe(p, e.tolist(), extracted=True)
+            n = np.isfinite(p).all((1, 2)).sum()
+            if n < 2:
+                raw = pre(net, p[None], e[None])[:, 1]
+                old[1] = agree(raw, linear(net, e[None]))[0]
+                seen.add("used" if old[1] else "abstained")
+            else:
+                seen.add("visible")
+            np.testing.assert_array_equal(old, updated)
+        self.assertEqual(seen, {"visible", "used", "abstained"})
 
 
 class Sensors(unittest.TestCase):

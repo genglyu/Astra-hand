@@ -38,6 +38,7 @@ RESPONSE = ("adaptive", "calibrate", "lead", "relieve")
 FAULT = ("hardware", "recovery")
 CORNERS = ("corners/base", "corners/guard")
 GRIPS = ("grips/nominal", "grips/random")
+PROBES = ("probe/default", "probe/fused")
 
 
 def protocol(kind):
@@ -53,6 +54,8 @@ def protocol(kind):
             "area": 40,
             "rim": 24,
         }
+    if kind in PROBES:
+        return 39102913, {"opposite": 16, "mixed": 24, "hardware": 8}
     if kind in GRIPS:
         return 39102853, {"opposite": 24, "mixed": 24}
     if kind in COMPARE:
@@ -284,12 +287,16 @@ def check_source(root, kind):
             else "adaptive"
         )
         assert cfg["stop_on_confidence"] == (
-            kind == "stop" or kind.startswith("response/") or kind in GRIPS
+            kind == "stop" or kind.startswith("response/") or kind in (*GRIPS, *PROBES)
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
-        assert cfg.get("isolated_planner", False) == (kind in GRIPS)
-        if kind == "grips/random":
-            assert cfg["grip_seed"] == 39102854
+        assert cfg.get("isolated_planner", False) == (kind in (*GRIPS, *PROBES))
+        if kind == "probe/fused":
+            assert cfg["probe_load"] == sha(ROOT / "models/training/probe_load.npz")
+        else:
+            assert "probe_load" not in cfg
+        if kind == "grips/random" or kind in PROBES:
+            assert cfg["grip_seed"] == (39102914 if kind in PROBES else 39102854)
             assert cfg["grip_delta_mm_deg"] == perturbations(
                 cfg["grip_seed"], cfg["cases"]
             )

@@ -1,0 +1,117 @@
+{
+  "bank_sha256": "cfd706737ccfbb0014f1972031c7ad3e8bfaf9a5a08987701942fac9a62f7acf",
+  "actor_sha256": "c4d8fb9ee026b9b9f8b17f3d53123c87f9ca5a515f497bf71685878a2501defe",
+  "model_sha256": "40ac3390848ba4a7ec5c2e9c096791ca4fa26629b8ce16db45c52e01cb9dc4f9",
+  "unique_starts": 396,
+  "scalars": 49,
+  "training_cv": {
+    "starts": 335,
+    "scenes": 172,
+    "paired_linear": {
+      "n": 163,
+      "correct": 163,
+      "wrong": 0,
+      "abstained": 0,
+      "mae_mm": 3.761210034765679
+    },
+    "missing": {
+      "original": {
+        "n": 138,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 138,
+        "mae_mm": 8.647572923491396
+      },
+      "raw_network": {
+        "n": 138,
+        "correct": 131,
+        "wrong": 7,
+        "abstained": 0,
+        "mae_mm": 3.3647822445467543
+      },
+      "linear": {
+        "n": 138,
+        "correct": 125,
+        "wrong": 13,
+        "abstained": 0,
+        "mae_mm": 4.064813987672884
+      },
+      "agreement": {
+        "n": 138,
+        "correct": 121,
+        "wrong": 3,
+        "abstained": 14,
+        "mae_mm": 3.260165018810716
+      },
+      "minus": {
+        "n": 28,
+        "correct": 24,
+        "wrong": 1,
+        "abstained": 3,
+        "mae_mm": 3.015700825607861
+      },
+      "plus": {
+        "n": 110,
+        "correct": 97,
+        "wrong": 2,
+        "abstained": 11,
+        "mae_mm": 3.322392267989624
+      }
+    }
+  },
+  "held_out": {
+    "starts": 61,
+    "scenes": 33,
+    "paired_linear": {
+      "n": 28,
+      "correct": 28,
+      "wrong": 0,
+      "abstained": 0,
+      "mae_mm": 4.697213493850966
+    },
+    "missing": {
+      "original": {
+        "n": 26,
+        "correct": 0,
+        "wrong": 0,
+        "abstained": 26,
+        "mae_mm": 9.485376469468822
+      },
+      "raw_network": {
+        "n": 26,
+        "correct": 24,
+        "wrong": 2,
+        "abstained": 0,
+        "mae_mm": 3.7178681676905354
+      },
+      "linear": {
+        "n": 26,
+        "correct": 22,
+        "wrong": 4,
+        "abstained": 0,
+        "mae_mm": 5.328290573104246
+      },
+      "agreement": {
+        "n": 26,
+        "correct": 21,
+        "wrong": 1,
+        "abstained": 4,
+        "mae_mm": 4.146122536522599
+      },
+      "minus": {
+        "n": 6,
+        "correct": 4,
+        "wrong": 1,
+        "abstained": 1,
+        "mae_mm": 4.72423195939101
+      },
+      "plus": {
+        "n": 20,
+        "correct": 17,
+        "wrong": 0,
+        "abstained": 3,
+        "mae_mm": 3.972689709662076
+      }
+    }
+  }
+}
