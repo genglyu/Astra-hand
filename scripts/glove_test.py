@@ -13,12 +13,13 @@ from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import Spiral, nominal, table
 from glove_isolation import measure_pair, pulse
+from glove_modes import crossing
 from glove_phase import EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
-from glove_precision import reduce
+from glove_precision import protocol, reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE, DAMPED, GUARDED, TORSION
+from glove_servo import ADAPTIVE, CAPPED, DAMPED, GUARDED, PREDICT, TORSION
 from glove_torsion import REST, K
 from spin import HIGH, LOW
 
@@ -241,6 +242,34 @@ class SpringTests(unittest.TestCase):
         c = tracking.Case(end="micro", duration=230, estimate_ms=6)
         score, _ = tracking.simulate(c, "drive", DAMPED, damper=1.0, spiral=Spiral())
         self.assertTrue(reduce(score)["pass"])
+
+    def test_low_friction_stability(self):
+        # Repeat a recorded low-friction, slow-bus failure on an unsprung
+        # joint. No new force source and no change to the physical plant.
+        c = replace(list(protocol(28, 936160224, "challenge"))[-1][1], estimate_ms=6)
+        before = crossing(
+            7,
+            PREDICT,
+            feedback_ms=c.encoder_ms,
+            command_ms=c.transmit_ms,
+            p=c.torque,
+            d=c.kd,
+        )
+        after = crossing(
+            7,
+            CAPPED,
+            feedback_ms=c.encoder_ms,
+            command_ms=c.transmit_ms,
+            p=c.torque,
+            d=c.kd,
+        )
+        self.assertGreater(before["gain"], 1.0)
+        self.assertAlmostEqual(before["hz"], 5.0, delta=0.1)
+        self.assertLess(after["gain"], 0.9)
+        score, r = tracking.simulate(c, "drive", CAPPED, damper=1.0, spiral=Spiral())
+        self.assertTrue(reduce(score)["pass"])
+        self.assertLess(np.rad2deg(np.ptp(r["q"][-601:-1, 7])), 0.06)
+        self.assertEqual(float(abs(r["passive"][:, 5:9]).max()), 0.0)
 
     def test_dorsal_envelope(self):
         base = Cycle()

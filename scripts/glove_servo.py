@@ -45,6 +45,7 @@ class Gains:
     extra_trim_deg: float = 0.0
     split_rate: bool = False
     project_trim: bool = False
+    hold_cap: float = 100.0
 
 
 STEADY = Gains(
@@ -72,6 +73,9 @@ INDEPENDENT = replace(TORSION, bias_reserve=0.36)
 SPIRAL = replace(INDEPENDENT, extra_trim_deg=6.5)
 DAMPED = replace(SPIRAL, split_rate=True, adapt_speed=0.0)
 PREDICT = replace(DAMPED, project_trim=True)
+# Limit the delayed outer hold loop even when regularized stiction makes
+# the nominal static time constant much larger than the sliding one.
+CAPPED = replace(PREDICT, hold_cap=0.45)
 
 
 class Local:
@@ -111,6 +115,7 @@ class Local:
             - 1.0
             - gains.feedback,
         )
+        self.hold_kp = np.minimum(self.hold_kp, gains.hold_cap)
         self.slow = 1.0 - np.exp(-dt / gains.hold_lag)
         self.reset()
 
