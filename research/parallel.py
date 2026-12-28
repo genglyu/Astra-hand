@@ -43,18 +43,20 @@ def locate(separate, tracks):
 def commands(track, out):
     if track == "elastic":
         return [
+            ["bash", "research/elastic/run.sh", "check"],
             ["./run.sh", "glove-test", "-v"],
             [PY, "-B", "deploy/spiral_edge/glove_runtime.py", "--repeat", "1"],
         ]
     if track == "pen":
         return [
+            ["bash", "research/pen/run.sh", "validate"],
             ["bash", "research/pen/run.sh", "test"],
             [PY, "-B", "deploy/hand_edge/hand_runtime.py", "--repeat", "1"],
         ]
     if track == "vision":
         return [["bash", "research/vision/run.sh", "check"]]
     if track == "skills":
-        return [
+        return [["bash", "scripts/skill_run.sh", "check"]] + [
             ["bash", "scripts/skill_run.sh", k, "--out", str(out)]
             for k in ("card", "coin")
         ]
