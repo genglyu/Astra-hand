@@ -59,6 +59,8 @@ $$
 
 ## 为什么邻指还会动
 
+独立卷簧没有跨指传力项。[切断接触的对照](LIMITS.md#哪条路径在传力)重放了后续逐轴方案的 24 个带载极值事件。动作指和其他手指之间都没有直接接触。只切断动作指与圆柱的接触后，分指计算的其他手指角度差全部消失。下方各表测量的是整只手在运动或持物时的响应。
+
 [空手测量](../../reports/elastic/isolation.csv)对每只手各轴施加一次 1° 指令，再减去完全相同物性、初始姿态、噪声和延迟的零输入轨迹。16 只手 × 22 轴，352 次全部通过。主轴响应为 0.964°–1.050°。邻指原始位移最大 0.0243°，扣除静止漂移后约为数值精度。这个结论仅适用于固定腕、没有接触的模型。
 
 [带载微调](../../reports/elastic/coupling.csv)从握稳后开始。新批次共 12 种条件，每种 22 轴各做正反向 1° 指令。每种方法有 432 次承重指测试和 96 次空闲食指测试。实际主轴运动按最后 250 ms 的配对均值计，达标区间为指令方向的 0.8° 到 1.2°。下表的位移是每次试验中其他四指所有关节的最大额外位移，已扣除静止漂移。
@@ -190,7 +192,7 @@ set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
     thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 mixed \
-    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor \
+    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor paths \
     fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
 done

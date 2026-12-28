@@ -1060,6 +1060,85 @@ def check_common_pulses(report, loaded):
             check_pair(arms[a,], arms[b,], k, target, reduction=False)
 
 
+def check_paths(report, loaded):
+    rows = data("paths", 196)
+    cases = grouped(rows, "policy", "seed", "roots")
+    assert {r["roots"] for r in rows} == {"shared", "both", "plant", "reference"}
+    for (policy, seed, roots), batch in cases.items():
+        pairing = loaded[("buffered_" + policy,)]
+        worst = max(
+            (
+                r
+                for r in pairing
+                if r["seed"] == seed and float(r["target_before_N"]) > 0.1
+            ),
+            key=lambda r: float(r["peak_other_deg"]),
+        )
+        assert {r["case"] for r in batch} == {worst["case"]}
+        assert {r["axis"] for r in batch} == {worst["axis"]}
+        assert len({r["before_sha256"] for r in batch}) == 1
+        probes = {r["mode"]: r for r in batch}
+        assert len(probes) == len(batch)
+        for mode, r in probes.items():
+            assert float(r["other_command_deg"]) == 0.0
+            assert FINGERS[int(r["axis"])] != FINGERS[int(r["largest_other_axis"])]
+            assert len(r["before_sha256"]) == 64
+            if mode in ("no_digits", "neither"):
+                assert float(r["digit_pair_peak_N"]) == 0.0
+            if mode in ("no_load", "neither"):
+                assert float(r["digit_load_peak_N"]) == 0.0
+        if roots in ("plant", "reference"):
+            assert set(probes) == {"neither"}
+            assert (policy, worst["case"]) in (("seated", "010_09"), ("pad", "016_18"))
+            continue
+        assert set(probes) == {"normal", "no_load", "no_digits", "neither"}
+        assert (
+            probes["normal"]["peak_other_deg"] == probes["no_digits"]["peak_other_deg"]
+        )
+        assert float(probes["normal"]["digit_pair_peak_N"]) == 0
+        if roots == "both":
+            for mode in ("no_load", "neither"):
+                for key in (
+                    "peak_other_deg",
+                    "peak_other_feed_Nm",
+                    "first_other_bias_Nm",
+                ):
+                    assert float(probes[mode][key]) == 0.0
+                for key in (
+                    "peak_other_torque_Nm",
+                    "peak_other_velocity_rad_s",
+                    "peak_other_passive_Nm",
+                ):
+                    assert float(probes[mode][key]) < 1e-13
+        if roots == "shared":
+            for key in (
+                "peak_other_deg",
+                "delta_object_mm",
+                "actual_deg",
+                "peak_other_torque_Nm",
+            ):
+                np.testing.assert_allclose(
+                    float(probes["normal"][key]),
+                    float(worst[key]),
+                    rtol=0.0,
+                    atol=1e-10,
+                )
+    for (roots, mode), batch in grouped(rows, "roots", "mode").items():
+        s = report["paths"][roots][mode]
+        assert s["n"] == len(batch) == (24 if roots in ("shared", "both") else 2)
+        assert s["retained"] == sum(r["both_retained"] == "True" for r in batch)
+        assert s["exact"] == sum(float(r["peak_other_deg"]) == 0.0 for r in batch)
+        for k in (
+            "peak_other_deg",
+            "delta_object_mm",
+            "digit_pair_peak_N",
+            "digit_load_peak_N",
+            "peak_other_torque_Nm",
+            "peak_other_feed_Nm",
+        ):
+            check_stats(batch, k, s)
+
+
 def check_digits(report):
     read_weights()
     with np.load(WEIGHTS, allow_pickle=False) as m:
@@ -1078,6 +1157,7 @@ def check_digits(report):
             )
     loaded = grouped(data("coupling", 128 + 5 * 176 + 7 * 528), "run")
     check_common_pulses(report, loaded)
+    check_paths(report, loaded)
     for (name,), items in loaded.items():
         s = report["coupling"][name]
         assert len(items) == s["n"] and len({v["case"] for v in items}) == len(items)
