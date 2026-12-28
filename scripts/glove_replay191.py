@@ -87,7 +87,14 @@ def replay(path):
     if signature(path) != row["archive_sha256"]:
         raise ValueError("Corrupt trajectory")
     c = Reopen(**row["test"])
-    estimate, plant = components(row["unit"], c.system == "stock")
+    if "pct" in row:
+        from glove_bias191 import mechanics
+        from glove_control import Glove
+
+        law, estimate = mechanics(row["unit"], row["pct"])
+        plant = Glove(law, viscous=1.0)
+    else:
+        estimate, plant = components(row["unit"], c.system == "stock")
     _, m, d, obj = prepare(c, reference_law=estimate, test_spring=plant)
     payload = m.body("gauge")
     assert m.neq == m.nsensor == 0 and m.nmocap == 1
@@ -99,21 +106,32 @@ def replay(path):
             z[k] for k in ("q", "command", "feed", "tau", "passive", "contacts")
         )
         end = int(z["stop"])
+        strength = z["authority"]
     assert end == 32700 and digest(q[: end + 1]) == row["hold_state_sha256"]
     assert digest(tau[:end]) == row["hold_tau_sha256"] and np.array_equal(d.qpos, q[0])
     descent = 0.82 if c.shape == PROFILE else 0.218
     forces = Support(m)
     y = Gauge(m, False)
-    test = np.empty_like(contacts[:end])
+    test = np.empty_like(contacts)
+    kp = m.actuator_gainprm[:, 0].copy()
+    kv = -m.actuator_biasprm[:, 2].copy()
     if obj is not None:
         mj.set_mjcb_passive(obj.passive)
     try:
-        for i in range(end):
+        for i, alpha in enumerate(strength):
             d.mocap_pos[0, 1] = -0.072 - descent * ramp(i - LIFT, 480.0)
             if c.off and i == CUT:
                 m.opt.disableflags |= OFF
+            if i == end:
+                m.opt.disableflags &= ~OFF
+            if not (c.off and CUT <= i < end) and (
+                alpha != 1 or (i and alpha != strength[i - 1])
+            ):
+                m.actuator_gainprm[:, 0] = alpha * kp
+                m.actuator_biasprm[:, 1] = -alpha * kp
+                m.actuator_biasprm[:, 2] = -np.sqrt(alpha) * kv
             d.ctrl[:] = command[i]
-            m.actuator_biasprm[:, 0] = ff[i]
+            m.actuator_biasprm[:, 0] = ff[i] * alpha
             mj.mj_step(m, d)
             if (
                 not np.array_equal(q[i + 1], d.qpos)
@@ -122,11 +140,11 @@ def replay(path):
             ):
                 raise ValueError((row["key"], i, "divergent mechanical state"))
             test[i] = y.inspect(m, d)[0]
-            if i >= CUT + 1500:
+            if CUT + 1500 <= i < end:
                 forces.read(m, d)
     finally:
         mj.set_mjcb_passive(None)
-    assert np.array_equal(test, contacts[:end])
+    assert np.array_equal(test, contacts)
     assert (
         not np.any(d.qfrc_applied)
         and not np.any(d.xfrc_applied)
@@ -143,12 +161,16 @@ def replay(path):
         atol=1e-9,
         rtol=1e-11,
     )
-    if row["success"] and abs(info["balance_error_N"]) > 0.01:
+    if (
+        row.get("success", row.get("full", False))
+        and abs(info["balance_error_N"]) > 0.01
+    ):
         raise AssertionError("Mean vertical reaction inconsistent with static weight")
     return dict(
         info,
         key=row["key"],
-        verified_steps=end,
+        verified_steps=len(strength),
+        hold_until_ms=end,
         offset_mm=(payload.ipos * 1000).tolist(),
         inertia_kg_m2=payload.inertia.tolist(),
         tape=row["archive_sha256"],
