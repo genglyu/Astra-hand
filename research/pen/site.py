@@ -17,6 +17,8 @@ REPO = HERE.parents[1]
 NAMES = {
     "desk": "计划重复",
     "stop": "传感许可后结束",
+    "sweep/sensor": "全桌面 · 传感结束",
+    "sweep/planned": "全桌面 · 计划重复",
     "grips/random": "随机交接",
     "grips/nominal": "标准交接",
     "probe/default": "缺帧 · 回零",
@@ -34,6 +36,8 @@ NAMES = {
 MATCHES = {
     "desk": ("stop", "forget", "slow", "pulse"),
     "stop": ("desk",),
+    "sweep/sensor": ("sweep/planned",),
+    "sweep/planned": ("sweep/sensor",),
     "forget": ("desk",),
     "slow": ("desk",),
     "pulse": ("desk",),
@@ -67,6 +71,8 @@ STRINGS = (
     "spin_reasons",
     "violations",
     "adjustment_actions",
+    "drops_ms",
+    "verified_holds_ms",
 )
 NUMBERS = (
     "success",
@@ -87,6 +93,8 @@ NUMBERS = (
     "target_depth_mm",
     "target_pitch_deg",
     "target_yaw_deg",
+    "recovered_drop",
+    "last_drop_unrecovered",
 )
 FIELDS = STRINGS + NUMBERS
 
@@ -155,6 +163,10 @@ def comparisons(summary):
         entry = summary["contrasts"].get("desk_minus_" + name)
         if entry:
             rows.append(contrast(NAMES[name], entry["difference"]["success"], True))
+    if "sweep" in summary:
+        rows.append(
+            contrast("全桌面 · 传感结束", summary["sweep"]["contrast"]["success"])
+        )
     if "grips" in summary:
         rows.append(contrast("随机交接目标", summary["grips"]["contrast"]["success"]))
     if "probe" in summary:
@@ -205,13 +217,18 @@ def movement(pickup):
 def conditions(meta, key):
     source = meta["sources"][key]
     group = meta["groups"][key]["all"]
-    sensor = key == "stop" or "/" in key
+    sensor = key == "stop" or ("/" in key and key != "sweep/planned")
     stop = (
         f"按传感许可提前结束，{group['confirmed']} 场得到确认且整场合规。"
         if sensor
         else "只要持稳且预算允许，继续下一次尝试。"
     )
-    return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场。{stop}"
+    failed = group["n"] - group["attempts_started"][0]
+    extra = ""
+    if "landing" in group:
+        sub = group["landing"]
+        extra = f"掉落 {sub['returned']} 场，其中重新提稳 {sub['recovered']} 场、重新提稳并通过 {sub['recovered_and_passed']} 场。"
+    return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场，未开转 {failed} 场。{stop}{extra}"
 
 
 def followup(meta):
@@ -264,7 +281,36 @@ def followup(meta):
             + "".join(parts)
             + "</tbody></table></div>"
         )
+    if "sweep" in meta:
+        block += sweep(meta)
     return block + "</section>"
+
+
+def sweep(meta):
+    note = meta["sweep"]["prefix"]
+    sensor = meta["groups"]["sweep/sensor"]
+    all_runs = sensor["all"]
+    land = all_runs["landing"]
+    rows = []
+    for key, group in sensor.items():
+        label = GROUPS.get(key, "全体场景")
+        stats = group["landing"]
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{group["n"]}</td><td>{stats["returned"]}</td>'
+            f"<td>{stats['recovered']}</td><td>{stats['unrecovered_last']}</td>"
+            f"<td>{stats['recovered_and_passed']}</td><td>{group['success']}</td>"
+            f"<td>{group['confirmed']}</td></tr>"
+        )
+    return (
+        f"""
+        <h3 id="sweep" class="emplace">从全桌面抽样，掉落后能否自己拿回来？</h3>
+        <p class="lead">另取 {note["n"] // 2} 对新起点，交接目标也随机变化。全桌面均匀选点时保留整支笔和至少 1.5 mm 余量，桌沿组另靠近一条边。表中各组收到传感许可就结束。计划重复版本使用相同初态，{note["identical_prefix"]} / {note["n"]} 场在首次许可前的电机流和实际位姿完全一致，无许可时核对至实际结束。</p>
+        <div class="overflow" tabindex="0" aria-label="全桌面取样和失手恢复，可横向滚动">
+        <table><thead><tr><th>分组</th><th>总场数</th><th>曾掉落</th><th>曾重取</th><th>末次未重取</th><th>重取并通过</th><th>整场通过</th><th>确认并通过</th></tr></thead><tbody>
+        """
+        + "".join(rows)
+        + f'</tbody></table></div><p class="note emplace">排除正常放回。掉落要求笔心抬离桌面至少 36 mm，回桌或跌下前连续 10 ms 失去指垫支撑。重取须再通过 300 ms 提稳检查。一场可能先重取、又掉落。曾掉落且整场未通过 {land["drop_failure"]} 场。放回也计失败时，仍有 {all_runs["success_no_placement"]} / {all_runs["n"]} 场通过。该抽样无法证明所有机械可达位置均已覆盖。</p>'
+    )
 
 
 def build(root, publish=None, partial=False):
@@ -379,6 +425,9 @@ def build(root, publish=None, partial=False):
     if "grips" in meta:
         g = meta["groups"]["grips/random"]["all"]
         extra = f'<p class="note"><a href="#adapt">独立随机交接试验</a>通过 <strong>{g["success"]} / {g["n"]}</strong> 场。</p>'
+    if "sweep" in meta:
+        s = meta["groups"]["sweep/sensor"]["all"]
+        extra += f'<p class="note"><a href="#sweep">全桌面及边缘试验</a>通过 <strong>{s["success"]} / {s["n"]}</strong> 场，含掉落后恢复。</p>'
     values = {
         "EXTRA": extra,
         "CONDITION": conditions(meta, "desk"),

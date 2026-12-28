@@ -24,6 +24,8 @@ DESK = {
     "probe/fused": 96,
     "corner_spin/base": 48,
     "corner_spin/guard": 48,
+    "sweep/planned": 192,
+    "sweep/sensor": 192,
 }
 PICKUP = {
     "pickup": 800,
@@ -57,7 +59,7 @@ def table(path, meta):
                 if key.startswith("target_"):
                     assert a[key] == b[key] and bool(a[key]) == (
                         label == "grips/random"
-                        or label.startswith(("probe/", "corner_spin/"))
+                        or label.startswith(("probe/", "corner_spin/", "sweep/"))
                     )
             token = a["group"], a["pair"]
             assert token not in seen
@@ -100,7 +102,7 @@ def check_desk(label, rows, stats):
         assert int(r["success"]) == passed
         assert not passed or int(r["five_before_brake"])
         stop = (
-            label == "stop"
+            label in ("stop", "sweep/sensor")
             or label.startswith(("response/", "grips/", "probe/", "corner_spin/"))
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
@@ -128,7 +130,13 @@ def check_desk(label, rows, stats):
                     else []
                 )
                 assert len(steps) == int(r["nudges"])
-                assert "tip_draw" not in steps or label == "corner_spin/guard"
+                assert "tip_draw" not in steps or label in (
+                    "corner_spin/guard",
+                    "sweep/planned",
+                    "sweep/sensor",
+                )
+        if label.startswith("sweep/"):
+            check_landings(a, s["landing"])
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
                 int(r["success"]) and not int(r["placements"]) for r in a
@@ -164,6 +172,85 @@ def check_desk(label, rows, stats):
             ("confirmed", "confirmed"),
         ):
             assert sum(int(r[field]) for r in a) == s[key]
+
+
+def check_landings(rows, scores):
+    seen = 0
+    recovered = 0
+    unrecovered = 0
+    failed = 0
+    passed = 0
+    confirmed = 0
+    for r in rows:
+        elapsed = int(r["elapsed_ms"])
+        assert 0 < int(r["decision_prefix_ms"]) <= elapsed
+        for key in ("motor_prefix_sha256", "position_prefix_sha256"):
+            assert len(bytes.fromhex(r[key])) == 32
+        drops, holds = (
+            [int(x) for x in r[k].split("|") if x]
+            for k in ("drops_ms", "verified_holds_ms")
+        )
+        for events in (drops, holds):
+            assert events == sorted(set(events)) and all(
+                0 < t <= elapsed for t in events
+            )
+        if holds:
+            assert int(r["declared"])
+        after = any(d < max(holds, default=0) for d in drops)
+        last = any(d > max(holds, default=0) for d in drops)
+        assert after == int(r["recovered_drop"])
+        assert last == int(r["last_drop_unrecovered"])
+        seen += bool(drops)
+        recovered += after
+        unrecovered += last
+        failed += bool(drops) and not int(r["success"])
+        passed += after and int(r["success"])
+        confirmed += after and int(r["confirmed"])
+    assert scores == {
+        "returned": seen,
+        "recovered": recovered,
+        "unrecovered_last": unrecovered,
+        "drop_failure": failed,
+        "recovered_and_passed": passed,
+        "recovered_and_confirmed": confirmed,
+    }
+
+
+def same_initial(a, b):
+    for k in a:
+        if k.startswith("target_") or k in (
+            "id",
+            "group",
+            "pair",
+            "sign",
+            "mass_g",
+            "com_mm",
+            "mu",
+            "x_mm",
+            "y_mm",
+            "yaw_rad",
+        ):
+            assert a[k] == b[k]
+
+
+def check_sweep(runs, scores):
+    planned, sensor = runs["sweep/planned"], runs["sweep/sensor"]
+    mismatch = []
+    for a, b in zip(planned, sensor, strict=True):
+        same_initial(a, b)
+        assert b["decision_prefix_ms"] == b["elapsed_ms"]
+        keys = ("decision_prefix_ms", "motor_prefix_sha256", "position_prefix_sha256")
+        if any(a[k] != b[k] for k in keys):
+            mismatch.append(int(a["id"]))
+    assert scores["prefix"] == {
+        "n": len(planned),
+        "identical_prefix": len(planned) - len(mismatch),
+        "mismatched_ids": mismatch,
+    }
+    assert scores["pose_seed"] == 39103382 and scores["grip_seed"] == 39103383
+    assert scores["contrast"]["success"]["values"] == [
+        sum(int(r["success"]) for r in rows) for rows in (sensor, planned)
+    ]
 
 
 def check_probe(runs, scores):
@@ -337,18 +424,11 @@ def validate(folder, partial=False):
         for a, b in zip(
             runs["corner_spin/base"], runs["corner_spin/guard"], strict=True
         ):
-            for k in a:
-                if k.startswith("target_") or k in (
-                    "id",
-                    "sign",
-                    "mass_g",
-                    "com_mm",
-                    "mu",
-                    "x_mm",
-                    "y_mm",
-                    "yaw_rad",
-                ):
-                    assert a[k] == b[k]
+            same_initial(a, b)
+    if "sweep" in meta:
+        check_sweep(runs, meta["sweep"])
+    elif not partial:
+        assert "sweep/sensor" not in runs
     if "probe" in meta:
         check_probe(runs, meta["probe"])
     elif not partial:
