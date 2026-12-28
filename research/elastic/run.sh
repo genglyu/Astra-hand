@@ -57,6 +57,7 @@ case "${1:-smoke}" in
     portable)
         ./run.sh glove-compact
         ./run.sh glove-bus --spiral --n 96 --seed 108700632 --jobs "$workers"
+        ./run.sh glove-bus --spiral --balanced --n 96 --seed 108700632 --jobs "$workers"
         ;;
     develop)
         for method in margin split project; do

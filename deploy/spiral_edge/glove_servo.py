@@ -46,6 +46,7 @@ class Gains:
     split_rate: bool = False
     project_trim: bool = False
     hold_cap: float = 100.0
+    damping_feedback: float = 0.0
 
 
 STEADY = Gains(
@@ -76,6 +77,10 @@ PREDICT = replace(DAMPED, project_trim=True)
 # Limit the delayed outer hold loop even when regularized stiction makes
 # the nominal static time constant much larger than the sliding one.
 CAPPED = replace(PREDICT, hold_cap=0.45)
+# Under a nominal +/-25% damping tolerance, budget only the lower end.
+# Use a per-axis ratio so absent dampers and the index get no extra gain.
+BALANCED = replace(CAPPED, damping_feedback=0.75)
+CONTACT_GAINS = {"guarded": GUARDED, "capped": CAPPED, "balanced": BALANCED}
 
 
 class Local:
@@ -115,7 +120,13 @@ class Local:
             - 1.0
             - gains.feedback,
         )
-        self.hold_kp = np.minimum(self.hold_kp, gains.hold_cap)
+        self.extra_p = np.zeros_like(self.kp)
+        if gains.damping_feedback and self.glove is not None:
+            axes = self.glove.indices
+            self.extra_p[axes] = (
+                gains.damping_feedback * self.glove.damping / self.kd[axes]
+            )
+        self.hold_kp = np.minimum(self.hold_kp, gains.hold_cap + self.extra_p)
         self.slow = 1.0 - np.exp(-dt / gains.hold_lag)
         self.reset()
 
@@ -180,6 +191,8 @@ class Local:
                 prompt = (slow * self.hold_kp * e).clip(-0.024, 0.024)
                 self.slow_prop += self.slow * (prompt - self.slow_prop)
                 prop += self.slow_prop
+                if g.damping_feedback:
+                    prop += self.extra_p * e * (1.0 - slow)
                 if g.split_rate and self.n:
                     # Assign the observed residual to a constant plus a
                     # velocity term. Match the regressor to the timestamp of
