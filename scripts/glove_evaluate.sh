@@ -23,7 +23,8 @@ case "${1:-all}" in
         evaluate_position challenge 160 blind 91647287
         evaluate_position delay 42 blind 943051 ;;
     contact)
-        for phase in empty bench long balance paired trim powered restore staged; do evaluate_grip "$phase"; done ;;
+        for phase in empty bench long balance paired trim powered restore staged; do evaluate_grip "$phase"; done
+        "$py" scripts/glove_contact.py confirm --jobs "$jobs" --n 96 --seed 88133944 ;;
     audit) "$py" scripts/glove_audit.py ;;
     export) "$py" scripts/glove_export.py ;;
     packets) "$py" scripts/glove_bus.py --jobs "$jobs" --n 96 ;;

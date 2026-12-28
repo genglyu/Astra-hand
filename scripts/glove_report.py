@@ -113,7 +113,7 @@ def paired(power, cut, trim):
     return result, out
 
 
-def recovery(data, n):
+def recovery(data, n, modes=("cut", "soft_cut", "stage_cut")):
     result = {}
     keys = (
         "powerup_peak_Nm",
@@ -129,7 +129,7 @@ def recovery(data, n):
         "reopen_positive_work_J",
         "reopen_torque_pp_Nm",
     )
-    for name in ["cut", "soft_cut", "stage_cut"]:
+    for name in modes:
         rows = [data[f"{i:03}_{name}"] for i in range(n)]
         out = summarize(rows)
         out["initial_outside_command_range"] = sum(
@@ -138,13 +138,12 @@ def recovery(data, n):
         out.update({k: spread([v[k] for v in rows]) for k in keys})
         result[name] = out
     for i in range(n):
-        old, new, stage = [
-            data[f"{i:03}_{k}"] for k in ("cut", "soft_cut", "stage_cut")
-        ]
-        assert dict(old["test"], mode="soft_cut") == new["test"]
-        assert dict(old["test"], mode="stage_cut") == stage["test"]
-        for k in ("final_normal_N", "min_normal_N", "drift_mm", "rotation_deg"):
-            assert max(abs(old[k] - new[k]), abs(old[k] - stage[k])) < 1.0e-7
+        old = data[f"{i:03}_cut"]
+        for mode in modes[1:]:
+            released = data[f"{i:03}_{mode}"]
+            assert dict(old["test"], mode=mode) == released["test"]
+            for k in ("final_normal_N", "min_normal_N", "drift_mm", "rotation_deg"):
+                assert abs(old[k] - released[k]) < 1.0e-7
     result["individual"] = {
         k: {j: v[j] for j in keys} for k, v in data.items() if k[0].isalpha()
     }
@@ -242,7 +241,7 @@ def recovery_chart(measures, dest):
         im,
         (196, 341, 1784, 635),
         lines,
-        0,
+        10,
         410,
         410,
         0.0,
@@ -366,6 +365,10 @@ def save_stats(dest=DEST):
     restore = group("restore") | group("staged")
     n = len(rows["cut_preload"])
     rec = recovery(restore, n)
+    holdout = group("confirm")
+    confirm = recovery(holdout, len(holdout) // 2, ("cut", "stage_cut"))
+    seen = {v["test"]["seed"] for v in restore.values()}
+    assert not seen.intersection(v["test"]["seed"] for v in holdout.values())
     audit = read(AUDIT / "audit.json")
     traces = audit["traces"]
     audited = {
@@ -397,6 +400,7 @@ def save_stats(dest=DEST):
         "percentiles": LEVELS,
         "paired": paired_results,
         "recovery": rec,
+        "recovery_holdout": confirm,
         "validation": audited,
         "breakdown": cases,
         "precision": {
@@ -508,7 +512,8 @@ def save_stats(dest=DEST):
             "firmware_violations",
         )
         out.writerow(["name", *fields])
-        for name, v in sorted(restore.items()):
+        all_releases = restore | {"validation_" + k: v for k, v in holdout.items()}
+        for name, v in sorted(all_releases.items()):
             out.writerow([name, *[v[k] for k in fields]])
     with (dest / "servo.csv").open("w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
