@@ -66,6 +66,7 @@ STRINGS = (
     "first_violation_stage",
     "spin_reasons",
     "violations",
+    "adjustment_actions",
 )
 NUMBERS = (
     "success",
@@ -81,6 +82,11 @@ NUMBERS = (
     "com_800ms_mm",
     "first_violation_ms",
     "transfers",
+    "target_axial_mm",
+    "target_lateral_mm",
+    "target_depth_mm",
+    "target_pitch_deg",
+    "target_yaw_deg",
 )
 FIELDS = STRINGS + NUMBERS
 
@@ -108,7 +114,7 @@ def grid(data):
                     ]
                 )
             row = [
-                r[k] if k in STRINGS else float(r[k]) if r.get(k) else None
+                r.get(k, "") if k in STRINGS else float(r[k]) if r.get(k) else None
                 for k in FIELDS
             ]
             pairs[-1].append(row)
@@ -324,6 +330,8 @@ def build(root, publish=None, partial=False):
         files.append(
             {
                 "name": film,
+                "study": study,
+                "group": "opposite" if key == "random" else key,
                 "caption": {
                     "mixed": "混合笔反配重",
                     "random": "随机交接",

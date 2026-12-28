@@ -7,6 +7,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 from desk_evidence import check_turn, probability
+from desk_pair import placement
 from desk_resume import existing
 from hand import ROOT
 from hand_stack import Veto
@@ -178,6 +179,34 @@ class Recovery(unittest.TestCase):
         part.read_bytes.return_value = raw + b'{"id":\n'
         with self.assertRaises(json.JSONDecodeError):
             existing([part], cfg, opt)
+
+
+class CustomPlacement(unittest.TestCase):
+    def test_pair_keeps_partial_overhang_and_all_seeded_quantities(self):
+        # No path or visibility test may filter a hard starting location.
+        a, b = placement(21, 817, -580, 170)
+        np.testing.assert_allclose(a["xy"], [0.817, -0.58], rtol=0, atol=1e-15)
+        self.assertEqual(a["yaw"], np.deg2rad(170))
+        self.assertEqual(a["z"], cases(21, {"mixed": 1})[0]["z"])
+        self.assertEqual(a | {"sign": 1, "z": [a["z"][0], -a["z"][1], a["z"][2]]}, b)
+        explicit = placement(21, 500, 0, -45, 13, 4, 0.73)
+        self.assertEqual([r["z"] for r in explicit], [[13, -4, 0.73], [13, 4, 0.73]])
+
+    def test_invalid_ballast_or_nonfinite_pose_rejected(self):
+        for field, value in (
+            ("seed", -1),
+            ("x_mm", 950),
+            ("y_mm", 800),
+            ("yaw_deg", np.nan),
+            ("mass_g", 0),
+            ("com_mm", 17),
+            ("com_mm", 0),
+            ("mu", -1),
+        ):
+            row = {"seed": 21, "x_mm": 500, "y_mm": 0, "yaw_deg": 45}
+            row[field] = value
+            with self.assertRaises(ValueError):
+                placement(**row)
 
 
 class Corners(unittest.TestCase):

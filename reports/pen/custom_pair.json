@@ -1,0 +1,93 @@
+{
+  "requested_egl_vendor": "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+  "protocol": {
+    "cases": [
+      {
+        "xy": [
+          0.5,
+          -0.125
+        ],
+        "yaw": 0.7853981633974483,
+        "roll": -0.1967882666387495,
+        "height": 0.00789228481054918,
+        "noise": 450655794,
+        "perturb": "",
+        "rgb_error": [
+          0.0,
+          0.0
+        ],
+        "drop": false,
+        "pair": 0,
+        "group": "custom",
+        "sign": -1,
+        "z": [
+          14.0,
+          -14.0,
+          0.7
+        ]
+      },
+      {
+        "xy": [
+          0.5,
+          -0.125
+        ],
+        "yaw": 0.7853981633974483,
+        "roll": -0.1967882666387495,
+        "height": 0.00789228481054918,
+        "noise": 450655794,
+        "perturb": "",
+        "rgb_error": [
+          0.0,
+          0.0
+        ],
+        "drop": false,
+        "pair": 0,
+        "group": "custom",
+        "sign": 1,
+        "z": [
+          14.0,
+          14.0,
+          0.7
+        ]
+      }
+    ],
+    "case_file": "a759ee9636dd2b387c9937e747967435fd51b78d8c012f05a44141ae5279c74f",
+    "seed": 39103149,
+    "moving": false,
+    "pick": "2ec2bed3e466e85efdefab09878b6b440ebfd06a2106f3f4e14618c78939daf1",
+    "actor": "c4d8fb9ee026b9b9f8b17f3d53123c87f9ca5a515f497bf71685878a2501defe",
+    "guidance": "predict",
+    "offset": -34.0,
+    "pickups": 3,
+    "attempts": 3,
+    "binary": false,
+    "policy": "adaptive",
+    "observer": "8fb2ad4b79345347053e210676dca39e1dc97c9ad01491cb3fcf7524c8ddb42f",
+    "stop_on_confidence": true,
+    "carry_prior": "0c46641796328442106aa7a2749d741012dd767e3628c6576c2228abcdbc5f9c",
+    "grip_seed": 39103150,
+    "grip_delta_mm_deg": [
+      [
+        2.9005960557219623,
+        -0.34411335027547896,
+        0.8106639602693262,
+        -2.894265580045446,
+        -0.616594912602014
+      ]
+    ],
+    "isolated_planner": true
+  },
+  "verified": {
+    "protocol_sha256": "d5924b9118fefae90c3850911ce7dd6e2514bdf1af01060bfbca0995a06a862d",
+    "results_sha256": "756ef5a22c97cc669ec0b61c78a9d02dc3161bdf7c40e3a6985cd9299f1c8e03",
+    "raw_archives_checked": 2,
+    "audit_ms": 34578,
+    "max_abs_error": 0.0,
+    "mujoco": "3.10.0",
+    "motor_replays": {
+      "custom_0_-1.npz": "22929479e6eefda08f8dc334b6c966500b456d3689a7e59bce0696ccf18154aa",
+      "custom_0_+1.npz": "f4a82ecfaaedf4e4908d39569992a92ebd7fd534aaaf88dc2adb71f87fafc244"
+    }
+  },
+  "csv_sha256": "9ce1db9e6908c1937683bed4688c6cf10842f3d8485e018594e3d3a1a83d16cd"
+}

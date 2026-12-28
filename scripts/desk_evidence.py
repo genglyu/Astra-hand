@@ -443,6 +443,7 @@ def compact(source, r, variations=None):
     slips = [e for e in r["events"] if e["state"] == "recover"]
     transfers = [e for e in r["events"] if e["state"] == "transfer"]
     a = r["spin"]
+    calibration = [e["calibration"] for e in spins if "calibration" in e]
     first = next((j for j, s in enumerate(a, 1) if s["success"]), None)
     vote = next((j for j, e in enumerate(spins, 1) if voted(e)), None)
 
@@ -538,6 +539,11 @@ def compact(source, r, variations=None):
         "excess_ms": next(
             (e["excess_ms"] for e in transfers if "excess_ms" in e), None
         ),
+        "max_advance_ms": max((e["advance_ms"] for e in calibration), default=None),
+        "relief_ms": sum(e["relief_ms"] for e in calibration) if calibration else None,
+        "peak_relief_mrad": round(max(e["relief_mrad"] for e in calibration), 5)
+        if calibration
+        else None,
         "outcome": "passed"
         if r["success"]
         else "limits"
@@ -894,6 +900,18 @@ def pickup(root, sources, out, partial, core=False):
     return result
 
 
+def intervention(rows):
+    packets = [
+        [e["calibration"] for e in r["events"] if "calibration" in e] for r in rows
+    ]
+    return {
+        "logged": sum(bool(a) for a in packets),
+        "advance_scenes": sum(any(e["advance_ms"] > 0 for e in a) for a in packets),
+        "relief_scenes": sum(any(e["relief_ms"] > 0 for e in a) for a in packets),
+        "relief_ms": sum(e["relief_ms"] for a in packets for e in a),
+    }
+
+
 def response(study):
     a, b = study["response/calibrate"], study["response/adaptive"]
     result = {}
@@ -919,20 +937,23 @@ def response(study):
             "calibrate": counts(one),
             "adaptive": counts(two),
             "contrast": comparison(one, two),
+            "applied": intervention(one),
             "measured_ms": dist([e["response_ms"] for e in first]),
             "excess_ms": dict(Counter(str(e["excess_ms"]) for e in first)),
         }
     ref = study["response/lead"]
     assert [r["case"] for r in ref] == [r["case"] for r in study["response/relieve"]]
-    component = {}
-    subset = [r for r in ref if r["case"]["group"] in FAULT]
-    for name in RESPONSE:
-        trial = reference(study["response/" + name], subset)
-        component[name] = {
-            "counts": counts(trial),
-            "contrast_vs_original": comparison(trial, reference(b, subset)),
-        }
-    result["factorial_fault"] = component
+    for part, is_fault in (("fault", True), ("nominal", False)):
+        component = {}
+        subset = [r for r in ref if (r["case"]["group"] in FAULT) == is_fault]
+        for name in RESPONSE:
+            trial = reference(study["response/" + name], subset)
+            component[name] = {
+                "counts": counts(trial),
+                "applied": intervention(trial),
+                "contrast_vs_original": comparison(trial, reference(b, subset)),
+            }
+        result["factorial_" + part] = component
     return result
 
 

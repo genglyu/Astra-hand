@@ -27,6 +27,10 @@ case "${1:-help}" in
     validate)
         python3 research/pen/validate.py "${2:-reports/pen}"
         ;;
+    pair)
+        shift
+        "$py" scripts/desk_pair.py --root "$OUT" "$@"
+        ;;
     smoke)
         mkdir -p "$OUT"
         trial=$(mktemp -d "$OUT/smoke.XXXXXXXX")
@@ -148,6 +152,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   validate [FOLDER]   check the published paired CSVs using standard Python
   setup               provision the frozen models and simulation dependencies
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
+  pair --x-mm X --y-mm Y --yaw-deg A   one custom matched pair (see pair --help)
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | grips [ARM] | fit | probe [ARM]
