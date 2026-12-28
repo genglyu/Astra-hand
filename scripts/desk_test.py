@@ -10,6 +10,7 @@ from desk_evidence import check_turn, probability
 from desk_landing import returns, verified_holds
 from desk_pair import placement
 from desk_relief import compare_onset, onset
+from desk_relief_export import ramp
 from desk_resume import existing
 from desk_sweep import GRIP, SIZES, sweep_cases
 from hand import ROOT
@@ -28,6 +29,17 @@ from pick_world import NQ
 from table_vision import DECK, Sight
 from turn_batch import replay, signals
 from turn_sense import REVISE, STEPS
+
+
+class OpeningPlacement(unittest.TestCase):
+    def test_complete_opening_ramp_is_unique_after_the_hold(self):
+        request = np.zeros((800, 22))
+        request[200:560, 0] = np.arange(1, 361)
+        request[560:, 0] = 360
+        self.assertEqual(ramp(request), 200)
+        for malformed in (request[:559], request[180:], request[:160]):
+            with self.assertRaises(ValueError):
+                ramp(malformed)
 
 
 class ProbeFallback(unittest.TestCase):

@@ -58,6 +58,7 @@ done
 PEN_GL=mesa research/pen/run.sh coverage
 research/pen/run.sh core
 research/pen/run.sh response
+research/pen/run.sh relief-edge response
 research/pen/run.sh grips
 research/pen/run.sh grip-film
 research/pen/run.sh probe
@@ -66,6 +67,7 @@ PEN_GL=mesa research/pen/run.sh corners
 research/pen/run.sh corner-spin
 research/pen/run.sh sweep
 research/pen/run.sh relief
+research/pen/run.sh relief-edge relief
 research/pen/run.sh evidence
 research/pen/run.sh site
 ```
@@ -94,6 +96,8 @@ research/pen/run.sh pixels-check
 | [corner-spin](CORNER_SPIN.md) | 39103019、39103020 | 24 对新桌角场景，从桌面取笔、同位随机交接到三次转笔，比较两种调整策略 |
 | [sweep](SWEEP.md) | 39103381、39103382、39103383 | 96 对独立位置与物性，桌面与边缘、执行器扰动、强制松指，核对计划重复和传感结束的有效前缀与掉落恢复 |
 | [relief](RELIEF.md) | 39103561 | 80 对受扰笔，单独验证减夹，比较实际通过与传感确认，核对修正前的指令和位姿 |
+| [relief-edge](RESPONSE.md#用带噪角度与近景图像复算首轮) | 已归档的 response 或 relief | NumPy 验证首轮减夹指令和视觉结束预判。仅导出六类输入，生成逐场误差及实测耗时 |
+| [relief-clock](CLOCK.md) | 复用 response 输入 | 以 1 kHz 实时时钟复算，逐次记录图像完成和命令迟发。需要两个 Linux CPU 核 |
 | [grips](GRIPS.md) | 39102853、39102854 | 48 对自然交接和随机交接目标对照。通过双手实际运动产生起转姿态 |
 | [fit、probe](PROBE.md) | 39102913、39102914 | 48 对新桌面任务，多处关节角补估重心。总分母保留全部场景 |
 | load-check | desk 和 probe/default 的归档样本 | 对照原始起转状态及传递手放开前的相同起姿，仅改变内部配重，离线重算角度反馈 |

@@ -23,6 +23,7 @@ case "${1:-help}" in
     test)
         "$py" scripts/hand_test.py --world --capture deploy/hand_edge/sensors_0.npz
         "$py" scripts/desk_test.py
+        "$py" research/pen/relief_test.py
         ;;
     validate)
         python3 research/pen/validate.py "${2:-reports/pen}"
@@ -78,6 +79,14 @@ case "${1:-help}" in
         ;;
     grips)
         research/pen/grips.sh "${2:-all}"
+        ;;
+    relief-clock)
+        "$py" research/pen/relief_clock.py "$OUT/response/relieve_device"
+        ;;
+    relief-edge)
+        batch="${2:-response}"
+        "$py" scripts/desk_relief_export.py --root "$OUT" "$batch"
+        "$py" research/pen/relief_replay.py "$OUT/$batch/relieve_device"
         ;;
     relief)
         research/pen/relief.sh "${2:-all}"
@@ -158,6 +167,8 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   validate [FOLDER]   check the published paired CSVs using standard Python
   setup               provision the frozen models and simulation dependencies
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
+  relief-clock        pace the response replay at 1 kHz on two Linux CPU cores
+  relief-edge [response|relief]    check the optional relief correction from saved RGB and angles
   pair --x-mm X --y-mm Y --yaw-deg A   one custom matched pair (see pair --help)
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study

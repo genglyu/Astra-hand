@@ -384,7 +384,89 @@ def check_relief(runs, scores):
     check_first_decisions(candidate, scores["first_decisions"]["relieve"])
 
 
+def check_relief_receipt(path, source):
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert doc["protocol_sha256"] == source["protocol_sha256"]
+    assert (
+        doc["eligible_archives"] == len(doc["rows"]) == source["raw_archives_checked"]
+    )
+    assert len({r["id"] for r in doc["rows"]}) == len(doc["rows"])
+    assert set(doc["channels"]) == {
+        "opening_request",
+        "opening_angles",
+        "direction",
+        "exposure_ms",
+        "near_rgb",
+        "angles",
+    }
+    assert doc["maximum_absolute_error"] <= 1e-10
+    samples = [r for r in doc["rows"] if r["status"] == "first_spin"]
+    assert len(samples) == doc["first_spins"]
+    assert len(samples) * 3440 == doc["commands_22d"]
+    assert len(samples) * 86 == doc["close_frames"]
+    for row in samples:
+        assert row["opening_ms"] + 360 < row["spin_ms"]
+        assert set(row["max_abs"]) == {
+            "response",
+            "calibration",
+            "commands",
+            "forecast",
+            "state",
+        }
+        assert max(row["max_abs"].values()) <= doc["maximum_absolute_error"]
+    times = doc.pop("timing")
+    for key, count in (
+        ("packet", 3440),
+        ("turn_update", 3440),
+        ("near_rgb", 86),
+        ("packet_with_rgb", 86),
+        ("opening", 1),
+        ("forecast", 1),
+    ):
+        t = times[key]
+        assert t["n"] == count * len(samples) and 0 <= t["over_ms"] <= t["n"]
+        assert 0 <= t["median_us"] <= t["p99_us"] <= t["max_us"]
+    return doc
+
+
 def check_diagnostics(folder, meta):
+    for batch in ("response", "relief"):
+        key = batch + "/relieve"
+        receipt = folder / f"{batch}_edge.json"
+        if key in meta["sources"] and receipt.exists():
+            source = meta["sources"][key]
+            doc = check_relief_receipt(receipt, source)
+            assert doc["batch"] == batch
+            first = folder / f"{batch}_edge_trial1.json"
+            if first.exists():
+                assert doc == check_relief_receipt(first, source)
+    clock = folder / "response_clock.json"
+    if clock.exists():
+        record = json.loads(clock.read_text(encoding="utf-8"))
+        baseline = json.loads(
+            (folder / "response_edge.json").read_text(encoding="utf-8")
+        )
+        assert record["manifest_sha256"] == baseline["manifest_sha256"]
+        assert record["raw_after_ms"] == 15 and record["accepted_after_ms"] == 20
+        assert (
+            hashlib.sha256((folder / "response_clock.npz").read_bytes()).hexdigest()
+            == record["traces_sha256"]
+        )
+        assert len(record["rows"]) == 2 * baseline["first_spins"]
+        for mode in ("serial", "parallel"):
+            items = [r for r in record["rows"] if r["mode"] == mode]
+            assert [r["id"] for r in items] == [r["id"] for r in baseline["rows"]]
+            assert max(r["max_abs"] for r in items) <= 1e-10
+            assert record[mode]["n"] == baseline["commands_22d"]
+            assert record[mode]["frame_slots"] == baseline["close_frames"]
+            for key in (
+                "n",
+                "frame_slots",
+                "image_done_after_target",
+                "rgb_missed",
+                "all_missed",
+            ):
+                assert record[mode][key] == sum(r[key] for r in items)
     files = [folder / "load_probe.json", folder / "load_release.json"]
     if any(p.exists() for p in files) and "probe" in meta:
         for p, ms in zip(files, (0, 175), strict=True):
