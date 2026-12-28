@@ -13,7 +13,7 @@ import numpy as np
 from glove_balance import weights
 from glove_buffer import Hardware
 from glove_contact import Gauge, simulate
-from glove_coupling import START, TRANSFER_MS, Probe
+from glove_coupling import START, TRANSFER_MS, Probe, Transfer
 from glove_cycles import block
 from glove_isolation import OUT
 from glove_model import write_json
@@ -30,6 +30,14 @@ MASKS = ("normal", "no_digits", "no_load", "neither")
 class Mount(Hardware):
     split_palm: bool = False
     split_reference: bool = False
+
+
+class HalfTransfer(Transfer):
+    """Same 50% reserve as the original-hand powered grip baseline."""
+
+    def apply(self, y, i, previous, ff):
+        u, effort, count = super().apply(y, i, previous, ff)
+        return 0.5 * u + 0.5 * self.original, 0.5 * effort + 0.5 * self.bias, count
 
 
 class CutPath(Gauge):
@@ -89,7 +97,7 @@ class CutPath(Gauge):
             self.data["path_force"][i, j] += self.force[0]
 
 
-def replay(job, *, record_trace=False):
+def replay(job, *, record_trace=False, stock=False):
     spec, row, mask, roots = job
     axis, sign = int(row["axis"]), float(row["sign"])
     base = Mount(
@@ -113,11 +121,26 @@ def replay(job, *, record_trace=False):
         release="recover",
     )
     assert c.seed == int(row["seed"])
+    if stock:
+        if roots != "both" or record_trace:
+            raise ValueError("Stock probes use the separate fixed roots")
+        c = replace(
+            c,
+            system="stock",
+            springs=False,
+            damper=0.0,
+            buffer=False,
+            ratios=None,
+            thumb=1.0,
+        )
 
     def trial(step):
+        request = Probe(np.deg2rad(step), row["policy"], HOLD, axis, timing=c)
+        if stock:
+            request.transfer = HalfTransfer()
         return simulate(
             c,
-            sequence=Probe(np.deg2rad(step), row["policy"], HOLD, axis, timing=c),
+            sequence=request,
             record=partial(CutPath, axis=axis, mask=mask),
         )
 
@@ -172,6 +195,25 @@ def replay(job, *, record_trace=False):
         "other_load_peak_N": float(force[2]),
         "both_retained": bool(base_info["retained"] and test_info["retained"]),
     }
+    if stock:
+        col = 1 + int(DIGIT[axis])
+        result.update(
+            system=c.system,
+            before_force_N=float(b["contacts"][FIRST - 100 : FIRST, col].mean()),
+            spring_Nm=float(max(abs(r["passive"]).max() for r in (b, t))),
+            reserve_pct=50,
+            before_other_N=float(
+                b["contacts"][FIRST - 100 : FIRST, 1:6].sum(1).mean()
+                - b["contacts"][FIRST - 100 : FIRST, col].mean()
+            ),
+            commanded_deg=float(
+                np.rad2deg(
+                    sign * (t["command"][w, axis][-1] - b["command"][w, axis][-1])
+                )
+            ),
+        )
+        if result["spring_Nm"]:
+            raise ValueError("Original hand has a hidden passive element")
     if record_trace:
         # The trace is relative to the separate zero-command replay of this mask.
         if row["case"] != "014_01" or row["policy"] != "pad" or roots != "both":
@@ -227,10 +269,11 @@ def tasks():
                     yield c, worst, 3, roots
 
 
-def main(jobs):
+def main(jobs, stock=False):
     data = []
+    selected = (job for job in tasks() if not stock or job[-1] == "both")
     with get_context("spawn").Pool(jobs) as pool:
-        for v in pool.imap(replay, tasks()):
+        for v in pool.imap(partial(replay, stock=stock), selected):
             data.append(v)
             if v["mode"] == MASKS[-1] and v["roots"] in ("shared", "both"):
                 if len({r["before_sha256"] for r in data[-4:]}) != 1:
@@ -242,14 +285,16 @@ def main(jobs):
                     *[round(x["peak_other_deg"], 8) for x in data[-4:]],
                     flush=True,
                 )
-    assert len(data) == 196
-    write_json(DEST / "metrics.json", data)
+    assert len(data) == (96 if stock else 196)
+    write_json(DEST / ("stock.json" if stock else "metrics.json"), data)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=3)
-    parser.add_argument("--trace", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--trace", action="store_true")
+    mode.add_argument("--stock", action="store_true")
     opt = parser.parse_args()
     if opt.trace:
         for job in tasks():
@@ -258,4 +303,4 @@ if __name__ == "__main__":
                 result = replay(job, record_trace=True)
                 print(result["mode"], result["peak_other_deg"])
     else:
-        main(opt.jobs)
+        main(opt.jobs, opt.stock)

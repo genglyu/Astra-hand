@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from glove_mixed_report import mixed
+from glove_mixed_report import mixed, mixed_load
 from glove_results import compare, describe, load, pick, save, summarize
 from glove_settle_report import neighbors, terminal
 from glove_sizing_report import (
@@ -857,6 +857,7 @@ def sized_pulses(rows, dst):
 def paths(src, dst):
     records = load(src / "paths/metrics.json", 196)
     save(dst, "paths", records)
+    save(dst, "stock_paths", load(src / "paths/stock.json", 96))
     totals = {}
     for roots in ("shared", "both", "plant", "reference"):
         totals[roots] = {}
@@ -1178,6 +1179,7 @@ def main():
         "cross6": crossed(src, dst, "cross6"),
         "advance": advance_effect(src),
         "mixed": mixed(src, dst, CROSS_TRACK, FLAGS),
+        "mixed_load": mixed_load(src, dst),
         "comparisons": comparisons,
         "exercises": exercises(src, dst),
         "cycles": cycles(opt.source / "cycles", dst),

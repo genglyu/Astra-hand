@@ -91,8 +91,25 @@ def collect(
     diagnose=None,
     reference_law=None,
     test_spring=None,
+    restore_plan=None,
 ):
     seq = FixedReserve(c, percent, kind == "active")
+    if restore_plan is not None:
+        if (
+            not c.off
+            or not getattr(c, "end_stops", False)
+            or restore_plan not in ("unmodified", "buffer", "guard", "rebound")
+        ):
+            raise ValueError(
+                "Restoration options apply only following a full power cut"
+            )
+        # These conditions change the timing of the opening spline only.
+        if restore_plan == "unmodified":
+            seq.method = "step"
+        else:
+            seq.edge_only = True
+            seq.guard_extra = restore_plan in ("guard", "rebound")
+            seq.allow_rebound = restore_plan == "rebound"
     if clearance is not None:
         seq.step_clearance = clearance
     x, r = simulate(

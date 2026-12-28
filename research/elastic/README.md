@@ -14,6 +14,8 @@
 
 **[按每根轴选择静态曲线或带记忆的曲线](MODELS.md)** 在 18 只混合配置的虚拟手上，独立标定后运动误差的配对降幅中位数为 10.23%。如果实物滞回很弱，统一套用标称滞回可能降低精度。两种时间设定和全部失败记录均单列。
 
+**[同一批标定手带载后](MODELS.md#混合手握圆柱再张开)** 另测 432 场，握住圆柱时稳定段电机力矩平方和比原手轻握降低 72.05%，正机械功增加。两种断电方式各有一次角度偏差超过 10°。[恢复阶段](LIMITS.md#复电后何时出现指间接触)单独区分已有的接触和松手途中新增的碰撞。
+
 ## 关节受力
 
 卷簧的恒定力矩、恒定刚度和可变刚度是不同设定。理想线性扭簧的力矩随转角变化，斜率固定。对于会发生圈间接触的平面卷簧，有效工作长度和摩擦也可能随卷绕变化，见 [Associated Spring 设计手册第 108 页](https://www.amft.com/docs/Associated-Springs-Spring-Guide-2025.pdf#page=108)。独立扭力杆也可作为力矩来源。跨指共用扭力梁会把相对位移变成传递力矩，本试验没有这条力路。
@@ -59,7 +61,7 @@ $$
 
 ## 为什么邻指还会动
 
-独立卷簧没有跨指传力项。[切断接触的对照](LIMITS.md#哪条路径在传力)重放了后续逐轴方案的 24 个带载极值事件。动作指和其他手指之间都没有直接接触。只切断动作指与圆柱的接触后，分指计算的其他手指角度差全部消失。下方各表测量的是整只手在运动或持物时的响应。
+独立卷簧没有跨指传力项。[切断接触的对照](LIMITS.md#哪条路径在传力)重放了后续逐轴方案的 24 个带载极值事件。动作指和其他手指之间都没有直接接触。只切断动作指与圆柱的接触后，分指计算的其他手指角度差全部消失。[拆掉附加弹簧的对照](LIMITS.md#原手也会发生这种偏移吗)也出现这条传力路径。下方各表测量的是整只手在运动或持物时的响应。
 
 [空手测量](../../reports/elastic/isolation.csv)对每只手各轴施加一次 1° 指令，再减去完全相同物性、初始姿态、噪声和延迟的零输入轨迹。16 只手 × 22 轴，352 次全部通过。主轴响应为 0.964°–1.050°。邻指原始位移最大 0.0243°，扣除静止漂移后约为数值精度。这个结论仅适用于固定腕、没有接触的模型。
 
@@ -191,8 +193,8 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 mixed \
-    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor paths path-trace \
+    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 mixed mixed-load mixed-review mixed-restore restore-pairs restore-edge restore-validation restore-guard \
+    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor paths original-paths path-trace \
     fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
 done

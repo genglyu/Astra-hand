@@ -51,6 +51,7 @@ class Monitor(Gauge):
         super().__init__(m, m.nq == 22)
         self.data = {
             "inter": np.zeros((n, 5)),
+            "ring_pinky_N": np.zeros(n),
             "depth": np.zeros((n, 5)),
             "touch": np.zeros((n, 5)),
         }
@@ -81,6 +82,8 @@ class Monitor(Gauge):
             k = max(u, v) - 2 if min(u, v) == 1 else 4
             mj.mj_contactForce(m, d, j, self.force)
             self.inter[i, k] += self.force[0]
+            if (u == 4 and v == 5) or (u == 5 and v == 4):
+                self.data["ring_pinky_N"][i] += self.force[0]
             self.depth[i, k] = max(-con.dist * 1000.0, self.depth[i, k])
 
 

@@ -288,6 +288,44 @@ class SpringTests(unittest.TestCase):
                 d.contact.dist, other.contact.dist, rtol=0.0, atol=1e-13
             )
 
+    def test_fixed_palm_inertia_and_transmission(self):
+        """Inspect the original shared palm before the contact solve."""
+        from glove_paths import Mount
+
+        _, m, d, _ = prepare(Mount(system="spiral", shape="cylinder", init="ready"))
+        self.assertEqual((m.nu, m.nv, m.ntendon, m.neq), (22, 28, 0, 0))
+        np.testing.assert_array_equal(m.actuator_trnid[:, 0], np.arange(22))
+        self.assertTrue(np.all(m.actuator_trntype == mj.mjtTrn.mjTRN_JOINT))
+        own = DIGIT[:, None] == DIGIT
+        self.assertEqual(np.count_nonzero(~own), 386)
+        eye = np.eye(m.nv)
+        inertia = np.empty_like(eye)
+        response = np.empty_like(eye[:22])
+        rng = np.random.default_rng(4741850)
+        for _ in range(32):
+            # Arbitrary configurations, not a rollout or a feasible grasp.
+            d.qpos[:22] = rng.uniform(LOW, HIGH)
+            mj.mj_forward(m, d)
+            np.testing.assert_array_equal(d.moment_rownnz, np.ones(22))
+            np.testing.assert_array_equal(
+                d.moment_colind[d.moment_rowadr], np.arange(22)
+            )
+            np.testing.assert_array_equal(
+                d.actuator_moment[d.moment_rowadr], np.ones(22)
+            )
+            # Unit probes work with both sparse and dense inertia storage.
+            for k, u in enumerate(eye):
+                mj.mj_mulM(m, d, inertia[k], u)
+            mj.mj_solveM(m, d, response, eye[:22])
+            np.testing.assert_allclose(response @ inertia, eye[:22], atol=1e-12, rtol=0)
+            for mat in (inertia, response):
+                self.assertFalse(mat[:22, :22][~own].any())
+                self.assertFalse(mat[:22, 22:].any())
+                # There is still inertia coupling within each serial chain.
+                for finger in range(5):
+                    block = mat[:22, :22][np.ix_(DIGIT == finger, DIGIT == finger)]
+                    self.assertTrue(np.triu(block, k=1).any())
+
     def test_all_22_axes_leave_every_other_passive_torque_unchanged(self):
         # Replay paired encoder histories directly into the passive laws.
         # The source alone crosses both compressed stops, reverses near
@@ -870,6 +908,131 @@ class SpringTests(unittest.TestCase):
             np.testing.assert_allclose(prev[[0, -1]], now[[0, -1]], atol=1e-12)
         seq.advance_from_limits((high + low) / 2, *before)
         self.assertFalse(seq.advance.any())
+
+    def test_buffer_retreat(self):
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        seq.edge_only = True
+        low, high = seq.travel.T
+        axes = np.r_[ASSISTED, StopBuffer.axis]
+        for start, sign in ((low, 1.0), (high, -1.0)):
+            # Sweep all 22 axes at once. No advance on an unbuffered
+            # joint, beyond the edge, towards a stop or past the endpoint.
+            for gap, move, expected in (
+                (0.4, 9, 0.6),
+                (0.4, 0.3, 0.3),
+                (0.4, -0.2, 0),
+                (1.0, 8, 0),
+                (1.2, 4, 0),
+                (0.5, 0, 0),
+            ):
+                y = start + sign * np.deg2rad(gap)
+                qs = [
+                    v * sign * np.deg2rad(move) * np.ones(22)
+                    for v in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+                ]
+                qs[0] += y
+                old = [t.copy() for t in qs]
+                seq.advance_from_limits(y, *qs)
+                change = np.zeros(22)
+                change[axes] = sign * expected
+                np.testing.assert_allclose(np.rad2deg(seq.advance), change, atol=1e-10)
+                np.testing.assert_allclose(
+                    qs[0][280], y + np.deg2rad(change), atol=1e-13
+                )
+                for orig, altered in zip(old, qs, strict=True):
+                    np.testing.assert_array_equal(
+                        orig[:, change == 0], altered[:, change == 0]
+                    )
+                    np.testing.assert_allclose(
+                        orig[[0, -1]], altered[[0, -1]], atol=1e-12
+                    )
+
+    def test_local_clearance_veto(self):
+        from types import SimpleNamespace
+
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        seq.edge_only = seq.guard_extra = True
+        low, high = seq.travel.T
+        y = (low + high) / 2
+        y[[0, 17]] = low[[0, 17]] + np.deg2rad(0.4)
+        y[15] = high[15] - np.deg2rad(0.4)
+        move = np.zeros(22)
+        move[[0, 15, 17, 19]] = np.deg2rad([5, -5, 5, 2])
+        path = [
+            v * move for v in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+        ]
+        path[0] += y
+        # One finger pair is too close. Two affected axes open the
+        # gap, and another consumes it. Veto only the last one.
+        normal = np.zeros(22)
+        normal[[0, 15, 17, 19]] = (10, -3, -50, -10)
+        seq.model = SimpleNamespace(
+            rows=lambda point, threshold: {(0, 1): (0.6, normal)},
+            palm=[False, False],
+            thumb=[False, False],
+        )
+        result = seq.advance_from_limits(y, *(p.copy() for p in path))
+        np.testing.assert_allclose(
+            np.rad2deg(seq.advance[[0, 15, 17]]), [1.6, -1.6, 0.6]
+        )
+        unchanged = np.setdiff1d(np.arange(22), [0, 15, 17])
+        for old, new in zip(path, result, strict=True):
+            np.testing.assert_array_equal(old[:, unchanged], new[:, unchanged])
+            np.testing.assert_allclose(old[[0, -1]], new[[0, -1]], atol=1e-12)
+        seq.model.rows = lambda point, threshold: {(0, 1): (0.9, normal)}
+        seq.advance_from_limits(y, *(p.copy() for p in path))
+        self.assertAlmostEqual(np.rad2deg(seq.advance[17]), 1.6)
+        seq.model.thumb[0] = True
+        seq.advance_from_limits(y, *(p.copy() for p in path))
+        self.assertAlmostEqual(np.rad2deg(seq.advance[17]), 0.6)
+
+    def test_rebound_probe_is_not_a_command(self):
+        from types import SimpleNamespace
+
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        seq.edge_only = seq.guard_extra = True
+        low, high = seq.travel.T
+        y = (low + high) / 2
+        y[17] = low[17] + np.deg2rad(0.5)
+        move = np.zeros(22)
+        move[17] = np.deg2rad(3.5)
+        path = [
+            v * move for v in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+        ]
+        path[0] += y
+        # At a proximal angle of 2 degrees the reference still clears.
+        # A nearby ring segment is only exposed during the first 400 ms.
+        path[0][:, 13] += np.deg2rad(np.clip((np.arange(1001) - 400) / 600, 0, 1))
+        gradient = np.zeros(22)
+        gradient[17] = -60
+
+        def clearance(q, threshold):
+            if q[13] > y[13] or q[17] <= low[17] + np.deg2rad(2.5):
+                return {}
+            return {(1, 0): (0.4, gradient)}
+
+        seq.model = SimpleNamespace(
+            rows=clearance, palm=[False, False], thumb=[False, False]
+        )
+
+        def test_pose():
+            return seq.advance_from_limits(y, *(p.copy() for p in path))
+
+        direct = test_pose()
+        self.assertAlmostEqual(np.rad2deg(direct[0][280, 17]), 2)
+        seq.allow_rebound = True
+        corrected = test_pose()
+        self.assertAlmostEqual(np.rad2deg(corrected[0][280, 17]), 1)
+        mask = np.arange(22) != 17
+        for a, b in zip(direct, corrected, strict=True):
+            np.testing.assert_array_equal(a[:, mask], b[:, mask])
+            np.testing.assert_allclose(a[[0, -1]], b[[0, -1]], atol=1e-12)
+        seq.model.rows = lambda q, threshold: {}
+        for a, b in zip(direct, test_pose(), strict=True):
+            np.testing.assert_array_equal(a, b)
 
     def test_dorsal_envelope(self):
         base = Cycle()

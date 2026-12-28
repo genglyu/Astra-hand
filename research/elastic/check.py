@@ -22,6 +22,7 @@ from glove_digest import (
     SERVOS,
     SIZED_PULSES,
 )
+from glove_mixed_report import LOAD_EFFECTS, LOAD_MEASURES, LOAD_MODES
 from glove_response import WEIGHTS, read_weights
 from glove_results import describe, paired
 from glove_settle_report import (
@@ -270,6 +271,165 @@ def check_mixed(report):
                 for z in (method, "chosen")
             ]
             check_pair(*pair, RMS, info["effects"][method])
+
+
+def check_mixed_load(report):
+    trials = data("mixed_load", 432)
+    cohort = report["mixed_load"]
+    position = grouped(trials, "index")
+    assert set(position) == {(str(i),) for i in range(72)}
+    calibrated = {
+        (r["unit"], r["method"]): (r["unit_sha256"], r["controller_sha256"])
+        for r in data("selected_control", 1080)
+    }
+    for (index,), items in position.items():
+        conditions = {v["mode"]: v for v in items}
+        assert set(conditions) == set(LOAD_MODES)
+        for k in (
+            "seed",
+            "mass",
+            "mu",
+            "radius",
+            "wrist",
+            "roll",
+            "offset",
+            "kp",
+            "kd",
+            "loss",
+            "encoder_ms",
+            "transmit_ms",
+            "noise_deg",
+            "quantum_deg",
+            "bias_deg",
+            "noise_sha256",
+            "initial_sha256",
+            "reference_sha256",
+        ):
+            assert len({r[k] for r in items}) == 1
+        assert (
+            conditions["chosen"]["close_sha256"] == conditions["sudden"]["close_sha256"]
+        )
+        for v in items:
+            unit = v["unit"]
+            k = v["mode"]
+            assert int(unit) == int(index) % 18 and int(
+                v["seed"]
+            ) == 41682035 + 101 * int(index)
+            assert int(v["estimate_ms"]) == 2
+            plain = k == "stock"
+            cut = k in ("sudden", "fade")
+            assert (int(v["percent"]), v["end_stops"], v["stop_settle"]) == (
+                (50, "False", "") if plain else (0, "True", "local")
+            )
+            assert v["system"] == ("stock" if plain else "spiral")
+            assert int(v["fade_ms"]) == (520 if k == "fade" else 0)
+            if plain:
+                assert not v["unit_sha256"] and not v["controller_sha256"]
+            else:
+                assert calibrated[(unit, "chosen" if cut else k)] == (
+                    v["unit_sha256"],
+                    v["controller_sha256"],
+                )
+            if cut:
+                for channel in (
+                    "hold_Nm2s",
+                    "motor_peak_all_dark_Nm",
+                    "off_peak_Nm",
+                    "static_cost_Nm2",
+                ):
+                    assert float(v[channel]) == 0.0
+            for channel in ("late_inter_N", "late_self_N", "late_load_N", "external"):
+                assert float(v[channel]) == 0.0
+            assert float(v["actuator_replay_error_Nm"]) < 1e-10
+            np.testing.assert_allclose(
+                sum(float(v[key + "_Nm2s"]) for key in ("close", "hold", "reopen")),
+                float(v["cycle_Nm2s"]),
+                atol=1e-12,
+                rtol=0,
+            )
+            retained = (
+                float(v["support_peak_N"]) <= 0.01
+                and float(v["min_normal_N"]) > 1
+                and float(v["drift_mm"]) < 35
+            )
+            assert (v["retained"] == "True") == retained
+            assert (v["aligned"] == "True") == (
+                retained
+                and float(v["rotation_deg"]) <= 10
+                and float(v["drift_mm"]) <= 10
+            )
+    for (mode,), rows in grouped(trials, "mode").items():
+        stats = cohort["arms"][mode]
+        assert stats["n"] == len(rows) == 72
+        for k in LOAD_MEASURES:
+            check_stats(rows, k, stats)
+        for key in ("aligned", "retained", "opened", "released"):
+            assert stats[key] == sum(v[key] == "True" for v in rows)
+        assert stats["failed_pose"] == [
+            int(v["index"]) for v in rows if v["aligned"] == "False"
+        ]
+        assert stats["violations"] == sum(int(v["firmware_violations"]) for v in rows)
+        assert stats["with_saturation"] == sum(int(v["saturated"]) > 0 for v in rows)
+        assert stats["over_stop"] == sum(
+            float(v["travel_excess_deg"]) > 1e-6 for v in rows
+        )
+    units = data("mixed_load_units", 108)
+    compare = grouped(units, "against", "mode")
+    for ref in ("stock", "nominal", "memory"):
+        arms = {}
+        for mode in (ref, "chosen"):
+            values = {v["unit"]: v for v in compare[(ref, mode)]}
+            assert len(values) == 18
+            for unit, v in values.items():
+                experiments = [
+                    r
+                    for r in trials
+                    if r["mode"] == mode
+                    and r["unit"] == unit
+                    and all(
+                        x["aligned"] == "True"
+                        for x in position[(r["index"],)]
+                        if x["mode"] in (ref, "chosen")
+                    )
+                ]
+                assert len(experiments) == int(v["count"])
+                for metric in LOAD_EFFECTS:
+                    assert float(v[metric]) == np.median(
+                        [float(x[metric]) for x in experiments]
+                    )
+            arms[mode] = values
+        for metric in LOAD_EFFECTS:
+            x, y = (
+                [float(arms[m][str(j)][metric]) for j in range(18)]
+                for m in (ref, "chosen")
+            )
+            assert paired(x, y, reduction=True) == cohort["reduction_pct"][ref][metric]
+    for (mode, solver), series in grouped(
+        data("mixed_load_review", 42), "mode", "solver"
+    ).items():
+        prior = next(x for x in position[("62",)] if x["mode"] == mode)
+        assert [int(r["t_s"]) for r in series] == [0, 1, 5, 10, 20, 25, 30]
+        for r in series:
+            for k in (
+                "unit_sha256",
+                "controller_sha256",
+                "initial_sha256",
+                "noise_sha256",
+            ):
+                assert r[k] == prior[k]
+            if solver == "native":
+                for k in (
+                    "posture_sha256",
+                    "hold_Nm2s",
+                    "rotation_deg",
+                    "aligned",
+                    "retained",
+                ):
+                    assert r[k] == prior[k]
+            assert (float(r["rotation_deg"]) > 10) == bool(r["first_orientation_ms"])
+            assert float(r["angle_deg"]) <= float(r["rotation_deg"])
+            if mode != "chosen":
+                assert float(r["hold_Nm2s"]) == 0.0
 
 
 def check_curves(report):
@@ -1094,6 +1254,37 @@ def check_paths(report, loaded):
         atol=1e-12,
     )
     cases = grouped(rows, "policy", "seed", "roots")
+    original = grouped(data("stock_paths", 96), "policy", "seed")
+    assert len(original) == 24
+    for (policy, seed), stock in original.items():
+        assert len(stock) == 4
+        reference = cases[policy, seed, "both"]
+        assert {v["case"] for v in stock} == {v["case"] for v in reference}
+        assert {v["axis"] for v in stock} == {v["axis"] for v in reference}
+        assert len({v["before_sha256"] for v in stock}) == 1
+        assert len({v["before_force_N"] for v in stock}) == 1
+        test = {r["mode"]: r for r in stock}
+        assert set(test) == {"normal", "no_digits", "no_load", "neither"}
+        for v in stock:
+            assert (
+                v["roots"] == "both"
+                and v["system"] == "stock"
+                and v["reserve_pct"] == "50"
+            )
+            for field in (
+                "other_command_deg",
+                "spring_Nm",
+                "peak_other_passive_Nm",
+                "digit_pair_peak_N",
+            ):
+                assert float(v[field]) == 0.0
+        assert test["normal"]["both_retained"] == "True"
+        assert float(test["normal"]["peak_other_deg"]) > 0.0
+        assert float(test["normal"]["digit_load_peak_N"]) > 0.0
+        assert test["normal"]["peak_other_deg"] == test["no_digits"]["peak_other_deg"]
+        for mode in ("no_load", "neither"):
+            assert not float(test[mode]["peak_other_deg"])
+            assert not float(test[mode]["digit_load_peak_N"])
     assert {r["roots"] for r in rows} == {"shared", "both", "plant", "reference"}
     for (policy, seed, roots), batch in cases.items():
         pairing = loaded[("buffered_" + policy,)]
@@ -1287,6 +1478,7 @@ def main():
         check_tracking,
         check_cross,
         check_mixed,
+        check_mixed_load,
         check_curves,
         check_digits,
         check_bench,

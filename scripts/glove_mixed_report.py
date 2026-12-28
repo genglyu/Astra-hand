@@ -95,3 +95,177 @@ def mixed(src, dst, fields, flags):
         for k in METHODS[:-1]
     }
     return {"calibration": tests, "arms": arms, "effects": effects}
+
+
+LOAD_MODES = ("stock", "nominal", "memory", "chosen", "sudden", "fade")
+LOAD_MEASURES = (
+    "static_cost_Nm2",
+    "cycle_Nm2s",
+    "active_work_J",
+    "hold_force_N",
+    "opening_rms_deg",
+    "late_motion_rms_deg",
+    "entry_error_deg",
+    "reopen_max_abs_deg",
+    "reopen_max_pp_deg",
+    "peak_amp_deg",
+    "last_over_0_10_ms",
+    "travel_excess_deg",
+    "rotation_deg",
+    "drift_mm",
+    "release_inter_peak_N",
+    "reopen_Nm2s",
+    "peak_effort_ratio",
+    "clear_ms",
+)
+LOAD_EFFECTS = (
+    "static_cost_Nm2",
+    "cycle_Nm2s",
+    "active_work_J",
+    "hold_force_N",
+    "opening_rms_deg",
+    "late_motion_rms_deg",
+    "reopen_max_abs_deg",
+    "reopen_max_pp_deg",
+    "peak_amp_deg",
+)
+
+
+def mixed_load(src, dst):
+    records = load(src / "mixed_load/metrics.json", 432)
+    rows = []
+    for key, v in records.items():
+        c = v["test"]
+        if (
+            key != f"{v['index']:03}_{v['mode']}"
+            or c["duration"] != 30
+            or c["solver"] != "native"
+            or c["shape"] != "cylinder"
+            or not c["control"] == "capped"
+            or c["ratios"] is not None
+            or c["spring"] != 1.0
+            or c["scatter"] != 0
+            or c["viscous"] != 0
+        ):
+            raise ValueError(f"Unexpected conditions {key}")
+        scalar = {
+            k: value for k, value in v.items() if not isinstance(value, (dict, list))
+        }
+        kept = {
+            k: c[k]
+            for k in (
+                "seed",
+                "mass",
+                "radius",
+                "mu",
+                "offset",
+                "roll",
+                "wrist",
+                "kp",
+                "kd",
+                "loss",
+                "encoder_ms",
+                "transmit_ms",
+                "noise_deg",
+                "bias_deg",
+                "quantum_deg",
+                "jitter_ms",
+                "rate",
+                "system",
+                "springs",
+                "fade_ms",
+                "end_stops",
+                "stop_settle",
+            )
+        }
+        rows.append(
+            {
+                **kept,
+                **scalar,
+                "motor_peak_all_dark_Nm": v.get("motor_peak_all_dark_Nm"),
+            }
+        )
+    # The clearance diagnostics and power-off flags have different columns.
+    columns = list(dict.fromkeys(k for v in rows for k in v))
+    save(dst, "mixed_load", [{k: v.get(k) for k in columns} for v in rows])
+    budget = {}
+    for mode in LOAD_MODES:
+        group = [v for v in rows if v["mode"] == mode]
+        budget[mode] = {
+            **summarize(group, LOAD_MEASURES),
+            **{
+                k: sum(v[k] for v in group)
+                for k in ("aligned", "retained", "opened", "released")
+            },
+            "failed_pose": [v["index"] for v in group if not v["aligned"]],
+            "violations": sum(v["firmware_violations"] for v in group),
+            "over_stop": sum(v["travel_excess_deg"] > 1e-6 for v in group),
+            "with_saturation": sum(bool(v["saturated"]) for v in group),
+        }
+    by_unit = []
+    comparisons = {}
+    for other in ("stock", "nominal", "memory"):
+        values = {other: {}, "chosen": {}}
+        for unit in range(18):
+            selected = [
+                i
+                for i in range(unit, 72, 18)
+                if all(records[f"{i:03}_{name}"]["aligned"] for name in values)
+            ]
+            if not selected:
+                continue
+            for k, bucket in values.items():
+                arm = [records[f"{i:03}_{k}"] for i in selected]
+                metrics = {
+                    key: float(np.median([v[key] for v in arm])) for key in LOAD_EFFECTS
+                }
+                by_unit.append(
+                    {
+                        "unit": unit,
+                        "against": other,
+                        "mode": k,
+                        "count": len(arm),
+                        **metrics,
+                    }
+                )
+                bucket[unit] = metrics
+        comparisons[other] = {
+            k: compare(values[other], values["chosen"], k, reduction=True)
+            for k in LOAD_EFFECTS
+        }
+    save(dst, "mixed_load_units", by_unit)
+    review = load(src / "mixed_load/incident.json", 6)
+    notes = []
+    for v in review.values():
+        solver = v["test"]["solver"]
+        if solver == "native":
+            first = records[f"062_{v['mode']}"]
+            if any(v[k] != x for k, x in first.items()):
+                raise ValueError("Incident failed reproduction")
+        for point in v["points"]:
+            notes.append(
+                {
+                    "index": v["index"],
+                    "mode": v["mode"],
+                    "solver": solver,
+                    **point,
+                    **{
+                        k: v[k]
+                        for k in (
+                            "first_orientation_ms",
+                            "rotation_deg",
+                            "angle_ms",
+                            "hold_Nm2s",
+                            "aligned",
+                            "retained",
+                            "unit_sha256",
+                            "controller_sha256",
+                            "initial_sha256",
+                            "noise_sha256",
+                            "posture_sha256",
+                        )
+                    },
+                }
+            )
+    save(dst, "mixed_load_review", notes)
+    return {"arms": budget, "reduction_pct": comparisons}
