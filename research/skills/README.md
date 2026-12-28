@@ -171,7 +171,19 @@ scripts/skill_run.sh cycles --fusion --jobs 3
 scripts/skill_run.sh cycles --fusion --orient --jobs 3
 scripts/skill_run.sh alignment
 scripts/skill_run.sh handoff --record outputs/skills/cycles_fusion_oriented/slippery_coin_00.json --audit
+scripts/skill_run.sh timestep --alignment --jobs 2
+scripts/skill_run.sh timestep --alignment --check --report reports/skills
 ```
+
+[同一初态的步长复查](../../reports/skills/alignment_timestep.json)固定了两种策略的起点、曝光、控制周期和放手判据。另跑的四条轨迹均从桌面开始，用原始图像和关节角重算指令，再逐步复演动力学。下表中指距取右手合指后 760 ms 的读数。最后两列只看启用角度校正的试验。
+
+| 积分步长 | 只校正币心，mm | 启用转腕，mm | 实际转角 | 右手独持最小指腹法向力 |
+| --- | ---: | ---: | ---: | ---: |
+| 250 µs | 27.839，通过 | 27.839，通过 | 0° | 0.261 N |
+| 125 µs | 27.592，未放手 | 27.846，通过 | 5.88° | 0.257 N |
+| 62.5 µs | 27.657，未放手 | 27.856，通过 | 5.01° | 0.254 N |
+
+250 µs 时估计的币缘偏移只有 0.007 mm，未触发转腕，两种策略的整段轨迹、控制和照片摘要相同。六次自试提起均有成对接触。这里仅比较该初态能否完成两次交接。动作对步长仍然敏感，这六条记录也没有进入第三次交接。
 
 ## 进入原演示后再做一次交接
 
