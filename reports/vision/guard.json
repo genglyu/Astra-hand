@@ -351,7 +351,16 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 2
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.94186,
+          1.0
+        ]
       },
       "horizons": {
         "called": 57,
@@ -377,7 +386,17 @@
           -30.0,
           -18.33333
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -1.66667,
+          -4.16667,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.0487
       },
       "rgb": {
         "called": 46,
@@ -403,7 +422,17 @@
           -40.0,
           -26.66667
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -1.66667,
+          -4.16667,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.0487
       },
       "fusion": {
         "called": 54,
@@ -429,7 +458,17 @@
           -32.5,
           -20.83333
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -1.66667,
+          -4.16667,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.0487
       }
     }
   },
@@ -780,7 +819,16 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 4
+        "false_local_pairs": 4,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.89855,
+          0.98864
+        ]
       },
       "horizons": {
         "called": 50,
@@ -806,7 +854,16 @@
           -29.16667,
           -17.5
         ],
-        "false_local_pairs": 1
+        "false_local_pairs": 1,
+        "false_local_delta_pp": [
+          -2.5,
+          -5.83333,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.93333,
+          1.0
+        ]
       },
       "rgb": {
         "called": 36,
@@ -832,7 +889,17 @@
           -41.66667,
           -26.66667
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -3.33333,
+          -6.66667,
+          -0.83333
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.0487
       },
       "fusion": {
         "called": 40,
@@ -858,7 +925,17 @@
           -38.33333,
           -23.33333
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -3.33333,
+          -6.66667,
+          -0.83333
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.0487
       }
     }
   },
@@ -1155,7 +1232,14 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": null,
+        "zero_false_pair_upper95": 0.0487
       },
       "horizons": {
         "called": 0,
@@ -1181,7 +1265,14 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": null,
+        "zero_false_pair_upper95": 0.0487
       },
       "rgb": {
         "called": 0,
@@ -1207,7 +1298,14 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": null,
+        "zero_false_pair_upper95": 0.0487
       },
       "fusion": {
         "called": 0,
@@ -1233,7 +1331,14 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": null,
+        "zero_false_pair_upper95": 0.0487
       }
     }
   },
@@ -1550,7 +1655,16 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 2
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.90184,
+          0.94872
+        ]
       },
       "horizons": {
         "called": 268,
@@ -1576,7 +1690,17 @@
           -34.21875,
           -27.34375
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -0.3125,
+          -0.78125,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.93993,
+          0.98182
+        ],
+        "zero_false_pair_upper95": 0.00932
       },
       "rgb": {
         "called": 126,
@@ -1602,7 +1726,17 @@
           -56.41016,
           -48.4375
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -0.3125,
+          -0.78125,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.90164,
+          0.98001
+        ],
+        "zero_false_pair_upper95": 0.00932
       },
       "fusion": {
         "called": 262,
@@ -1628,7 +1762,17 @@
           -36.25,
           -29.0625
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -0.3125,
+          -0.78125,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.91045,
+          0.96471
+        ],
+        "zero_false_pair_upper95": 0.00932
       }
     }
   }

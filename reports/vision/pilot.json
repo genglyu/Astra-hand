@@ -358,7 +358,16 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 2
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.93056,
+          1.0
+        ]
       },
       "horizons": {
         "called": 48,
@@ -384,7 +393,16 @@
           -30.55556,
           -19.44444
         ],
-        "false_local_pairs": 4
+        "false_local_pairs": 4,
+        "false_local_delta_pp": [
+          1.85185,
+          -1.85185,
+          5.55556
+        ],
+        "precision_full_interval": [
+          0.83333,
+          0.97959
+        ]
       },
       "rgb": {
         "called": 34,
@@ -410,7 +428,17 @@
           -41.66667,
           -26.85185
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -1.85185,
+          -4.62963,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.05397
       },
       "fusion": {
         "called": 39,
@@ -436,9 +464,41 @@
           -37.03704,
           -23.14815
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -1.85185,
+          -4.62963,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.05397
       }
     },
+    "cumulative_delta_pp": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "qualified_no_slip_delta_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
     "delta_pp": [
       0.0,
       0.0,
@@ -840,7 +900,16 @@
           0.0,
           0.0
         ],
-        "false_local_pairs": 1
+        "false_local_pairs": 1,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.95652,
+          1.0
+        ]
       },
       "horizons": {
         "called": 44,
@@ -866,7 +935,16 @@
           -34.25926,
           -19.44444
         ],
-        "false_local_pairs": 2
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          0.92593,
+          -1.85185,
+          3.7037
+        ],
+        "precision_full_interval": [
+          0.89357,
+          1.0
+        ]
       },
       "rgb": {
         "called": 32,
@@ -892,7 +970,17 @@
           -43.51852,
           -28.7037
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -0.92593,
+          -2.77778,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.05397
       },
       "fusion": {
         "called": 37,
@@ -918,9 +1006,41 @@
           -39.81481,
           -24.07407
         ],
-        "false_local_pairs": 0
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -0.92593,
+          -2.77778,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.05397
       }
     },
+    "cumulative_delta_pp": [
+      [
+        3.7037,
+        -1.85185,
+        9.25926
+      ],
+      [
+        3.7037,
+        -2.77778,
+        10.18519
+      ],
+      [
+        1.85185,
+        -2.77778,
+        6.48148
+      ]
+    ],
+    "qualified_no_slip_delta_pp": [
+      0.0,
+      -3.7037,
+      3.7037
+    ],
     "delta_pp": [
       1.85185,
       -2.77778,

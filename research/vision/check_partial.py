@@ -223,6 +223,11 @@ def signals(data):
     return y, {k: first_stop(data, a) for k, a in gates.items()}
 
 
+def paired_delta(data, after, before):
+    delta = 100 * (after.astype(float) - before)
+    return [rounded(delta.mean()), *data.interval(delta)]
+
+
 def analyze(data, mode, rows, errors, reversals):
     y, stops = signals(data)
     result = initial(data)
@@ -244,6 +249,13 @@ def analyze(data, mode, rows, errors, reversals):
         delta = 100 * (valid.astype(float) - stops["frozen"][2])
         record["delta_full_pp"] = [rounded(delta.mean()), *data.interval(delta)]
         record["false_local_pairs"] = int(wrong[data.pairs].any(1).sum())
+        record["false_local_delta_pp"] = paired_delta(data, wrong, stops["frozen"][3])
+        called = keep.any(1)
+        record["precision_full_interval"] = data.interval(valid, called)
+        if not wrong.any():
+            record["zero_false_pair_upper95"] = rounded(
+                1 - 0.05 ** (1 / len(data.pairs))
+            )
         result["stop"][name] = record
         for i in np.where(keep.any(1) & ~valid)[0]:
             j = int(keep[i].argmax())
@@ -313,10 +325,20 @@ def check(phase):
         d = data_for(phase, mode)
         entry = result[mode] = analyze(d, mode, rows, errors, reversals)
         groups = [(c["group"], c["pair"], c["sign"], c["z"]) for c in d.cases]
-        success = d.scatter(d.qualified).any(1)
+        within = np.logical_or.accumulate(d.scatter(d.qualified), axis=1)
+        held = np.array([not any(a["slip"] for a in c["rows"]) for c in d.cases])
+        success = within[:, -1]
         if reference is None:
             reference = success
             assignment = groups
+            prior = within
+            prior_no_loss = held & success
+        entry["cumulative_delta_pp"] = [
+            paired_delta(d, within[:, i], prior[:, i]) for i in range(3)
+        ]
+        entry["qualified_no_slip_delta_pp"] = paired_delta(
+            d, held & success, prior_no_loss
+        )
         assert groups == assignment
         delta = 100 * (success.astype(float) - reference)
         entry.update(
@@ -329,10 +351,9 @@ def check(phase):
         entry["by_group"] = {}
         for g in np.unique(d.groups):
             group = d.groups == g
-            seq = np.logical_or.accumulate(d.scatter(d.qualified), axis=1)
             entry["by_group"][g] = {
                 "n": int(group.sum()),
-                "within": seq[group].sum(0).tolist(),
+                "within": within[group].sum(0).tolist(),
             }
         print(
             mode, entry["within_full"], entry["delta_pp"], entry.get("cues"), flush=True
