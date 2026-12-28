@@ -277,6 +277,27 @@ class SpringTests(unittest.TestCase):
             )
             np.testing.assert_array_equal(ref.bristle, pad.base.bristle)
 
+    def test_hard_stop_reference_is_local_and_independent_of_actual_force(self):
+        rng = np.random.default_rng(20261228)
+        for kind in ("linear", "elastic", "memory"):
+            base = nominal(kind, 1.0)
+            augmented = StopBuffer.augment(base)
+            with self.assertRaises(ValueError):
+                StopBuffer.augment(augmented)
+            hand = Glove(base, viscous=1.0)
+            full = Glove(augmented, viscous=1.0)
+            for goal in rng.uniform(-0.1, 1.5, 101):
+                q = rng.uniform(-0.1, 1.2, 22)
+                q[17] = np.deg2rad(goal)
+                vel = rng.uniform(-1, 1, 22)
+                a = hand.torque(q, vel)
+                b = full.torque(q, vel)
+                np.testing.assert_allclose(a, b[:-1], rtol=0, atol=1e-14)
+                # Max interpolation error for the 0.1 degree grid.
+                self.assertLess(abs(b[-1] - StopBuffer.torque(q[17])), 0.0004)
+                self.assertGreaterEqual(b[-1], 0)
+                self.assertLessEqual(b[-1], StopBuffer.moment + 1e-12)
+
     def test_individual_strengths_and_calibration_order(self):
         scale = np.array(absolute())
         self.assertEqual(len(scale), 16)

@@ -16,37 +16,55 @@ from glove_servo import CAPPED
 J = StopBuffer.axis
 
 
-def move(c, cfg, enabled, start, sign):
+class ShortStop(StopBuffer):
+    travel = StopBuffer.travel * 0.8
+    moment = StopBuffer.moment * 0.8
+
+
+class LongStop(StopBuffer):
+    travel = StopBuffer.travel * 1.2
+    moment = StopBuffer.moment * 1.2
+
+
+def move(c, cfg, enabled, start, sign, factor, compensate):
     path = pulse(J, sign)
     path[0][:, J] += np.deg2rad(start) - path[0][0, J]
     physical = plant(c, cfg, 1.0)
     if enabled:
-        physical = StopBuffer(physical)
+        physical = {0.8: ShortStop, 1.0: StopBuffer, 1.2: LongStop}[factor](physical)
+    model = reference(cfg, 1.0)
+    if compensate:
+        model = StopBuffer.augment(model)
     return simulate(
         c,
         "drive",
         CAPPED,
         damper=1.0,
         trajectory=path,
-        reference_law=reference(cfg, 1.0),
+        reference_law=model,
         test_spring=physical,
     )
 
 
 def run(task):
-    i, c, enabled, sign = task
+    i, c, enabled, sign, factor, compensate = task
     c = replace(c, estimate_ms=6)
     cfg = Spiral(ratios=absolute())
     start = 1 - 0.5 * sign
     name = f"{i:03}_{int(enabled)}_{'enter' if sign < 0 else 'leave'}"
-    test, t = move(c, cfg, enabled, start, sign)
-    base, b = move(c, cfg, enabled, start, 0.0)
+    if compensate is not None:
+        name = f"{i:03}_{round(factor * 100)}_{int(compensate)}_{'enter' if sign < 0 else 'leave'}"
+    test, t = move(c, cfg, enabled, start, sign, factor, compensate)
+    base, b = move(c, cfg, enabled, start, 0.0, factor, compensate)
     u = measure_pair(t, b, J, sign)
     q = np.rad2deg(t["q"][:, J])
     present = t["passive"][:, J]
-    z = (1 - q[:-1]).clip(0, 1)
+    z = (1 - q[:-1] / factor).clip(0, 1)
     np.testing.assert_allclose(
-        present, int(enabled) * 0.05285 * z * z * (3 - 2 * z), rtol=0, atol=1e-12
+        present,
+        int(enabled) * factor * 0.05285 * z * z * (3 - 2 * z),
+        rtol=0,
+        atol=1e-12,
     )
     fixed = np.arange(22) != J
     np.testing.assert_array_equal(t["command"][:, fixed], b["command"][:, fixed])
@@ -74,16 +92,28 @@ def run(task):
         and u["last_max_deg"] <= 0.25
         and u["last_pp_deg"] <= 0.2
     )
+    if compensate is not None:
+        u.update(factor=factor, compensate=compensate)
     return name, u
 
 
 def main(args):
     tasks = [
-        (i, c, enabled, sign)
+        (i, c, enabled, sign, 1.0, None)
         for i, (_, c, _, _) in enumerate(protocol(32, 29716532, "short"))
         for enabled in (False, True)
         for sign in (-1, 1)
     ]
+    folder = "margin"
+    if args.compensate:
+        folder = "feed"
+        tasks = [
+            (i, c, True, sign, factor, compensate)
+            for i, (_, c, _, _) in enumerate(protocol(32, 73256710, "short"))
+            for factor in (0.8, 1.0, 1.2)
+            for sign in (-1, 1)
+            for compensate in (False, True)
+        ]
     results = {}
     with get_context("spawn").Pool(args.jobs) as pool:
         for name, u in pool.imap_unordered(run, tasks):
@@ -98,10 +128,11 @@ def main(args):
                 round(u["adjacent_paired_deg"], 5),
                 flush=True,
             )
-    write_json(OUT / "buffer/margin/metrics.json", dict(sorted(results.items())))
+    write_json(OUT / "buffer" / folder / "metrics.json", dict(sorted(results.items())))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
+    p.add_argument("--compensate", action="store_true")
     main(p.parse_args())

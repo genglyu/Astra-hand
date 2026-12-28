@@ -181,6 +181,42 @@ class StopBuffer:
         u = max(0.0, min(1.0, z))
         return cls.moment * cls.travel * (u**3 - 0.5 * u**4 + max(0.0, z - 1.0))
 
+    @classmethod
+    def augment(cls, law):
+        """Append one conservative row to an independently calibrated reference table."""
+        if cls.axis in law["joints"]:
+            raise ValueError("Buffer coordinate already occupied")
+        # A 1-degree legacy grid would replace the entire curved stop by a
+        # straight chord. Keep all existing knots and refine each interval.
+        steps = int(np.ceil(law["dq"] / cls.travel * 10 - 1e-10))
+        if steps > 1:
+            old = np.arange(law["Nm"].shape[1])
+            nodes = np.arange(old[-1] * steps + 1) / steps
+            law = {**law, "dq": law["dq"] / steps}
+            for key in ("Nm", "J", "drag"):
+                law[key] = np.stack([np.interp(nodes, old, row) for row in law[key]])
+        q = law["q0"] + law["dq"] * np.arange(law["Nm"].shape[1])
+        row = np.asarray([cls.torque(u) for u in q])
+        well = np.asarray([cls.energy(u) for u in q])
+        result = {
+            **law,
+            "joints": np.r_[law["joints"], cls.axis],
+            "Nm": np.vstack((law["Nm"], row)),
+            "J": np.vstack((law["J"], well)),
+            "Ns": np.r_[law["Ns"], 0.0],
+            "drag": np.vstack((law["drag"], np.zeros_like(row))),
+        }
+        if "width" in law:
+            # Nonzero denominator and no slider force at the local stop.
+            result.update(
+                width=np.column_stack((law["width"], np.ones(law["width"].shape[0]))),
+                plateau=np.column_stack(
+                    (law["plateau"], np.zeros(law["plateau"].shape[0]))
+                ),
+                initial=np.r_[law["initial"], 0.0],
+            )
+        return result
+
     def passive(self, m, d):
         self.base.passive(m, d)
         j = self.axis
