@@ -35,7 +35,11 @@ def onset(row, q, u):
     first = next((e for e in row["events"] if e["state"] == "spin"), None)
     t = row["elapsed_ms"]
     if first:
-        assert first["probe_ms"] == 80
+        # Keep the inter-arm comparison at the first possible divergence,
+        # even when a later timing experiment explicitly holds another frame.
+        assert first["probe_ms"] == 80 or (
+            first["probe_ms"] == 120 and first["probe_timing"]["mode"] == "hold"
+        )
         t = min(t, first["t"] + 80)
     assert 0 < t <= row["elapsed_ms"]
     return {

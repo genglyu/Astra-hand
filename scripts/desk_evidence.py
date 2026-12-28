@@ -248,7 +248,8 @@ def check_episode(row, cfg):
             if cfg["policy"] != "forget":
                 assert event["before"] == prev["after"]
         else:
-            assert event["probe_ms"] == 80
+            waited = cfg.get("timing") == "hold" and j == 1
+            assert event["probe_ms"] == (120 if waited else 80)
             transfer = next(
                 e
                 for e in reversed(history)
