@@ -12,11 +12,12 @@ from time import monotonic
 
 import numpy as np
 from glove_accuracy import Case, minimum_jerk, pose, simulate
+from glove_hysteresis import Spiral
 from glove_model import write_json
 from glove_phase import DIGIT
 from glove_precision import compile_rows, protocol
 from glove_preload import PRE
-from glove_servo import ADAPTIVE, INDEPENDENT, TORSION
+from glove_servo import ADAPTIVE, INDEPENDENT, SPIRAL, TORSION
 
 OUT = PRE / "torsion"
 BEFORE = 1200
@@ -68,14 +69,16 @@ def measure_pair(a, b, j, sign):
 
 
 def one(task):
-    dest, name, c, mode, j, sign, damp, save, stable = task
-    gains = INDEPENDENT if stable == 2 else TORSION if stable else ADAPTIVE
+    dest, name, c, mode, j, sign, damp, save, stable, spiral = task
+    gains = (ADAPTIVE, TORSION, INDEPENDENT, SPIRAL)[stable]
     if stable:
-        c = replace(c, estimate_ms=6 if stable == 2 else 4)
+        c = replace(c, estimate_ms=6 if stable >= 2 else 4)
     path = pulse(j, sign) if j is not None else None
-    info, a = simulate(c, mode, gains, damper=damp, trajectory=path)
+    info, a = simulate(c, mode, gains, damper=damp, trajectory=path, spiral=spiral)
     if j is not None:
-        quiet, b = simulate(c, mode, gains, damper=damp, trajectory=pulse(j, 0.0))
+        quiet, b = simulate(
+            c, mode, gains, damper=damp, trajectory=pulse(j, 0.0), spiral=spiral
+        )
         assert quiet["depth_mm"] == 0
         info["isolation"] = measure_pair(a, b, j, sign)
         a["idle"] = b["q"]
@@ -126,7 +129,14 @@ def main(o):
     dest = OUT / o.run / o.phase
     dest.mkdir(exist_ok=True, parents=True)
     tasks = [
-        (dest, *t[:-1], o.damper, t[-1], 2 if o.reserve else int(o.stable))
+        (
+            dest,
+            *t[:-1],
+            o.damper,
+            t[-1],
+            3 if o.margin else 2 if o.reserve else int(o.stable),
+            Spiral(o.spiral) if o.spiral else None,
+        )
         for t in jobs(o)
     ]
     start = monotonic()
@@ -189,5 +199,7 @@ if __name__ == "__main__":
     p.add_argument("--run", default="dry")
     p.add_argument("--stable", action="store_true")
     p.add_argument("--reserve", action="store_true")
+    p.add_argument("--margin", action="store_true")
     p.add_argument("--damper", type=float, default=0.0)
+    p.add_argument("--spiral", choices=("linear", "elastic", "memory"))
     main(p.parse_args())

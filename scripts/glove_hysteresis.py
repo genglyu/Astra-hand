@@ -1,0 +1,106 @@
+"""Non-linear independent joint elasticity with pre-sliding hysteresis.
+
+A synthetic robustness family, not a fit to any hardware. All torques are
+work-conjugate joint torques, positive in increasing encoder coordinates.
+"""
+
+from dataclasses import dataclass
+from functools import lru_cache
+
+import numpy as np
+from glove_control import Glove
+from glove_torsion import ANGLE, ASSISTED, REST, TAU, D, K, profile
+
+
+@dataclass(frozen=True)
+class Spiral:
+    model: str = "memory"
+    shape: float = 1.0
+    hysteresis: float = 1.0
+    initial: float = 0.0
+    scatter: bool = True
+
+
+WIDTH = np.deg2rad([0.8, 5.0])
+SHARE = np.array([0.4, 0.6])
+# Width of the half-loop in N m. Each joint has its own two slip states.
+BAND = np.array([0.019, 0.025, 0.018, 0.006, *([0.019, 0.007, 0.013, 0.005] * 3)])
+END = np.deg2rad(ANGLE)
+FLEX = ANGLE > 0.0
+SPAN = np.where(FLEX, END, np.deg2rad(20.0))
+
+
+def table(alpha=1.0, slip=1.0, width=1.0, scale=1.0, damper=0.0, initial=0.0):
+    # Bend a monotone characteristic without changing its end torque.
+    # Effective stiffness is lowest in the middle and higher near either end.
+    q = np.deg2rad(np.arange(-320.0, 1131.0) * 0.1)
+    y0 = np.where(FLEX, END, REST)
+    x = (y0[:, None] - q) / SPAN[:, None]
+    scale = np.broadcast_to(scale, K.shape)
+    a = np.broadcast_to(alpha, K.shape)[:, None]
+    if not np.all((a >= 0.0) & (a < 2.0)):
+        raise ValueError("Nonmonotone parameter")
+    curve = np.where(
+        FLEX[:, None],
+        x + a * x * (1.0 - x) * (1.0 - 2.0 * x),
+        x * (1.0 - 0.25 * a + 0.25 * a * x * x),
+    )
+    torque = scale[:, None] * (
+        K[:, None] * SPAN[:, None] * curve + TAU[:, None] * FLEX[:, None]
+    )
+    dq = q[1] - q[0]
+    energy = np.c_[
+        np.zeros(len(K)),
+        -np.cumsum(0.5 * (torque[:, :-1] + torque[:, 1:]) * dq, axis=1),
+    ]
+    energy -= energy.min(1, keepdims=True)
+    result = {
+        "joints": ASSISTED.copy(),
+        "q0": q[0],
+        "dq": dq,
+        "Nm": torque,
+        "J": energy,
+        "Ns": D * damper,
+        "drag": np.zeros_like(torque),
+    }
+    if np.any(np.asarray(slip) > 0.0):
+        result.update(
+            width=WIDTH[:, None] * np.broadcast_to(width, K.shape)[None, :],
+            plateau=SHARE[:, None] * (np.asarray(slip) * BAND * scale)[None, :],
+            initial=np.broadcast_to(initial, K.shape).copy(),
+        )
+    return result
+
+
+@lru_cache(maxsize=8)
+def nominal(model, damper=0.0):
+    if model == "linear":
+        return profile(damper)
+    if model not in ("elastic", "memory"):
+        raise ValueError(model)
+    return table(slip=float(model == "memory"), damper=damper)
+
+
+def plant(c, config, damper=0.0):
+    # Parameters are randomized once per physical unit. None are passed
+    # to the nominal controller, including the initial static friction state.
+    rng = np.random.default_rng(c.seed + 8473)
+    n = len(K)
+    scale = c.scale * rng.uniform(1.0 - c.scatter, 1.0 + c.scatter, n)
+    if config.scatter:
+        alpha = rng.uniform(0.55, 1.4, n)
+        slip = rng.uniform(0.55, 1.45, n)
+        width = rng.uniform(0.65, 1.4, n)
+        init = rng.uniform(-1.0, 1.0, n)
+    else:
+        alpha = slip = width = 1.0
+        init = config.initial
+    spec = table(
+        alpha * config.shape,
+        slip * config.hysteresis,
+        width,
+        scale,
+        damper * (1.0 + c.damping),
+        init,
+    )
+    return Glove(spec, viscous=1.0)

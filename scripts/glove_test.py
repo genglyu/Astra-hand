@@ -7,8 +7,10 @@ import mujoco as mj
 import numpy as np
 from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
+from glove_control import Glove
 from glove_cycles import Cycle, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
+from glove_hysteresis import nominal, table
 from glove_isolation import measure_pair, pulse
 from glove_phase import EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
@@ -132,6 +134,63 @@ class SpringTests(unittest.TestCase):
         self.assertAlmostEqual(item["amplitude_deg"], 1.0, delta=0.04)
         self.assertLess(item["adjacent_paired_deg"], 1.0e-10)
         self.assertLess(item["adjacent_raw_deg"], 0.05)
+
+    def test_history_and_passivity(self):
+        tab = nominal("memory")
+        np.testing.assert_allclose(
+            table(alpha=0, slip=0)["Nm"][:, 320], K * REST, atol=1.0e-12
+        )
+        self.assertTrue((np.diff(tab["Nm"], axis=1) < 0).all())
+        g = Glove(tab)
+        v = np.zeros(22)
+        y = v.copy()
+        trace = []
+        # Cyclic loading after initial settling. Every joint except #9
+        # stays at zero, so leakage into other springs is measurable.
+        for d in np.r_[np.arange(91), np.arange(89, -1, -1)]:
+            y[9] = np.deg2rad(d)
+            trace.append(g.torque(y, v))
+        t = np.stack(trace)
+        j = int(np.flatnonzero(ASSISTED == 9)[0])
+        self.assertGreater(t[135, j] - t[45, j], 0.03)
+        self.assertEqual(np.flatnonzero(np.ptp(t, axis=0) > 1.0e-9).tolist(), [j])
+        for _ in range(100):
+            np.testing.assert_allclose(g.torque(y, v), t[-1])
+        self.assertLess(
+            np.trapezoid(
+                t[:, j], np.deg2rad(np.r_[np.arange(91), np.arange(89, -1, -1)])
+            ),
+            0.0,
+        )
+        g.reset_memory()
+        np.testing.assert_allclose(g.torque(y, v), t[0])
+        # A short reversal remains inside the wider minor loop.
+        y[9] = 0.1
+        g.torque(y, v)
+        y[9] -= 0.001
+        g.torque(y, v)
+        self.assertGreater(g.bristle[1, j], 0.0)
+
+    def test_spiral_cut(self):
+        c = Cycle(
+            system="spiral",
+            close="guard",
+            release="plan",
+            damper=0.0,
+            feedback_ms=230,
+            blend_ms=150,
+            fade_ms=520,
+        )
+        x, r = trial(c)
+        k = int(r["stop"])
+        self.assertFalse(r["tau"][c.dark : k].any())
+        self.assertGreater(x["final_normal_N"], 5.0)
+        self.assertLess(x["stroke_rms_22_deg"], 0.15)
+        self.assertLess(x["reopen_pp_all_deg"], 0.05)
+        self.assertLess(x["speed_ratio"], 1.0)
+        self.assertLess(x["powerup_jump_Nm"], 0.05)
+        self.assertFalse(mj.get_mjcb_passive())
+        self.assertEqual(x["firmware_violations"] + x["saturated"], 0)
 
     def test_dorsal_envelope(self):
         base = Cycle()

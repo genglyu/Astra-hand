@@ -20,6 +20,26 @@ class Glove:
         self.max_index = self.effort.shape[1] - 2
         self.has_drag = bool(drag or viscous)
         self.last = np.zeros(22)
+        self.width = np.asarray(profile["width"]) if "width" in profile else None
+        if self.width is not None:
+            self.plateau = np.asarray(profile["plateau"])
+            self.initial = np.asarray(profile["initial"])
+            self.reset_memory()
+
+    def reset_memory(self):
+        if self.width is not None:
+            self.previous = None
+            self.bristle = self.width * self.initial[None, :]
+
+    def slip(self, q):
+        """Two independent spring-slider elements per assisted joint."""
+        x = q[self.indices]
+        if self.previous is not None:
+            self.bristle = np.clip(
+                self.bristle + (x - self.previous)[None, :], -self.width, self.width
+            )
+        self.previous = x
+        return np.sum(self.plateau * self.bristle / self.width, axis=0)
 
     def where(self, q):
         t = ((q[self.indices] - self.zero) * self.factor).clip(0, self.max_index + 1.0)
@@ -32,6 +52,8 @@ class Glove:
     def torque(self, q, v):
         a, w = self.where(q)
         force = self.value(a, w, self.effort)
+        if self.width is not None:
+            force -= self.slip(q)
         if self.has_drag:
             vel = v[self.indices]
             force -= (
@@ -40,7 +62,10 @@ class Glove:
         return force
 
     def stored(self, q):
-        return self.value(*self.where(q), self.energy).sum()
+        u = self.value(*self.where(q), self.energy).sum()
+        if self.width is not None:
+            u += 0.5 * np.sum(self.plateau / self.width * self.bristle**2)
+        return u
 
     def passive(self, m, d):
         # Installed only in the plant for this trial. Never set ctrl here.

@@ -107,8 +107,8 @@ class Test:
     def readings(self):
         return Case(
             seed=self.seed,
-            loaded=self.system in ("preload", "taper", "torsion"),
-            bare=self.system in ("stock", "torsion"),
+            loaded=self.system in ("preload", "taper", "torsion", "spiral"),
+            bare=self.system in ("stock", "torsion", "spiral"),
             scale=self.spring,
             scatter=self.scatter,
             damping=self.viscous,
@@ -127,7 +127,7 @@ class Test:
     def scene(self):
         return Trial(
             shape="cylinder" if self.empty else self.shape,
-            design="stock" if self.system in ("stock", "torsion") else "free",
+            design="stock" if self.system in ("stock", "torsion", "spiral") else "free",
             system="thumb_base",
             mass=self.mass,
             mu=self.mu,
@@ -230,6 +230,13 @@ def prepare(c):
     if c.system == "taper":
         tab["law"] = preload(TAPER)
     physical = vary(m, case, law=tab["law"])
+    if c.system == "spiral":
+        from glove_hysteresis import Spiral, nominal, plant
+
+        cfg = Spiral(model=getattr(c, "model", "memory"), scatter=bool(c.scatter))
+        damper = getattr(c, "damper", 0.0)
+        tab["law"] = nominal(cfg.model, damper)
+        physical = plant(case, cfg, damper)
     if c.system == "torsion":
         damper = getattr(c, "damper", 1.0)
         tab["law"] = torsion_profile(damper)
@@ -328,6 +335,7 @@ def simulate(c, *, sequence=None, record=None):
         "preload",
         "taper",
         "torsion",
+        "spiral",
     ):
         raise ValueError(c)
     if sequence is None and c.empty and not c.mode.endswith("start_off"):

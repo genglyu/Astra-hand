@@ -42,6 +42,7 @@ class Gains:
     age_limit: bool = False
     adapt_speed: float = 0.0
     bias_reserve: float = 0.0
+    extra_trim_deg: float = 0.0
 
 
 STEADY = Gains(
@@ -64,6 +65,9 @@ ADAPTIVE = Gains(**{**vars(GUARDED), "adapt_speed": 42.0})
 # integral action at rest and the local motor damping.
 TORSION = replace(ADAPTIVE, feedback=0.65, hold_factor=0.70)
 INDEPENDENT = replace(TORSION, bias_reserve=0.36)
+# Additional bias authority is restricted to the low-gain joints. The full
+# actuator and position limits remain unchanged, including while in contact.
+SPIRAL = replace(INDEPENDENT, extra_trim_deg=6.5)
 
 
 class Local:
@@ -87,6 +91,10 @@ class Local:
         self.lo = np.array(calibration["lower"])
         self.hi = np.array(calibration["upper"])
         self.limit = np.array(calibration["limit"])
+        self.trim_limit = np.maximum(
+            np.deg2rad(gains.trim_limit_deg),
+            np.minimum(np.deg2rad(gains.extra_trim_deg), 0.18 * self.limit / self.kp),
+        )
         self.glove = (
             Glove(calibration["law"], viscous=calibration.get("viscous", 0.0))
             if calibration.get("law") is not None
@@ -146,7 +154,7 @@ class Local:
             self.err += delta
             e = self.err
             small = np.sign(e) * np.maximum(abs(e) - np.deg2rad(g.quiet_deg), 0.0)
-            limit = np.deg2rad(g.trim_limit_deg)
+            limit = self.trim_limit
             step = (g.trim * small).clip(-g.rate, g.rate) * self.dt
             prop = g.feedback * e + g.derivative / self.dt * delta
             if g.hold_trim > 0.0:

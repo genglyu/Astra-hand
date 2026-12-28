@@ -22,6 +22,24 @@ START = CUT + 300
 J = 9
 
 
+def counterflex(q):
+    """Linearized pad-normal displacement within the middle finger alone.
+
+    Use a planar 47/31/19 mm finger. Approximate a distributed pad direction
+    between the two distal segments. No object pose or force input.
+    """
+    pip, dip = q[11], q[12]
+    arms = np.array(
+        [
+            47.0 * np.cos(pip + 0.75 * dip),
+            31.0 * np.cos(0.75 * dip),
+            19.0 * np.cos(0.25 * dip),
+        ]
+    )
+    g = np.cumsum(arms[::-1])[::-1]
+    return -g[0] * g[1:] / (g[1:] @ g[1:] + 1.0e-8)
+
+
 class Probe(Sequence):
     def __init__(self, step, policy):
         super().__init__(False, "guard", "plan")
@@ -53,6 +71,10 @@ class Probe(Sequence):
             self.pose = y.copy()
             self.command = previous.copy()
             self.balance = ff.copy()
+            if self.policy == "finger":
+                self.nominal[:, 11:13] += (self.nominal[:, J] - self.nominal[CUT, J])[
+                    :, None
+                ] * counterflex(y)[None, :]
             ctl.reset()
         # Capture a compliant equilibrium, without integrating the error
         # between an obstructed grip and its unloaded target.
@@ -62,6 +84,10 @@ class Probe(Sequence):
             y, measured, goal, lead[k] - lead[CUT + 3], age_s=(i - t + 2) * 0.001
         )
         u = self.command + (self.nominal[k] - self.nominal[CUT])
+        if self.policy=="compliant":
+            # Leave the same finger's two distal joints compliant about
+            # the existing motor setpoints. No changes to their commands.
+            delta[11:13]=0.
         rate = self.balance + delta
         return (
             u.clip(LOW, HIGH),
@@ -71,25 +97,37 @@ class Probe(Sequence):
 
 
 def run(pair):
-    dest, i, spec, policy = pair
-    c = replace(spec, mode="powered", duration=1.5, system="torsion", damper=0.0)
+    dest, i, spec, policy, system, model = pair
+    c = replace(
+        spec, mode="powered", duration=1.5, system=system, model=model, damper=0.0
+    )
     sign = 1.0 if i % 2 == 0 else -1.0
     tests = []
     for step in (0.0, np.deg2rad(sign)):
         tests.append(simulate(c, sequence=Probe(step, policy)))
     (base, b), (test, t) = tests
     other = DIGIT != DIGIT[J]
+    still = other if policy == "finger" else np.arange(22) != J
     end = int(t["stop"])
     start = START - 4
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
     np.testing.assert_array_equal(
-        b["command"][start:end, other], t["command"][start:end, other]
+        b["command"][start:end, still], t["command"][start:end, still]
     )
     window = slice(start, end)
     x = t["q"][window] - b["q"][window]
     delta = np.rad2deg(x[:, :22])
     force = t["contacts"][window, :6].sum(1)
+    raw = np.rad2deg(t["q"][window, :22] - t["q"][start, :22])
     item = {
+        "policy": policy,
+        "command_delta_deg": np.rad2deg(
+            t["command"][end - 1] - b["command"][end - 1]
+        ).tolist(),
+        "raw_peak_other_deg": float(abs(raw[:, other]).max()),
+        "raw_actual_deg": float(sign * raw[-250:, J].mean()),
+        "tail_pp_all_deg": float(np.ptp(raw[-250:], axis=0).max()),
+        "peak_motor_ratio": float((abs(t["tau"][window]) / t["limit"]).max()),
         "sequence": i,
         "sign": sign,
         "trial": test["test"],
@@ -127,7 +165,10 @@ def run(pair):
 def main(o):
     dest = OUT / o.run / "coupling"
     dest.mkdir(exist_ok=True, parents=True)
-    tasks = [(dest, i, c, o.policy) for i, c in block("cylinder", o.n, o.seed)]
+    tasks = [
+        (dest, i, c, o.policy, o.system, o.model)
+        for i, c in block("cylinder", o.n, o.seed)
+    ]
     with get_context("spawn").Pool(o.jobs) as pool:
         data = dict(pool.imap(run, tasks))
     summary = {
@@ -138,6 +179,10 @@ def main(o):
     fields = (
         "actual_deg",
         "commanded_deg",
+        "raw_peak_other_deg",
+        "raw_actual_deg",
+        "tail_pp_all_deg",
+        "peak_motor_ratio",
         "peak_other_deg",
         "settled_other_deg",
         "peak_other_torque_Nm",
@@ -156,7 +201,11 @@ def main(o):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="dry")
-    p.add_argument("--policy", choices=("baseline", "anchor"), default="baseline")
+    p.add_argument("--system", choices=("torsion", "spiral"), default="torsion")
+    p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
+    p.add_argument(
+        "--policy", choices=("baseline", "anchor", "finger","compliant"), default="baseline"
+    )
     p.add_argument("--seed", type=int, default=128913)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=32)

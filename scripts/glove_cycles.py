@@ -31,8 +31,9 @@ class Cycle(Test):
     shell: int = 0
     fade_ms: int = 0
     feedback_ms: int = 400
-    blend_ms:int=0
+    blend_ms: int = 0
     damper: float = 1.0
+    model: str = "memory"
 
     @property
     def dark(self):
@@ -211,8 +212,10 @@ def main(opts):
                 c,
                 shell=opts.shell,
                 system=opts.system,
+                model=opts.model,
                 damper=opts.damper,
-                feedback_ms=opts.feedback_ms,blend_ms=opts.blend_ms,
+                feedback_ms=opts.feedback_ms,
+                blend_ms=opts.blend_ms,
                 fade_ms=opts.fade_ms if c.interruption == CUT else 0,
             ),
             record,
@@ -240,11 +243,14 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="development")
     p.add_argument("--shell", type=int, choices=(0, 60, 70, 85), default=0)
-    p.add_argument("--system", choices=("preload", "torsion"), default="preload")
+    p.add_argument(
+        "--system", choices=("preload", "torsion", "spiral"), default="preload"
+    )
+    p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
     p.add_argument("--damper", type=float, default=1.0)
     p.add_argument("--fade-ms", type=int, default=0)
     p.add_argument("--feedback-ms", type=int, default=400)
-    p.add_argument("--blend-ms",type=int,default=0)
+    p.add_argument("--blend-ms", type=int, default=0)
     p.add_argument("--n", type=int, default=12)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--seed", type=int, default=192837)

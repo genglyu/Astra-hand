@@ -207,6 +207,8 @@ def precompute(c, ctl, q, v, a):
     # Only desired states enter RNE. Include rotor inertia explicitly, as
     # mj_rne omits it. Never use the simulated contact forces or actual qacc.
     m, d = reference_model(c.bare)
+    if ctl.glove:
+        ctl.glove.reset_memory()
     lead = np.empty_like(q)
     torque = np.zeros(22)
     for i in np.unique(
@@ -267,16 +269,24 @@ def drive(m, d, u, ff, drive_mode):
         m.actuator_biasprm[:, 0] = ff
 
 
-def simulate(c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=None):
+def simulate(
+    c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=None, spiral=None
+):
     if mj.get_mjcb_passive():
         raise RuntimeError("callback must be private to this worker")
+    if spiral is not None:
+        from glove_hysteresis import nominal, plant
+
+        damper = 0.0 if damper is None else damper
     if damper is not None:
         from glove_torsion import install, profile
 
         c = replace(c, bare=True, loaded=True)
     tab = calibration(c.bare, c.loaded)
     if damper is not None:
-        tab["law"] = profile(damper)
+        tab["law"] = (
+            profile(damper) if spiral is None else nominal(spiral.model, damper)
+        )
     ctl = Local(tab, mode, gains, dt=0.001 * STEP)
     q, v, a, windows = program(c) if trajectory is None else trajectory
     lead = precompute(c, ctl, q, v, a)
@@ -284,7 +294,9 @@ def simulate(c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=No
     m = scene(setting(c), empty=True)
     assert m.opt.timestep == 0.001
     spring = vary(m, c)
-    if damper is not None:
+    if spiral is not None:
+        spring = plant(c, spiral, damper)
+    elif damper is not None:
         damping = install(m, c, damper)
     d = mj.MjData(m)
     d.qpos[:] = q[0]
@@ -325,7 +337,7 @@ def simulate(c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=No
             torque[i] = d.qfrc_actuator
             if spring:
                 passive[i] = spring.last
-            if damper is not None:
+            elif damper is not None:
                 passive[i] = d.qfrc_spring - damping * speed[i - 1]
             depth[i] = -1000 * d.contact.dist.min(initial=0.0)
     finally:
@@ -357,6 +369,8 @@ def simulate(c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=No
     )
     if damper is not None:
         summary["damper"] = damper
+    if spiral is not None:
+        summary["spiral"] = asdict(spiral)
     summary.update(
         mode=mode,
         case=asdict(c),
