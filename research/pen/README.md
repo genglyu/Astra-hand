@@ -104,6 +104,7 @@ research/pen/run.sh pixels-check
 | pixels、pixels-check | 已存档的首个桌面和近景曝光 | 依次用 `PEN_GL=mesa` 和 `PEN_GL=nvidia` 各运行一次 pixels，再执行 pixels-check 比较，不参与控制 |
 | film、grip-film、media | 主试验首个 mixed 和 drop 对，随机交接首个 opposite 对 | 以 1× 仿真原速渲染。两场并排播放，先结束的一侧标出时刻并定格。可用 `media` 逐帧验证 |
 | core | 沿用主试验 | 校验五组整机试验及独立取笔、跟踪和台架对照，生成不含七个扩展试验的汇总 |
+| [wrist](WRIST.md) | 已归档的完整任务 | 复核连续起转时腕部与掌座的世界位移、转角及随掌坐标系下的五圈判据。core、survey、evidence 均会自动执行 |
 | survey | 沿用全桌面等试验 | 复核至全桌面试验，不包含最后一组独立减夹复核 |
 | evidence、site | 沿用全部记录 | 重算 `evidence/` 下的两份逐场 CSV 和汇总，再生成可离线打开的 `index.html` |
 

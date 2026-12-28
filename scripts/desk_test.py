@@ -13,6 +13,7 @@ from desk_relief import compare_onset, onset
 from desk_relief_export import ramp
 from desk_resume import existing
 from desk_sweep import GRIP, SIZES, sweep_cases
+from desk_wrist import displacement, geometry, rotation_mrad, windows
 from hand import ROOT
 from hand_stack import Veto
 from pass_delay import CHANNELS, NOMINAL_MS, CalibratedStream, opening_delay
@@ -26,9 +27,42 @@ from pick_check import cases
 from pick_corner import PAIRS, TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
 from pick_slide import instructions, support_margin
 from pick_world import NQ
+from spin import FWD
 from table_vision import DECK, Sight
 from turn_batch import replay, signals
 from turn_sense import REVISE, STEPS
+
+
+class WristGeometry(unittest.TestCase):
+    def test_known_translation_and_rigid_rotation(self):
+        self.assertAlmostEqual(
+            displacement(np.array([[1, 0, 0], [1.003, 0.004, 0]])), 5
+        )
+        a = 0.002
+        s, c = np.sin(a), np.cos(a)
+        R = np.array([np.eye(3), [[c, -s, 0], [s, c, 0], [0, 0, 1]]])
+        self.assertAlmostEqual(rotation_mrad(R), 2.0)
+
+    def test_five_turns_and_brake(self):
+        angle = 2 * np.pi * np.clip((np.arange(3361) - 240) / 480, 0, 5)
+        n = np.outer(np.cos(angle), FWD)
+        n[:, 1] -= np.sin(angle)
+        center = np.zeros_like(n)
+        passed, turns = geometry(n, center)
+        self.assertTrue(passed)
+        self.assertAlmostEqual(turns[-1], 5.0)
+        center[-1, 0] = 2.0
+        self.assertFalse(geometry(n, center)[0])
+
+    def test_no_reference_reset_during_a_retry(self):
+        first = {"t": 500, "state": "spin", "probe_ms": 80, "side": 0}
+        retry = dict(first, t=3940, probe_ms=0)
+        another = dict(first, t=10000, side=1)
+        row = {"events": [first, retry, another], "spin": [{}, {}, {}]}
+        self.assertEqual([len(g) for g in windows(row)], [2, 1])
+        retry["t"] += 1
+        with self.assertRaises(AssertionError):
+            windows(row)
 
 
 class OpeningPlacement(unittest.TestCase):

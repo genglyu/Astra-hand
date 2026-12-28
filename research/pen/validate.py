@@ -521,6 +521,70 @@ def check_diagnostics(folder, meta):
             )
 
 
+def check_wrist(folder, meta, runs):
+    path = folder / "wrist.json"
+    if not path.exists():
+        return
+    report = json.loads(path.read_text(encoding="utf-8"))
+    assert (
+        report["summary_sha256"]
+        == hashlib.sha256((folder / "summary.json").read_bytes()).hexdigest()
+    )
+    assert set(report["runs"]) == set(report["by_run"]) == set(runs)
+
+    def check_block(items, total):
+        holds = [hold for item in items for hold in item["holds"]]
+        assert len(items) == total["archives"] and len(holds) == total["holds"]
+        assert sum(not e["holds"] for e in items) == total["no_hold"]
+        assert sum(len(h["interrupted_ms"]) for h in holds) == total["interrupted"]
+        for k in (
+            "attempts",
+            "local_pass",
+            "lost_in_moving_frame",
+            "gained_in_moving_frame",
+        ):
+            assert sum(h[k] for h in holds) == total[k]
+        for k in (
+            "target_mrad",
+            "joint_mrad",
+            "wrist_mm",
+            "palm_mm",
+            "rotation_mrad",
+            "max_pass_turn_delta",
+        ):
+            values = [h[k] for h in holds if h[k] is not None]
+            assert all(0 <= v < float("inf") for v in values)
+            assert max(values, default=None) == total[k]
+
+    all_rows = []
+    for key, rows in report["runs"].items():
+        assert len({r["id"] for r in rows}) == len(rows)
+        assert {r["archive"] for r in rows} == set(
+            meta["sources"][key]["motor_replays"]
+        )
+        for row in rows:
+            ref = runs[key][row["id"]]
+            expected = f"{ref['group']}_{ref['pair']}_{int(ref['sign']):+d}.npz"
+            assert row["archive"] == expected
+            assert sum(h["attempts"] for h in row["holds"]) == int(ref["spin_attempts"])
+            assert sum(h["local_pass"] for h in row["holds"]) == ref["turn_pass"].count(
+                "1"
+            )
+            prev = 0
+            for h in row["holds"]:
+                assert prev <= h["start_ms"] < h["end_ms"] <= int(ref["elapsed_ms"])
+                prev = h["end_ms"]
+                if not h["interrupted_ms"]:
+                    assert prev - h["start_ms"] == 80 + h["attempts"] * 3360
+                assert 0 <= h["lost_in_moving_frame"] <= h["local_pass"]
+                assert (
+                    0 <= h["gained_in_moving_frame"] <= h["attempts"] - h["local_pass"]
+                )
+        check_block(rows, report["by_run"][key])
+        all_rows += rows
+    check_block(all_rows, report["all_archives"])
+
+
 def validate(folder, partial=False):
     if not __debug__:
         raise RuntimeError("Enable assertions for evidence checks")
@@ -554,6 +618,7 @@ def validate(folder, partial=False):
     for label, rows in runs.items():
         check_desk(label, rows, meta["groups"][label])
     check_diagnostics(folder, meta)
+    check_wrist(folder, meta, runs)
     if "response" in meta:
         check_response(runs, meta["response"])
     if "corner_spin" in meta:
