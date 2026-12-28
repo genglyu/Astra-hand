@@ -54,7 +54,11 @@ def commands(track, out):
             [PY, "-B", "deploy/hand_edge/hand_runtime.py", "--repeat", "1"],
         ]
     if track == "vision":
-        return [["bash", "research/vision/run.sh", "check"]]
+        return [
+            ["bash", "research/vision/run.sh", "check"],
+            ["bash", "research/vision/run.sh", "desk-test"],
+            [PY, "-B", "research/vision/desk_verify.py", "--archived"],
+        ]
     if track == "skills":
         return [["bash", "scripts/skill_run.sh", "check"]] + [
             ["bash", "scripts/skill_run.sh", k, "--out", str(out)]
@@ -86,6 +90,7 @@ def check(track, root, out):
         "head": git(root, "rev-parse", "HEAD"),
         "branch": git(root, "branch", "--show-current"),
         "dirty": bool(git(root, "status", "--porcelain")),
+        "start_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "commands": [],
     }
     start = time.monotonic()
@@ -113,7 +118,14 @@ def check(track, root, out):
         }
         result["success"] = all(result["passed"].values())
     result["elapsed_s"] = round(time.monotonic() - start, 2)
+    result["end_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     result["head_after"] = git(root, "rev-parse", "HEAD")
+    result["branch_after"] = git(root, "branch", "--show-current")
+    result["dirty_after"] = bool(git(root, "status", "--porcelain"))
+    result["same_commit"] = (
+        result["head_after"] == result["head"]
+        and result["branch_after"] == result["branch"]
+    )
     return result
 
 
@@ -164,6 +176,11 @@ def main():
             (folder / "results.json").write_text(
                 json.dumps(result, indent=2, sort_keys=True) + "\n"
             )
+    for key, record in sorted(result.items()):
+        if not record.get("same_commit", True):
+            print(key, "changed branch or commit during the check")
+        if record.get("dirty") or record.get("dirty_after"):
+            print(key, "had local changes at start or finish")
     if not all(r["success"] for r in result.values()):
         raise SystemExit(1)
 
