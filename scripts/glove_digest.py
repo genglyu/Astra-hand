@@ -105,6 +105,102 @@ LOADED = (
 FINGERS = (0,) * 5 + (1,) * 4 + (2,) * 4 + (3,) * 4 + (4,) * 5
 
 
+CROSS_PLANTS = {
+    "straight": (0.0, 0.0),
+    "curved": (1.0, 0.0),
+    "weak": (1.0, 0.35),
+    "rated": (1.0, 1.0),
+    "strong": (1.0, 1.75),
+    "friction": (0.0, 1.0),
+}
+SERVOS = ("linear", "elastic", "memory")
+CROSS_TRACK = TRACK + ("effort_Nm2s",)
+CROSS_HASH = ("angles_sha256", "noise_sha256", "unit_sha256")
+
+
+def crossed(src, dst, name="cross"):
+    data = load(src / name / "metrics.json", 2304)
+    rows, groups, effects = [], {}, {}
+    for i in range(128):
+        base = data[f"{i:03}_straight_linear"]
+        setup = base["setup"]
+        if setup["seed"] != 78064219 + i * 101 or setup["estimate_ms"] != (
+            6 if name == "cross6" else 2
+        ):
+            raise ValueError("Unexpected hand")
+        for physical, settings in CROSS_PLANTS.items():
+            unit = data[f"{i:03}_{physical}_linear"]["unit_sha256"]
+            for controller in SERVOS:
+                arm = f"{physical}_{controller}"
+                v = data[f"{i:03}_{arm}"]
+                if (
+                    v["setup"] != setup
+                    or v["plant"] != physical
+                    or v["servo"] != controller
+                    or (v["shape"], v["slide"]) != settings
+                    or any(v[k] != base[k] for k in CROSS_HASH[:2])
+                    or v["unit_sha256"] != unit
+                ):
+                    raise ValueError(f"Mismatch for {i} {arm}")
+                row = {
+                    "case": f"{i:03}",
+                    "arm": arm,
+                    "plant": physical,
+                    "servo": controller,
+                    **setup,
+                    **pick(
+                        v,
+                        ("shape", "slide", "firmware_violations", "clips")
+                        + CROSS_HASH
+                        + FLAGS
+                        + CROSS_TRACK,
+                    ),
+                }
+                rows.append(row)
+                groups.setdefault(arm, {})[i] = row
+    trials = {}
+    for key, group in groups.items():
+        values = list(group.values())
+        trials[key] = {
+            **summarize(values, CROSS_TRACK),
+            **{k: sum(v[k] for v in values) for k in FLAGS},
+            "failures": [v["case"] for v in values if not v["pass"]],
+        }
+    for physical in CROSS_PLANTS:
+        for j, a in enumerate(SERVOS):
+            for b in SERVOS[j + 1 :]:
+                base = groups[physical + "_" + a]
+                candidate = groups[physical + "_" + b]
+                effects[f"{physical}_{a}_to_{b}"] = compare(
+                    base, candidate, RMS, reduction=True
+                )
+    save(dst, name, rows)
+    return {"groups": trials, "effects": effects}
+
+
+def advance_effect(src):
+    raw, advanced = [
+        load(src / tag / "metrics.json", 2304) for tag in ("cross", "cross6")
+    ]
+    checks = CROSS_HASH + ("shape", "slide", "plant", "servo")
+    results = {}
+    for k, value in raw.items():
+        other = advanced[k]
+        if other["setup"] != (value["setup"] | {"estimate_ms": 6}) or any(
+            value[key] != other[key] for key in checks
+        ):
+            raise ValueError("Changed physical trial when changing preview: " + k)
+    for physical in CROSS_PLANTS:
+        for method in SERVOS:
+            arm = physical + "_" + method
+            before, after = [
+                {i: data[f"{i:03}_{arm}"] for i in range(128)}
+                for data in (raw, advanced)
+            ]
+            results[arm] = compare(before, after, RMS, reduction=True)
+    return results
+
+
 def tracking(src, dst):
     batches = {
         "verify": ["verify_linear", "verify_elastic", "verify_memory", "capped_memory"],
@@ -1049,6 +1145,9 @@ def main():
     coupling, paired_by_hand = loaded(src, dst)
     report = {
         "tracking": trials,
+        "cross": crossed(src, dst),
+        "cross6": crossed(src, dst, "cross6"),
+        "advance": advance_effect(src),
         "comparisons": comparisons,
         "exercises": exercises(src, dst),
         "cycles": cycles(opt.source / "cycles", dst),

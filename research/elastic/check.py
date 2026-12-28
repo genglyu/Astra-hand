@@ -11,7 +11,17 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "reports/elastic"
 sys.path.insert(0, str(ROOT / "scripts"))
-from glove_digest import FINGERS, FLAGS, RELEASE, RMS, SIZED_PULSES
+from glove_digest import (
+    CROSS_HASH,
+    CROSS_PLANTS,
+    CROSS_TRACK,
+    FINGERS,
+    FLAGS,
+    RELEASE,
+    RMS,
+    SERVOS,
+    SIZED_PULSES,
+)
 from glove_response import WEIGHTS, read_weights
 from glove_results import describe, paired
 from glove_settle_report import (
@@ -71,6 +81,102 @@ def check_pair(first, second, key, target, *, reduction=True):
         np.testing.assert_allclose(v, target[k], rtol=1e-10, atol=1e-10)
 
 
+def check_tracking_scores(cases, stats):
+    for v in cases:
+        valid = (
+            not int(v["firmware_violations"])
+            and float(v["depth_mm"]) <= 0.01
+            and float(v["max_effort_ratio"]) < 1
+            and float(v["max_velocity_ratio"]) < 1
+        )
+        quiet = (
+            float(v["peak_amp_deg"]) < 0.025 and float(v["worst_tail_pp_deg"]) < 0.10
+        )
+        precise = (
+            float(v[RMS]) <= 0.5
+            and float(v["overshoot_deg"]) <= 0.5
+            and float(v["worst_tail_abs_deg"]) <= 0.25
+        )
+        assert [v[k] for k in FLAGS] == [
+            str(k) for k in (quiet and precise and valid, quiet, precise, valid)
+        ]
+    for key in FLAGS:
+        assert sum(v[key] == "True" for v in cases) == stats[key]
+    assert {v["case"] for v in cases if v["pass"] == "False"} == set(stats["failures"])
+
+
+def check_cross(report):
+    groups = [
+        check_characteristics(report, k, t) for k, t in (("cross", 2), ("cross6", 6))
+    ]
+    a, b = groups
+    assert len(report["advance"]) == 18
+    for (arm,), seq in a.items():
+        raw = sorted(seq, key=lambda v: v["case"])
+        new = sorted(b[arm,], key=lambda v: v["case"])
+        for p, q in zip(raw, new, strict=True):
+            for k in p:
+                if k == "firmware_violations":
+                    break
+                if k != "estimate_ms":
+                    assert p[k] == q[k]
+            assert all(p[k] == q[k] for k in CROSS_HASH)
+        check_pair(raw, new, RMS, report["advance"][arm])
+
+
+def check_characteristics(report, tag, lead):
+    rows = data(tag, 2304)
+    arms = grouped(rows, "arm")
+    trials = report[tag]["groups"]
+    pairs = report[tag]["effects"]
+    assert len(trials) == len(arms) == len(pairs) == 18
+    for (name,), batch in arms.items():
+        stats = trials[name]
+        assert stats["n"] == len(batch) == 128
+        assert {int(v["case"]) for v in batch} == set(range(128))
+        check_tracking_scores(batch, stats)
+        for key in CROSS_TRACK:
+            check_stats(batch, key, stats)
+        for v in batch:
+            assert int(v["estimate_ms"]) == lead
+            assert v["servo"] in SERVOS and v["plant"] in CROSS_PLANTS
+            assert name == v["plant"] + "_" + v["servo"]
+            assert (float(v["shape"]), float(v["slide"])) == CROSS_PLANTS[v["plant"]]
+            assert int(v["seed"]) == 78064219 + 101 * int(v["case"])
+            assert all(len(v[k]) == 64 for k in CROSS_HASH)
+    for group in grouped(rows, "case").values():
+        assert len(group) == 18 and len({v["arm"] for v in group}) == 18
+        for k in (
+            "seed",
+            "scale",
+            "scatter",
+            "friction",
+            "damping",
+            "torque",
+            "kd",
+            "mass_error",
+            "encoder_ms",
+            "transmit_ms",
+            "duration",
+            "wrist",
+            *CROSS_HASH[:2],
+        ):
+            assert len({v[k] for v in group}) == 1
+        assert len({v["unit_sha256"] for v in group}) == 6
+        for subset in grouped(group, "plant").values():
+            assert len(subset) == 3 and len({v["unit_sha256"] for v in subset}) == 1
+    for plant in CROSS_PLANTS:
+        for j, left in enumerate(SERVOS):
+            for right in SERVOS[j + 1 :]:
+                check_pair(
+                    arms[plant + "_" + left,],
+                    arms[plant + "_" + right,],
+                    RMS,
+                    pairs[f"{plant}_{left}_to_{right}"],
+                )
+    return arms
+
+
 def check_tracking(report):
     batches = grouped(data("tracking", 12 * 512), "run")
     assert len(batches) == 12
@@ -79,30 +185,7 @@ def check_tracking(report):
         assert len(cases) == stats["n"] == 512
         assert len({v["seed"] for v in cases}) == 512
         check_stats(cases, RMS, stats)
-        for v in cases:
-            valid = (
-                not int(v["firmware_violations"])
-                and float(v["depth_mm"]) <= 0.01
-                and float(v["max_effort_ratio"]) < 1
-                and float(v["max_velocity_ratio"]) < 1
-            )
-            quiet = (
-                float(v["peak_amp_deg"]) < 0.025
-                and float(v["worst_tail_pp_deg"]) < 0.10
-            )
-            precise = (
-                float(v[RMS]) <= 0.5
-                and float(v["overshoot_deg"]) <= 0.5
-                and float(v["worst_tail_abs_deg"]) <= 0.25
-            )
-            assert [v[k] for k in FLAGS] == [
-                str(k) for k in (quiet and precise and valid, quiet, precise, valid)
-            ]
-        for key in FLAGS:
-            assert sum(v[key] == "True" for v in cases) == stats[key]
-        assert {v["case"] for v in cases if v["pass"] == "False"} == set(
-            stats["failures"]
-        )
+        check_tracking_scores(cases, stats)
     for key, p in report["comparisons"].items():
         a, b = key.split("_to_")
         check_pair(batches[a,], batches[b,], RMS, p["rms_reduction_percent"])
@@ -932,6 +1015,7 @@ def main():
     report = json.loads((BASE / "summary.json").read_text())
     for fn in (
         check_tracking,
+        check_cross,
         check_digits,
         check_bench,
         check_cycles,

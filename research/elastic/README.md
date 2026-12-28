@@ -187,7 +187,7 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release \
+    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 \
     buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor \
     fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
