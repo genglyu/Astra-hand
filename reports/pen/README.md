@@ -8,9 +8,14 @@
 
 | 文件 | 内容 |
 |---|---|
-| [episodes.csv](episodes.csv) | 2,048 场完整任务。主试验 640 场，四个对照各 352 场。相同场景跨策略重复，不作为独立样本合并 |
-| [pickup.csv](pickup.csv) | 3,066 场独立取笔。普通样本 800 场、覆盖难例 346 场、五个桌面跟踪策略各 384 场 |
-| [summary.json](summary.json) | 分组计数、配对差异与区间、数据来源与内容摘要。主试验及对照共核验 92 条归档轨迹 |
+| [episodes.csv](episodes.csv) | 3,672 场完整任务。主试验与四项对照 2,048 场、执行器响应 760 场、随机交接 192 场、缺帧补估 192 场、斜放桌角 96 场、全桌面 384 场。同一场景跨策略重复，不能合并为独立样本 |
+| [pickup.csv](pickup.csv) | 3,258 场独立取笔。普通样本 800 场、覆盖难例 346 场、五个桌面跟踪策略各 384 场，斜放桌角 192 场 |
+| [summary.json](summary.json) | 分组计数、配对差异与区间、数据来源与内容摘要。合计核验 180 条电机流，含独立取笔与完整任务 |
+| [wrist.json](wrist.json) | [固定腕空间复核](../../research/pen/WRIST.md)覆盖 134 份完整任务归档，含 326 次转笔。重算随掌坐标系下的局部判定 |
+
+[在指定桌面位置自选的一对笔](custom_pair.csv)附[完整条件及复算摘要](custom_pair.json)。该对使用 Mesa，同上表任何一组均不合并。建议先读[全桌面随机交接试验](../../research/pen/SWEEP.md)，了解尝试、结束、掉落和重新提稳的定义。
+
+[同一握姿配重反转](load_probe.json)和[从松手时反转](load_release.json)仅用于离线物理归因。它们直接复用已归档的起转状态，不能加入从桌面开始的成功场数。[端侧减夹复算](response_edge.json)和[前一次计时](response_edge_trial1.json)给出 10 个首轮窗口的误差与耗时。[实际时钟调度](response_clock.json)另有[逐时刻记录](response_clock.npz)，计时窗口、主机负载和限制见[说明](../../research/pen/CLOCK.md)。
 
 另见[配重反转逐像素检查](pixels.json)和[缺帧补估器训练核验](probe_training.json)。前者固定相机和完整握姿，后者以原始场景为单位划分训练折和保留折。
 
@@ -20,6 +25,12 @@
 - `turn_pass`、`prefix_safe`、`sensor_votes` 按尝试顺序记录局部五圈与制动、截至完成时始终合规、获得传感结束许可。请按文本读入并保留开头的 0。例如 `011` 表示第一轮未通过，随后两轮通过。无尝试留空。
 - `full_safe` 检查从桌面开始到实际结束的全部步骤。`success` 表示全程合规且三次内完成过至少一次。`sensor_stop` 是实际依传感判断结束，`confirmed` 还要求结束时满足独立物理评分。计划重复组即使获得许可仍会继续，两个结束字段为 0。
 - `start_*` 是首次起转时笔在归一化接收手坐标系的中心和单位轴向。`com_80ms_mm` 和 `com_800ms_mm` 为首次探测到对应时刻的重心估计。转笔失败原因和违规类别可以同时存在。缺测留空。
+- `confirmed_budgets` 在汇总中按试验和分组列出传感确认且末次有效的累计场数和成对确认数。原试验的取笔、转笔预算各为三次。`spin_plus_extra_pickups` 另按转笔次数加上第一次以外的取笔次数重新统计，统计分母不变。
+- `target_*` 是随机交接目标的三轴偏移量与两轴偏角。它和实际 `start_*` 有区别。`probe_frames` 为首次探测时具备完整端点观测的图像数，最多三帧。
+- `placements` 是自主放回重取次数。`nudges` 是调整桌面位置次数，`adjustment_actions` 按顺序记录采用的拨回或夹拉动作。`forced_release_ms` 是强制松指命令的时刻。
+- `drops_ms` 是经物理核验的失手时刻，`verified_holds_ms` 是每次确实通过 300 ms 提稳检查的时刻。`recovered_drop` 和 `last_drop_unrecovered` 可以同时成立。只有全桌面和后续独立减夹试验启用了这项审计。活动列表用竖线分隔。
+- `decision_prefix_ms` 和两项 `*_prefix_sha256` 保存截至首次结束许可的时间和真实电机流、广义位置摘要。未获许可时核对至结束。独立减夹试验还记录首次允许修正时的 `first_action_ms` 和两项 `pre_action_*_sha256`。
+- `response_ms`、`excess_ms` 记录空载张手的响应估计和按 2 ms 量化的超额延迟。`max_advance_ms` 是实际启用的最大指令提前量，`relief_ms` 累计减夹修正超过 1 mrad 的时长。未启用相应记录的场景留空。
 - `pickup.csv` 的 `declared` 表示传感器宣布提稳，`held` 为真实持稳判定。`reaction_ms`、`wrist_ms` 仅在检测到相应动作后有值。单项统计的有效分母见汇总。
 - 成功率差以百分点计，按场景类别分层抽取配重对，重复 6,000 次。汇总中 `desk_minus_*` 以计划重复减对照，网页和实验文档按对照减计划重复展示。
 

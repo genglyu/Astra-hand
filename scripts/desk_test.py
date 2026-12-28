@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import numpy as np
-from desk_evidence import check_turn, probability
+from desk_evidence import check_turn, confirmed_budgets, decision_paths, probability
 from desk_landing import returns, verified_holds
 from desk_pair import placement
 from desk_relief import compare_onset, onset
@@ -31,6 +31,62 @@ from spin import FWD
 from table_vision import DECK, Sight
 from turn_batch import replay, signals
 from turn_sense import REVISE, STEPS
+
+
+class StopDecisionPaths(unittest.TestCase):
+    def test_extra_pickups_spend_opportunities_without_changing_denominators(self):
+        rows = []
+        for i, (spins, attempts, accepted) in enumerate(
+            ((1, 1, True), (3, 2, True), (0, 0, False), (1, 3, True))
+        ):
+            rows.append(
+                {
+                    "case": {"group": "all", "sign": 1 if i % 2 else -1},
+                    "confirmed_success": accepted,
+                    "tries": attempts,
+                    "spin": [{}] * spins,
+                    "regrips": 0,
+                    "nudges": 0,
+                }
+            )
+        result = confirmed_budgets(rows)
+        self.assertEqual(result["n"], 4)
+        self.assertEqual(result["spin_attempts"]["scenes"], [2, 2, 3])
+        self.assertEqual(result["spin_attempts"]["both"], [0, 0, 1])
+        self.assertEqual(result["spin_plus_extra_pickups"]["scenes"], [1, 1, 2])
+        self.assertEqual(result["spin_plus_extra_pickups"]["both"], [0, 0, 0])
+
+    def test_only_matching_prefixes_can_explain_success_changes(self):
+        planned, sensor = [], []
+        for i, passed in enumerate((True, False, True)):
+            audit = {"prefix_ms": 3440, "motor_sha256": "a", "position_sha256": "b"}
+            b = {
+                "id": i,
+                "case": {"id": i},
+                "spin": [{"success": passed}],
+                "elapsed_ms": 3440,
+                "success": passed,
+                "sensor_stop": True,
+                "safe": True,
+                "landing_audit": audit,
+            }
+            a = b | {
+                "spin": b["spin"] + [{"success": not passed}],
+                "elapsed_ms": 6800,
+                "success": not passed,
+                "sensor_stop": False,
+                "safe": not passed,
+                "violations_ms": {"shaft": 5000} if passed else {},
+            }
+            if i == 2:
+                a["landing_audit"] = audit | {"motor_sha256": "other"}
+            sensor.append(b)
+            planned.append(a)
+        paths = decision_paths(planned, sensor)
+        self.assertEqual(paths["shortened"], [0, 1])
+        self.assertEqual(paths["avoided_later_violation"], [0])
+        self.assertEqual(paths["missed_later_pass"], [1])
+        self.assertEqual(paths["stopped_without_local_pass"], [1])
 
 
 class WristGeometry(unittest.TestCase):
