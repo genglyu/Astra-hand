@@ -1,5 +1,5 @@
 {
-  "scope": "survey",
+  "scope": "extended",
   "pair_bootstrap": {
     "draws": 6000,
     "seed": 5219031
@@ -324,6 +324,36 @@
         "hardware_0_+1.npz": "7e76ab3e03514a1a2f29e3b108a407616f6c924b45e5d101c92bd98e14ad5cb7",
         "drop_0_-1.npz": "cb5379f70e9e41b6064713fbb47bbe045d3cdbf936bc8d393901b0ce98a7dd02",
         "drop_0_+1.npz": "5682a5ed231b8a4e9f064d178571e7dad2dcfbeab480a5738e39b20876b477f9"
+      }
+    },
+    "relief/adaptive": {
+      "seed": 39103561,
+      "protocol_sha256": "47b04f37e229d6706a0f7fec8b57e789c503334dcb87ba98c100811b791840f9",
+      "results_sha256": "661982f079e1e25b6f82afc524a114914758933f32ce2d56366ee3cadc226b0c",
+      "raw_archives_checked": 4,
+      "audit_ms": 64541,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "hardware_0_-1.npz": "7e87c6b6ab8896f895e8c475123213ccab43b7680bb78f30bf5252c53b546874",
+        "hardware_0_+1.npz": "5352abeffb1b98b25a778b99c7bed4408a037a0e0e03c8c7bc3992df63f04ba7",
+        "recovery_0_-1.npz": "daf24e045159dd257c03d4ebb89c124ae1efe06fd43c299ac9204a90484f1a2d",
+        "recovery_0_+1.npz": "95006b7aa917e7a8206378e6b352b643be7aeef7ee627be7c14a7cb37cc696b9"
+      }
+    },
+    "relief/relieve": {
+      "seed": 39103561,
+      "protocol_sha256": "3794f3c90a9a4f1add2059f73b1283aac47f43b1cf6b21fdfe9f48ae4994c6d1",
+      "results_sha256": "66eedaa156a294d21c6cfcd377447b82f551ef2261b16ae487ba59a7f45d4bc3",
+      "raw_archives_checked": 4,
+      "audit_ms": 64541,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "hardware_0_-1.npz": "c31db6fb0c9d8ce5f1e33a7af3c5fe9f5b48d03b03106c808d60c947faac7d40",
+        "hardware_0_+1.npz": "43ca1aad717a39bca2ae6e6c91701e0fac8c92835f17bd8333d4f83d29e6665d",
+        "recovery_0_-1.npz": "fe4a2a3eee945251dac45efad317106486859d79e3f279ff32c30cee13dfaf4d",
+        "recovery_0_+1.npz": "ae7c697cb62bf4cc7a24ef881805fc180188494cba8359c8e8239172c05770c5"
       }
     },
     "pickup": {
@@ -13665,6 +13695,1007 @@
           0.9166666666666666
         ]
       }
+    },
+    "relief/adaptive": {
+      "all": {
+        "n": 160,
+        "landing": {
+          "returned": 64,
+          "recovered": 49,
+          "unrecovered_last": 28,
+          "drop_failure": 49,
+          "recovered_and_passed": 15,
+          "recovered_and_confirmed": 12
+        },
+        "attempts_started": [
+          155,
+          95,
+          68
+        ],
+        "within_full_safe": [
+          64,
+          76,
+          82
+        ],
+        "within_prefix_safe": [
+          69,
+          84,
+          90
+        ],
+        "all_three": 5,
+        "last_hold_valid": 159,
+        "last_hold_before_violation": 138,
+        "transfer_gate": 135,
+        "five_before_brake": 83,
+        "success": 82,
+        "by_sign": [
+          39,
+          43
+        ],
+        "safety_ok": 88,
+        "violations": {
+          "table": 31,
+          "shaft": 54,
+          "other_collision": 34
+        },
+        "first_violation_stage": {
+          "spin_1": 44,
+          "spin_2": 5,
+          "spin_3": 7,
+          "transfer": 10,
+          "recover": 1,
+          "lift": 5
+        },
+        "clean_but_no_transfer": 3,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 53,
+        "sensor_stop": 85,
+        "stopped_local_pass": 85,
+        "confirmed": 64,
+        "confirmed_budgets": {
+          "n": 160,
+          "by_sign": [
+            28,
+            36
+          ],
+          "no_placement": 50,
+          "first_pick_no_nudge": 41,
+          "spin_attempts": {
+            "scenes": [
+              44,
+              56,
+              64
+            ],
+            "both": [
+              9,
+              14,
+              21
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              41,
+              61,
+              64
+            ],
+            "both": [
+              14,
+              20,
+              21
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              27,
+              50,
+              61
+            ],
+            "both": [
+              7,
+              11,
+              18
+            ]
+          },
+          "fraction": 0.4,
+          "ci95": [
+            0.3125,
+            0.4875
+          ],
+          "both": 21,
+          "both_ci95": [
+            0.175,
+            0.3625
+          ]
+        },
+        "with_nudge": 5,
+        "tip_draw_scenes": 0,
+        "with_reposition": 48,
+        "success_no_placement": 60,
+        "success_first_pick_no_nudge": 50,
+        "with_repeat_pick": 74,
+        "forced_open": 32,
+        "ended_below_desk": 11,
+        "max_waist_arm_mrad": 0.9070812965391584,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 155,
+          "right_direction": 95,
+          "abstained": 45,
+          "mae_mm": 4.903848506782124
+        },
+        "after": {
+          "n": 155,
+          "right_direction": 151,
+          "abstained": 0,
+          "mae_mm": 2.636615197456971
+        },
+        "mass_mae_g": 2.4191713377683848,
+        "mu_mae": 0.029723541272458794,
+        "initial_grip": {
+          "n": 155,
+          "center_mm": [
+            11.195903554362133,
+            -24.926390444820456,
+            142.45561396002
+          ],
+          "mean_axis": [
+            0.9922186012627482,
+            -0.008708447079352312,
+            -0.12420310083754624
+          ],
+          "distance_mm_p50_p95": [
+            0.6860724673905383,
+            2.028149288674944
+          ],
+          "direction_deg_p50_p95": [
+            3.1330911894005338,
+            8.508225203343917
+          ]
+        },
+        "median_s": 17.3725,
+        "fraction": 0.5125,
+        "ci95": [
+          0.4125,
+          0.60625
+        ],
+        "both": 33,
+        "both_ci95": [
+          0.3,
+          0.525
+        ]
+      },
+      "hardware": {
+        "n": 128,
+        "landing": {
+          "returned": 32,
+          "recovered": 17,
+          "unrecovered_last": 21,
+          "drop_failure": 32,
+          "recovered_and_passed": 0,
+          "recovered_and_confirmed": 0
+        },
+        "attempts_started": [
+          126,
+          79,
+          57
+        ],
+        "within_full_safe": [
+          51,
+          62,
+          67
+        ],
+        "within_prefix_safe": [
+          56,
+          68,
+          73
+        ],
+        "all_three": 5,
+        "last_hold_valid": 127,
+        "last_hold_before_violation": 112,
+        "transfer_gate": 112,
+        "five_before_brake": 67,
+        "success": 67,
+        "by_sign": [
+          31,
+          36
+        ],
+        "safety_ok": 69,
+        "violations": {
+          "table": 22,
+          "shaft": 47,
+          "other_collision": 28
+        },
+        "first_violation_stage": {
+          "spin_1": 40,
+          "spin_2": 5,
+          "spin_3": 4,
+          "transfer": 9,
+          "recover": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 2,
+        "any_local_pass_but_unsafe": 43,
+        "sensor_stop": 67,
+        "stopped_local_pass": 67,
+        "confirmed": 52,
+        "confirmed_budgets": {
+          "n": 128,
+          "by_sign": [
+            23,
+            29
+          ],
+          "no_placement": 41,
+          "first_pick_no_nudge": 41,
+          "spin_attempts": {
+            "scenes": [
+              34,
+              45,
+              52
+            ],
+            "both": [
+              8,
+              12,
+              18
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              41,
+              52,
+              52
+            ],
+            "both": [
+              14,
+              18,
+              18
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              27,
+              43,
+              50
+            ],
+            "both": [
+              7,
+              11,
+              16
+            ]
+          },
+          "fraction": 0.40625,
+          "ci95": [
+            0.3046875,
+            0.5078125
+          ],
+          "both": 18,
+          "both_ci95": [
+            0.171875,
+            0.390625
+          ]
+        },
+        "with_nudge": 4,
+        "tip_draw_scenes": 0,
+        "with_reposition": 34,
+        "success_no_placement": 50,
+        "success_first_pick_no_nudge": 50,
+        "with_repeat_pick": 42,
+        "forced_open": 0,
+        "ended_below_desk": 8,
+        "max_waist_arm_mrad": 0.9070812965391584,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 126,
+          "right_direction": 76,
+          "abstained": 38,
+          "mae_mm": 4.956076901778595
+        },
+        "after": {
+          "n": 126,
+          "right_direction": 123,
+          "abstained": 0,
+          "mae_mm": 2.6218758888298583
+        },
+        "mass_mae_g": 2.4734397092493032,
+        "mu_mae": 0.029319899269367344,
+        "initial_grip": {
+          "n": 126,
+          "center_mm": [
+            11.226080175791882,
+            -24.921144835167052,
+            142.49927100176944
+          ],
+          "mean_axis": [
+            0.992268840124612,
+            -0.008806402167796237,
+            -0.12379416867775377
+          ],
+          "distance_mm_p50_p95": [
+            0.7212116215780504,
+            2.043182226193353
+          ],
+          "direction_deg_p50_p95": [
+            3.105616505255112,
+            8.804672233425357
+          ]
+        },
+        "median_s": 17.2525,
+        "fraction": 0.5234375,
+        "ci95": [
+          0.4140625,
+          0.6328125
+        ],
+        "both": 28,
+        "both_ci95": [
+          0.328125,
+          0.5625
+        ]
+      },
+      "recovery": {
+        "n": 32,
+        "landing": {
+          "returned": 32,
+          "recovered": 32,
+          "unrecovered_last": 7,
+          "drop_failure": 17,
+          "recovered_and_passed": 15,
+          "recovered_and_confirmed": 12
+        },
+        "attempts_started": [
+          29,
+          16,
+          11
+        ],
+        "within_full_safe": [
+          13,
+          14,
+          15
+        ],
+        "within_prefix_safe": [
+          13,
+          16,
+          17
+        ],
+        "all_three": 0,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 26,
+        "transfer_gate": 23,
+        "five_before_brake": 16,
+        "success": 15,
+        "by_sign": [
+          8,
+          7
+        ],
+        "safety_ok": 19,
+        "violations": {
+          "table": 9,
+          "shaft": 7,
+          "other_collision": 6
+        },
+        "first_violation_stage": {
+          "lift": 5,
+          "spin_1": 4,
+          "transfer": 1,
+          "spin_3": 3
+        },
+        "clean_but_no_transfer": 3,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 10,
+        "sensor_stop": 18,
+        "stopped_local_pass": 18,
+        "confirmed": 12,
+        "confirmed_budgets": {
+          "n": 32,
+          "by_sign": [
+            5,
+            7
+          ],
+          "no_placement": 9,
+          "first_pick_no_nudge": 0,
+          "spin_attempts": {
+            "scenes": [
+              10,
+              11,
+              12
+            ],
+            "both": [
+              1,
+              2,
+              3
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              0,
+              9,
+              12
+            ],
+            "both": [
+              0,
+              2,
+              3
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              0,
+              7,
+              11
+            ],
+            "both": [
+              0,
+              0,
+              2
+            ]
+          },
+          "fraction": 0.375,
+          "ci95": [
+            0.1875,
+            0.5625
+          ],
+          "both": 3,
+          "both_ci95": [
+            0.0,
+            0.375
+          ]
+        },
+        "with_nudge": 1,
+        "tip_draw_scenes": 0,
+        "with_reposition": 14,
+        "success_no_placement": 10,
+        "success_first_pick_no_nudge": 0,
+        "with_repeat_pick": 32,
+        "forced_open": 32,
+        "ended_below_desk": 3,
+        "max_waist_arm_mrad": 0.8746908493334482,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 29,
+          "right_direction": 19,
+          "abstained": 7,
+          "mae_mm": 4.676925135418142
+        },
+        "after": {
+          "n": 29,
+          "right_direction": 28,
+          "abstained": 0,
+          "mae_mm": 2.700654952181669
+        },
+        "mass_mae_g": 2.1833846202995644,
+        "mu_mae": 0.03147729618244233,
+        "initial_grip": {
+          "n": 29,
+          "center_mm": [
+            11.093171325761848,
+            -24.933545824988755,
+            142.42156931977883
+          ],
+          "mean_axis": [
+            0.9919981355914621,
+            -0.008282600396669917,
+            -0.12598054418731613
+          ],
+          "distance_mm_p50_p95": [
+            0.5487229360534004,
+            1.96090593995017
+          ],
+          "direction_deg_p50_p95": [
+            3.8824234373426503,
+            6.792753508627895
+          ]
+        },
+        "median_s": 21.9405,
+        "fraction": 0.46875,
+        "ci95": [
+          0.28125,
+          0.6875
+        ],
+        "both": 5,
+        "both_ci95": [
+          0.125,
+          0.5625
+        ]
+      }
+    },
+    "relief/relieve": {
+      "all": {
+        "n": 160,
+        "landing": {
+          "returned": 67,
+          "recovered": 50,
+          "unrecovered_last": 31,
+          "drop_failure": 48,
+          "recovered_and_passed": 19,
+          "recovered_and_confirmed": 16
+        },
+        "attempts_started": [
+          155,
+          107,
+          75
+        ],
+        "within_full_safe": [
+          81,
+          92,
+          99
+        ],
+        "within_prefix_safe": [
+          98,
+          111,
+          118
+        ],
+        "all_three": 11,
+        "last_hold_valid": 159,
+        "last_hold_before_violation": 136,
+        "transfer_gate": 133,
+        "five_before_brake": 100,
+        "success": 99,
+        "by_sign": [
+          47,
+          52
+        ],
+        "safety_ok": 105,
+        "violations": {
+          "shaft": 21,
+          "other_collision": 39,
+          "table": 33
+        },
+        "first_violation_stage": {
+          "spin_1": 11,
+          "spin_3": 13,
+          "spin_2": 15,
+          "transfer": 10,
+          "recover": 1,
+          "lift": 5
+        },
+        "clean_but_no_transfer": 3,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 41,
+        "sensor_stop": 79,
+        "stopped_local_pass": 79,
+        "confirmed": 71,
+        "confirmed_budgets": {
+          "n": 160,
+          "by_sign": [
+            31,
+            40
+          ],
+          "no_placement": 50,
+          "first_pick_no_nudge": 40,
+          "spin_attempts": {
+            "scenes": [
+              44,
+              57,
+              71
+            ],
+            "both": [
+              11,
+              13,
+              22
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              40,
+              66,
+              71
+            ],
+            "both": [
+              12,
+              20,
+              22
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              21,
+              52,
+              65
+            ],
+            "both": [
+              6,
+              12,
+              18
+            ]
+          },
+          "fraction": 0.44375,
+          "ci95": [
+            0.35625,
+            0.53125
+          ],
+          "both": 22,
+          "both_ci95": [
+            0.175,
+            0.375
+          ]
+        },
+        "with_nudge": 5,
+        "tip_draw_scenes": 0,
+        "with_reposition": 49,
+        "success_no_placement": 71,
+        "success_first_pick_no_nudge": 59,
+        "with_repeat_pick": 75,
+        "forced_open": 32,
+        "ended_below_desk": 14,
+        "max_waist_arm_mrad": 0.9087282314065304,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 155,
+          "right_direction": 95,
+          "abstained": 45,
+          "mae_mm": 4.903848506782124
+        },
+        "after": {
+          "n": 155,
+          "right_direction": 152,
+          "abstained": 0,
+          "mae_mm": 2.5733115966594977
+        },
+        "mass_mae_g": 2.4633212603381907,
+        "mu_mae": 0.025599561769372198,
+        "initial_grip": {
+          "n": 155,
+          "center_mm": [
+            11.195903554362133,
+            -24.926390444820456,
+            142.45561396002
+          ],
+          "mean_axis": [
+            0.9922186012627482,
+            -0.008708447079352312,
+            -0.12420310083754624
+          ],
+          "distance_mm_p50_p95": [
+            0.6860724673905383,
+            2.028149288674944
+          ],
+          "direction_deg_p50_p95": [
+            3.1330911894005338,
+            8.508225203343917
+          ]
+        },
+        "median_s": 17.439,
+        "fraction": 0.61875,
+        "ci95": [
+          0.525,
+          0.70625
+        ],
+        "both": 38,
+        "both_ci95": [
+          0.3625,
+          0.5875
+        ]
+      },
+      "hardware": {
+        "n": 128,
+        "landing": {
+          "returned": 35,
+          "recovered": 18,
+          "unrecovered_last": 24,
+          "drop_failure": 34,
+          "recovered_and_passed": 1,
+          "recovered_and_confirmed": 1
+        },
+        "attempts_started": [
+          126,
+          91,
+          67
+        ],
+        "within_full_safe": [
+          67,
+          75,
+          81
+        ],
+        "within_prefix_safe": [
+          82,
+          92,
+          98
+        ],
+        "all_three": 10,
+        "last_hold_valid": 127,
+        "last_hold_before_violation": 111,
+        "transfer_gate": 111,
+        "five_before_brake": 82,
+        "success": 81,
+        "by_sign": [
+          37,
+          44
+        ],
+        "safety_ok": 84,
+        "violations": {
+          "shaft": 18,
+          "other_collision": 33,
+          "table": 22
+        },
+        "first_violation_stage": {
+          "spin_1": 9,
+          "spin_3": 12,
+          "spin_2": 13,
+          "transfer": 9,
+          "recover": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 32,
+        "sensor_stop": 59,
+        "stopped_local_pass": 59,
+        "confirmed": 56,
+        "confirmed_budgets": {
+          "n": 128,
+          "by_sign": [
+            23,
+            33
+          ],
+          "no_placement": 40,
+          "first_pick_no_nudge": 40,
+          "spin_attempts": {
+            "scenes": [
+              34,
+              44,
+              56
+            ],
+            "both": [
+              10,
+              11,
+              18
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              40,
+              56,
+              56
+            ],
+            "both": [
+              12,
+              18,
+              18
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              21,
+              44,
+              53
+            ],
+            "both": [
+              6,
+              11,
+              16
+            ]
+          },
+          "fraction": 0.4375,
+          "ci95": [
+            0.3359375,
+            0.5390625
+          ],
+          "both": 18,
+          "both_ci95": [
+            0.171875,
+            0.390625
+          ]
+        },
+        "with_nudge": 4,
+        "tip_draw_scenes": 0,
+        "with_reposition": 35,
+        "success_no_placement": 59,
+        "success_first_pick_no_nudge": 59,
+        "with_repeat_pick": 43,
+        "forced_open": 0,
+        "ended_below_desk": 11,
+        "max_waist_arm_mrad": 0.9087282314065304,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 126,
+          "right_direction": 76,
+          "abstained": 38,
+          "mae_mm": 4.956076901778595
+        },
+        "after": {
+          "n": 126,
+          "right_direction": 124,
+          "abstained": 0,
+          "mae_mm": 2.5780670913515826
+        },
+        "mass_mae_g": 2.4925159366898533,
+        "mu_mae": 0.025688954166760685,
+        "initial_grip": {
+          "n": 126,
+          "center_mm": [
+            11.226080175791882,
+            -24.921144835167052,
+            142.49927100176944
+          ],
+          "mean_axis": [
+            0.992268840124612,
+            -0.008806402167796237,
+            -0.12379416867775377
+          ],
+          "distance_mm_p50_p95": [
+            0.7212116215780504,
+            2.043182226193353
+          ],
+          "direction_deg_p50_p95": [
+            3.105616505255112,
+            8.804672233425357
+          ]
+        },
+        "median_s": 17.2965,
+        "fraction": 0.6328125,
+        "ci95": [
+          0.53125,
+          0.734375
+        ],
+        "both": 32,
+        "both_ci95": [
+          0.375,
+          0.625
+        ]
+      },
+      "recovery": {
+        "n": 32,
+        "landing": {
+          "returned": 32,
+          "recovered": 32,
+          "unrecovered_last": 7,
+          "drop_failure": 14,
+          "recovered_and_passed": 18,
+          "recovered_and_confirmed": 15
+        },
+        "attempts_started": [
+          29,
+          16,
+          8
+        ],
+        "within_full_safe": [
+          14,
+          17,
+          18
+        ],
+        "within_prefix_safe": [
+          16,
+          19,
+          20
+        ],
+        "all_three": 1,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 25,
+        "transfer_gate": 22,
+        "five_before_brake": 18,
+        "success": 18,
+        "by_sign": [
+          10,
+          8
+        ],
+        "safety_ok": 21,
+        "violations": {
+          "table": 11,
+          "other_collision": 6,
+          "shaft": 3
+        },
+        "first_violation_stage": {
+          "lift": 5,
+          "spin_2": 2,
+          "transfer": 1,
+          "spin_1": 2,
+          "spin_3": 1
+        },
+        "clean_but_no_transfer": 3,
+        "clean_but_no_pass": 0,
+        "any_local_pass_but_unsafe": 9,
+        "sensor_stop": 20,
+        "stopped_local_pass": 20,
+        "confirmed": 15,
+        "confirmed_budgets": {
+          "n": 32,
+          "by_sign": [
+            8,
+            7
+          ],
+          "no_placement": 10,
+          "first_pick_no_nudge": 0,
+          "spin_attempts": {
+            "scenes": [
+              10,
+              13,
+              15
+            ],
+            "both": [
+              1,
+              2,
+              4
+            ]
+          },
+          "pickup_attempts": {
+            "scenes": [
+              0,
+              10,
+              15
+            ],
+            "both": [
+              0,
+              2,
+              4
+            ]
+          },
+          "spin_plus_extra_pickups": {
+            "scenes": [
+              0,
+              8,
+              12
+            ],
+            "both": [
+              0,
+              1,
+              2
+            ]
+          },
+          "fraction": 0.46875,
+          "ci95": [
+            0.28125,
+            0.65625
+          ],
+          "both": 4,
+          "both_ci95": [
+            0.0625,
+            0.5
+          ]
+        },
+        "with_nudge": 1,
+        "tip_draw_scenes": 0,
+        "with_reposition": 14,
+        "success_no_placement": 12,
+        "success_first_pick_no_nudge": 0,
+        "with_repeat_pick": 32,
+        "forced_open": 32,
+        "ended_below_desk": 3,
+        "max_waist_arm_mrad": 0.8752992407905502,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 29,
+          "right_direction": 19,
+          "abstained": 7,
+          "mae_mm": 4.676925135418142
+        },
+        "after": {
+          "n": 29,
+          "right_direction": 28,
+          "abstained": 0,
+          "mae_mm": 2.5526497921352673
+        },
+        "mass_mae_g": 2.336475425155105,
+        "mu_mae": 0.025211167215201544,
+        "initial_grip": {
+          "n": 29,
+          "center_mm": [
+            11.093171325761848,
+            -24.933545824988755,
+            142.42156931977883
+          ],
+          "mean_axis": [
+            0.9919981355914621,
+            -0.008282600396669917,
+            -0.12598054418731613
+          ],
+          "distance_mm_p50_p95": [
+            0.5487229360534004,
+            1.96090593995017
+          ],
+          "direction_deg_p50_p95": [
+            3.8824234373426503,
+            6.792753508627895
+          ]
+        },
+        "median_s": 21.9405,
+        "fraction": 0.5625,
+        "ci95": [
+          0.375,
+          0.75
+        ],
+        "both": 6,
+        "both_ci95": [
+          0.125,
+          0.625
+        ]
+      }
     }
   },
   "contrasts": {
@@ -19375,6 +20406,176 @@
       "p99": 9.99980566094492
     }
   },
+  "relief": {
+    "contrast": {
+      "success": {
+        "n": 160,
+        "mean_difference": 10.625,
+        "ci95": [
+          3.75,
+          17.5
+        ],
+        "gains": 24,
+        "losses": 7,
+        "values": [
+          99,
+          82
+        ]
+      },
+      "both": {
+        "n": 80,
+        "mean_difference": 6.25,
+        "ci95": [
+          -2.5,
+          15.0
+        ],
+        "gains": 9,
+        "losses": 4,
+        "values": [
+          38,
+          33
+        ]
+      },
+      "first_full": {
+        "n": 160,
+        "mean_difference": 10.625,
+        "ci95": [
+          3.75,
+          17.515624999999773
+        ],
+        "gains": 25,
+        "losses": 8,
+        "values": [
+          81,
+          64
+        ]
+      },
+      "second_prefix": {
+        "n": 160,
+        "mean_difference": 5.0,
+        "ci95": [
+          -1.875,
+          12.5
+        ],
+        "gains": 22,
+        "losses": 14,
+        "values": [
+          39,
+          31
+        ]
+      },
+      "safe": {
+        "n": 160,
+        "mean_difference": 10.625,
+        "ci95": [
+          4.375,
+          17.5
+        ],
+        "gains": 24,
+        "losses": 7,
+        "values": [
+          105,
+          88
+        ]
+      },
+      "shaft_violation": {
+        "n": 160,
+        "mean_difference": -20.625,
+        "ci95": [
+          -27.5,
+          -14.375
+        ],
+        "gains": 1,
+        "losses": 34,
+        "values": [
+          21,
+          54
+        ]
+      },
+      "confirmed": {
+        "n": 160,
+        "mean_difference": 4.375,
+        "ci95": [
+          -1.875,
+          11.25
+        ],
+        "gains": 18,
+        "losses": 11,
+        "values": [
+          71,
+          64
+        ]
+      },
+      "elapsed_ms": {
+        "n": 160,
+        "mean_difference": 730.625,
+        "ci95": [
+          155.0659375,
+          1284.2835937499997
+        ],
+        "values": [
+          20009.3,
+          19278.675
+        ]
+      }
+    },
+    "onset": {
+      "n": 160,
+      "identical_prefix": 160,
+      "mismatched_ids": []
+    },
+    "applied": {
+      "logged": 155,
+      "advance_scenes": 0,
+      "relief_scenes": 155,
+      "relief_ms": 163542
+    },
+    "first_decisions": {
+      "adaptive": {
+        "started": 155,
+        "local_pass": 106,
+        "first_vote": 60,
+        "prefix_pass": 69,
+        "voted_prefix_pass": 44,
+        "min_radius_prefix_pass": {
+          "n": 69,
+          "mean": 0.15281834359220897,
+          "p50": 0.15259757096956256,
+          "p90": 0.1929977464977549,
+          "p99": 0.21919557901782313
+        },
+        "predicted_radius_prefix_pass": {
+          "n": 69,
+          "mean": 0.1389563301248827,
+          "p50": 0.14656985104084014,
+          "p90": 0.16965077400207518,
+          "p99": 0.18858720254898068
+        }
+      },
+      "relieve": {
+        "started": 155,
+        "local_pass": 110,
+        "first_vote": 48,
+        "prefix_pass": 98,
+        "voted_prefix_pass": 44,
+        "min_radius_prefix_pass": {
+          "n": 98,
+          "mean": 0.14710903384680712,
+          "p50": 0.14968941392388693,
+          "p90": 0.18193449322279662,
+          "p99": 0.205529648492358
+        },
+        "predicted_radius_prefix_pass": {
+          "n": 98,
+          "mean": 0.1260698675105766,
+          "p50": 0.13150997608900072,
+          "p90": 0.16723443961143494,
+          "p99": 0.17733080631792544
+        }
+      }
+    },
+    "controller_sha256": "c253fc933efcf53d47b253e09e6be66442233d1da30dae1e20a38e2aeff0905f"
+  },
   "sweep": {
     "contrast": {
       "success": {
@@ -21394,7 +22595,7 @@
     }
   },
   "tables": {
-    "episodes.csv": "5d50c7d4734b5f522b42876e4d703f6898b18030d0673d3279f4135917bd449b",
+    "episodes.csv": "060671daf0c970ff5abf70fb3de6b27de1a4d0f1ca2bb38d2305bf50d054aa45",
     "pickup.csv": "cc728565fa7d3117400bc09cdfa4178967de530812e1231bf6e2c908965d6a64"
   }
 }
