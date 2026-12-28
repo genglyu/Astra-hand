@@ -23,6 +23,8 @@
 
 [初握图像迟到](../../research/pen/LATE.md)另存[逐场对照](late_probe.csv)、[原场 81 的逐毫秒手指差异](late_probe_trace.csv)和[分组及重放摘要](late_probe.json)。原场为单独复现。新起姿 16 对在三种时序下各跑一遍，连同原场共 99 个完整记录，均未并入上表 3,992 场。
 
+[迟帧后保持 40 ms](../../research/pen/HOLD.md)的[诊断组](hold_diagnostic.csv)和[核验](hold_diagnostic.json)复用上次 16 对的准时和迟帧记录，增加 32 场保持试验。[独立组](hold_independent.csv)和[核验](hold_independent.json)含 12 对新起点的三种时序共 72 场。两个批次分开检验，不能把复用的 64 场再加一次。
+
 另见[配重反转逐像素检查](pixels.json)和[缺帧补估器训练核验](probe_training.json)。前者固定相机和完整握姿，后者以原始场景为单位划分训练折和保留折。
 
 ## 读表
@@ -34,7 +36,7 @@
 - `confirmed_budgets` 在汇总中按试验和分组列出传感确认且末次有效的累计场数和成对确认数。原试验的取笔、转笔预算各为三次。`spin_plus_extra_pickups` 另按转笔次数加上第一次以外的取笔次数重新统计，统计分母不变。
 - `target_*` 是随机交接目标的三轴偏移量与两轴偏角。它和实际 `start_*` 有区别。`probe_frames` 为首次探测时具备完整端点观测的图像数，最多三帧。
 - `placements` 是自主放回重取次数。`nudges` 是调整桌面位置次数，`adjustment_actions` 按顺序记录采用的拨回或夹拉动作。`forced_release_ms` 是强制松指命令的时刻。
-- `drops_ms` 是经物理核验的失手时刻，`verified_holds_ms` 是每次确实通过 300 ms 提稳检查的时刻。`recovered_drop` 和 `last_drop_unrecovered` 可以同时成立。只有全桌面和后续独立减夹试验启用了这项审计。活动列表用竖线分隔。
+- `drops_ms` 是经物理核验的失手时刻，`verified_holds_ms` 是每次确实通过 300 ms 提稳检查的时刻。`recovered_drop` 和 `last_drop_unrecovered` 可以同时成立。全桌面、独立减夹、迟帧与初握保持试验启用了这项审计。活动列表用竖线分隔。
 - `decision_prefix_ms` 和两项 `*_prefix_sha256` 保存截至首次结束许可的时间和真实电机流、广义位置摘要。未获许可时核对至结束。独立减夹试验还记录首次允许修正时的 `first_action_ms` 和两项 `pre_action_*_sha256`。
 - `response_ms`、`excess_ms` 记录空载张手的响应估计和按 2 ms 量化的超额延迟。`max_advance_ms` 是实际启用的最大指令提前量，`relief_ms` 累计减夹修正超过 1 mrad 的时长。未启用相应记录的场景留空。
 - `pickup.csv` 的 `declared` 表示传感器宣布提稳，`held` 为真实持稳判定。`reaction_ms`、`wrist_ms` 仅在检测到相应动作后有值。单项统计的有效分母见汇总。

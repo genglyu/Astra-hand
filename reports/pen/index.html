@@ -123,7 +123,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <body>
 <header>
 <div class="brand"><span class="pen" aria-hidden="true"></span>ASTRA HAND</div>
-<nav aria-label="章节"><a href="#overview">任务结果</a><a href="#pairs">逐对查验</a><a href="#motion">短时预判</a><a href="#compare">控制对照</a><a href="#timing">初握迟帧</a><a href="#data">原始证据</a></nav>
+<nav aria-label="章节"><a href="#overview">任务结果</a><a href="#pairs">逐对查验</a><a href="#motion">短时预判</a><a href="#compare">控制对照</a><a href="#timing">初握迟帧</a><a href="#hold">多等一帧</a><a href="#data">原始证据</a></nav>
 </header>
 <main>
 <section class="intro" aria-labelledby="headline">
@@ -250,6 +250,18 @@ footer nav a{text-decoration:underline;color:var(--teal)}
     <div class="overflow" tabindex="0" aria-label="独立的初握迟帧对照，可横向滚动"><table><thead><tr><th>时序</th><th>开转</th><th>80 ms 判对</th><th>800 ms 判对</th><th>一次内通过</th><th>三次内通过</th><th>确认且合规</th><th>整对确认</th></tr></thead><tbody><tr><th scope="row">原时序</th><td>32</td><td>19</td><td>32</td><td>19</td><td>29</td><td>27</td><td>11 / 16</td></tr><tr><th scope="row">第三帧迟到</th><td>32</td><td>4</td><td>26</td><td>17</td><td>22</td><td>21</td><td>5 / 16</td></tr><tr><th scope="row">迟到且尝试外推</th><td>32</td><td>4</td><td>26</td><td>17</td><td>22</td><td>21</td><td>5 / 16</td></tr></tbody></table></div>
     <p class="note emplace">迟帧相对原时序，确认且合规率变化 -18.75 个百分点，配对 95% 区间 -37.50 至 +0.00。本批没有触发外推，无法评价其作用。 以上原场复现及另取的 16 对样本共 99 份电机记录，均已从桌面初态重放，单独统计。</p>
     <p class="note emplace"><a href="late_probe_trace.csv">完整逐毫秒角差</a> · <a href="late_probe.csv">逐场初估和判据</a> · <a href="late_probe.json">分组与配对统计</a></p></section>
+    <section class="chapter" id="hold">
+    <div class="heading"><div><div class="kicker">07 / 初握保持</div><h2>初握迟帧，多等 40 毫秒</h2></div></div>
+    <p class="lead">只在初握第三帧没按时送达时，多保持一个相机周期。手指持续伺服，笔会随接触移动。相机在第 111 毫秒送达迟帧，第 120 毫秒再送来一帧。使用最近三张真实图像和同期角度启动。所有尝试都从桌面开始，使用标准交接。每对笔的配重方向相反，重心偏移 14 mm。</p>
+    <p class="note">原时序和迟帧立即行动均在 80、800 ms 判断配重方向。保持组改为 120、840 ms。有效确认要求最后一轮获得传感许可、实际达标且整场合规。最后一列把额外取笔和转笔合计，最多三次。未开转、判断失败和掉笔均保留在分母中。</p>
+    <h3 class="emplace">复用前面 16 对起点，每种条件各 32 场</h3>
+    <div class="overflow" tabindex="0" aria-label="复用前面 16 对起点的三种时序比较，可横向滚动"><table><thead><tr><th>时序</th><th>整场通过</th><th>有效确认</th><th>整对确认</th><th>初次判对</th><th>复判正确</th><th>80 ms 后掉笔</th><th>计入重取后确认</th></tr></thead><tbody><tr><th scope="row">原时序</th><td>29</td><td>27</td><td>11 / 16</td><td>19</td><td>32</td><td>0</td><td>25</td></tr><tr><th scope="row">迟帧立即转</th><td>22</td><td>21</td><td>5 / 16</td><td>4</td><td>26</td><td>9</td><td>20</td></tr><tr><th scope="row">迟帧多等 40 ms</th><td>29</td><td>27</td><td>12 / 16</td><td>31</td><td>32</td><td>0</td><td>24</td></tr></tbody></table></div>
+    <p class="note emplace">同样迟帧，多等一帧相对立即行动，整场通过率变化 +21.88 个百分点，配对 95% 区间 +3.12 至 +37.50。有效确认率变化 +18.75 个百分点，配对 95% 区间 -3.12 至 +37.50。核对保持组，32 场与原时序在 80 ms 时整机位置和此前电机指令一致，32 场前三张图像和初始读数一致。</p>
+    <p class="note"><a href="hold_diagnostic.csv">逐场动作与判断</a> · <a href="hold_diagnostic.json">成对统计和电机重放</a></p><h3 class="emplace">另取 12 对新起点，每种条件各 24 场</h3>
+    <div class="overflow" tabindex="0" aria-label="另取 12 对新起点的三种时序比较，可横向滚动"><table><thead><tr><th>时序</th><th>整场通过</th><th>有效确认</th><th>整对确认</th><th>初次判对</th><th>复判正确</th><th>80 ms 后掉笔</th><th>计入重取后确认</th></tr></thead><tbody><tr><th scope="row">原时序</th><td>23</td><td>20</td><td>8 / 12</td><td>15</td><td>24</td><td>0</td><td>20</td></tr><tr><th scope="row">迟帧立即转</th><td>16</td><td>14</td><td>2 / 12</td><td>3</td><td>19</td><td>6</td><td>14</td></tr><tr><th scope="row">迟帧多等 40 ms</th><td>21</td><td>20</td><td>8 / 12</td><td>18</td><td>24</td><td>0</td><td>20</td></tr></tbody></table></div>
+    <p class="note emplace">同样迟帧，多等一帧相对立即行动，整场通过率变化 +20.83 个百分点，配对 95% 区间 +8.33 至 +33.33。有效确认率变化 +25.00 个百分点，配对 95% 区间 +4.17 至 +41.67。核对保持组，24 场与原时序在 80 ms 时整机位置和此前电机指令一致，24 场前三张图像和初始读数一致。</p>
+    <p class="note"><a href="hold_independent.csv">逐场动作与判断</a> · <a href="hold_independent.json">成对统计和电机重放</a></p>
+    <p class="note emplace">诊断组复用原时序和迟帧立即行动的记录。新起点独立检验，两个批次单独统计。保持既改变启动时间也更新了图像和关节窗口，无法据此分离其中一种变化的效果。</p></section>
 </main>
 <footer id="data">
 <p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 188 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>

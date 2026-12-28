@@ -10,7 +10,7 @@ import re
 import shutil
 from pathlib import Path
 
-from late_chart import panel
+from late_chart import hold_panel, panel
 from validate import validate
 
 HERE = Path(__file__).resolve().parent
@@ -582,10 +582,12 @@ def build(root, publish=None, partial=False):
             f'<a href="{data_prefix}opposite_attempts.csv">导出 {funnel["attempts"]} 次转动的分段评分</a></p></details>'
         )
     timing = panel(root / "late", publish) if not partial else ""
+    hold = hold_panel(root / "hold", publish) if not partial else ""
     values = {
         "STAGES": stages,
-        "TIMING": timing,
-        "TIMINGLINK": '<a href="#timing">初握迟帧</a>' if timing else "",
+        "TIMING": timing + hold,
+        "TIMINGLINK": ('<a href="#timing">初握迟帧</a>' if timing else "")
+        + ('<a href="#hold">多等一帧</a>' if hold else ""),
         "WRIST": wrist,
         "WRISTLINK": wrist_link,
         "EXTRA": extra,
