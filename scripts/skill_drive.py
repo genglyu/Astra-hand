@@ -130,6 +130,8 @@ class Drive:
     def __init__(self, sample, robot, eyes):
         self.sample = sample
         self.rng = np.random.default_rng(sample.seed)
+        # Optional early observations must not shift the paired noise sequence.
+        self.probe_rng = np.random.default_rng([sample.seed, 211])
         self.eyes = eyes
         self.m = m = build(sample)
         np.testing.assert_array_equal(m.actuator_trnid[:, 0], np.r_[HAND, RBT])
@@ -167,7 +169,8 @@ class Drive:
             if i in shots:
                 rgb = self.eyes.read(self.sample, d.qpos)
                 if self.sample.rgb_sigma:
-                    noise = self.rng.normal(0.0, self.sample.rgb_sigma, rgb.shape)
+                    rng = self.probe_rng if block.stage == "probe" else self.rng
+                    noise = rng.normal(0.0, self.sample.rgb_sigma, rgb.shape)
                     rgb = np.clip(np.rint(rgb + noise), 0, 255).astype(np.uint8)
                 f = Frame(self.tick + i // N, d.qpos[:58].copy(), rgb)
                 self.trace.views.append(f)

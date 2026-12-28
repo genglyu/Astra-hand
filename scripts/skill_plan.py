@@ -9,7 +9,7 @@ from chop_pickup_plan import Solver
 from magic_model import Hand, euler
 from rim_coin_model import GRIP, PATCH, ROT, P, W
 from scipy.interpolate import CubicSpline
-from scipy.optimize import least_squares
+from scipy.optimize import brentq, least_squares
 from skill_world import world
 from t800_model import build
 from t800_plan import defaults, smooth
@@ -201,6 +201,34 @@ class Plan:
         hand = self.press + shear * (delta / distance @ pad.load)
         return arm, hand
 
+    def probe_cut(self, duration):
+        # The freshest frame is exposed when nominal travel reaches 4.2 mm.
+        distance = np.linalg.norm(self.end - self.point)
+        t = brentq(lambda t: distance * smooth(t) - 4.2, 0.0, 1.0)
+        cut = 40 + 2 * int(np.ceil(t * duration / 2))
+        return min(duration - 460, cut)
+
+    def brake(self, arm, hand, start):
+        """Brake on the existing path, then release with the usual withdrawal."""
+        duration = 100
+        t = np.arange(duration + 1) / duration
+        # Time warp with zero acceleration at both ends. At rest it has
+        # traversed another 50 ms of the original motion in 100 ms.
+        stamp = start + duration * (t - 2.5 * t**4 + 3 * t**5 - t**6)
+        i = stamp.astype(int)
+        w = (stamp - i)[:, None]
+        slowed = arm[:, i] * (1 - w) + arm[:, i + 1] * w
+        speed = (1 - smooth(t))[:, None]
+        accel = (-30 * t**2 * (1 - t) ** 2 * (1000 / duration))[:, None]
+        slowed[2] = slowed[2] * speed**2 + slowed[1] * accel
+        slowed[1] *= speed
+        self.last = slowed[0, -1, AR].copy()
+        self.end = blend(self.point, self.end, smooth(stamp[-1] / (2 * len(hand))))
+        relax = blend(
+            hand[start // 2], self.press, mix(np.arange(0, duration, 2), 0, duration)
+        )
+        return slowed, relax
+
     def displace(self, arm, start, correction):
         """Refit just the endpoint, then blend the new joint target with C2 continuity."""
         previous = arm[0, -1, AR]
@@ -221,13 +249,15 @@ class Plan:
         self.end[:2] += correction
         return revised
 
-    def withdraw(self):
+    def withdraw(self, *, early=False):
         pad = pull()
-        t = np.arange(0, 1061, 20)
+        # An early stop may still be at the far side of the reachable patch.
+        end = 1480 if early else 1060
+        t = np.arange(0, end + 1, 20)
         traj = self.end + mix(t, 220, 760) * [0, 0, 45.0]
-        traj = blend(traj, HOME, mix(t, 400, 1060))
+        traj = blend(traj, HOME, mix(t, 400, end))
         knots = self.trace(traj, pad.tip, PULL, self.last)
-        t2 = np.arange(0, 1060, 2)
+        t2 = np.arange(0, end, 2)
         hand = blend(self.press, pad.cmd, mix(t2, 40, 210))
         return path(t, knots), hand
 

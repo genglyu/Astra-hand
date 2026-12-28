@@ -1,0 +1,182 @@
+{
+  "random_card_00_predict": [
+    {
+      "step_us": 125.0,
+      "panels": 9,
+      "passed": true,
+      "failures": [],
+      "lift_mm": 74.77672461365991,
+      "tilt_deg": 1.1554033734334135,
+      "state_sha256": "fdbc6e9ed1e00e0c8f1f708f7de0b0882af80fea1713a4322e7da9ed8b442acb",
+      "duty": 1.0,
+      "duty_1ms": 1.0,
+      "low_intervals": 0,
+      "longest_us": 0.0,
+      "finger_low_steps": [
+        0,
+        0
+      ],
+      "mean_force_n": [
+        0.4298366461801632,
+        0.44090347834965654
+      ]
+    },
+    {
+      "step_us": 62.5,
+      "panels": 9,
+      "passed": true,
+      "failures": [],
+      "lift_mm": 74.77662914589577,
+      "tilt_deg": 1.1483076441745068,
+      "state_sha256": "64df2f87b9fe29f061935f07f64eb6f136008464a74dcb67d2e8da15c398915e",
+      "duty": 1.0,
+      "duty_1ms": 1.0,
+      "low_intervals": 0,
+      "longest_us": 0.0,
+      "finger_low_steps": [
+        0,
+        0
+      ],
+      "mean_force_n": [
+        0.43016650724933647,
+        0.44123176059628944
+      ]
+    },
+    {
+      "step_us": 31.25,
+      "panels": 9,
+      "passed": true,
+      "failures": [],
+      "lift_mm": 74.78295221121822,
+      "tilt_deg": 1.1304717154379125,
+      "state_sha256": "ae75eb03c1358b6d45ee280732a8e0ad430f6a40789da63234c4b0f5141dab20",
+      "duty": 1.0,
+      "duty_1ms": 1.0,
+      "low_intervals": 0,
+      "longest_us": 0.0,
+      "finger_low_steps": [
+        0,
+        0
+      ],
+      "mean_force_n": [
+        0.4308310032084377,
+        0.4418933430010666
+      ]
+    },
+    {
+      "step_us": 31.25,
+      "panels": 13,
+      "passed": false,
+      "failures": [
+        "not_held"
+      ],
+      "lift_mm": 74.77593167797968,
+      "tilt_deg": 0.8629737408542708,
+      "state_sha256": "c58221f823b985950e2ab853b684a2d6712ad1f30bfcd184e16b45cc424f5864",
+      "duty": 0.9875186011904762,
+      "duty_1ms": 1.0,
+      "low_intervals": 671,
+      "longest_us": 31.25,
+      "finger_low_steps": [
+        671,
+        0
+      ],
+      "mean_force_n": [
+        0.41694995131784035,
+        0.43021011126667075
+      ]
+    }
+  ],
+  "random_card_20_predict": [
+    {
+      "step_us": 125.0,
+      "panels": 9,
+      "passed": false,
+      "failures": [
+        "not_held"
+      ],
+      "lift_mm": 74.3584800358732,
+      "tilt_deg": 2.597464595676921,
+      "state_sha256": "3a30550f52bc2ebde6cfbeb7da93593c09f24643c9628eea972591d1f094ca19",
+      "duty": 0.9507440476190476,
+      "duty_1ms": 1.0,
+      "low_intervals": 662,
+      "longest_us": 125.0,
+      "finger_low_steps": [
+        662,
+        0
+      ],
+      "mean_force_n": [
+        0.4148464488297891,
+        0.42595109065242825
+      ]
+    },
+    {
+      "step_us": 62.5,
+      "panels": 9,
+      "passed": false,
+      "failures": [
+        "not_held"
+      ],
+      "lift_mm": 74.38237313231232,
+      "tilt_deg": 2.5530598676738108,
+      "state_sha256": "406f608d58ebb4b984c2f4811a16502cb572e04af6ab6333dc2903abbbbb165f",
+      "duty": 0.9665178571428571,
+      "duty_1ms": 1.0,
+      "low_intervals": 900,
+      "longest_us": 62.5,
+      "finger_low_steps": [
+        900,
+        0
+      ],
+      "mean_force_n": [
+        0.41723151990195567,
+        0.42832831613858824
+      ]
+    },
+    {
+      "step_us": 31.25,
+      "panels": 9,
+      "passed": true,
+      "failures": [],
+      "lift_mm": 74.43064101976704,
+      "tilt_deg": 2.4865976320045537,
+      "state_sha256": "f88c0b5fc6fad6b46b316461b0e7349fec2d691236ccd6953e1b9212686c1428",
+      "duty": 0.9955543154761904,
+      "duty_1ms": 1.0,
+      "low_intervals": 239,
+      "longest_us": 31.25,
+      "finger_low_steps": [
+        239,
+        0
+      ],
+      "mean_force_n": [
+        0.42329307994299875,
+        0.43435305845732475
+      ]
+    },
+    {
+      "step_us": 31.25,
+      "panels": 13,
+      "passed": false,
+      "failures": [
+        "not_held"
+      ],
+      "lift_mm": 74.38143381647433,
+      "tilt_deg": 2.6439627236649503,
+      "state_sha256": "2b5df7cac9efed9a486d3fe59ba711cb7be5f323a42accf1236c586e2829df1e",
+      "duty": 0.9903831845238096,
+      "duty_1ms": 1.0,
+      "low_intervals": 517,
+      "longest_us": 31.25,
+      "finger_low_steps": [
+        517,
+        0
+      ],
+      "mean_force_n": [
+        0.42360666038377076,
+        0.43456590057575817
+      ]
+    }
+  ]
+}
