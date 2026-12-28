@@ -82,8 +82,10 @@ def run(args):
     return f"{i:03}_{kind}{percent:03}", result
 
 
-def collect(c, kind, percent):
+def collect(c, kind, percent, *, clearance=None):
     seq = FixedReserve(c, percent, kind == "active")
+    if clearance is not None:
+        seq.step_clearance = clearance
     x, r = simulate(c, sequence=seq, record=Monitor)
     a, b = CUT, int(r["stop"])
     hold = r["tau"][a + 1500 : b]
@@ -128,6 +130,26 @@ def collect(c, kind, percent):
             )
         },
     )
+    if clearance is not None:
+        from glove_accuracy import reference_model
+        from glove_phase import DIGIT
+        from spin import SPEED
+
+        q = r["q"][:, :22]
+        low, high = reference_model(True)[0].jnt_range[:22].T
+        excess = np.maximum(low - q, q - high).max(axis=1).clip(min=0)
+        result.update(
+            fast=clearance,
+            advances_deg=np.rad2deg(seq.advance).tolist(),
+            held_sha256=signature(r["q"][: b + 1]),
+            angles_sha256=[signature(r["command"][b:, DIGIT == j]) for j in range(5)],
+            before_excess_deg=float(np.rad2deg(excess[: b + 1].max())),
+            after_excess_deg=float(np.rad2deg(excess[b + 1 :].max())),
+            when_ms=int(np.argmax(excess)) - b if np.any(excess > 0) else None,
+            torque_step_Nm=float(abs(np.diff(r["tau"][b - 1 : b + 800], axis=0)).max()),
+            speed_release_ratio=float((abs(r["vel"][b:]) / SPEED).max()),
+            inter_after_400ms_N=float(r["inter"][b + 400 :].sum(1).max()),
+        )
     if c.off:
         result["motor_peak_all_dark_Nm"] = x["motor_peak_all_dark_Nm"]
     return result

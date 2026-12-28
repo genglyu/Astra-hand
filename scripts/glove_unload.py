@@ -6,7 +6,7 @@ from dataclasses import asdict, replace
 from multiprocessing import get_context
 
 import numpy as np
-from glove_accuracy import minimum_jerk, reference_model
+from glove_accuracy import STEP, minimum_jerk, reference_model
 from glove_contact import CUT, simulate
 from glove_cycles import Monitor, block
 from glove_isolation import OUT
@@ -18,6 +18,8 @@ from spin import SPEED
 
 
 class Relax(Support):
+    step_clearance = False
+
     def __init__(self, c, policy, method):
         super().__init__(round(1000 * c.duration), timing=c, policy=policy)
         self.method = method
@@ -37,6 +39,9 @@ class Relax(Support):
         # only the measured position and the same joint's requested travel.
         # The remainder of its original curve stays synchronized.
         m = np.deg2rad(2.0)
+        step_distance = SPEED * (0.001 * STEP)
+        if self.step_clearance:
+            m = np.maximum(m, step_distance)
         delta = q[-1] - q[0]
         near = ((measured < self.travel[:, 0] + m) & (delta > 0.0)) | (
             (measured > self.travel[:, 1] - m) & (delta < 0.0)
@@ -45,7 +50,12 @@ class Relax(Support):
         self.advance[near] = distance[near]
         frac = distance[near] / delta[near]
         time = np.arange(len(q))[:, None]
-        s, d, dd = minimum_jerk(time, 280.0)
+        span = 280.0
+        if self.step_clearance:
+            # One nominal command period at this axis' own speed limit. Leave
+            # the timing on the lower-speed axes exactly as it was.
+            span = np.where(step_distance[near] > np.deg2rad(2.0), 160.0, 280.0)
+        s, d, dd = minimum_jerk(time, span)
         q[:, near] = (
             q[0, near] + (q[:, near] - q[0, near]) * (1 - frac) + s * distance[near]
         )

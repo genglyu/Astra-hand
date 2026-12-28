@@ -133,11 +133,14 @@ class Sized(Spec):
 
 
 def run(job):
-    i, c, kind, ratios = job
+    i, c, kind, ratios, clearance = job
     instance = Sized(**asdict(c), thumb=0.5, springs=kind != "stock", ratios=ratios)
     instance = replace(instance, system="stock" if kind == "stock" else "spiral")
-    return f"{i:03}_{kind}", collect(
-        instance, kind, 50 if kind == "stock" and not c.off else 0
+    name = f"{i:03}_{kind}"
+    if clearance is not None:
+        name += "_period" if clearance else "_fixed"
+    return name, collect(
+        instance, kind, 50 if kind == "stock" and not c.off else 0, clearance=clearance
     )
 
 
@@ -152,6 +155,9 @@ def evaluate(o):
     out.mkdir(parents=True, exist_ok=True)
     off = o.phase == "off"
     tasks = []
+    previous = None
+    if o.phase == "counterexample":
+        previous = json.loads((OUT / "fit/verify/metrics.json").read_text())
     for i, c in block("cylinder", o.n, o.seed):
         c = replace(
             c,
@@ -167,10 +173,27 @@ def evaluate(o):
             blend_ms=150,
         )
         for kind, ratios in variants.items():
-            tasks.append((i, c, kind, ratios))
+            if (
+                previous is not None
+                and previous[f"{i:03}_{kind}"]["travel_excess_deg"] <= 1e-6
+            ):
+                continue
+            if o.phase == "release" and kind not in ("stock", "fitted"):
+                continue
+            timing = (
+                (False, True) if o.phase in ("counterexample", "release") else (None,)
+            )
+            for setting in timing:
+                tasks.append((i, c, kind, ratios, setting))
     records = {}
     with get_context("spawn").Pool(o.jobs) as pool:
         for name, x in pool.imap_unordered(run, tasks):
+            if previous is not None and name.endswith("_fixed"):
+                key = name.removesuffix("_fixed")
+                # JSON round-trip canonicalizes the immutable tuple of ratios.
+                again = json.loads(json.dumps(x, allow_nan=False))
+                if any(again[k] != v for k, v in previous[key].items()):
+                    raise ValueError(f"{key} did not reproduce")
             records[name] = x
             write_json(out / (name + ".json"), x)
             print(
@@ -200,7 +223,18 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
     p.add_argument("--dest", type=Path, default=FIT)
-    p.add_argument("phase", choices=("train", "verify", "tangent", "long", "off"))
+    p.add_argument(
+        "phase",
+        choices=(
+            "train",
+            "verify",
+            "tangent",
+            "long",
+            "off",
+            "counterexample",
+            "release",
+        ),
+    )
     p.add_argument("--n", type=int, default=16)
     p.add_argument("--seed", type=int, default=80541261)
     opt = p.parse_args()
