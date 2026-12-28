@@ -17,6 +17,7 @@ from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import (
+    EndStops,
     Spiral,
     StopBuffer,
     damping_only,
@@ -276,6 +277,40 @@ class SpringTests(unittest.TestCase):
                 atol=1e-15,
             )
             np.testing.assert_array_equal(ref.bristle, pad.base.bristle)
+
+    def test_end_stops_are_local_potential_gradients(self):
+        m, _ = tracking.reference_model(True)
+        hand = Glove(nominal("memory", 1))
+        stops = EndStops(hand, m)
+        self.assertEqual(set(range(22)) - set(stops.axes), {3, 5, 6, 7, 8})
+        h = 1e-7
+        rest = (stops.low + stops.high) * 0.5
+        self.assertTrue(np.all(stops.torque(rest) == 0))
+        for start, sign in ((stops.low, 1), (stops.high, -1)):
+            for f in (-0.5, 0.0, 0.2, 0.5, 0.85, 1.0, 1.1):
+                q = start + sign * f * stops.width
+                energy_grad = (stops.energy(q - h) - stops.energy(q + h)) / (2 * h)
+                np.testing.assert_allclose(
+                    stops.torque(q), energy_grad, atol=2e-9, rtol=1e-8
+                )
+                self.assertTrue(np.all(sign * stops.torque(q) >= 0))
+                self.assertTrue(np.all(stops.energy(q) >= 0))
+            for i in range(len(rest)):
+                q = rest.copy()
+                q[i] = start[i] + sign * stops.width / 2
+                out = stops.torque(q)
+                np.testing.assert_array_equal(np.flatnonzero(out), [i])
+                self.assertAlmostEqual(out[i], sign * stops.cap[i] / 2, places=12)
+        # Check the force actually installed in MuJoCo. No new command,
+        # position constraint or contact-dependent spring input is involved.
+        data = mj.MjData(m)
+        data.qpos[stops.axes] = stops.low + 0.2 * stops.width
+        stops.passive(m, data)
+        changed = data.qfrc_passive[:22] - hand.last
+        np.testing.assert_allclose(
+            changed[stops.axes], stops.torque(data.qpos[stops.axes]), atol=1e-15
+        )
+        self.assertFalse(changed[[3, 5, 6, 7, 8]].any())
 
     def test_hard_stop_reference_is_local_and_independent_of_actual_force(self):
         rng = np.random.default_rng(20261228)

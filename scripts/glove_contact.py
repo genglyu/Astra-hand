@@ -250,7 +250,13 @@ def prepare(c):
         ratios = getattr(c, "ratios", None)
         tab["law"] = size_elements(tab["law"], ratios)
         physical = plant(case, cfg, damper, thumb=thumb, springs=springs, ratios=ratios)
-        if getattr(c, "buffer", False):
+        if getattr(c, "end_stops", False):
+            from glove_hysteresis import EndStops
+
+            if getattr(c, "buffer", False):
+                raise ValueError("Do not stack local stop designs")
+            physical = EndStops(physical, m)
+        elif getattr(c, "buffer", False):
             from glove_hysteresis import StopBuffer
 
             physical = StopBuffer(physical)
