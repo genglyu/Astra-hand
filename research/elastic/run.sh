@@ -115,9 +115,38 @@ case "${1:-smoke}" in
             --n 8 --seed 25841076 --jobs "$workers" --control balanced \
             --all-axes --damper 1 --dwell-ms 5700
         ;;
+    responses)
+        ./run.sh glove-coupling --system spiral --policy seated --run responses \
+            --n 8 --seed 25841076 --jobs "$workers" --control balanced \
+            --all-axes --damper 1 --dwell-ms 5700 --save-response
+        .venv/bin/python -B scripts/glove_response.py
+        ;;
+    generalize)
+        for strategy in seated pad learned; do
+            ./run.sh glove-coupling --system spiral --policy "$strategy" --run "unseen_$strategy" \
+                --n 12 --seed 74136905 --jobs "$workers" --control balanced \
+                --all-axes --both-directions --damper 1 --dwell-ms 5700
+        done
+        ;;
     matched)
         ./run.sh glove-support --run matched --n 32 --seconds 30 --jobs "$workers" \
             --seed 25130672 --control balanced --timed
+        ;;
+    bracing)
+        ./run.sh glove-support --run bracing --n 32 --seconds 30 --jobs "$workers" \
+            --seed 25130672 --control balanced --timed --conditions reserve brace
+        ;;
+    retention)
+        for spec in validation validation_tangent extended; do
+            count=64
+            duration=30
+            solver=native
+            if [[ $spec == validation_tangent ]]; then count=32; solver=tangent; fi
+            if [[ $spec == extended ]]; then count=0; duration=120; fi
+            ./run.sh glove-support --run "$spec" --n "$count" --seconds "$duration" \
+                --jobs "$workers" --seed 37159072 --control balanced --timed \
+                --solver "$solver" --conditions stock transfer brace off
+        done
         ;;
     fingers)
         for method in baseline anchor; do
@@ -131,5 +160,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|matched|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|hold' >&2; exit 2 ;;
 esac

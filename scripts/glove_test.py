@@ -22,6 +22,7 @@ from glove_phase import DIGIT, EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
 from glove_precision import protocol, reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
+from glove_response import FINGER, fit, read_weights, verify
 from glove_runtime import Servo
 from glove_servo import (
     ADAPTIVE,
@@ -368,6 +369,19 @@ class SpringTests(unittest.TestCase):
             f.write_text("axis,split\n")
             with self.assertRaises(ValueError):
                 read(f)
+
+    def test_learned_support_cannot_cross_fingers(self):
+        np.testing.assert_array_equal(DIGIT, FINGER)
+        h = read_weights()
+        self.assertGreater(np.linalg.norm(h), 0.1)
+        self.assertEqual(h.shape, (22, 22))
+        identity = np.broadcast_to(np.eye(22), (2, 40, 22, 22))
+        np.testing.assert_array_equal(fit(identity), 0.0)
+        for k, v in ((1, 0.1), (5, 0.0001), (4, 2.51), (0, np.nan)):
+            bad = h.copy()
+            bad[k, 1] = v
+            with self.assertRaises(ValueError):
+                verify(bad)
 
     def test_matched_transfer_timing(self):
         spec = next(block("cylinder", 1, 6921))[1]
