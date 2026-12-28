@@ -1,0 +1,2129 @@
+{
+  "paired_to": "04be2d84183d6f2466bd4d4f47ab8a2d25c45fc584845b0fd4762b1a688c3491",
+  "summary": {
+    "random_card": {
+      "n": 24,
+      "passed_before": 23,
+      "passed_after": 23,
+      "unexpected_before": 0,
+      "unexpected_after": 0,
+      "stopped": 0,
+      "clean_return": 0,
+      "same_control_and_state": 24,
+      "lost_success": [],
+      "speed_ratio_max": 0.7016884744688098,
+      "max_tip_from_start_mm": null,
+      "max_end_motion_mm": null
+    },
+    "random_coin": {
+      "n": 24,
+      "passed_before": 24,
+      "passed_after": 22,
+      "unexpected_before": 0,
+      "unexpected_after": 0,
+      "stopped": 2,
+      "clean_return": 2,
+      "same_control_and_state": 22,
+      "lost_success": [
+        "random_coin_21",
+        "random_coin_22"
+      ],
+      "speed_ratio_max": 0.7076881623306158,
+      "max_tip_from_start_mm": 9.21716834999051,
+      "max_end_motion_mm": 8.956128235581472
+    },
+    "slippery_card": {
+      "n": 8,
+      "passed_before": 1,
+      "passed_after": 1,
+      "unexpected_before": 7,
+      "unexpected_after": 0,
+      "stopped": 7,
+      "clean_return": 7,
+      "same_control_and_state": 1,
+      "lost_success": [],
+      "speed_ratio_max": 0.7076965974935328,
+      "max_tip_from_start_mm": 12.29361500589901,
+      "max_end_motion_mm": 0.024832369957646077
+    },
+    "slippery_coin": {
+      "n": 8,
+      "passed_before": 0,
+      "passed_after": 0,
+      "unexpected_before": 6,
+      "unexpected_after": 0,
+      "stopped": 6,
+      "clean_return": 6,
+      "same_control_and_state": 2,
+      "lost_success": [],
+      "speed_ratio_max": 0.6872144242408257,
+      "max_tip_from_start_mm": 12.874923732143095,
+      "max_end_motion_mm": 0.6384847809828665
+    }
+  },
+  "results": [
+    {
+      "id": "random_card_00",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2034,
+        "tip_progress_mm": [
+          2.0032261260644217,
+          4.395259871692453
+        ],
+        "progress_mm": [
+          1.9132646145592054,
+          4.263977272365528
+        ],
+        "slip_mm": [
+          0.0900498101515809,
+          0.1315749808077799
+        ]
+      },
+      "ms": 8100,
+      "speed_ratio": 0.6987884879497656,
+      "peak_digit_n": 1.5357921105917292,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "64df2f87b9fe29f061935f07f64eb6f136008464a74dcb67d2e8da15c398915e",
+      "control_sha256": "ad133889c899a70749e42418650e3e3f2b65286813d70d5dfbceb46f022c048c",
+      "reference_sha256": "d46d3932ec116233445cb09f8b13387530c13246432a9fb9080c47a5142e52f9",
+      "camera_sha256": "d014ac0edb31ffd3f28aff45ddc5d7c4191b7ec8b58430bd27dace4b1e86030e"
+    },
+    {
+      "id": "random_card_01",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1984,
+        "tip_progress_mm": [
+          1.516538850522432,
+          4.360798126160313
+        ],
+        "progress_mm": [
+          1.4497327712201236,
+          4.2669831458356935
+        ],
+        "slip_mm": [
+          0.06739702521552803,
+          0.0955048094624813
+        ]
+      },
+      "ms": 7640,
+      "speed_ratio": 0.6942020246779146,
+      "peak_digit_n": 1.425204347924284,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "79fee5a34a0f7399a31677209ddb3d43b8d5f875a823302928b89b0389fe6d39",
+      "control_sha256": "95d7ce66aabe5e02617a371e23fa3ce8af671dd3f7760d9f0844a8e448fe1ed3",
+      "reference_sha256": "a59c6071be4a7ba92d2b1564cbc0ccd75cf216e190448ff0f26457a2cddd97b1",
+      "camera_sha256": "823001ac8cd4569c53f499fc4acd486b91a08b76cb7f6e3ca6af60425b9c6e48"
+    },
+    {
+      "id": "random_card_02",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2060,
+        "tip_progress_mm": [
+          2.15923223664784,
+          4.3625611056756375
+        ],
+        "progress_mm": [
+          2.0706472344169486,
+          4.335694195740334
+        ],
+        "slip_mm": [
+          0.0887096386200661,
+          0.07000872296598727
+        ]
+      },
+      "ms": 8360,
+      "speed_ratio": 0.6886643227148682,
+      "peak_digit_n": 1.5038584474372743,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "eb616a4e96950607811e5229f0d41440ac9dfafb8df6a4919107bcf0672b171e",
+      "control_sha256": "5cd7db196971e90f5cc861a6ba95457aff2437ebe9c96aff2bd7d740691d9062",
+      "reference_sha256": "6edeefe82d9b4e64423290cd838a24f67cc822892eff1571d7381a8b177cd56c",
+      "camera_sha256": "a45fd5f186b9f2dfa4877b3a3a8c922a5fb9ec49bd07eae2e920a728199b82b8"
+    },
+    {
+      "id": "random_card_03",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2082,
+        "tip_progress_mm": [
+          2.2071384304943718,
+          4.272549469703853
+        ],
+        "progress_mm": [
+          2.128537283824504,
+          4.137525747778372
+        ],
+        "slip_mm": [
+          0.09026310407729879,
+          0.15056610780638088
+        ]
+      },
+      "ms": 8600,
+      "speed_ratio": 0.670503376270189,
+      "peak_digit_n": 1.376066231838303,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "228b45cc211afe4a7e73b724666f85be9a9f772c3d5d578bfed369298c487a40",
+      "control_sha256": "9574f597ed2b96ff9e0d3dd7721e4eb443bb48e0c7b47b323e815b5580d244e7",
+      "reference_sha256": "db29d635d160a8144ac7d89c7370959a2ce58cc4ed3c42cc30e507a468f92e62",
+      "camera_sha256": "ba7e5eed89621f1b9bf3962d801e3f38b7cba5cbbe04dddea769551be98598b6"
+    },
+    {
+      "id": "random_card_04",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2002,
+        "tip_progress_mm": [
+          1.6067333471803191,
+          4.274640496195265
+        ],
+        "progress_mm": [
+          1.5698646070407822,
+          4.236627656773121
+        ],
+        "slip_mm": [
+          0.04639610200406655,
+          0.04965923014755351
+        ]
+      },
+      "ms": 7800,
+      "speed_ratio": 0.6819351468736774,
+      "peak_digit_n": 1.0309704666224457,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "5c475385e16cf4aca6b1b5eff583087dfaf0c58d74c1e84fef0b929f7fb26d59",
+      "control_sha256": "14f955c3d7212c9b27546b4998341fd5324a931fc1fabb6e840783705abb46c1",
+      "reference_sha256": "1d22e2aeb661086a4a869de100128b2bdcb63bc187963e6e7b14a1d44555e066",
+      "camera_sha256": "4faaee6507c99fbe3dd2937cfadd0b8a9d631e5a23a753923bc71087c9c28c90"
+    },
+    {
+      "id": "random_card_05",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1984,
+        "tip_progress_mm": [
+          1.497051658000308,
+          4.273252516257093
+        ],
+        "progress_mm": [
+          1.393863720756562,
+          4.149296572534822
+        ],
+        "slip_mm": [
+          0.10352402524994095,
+          0.12492781670397682
+        ]
+      },
+      "ms": 7660,
+      "speed_ratio": 0.6864392668312913,
+      "peak_digit_n": 1.6509258108638234,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "a7070fe9dae55107f58d851c9414778306db7306813f22297f10537986e86e74",
+      "control_sha256": "9f8d4219a84eb8df8a5cb406468318ed53e4a8875c17f8386ab495baf4a5865b",
+      "reference_sha256": "8427f9a796adcd03749f8337fbcac5428996789f595e3b7820198f489ee92b0c",
+      "camera_sha256": "f820c78aabd8964c8a139c396b9d6b8e42cf77da13d999739baf8299622b99e2"
+    },
+    {
+      "id": "random_card_06",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1974,
+        "tip_progress_mm": [
+          1.4707198622041073,
+          4.406394144400616
+        ],
+        "progress_mm": [
+          1.3763044495318246,
+          4.3081685970101855
+        ],
+        "slip_mm": [
+          0.09537462846341417,
+          0.0983103703469291
+        ]
+      },
+      "ms": 7560,
+      "speed_ratio": 0.6933342188133896,
+      "peak_digit_n": 1.155897843030477,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "90699c788bab60f5d083e2827aec695a50fd57589ba7e5012c64823c699184bf",
+      "control_sha256": "4c58a90be5c1799cac79f2821eb6a8cee10f259700dd858bd16a7e704b346327",
+      "reference_sha256": "7ed04705c3c01f6bc130b69cb18bf518fa2d096a1b30f9ba37ebeb1f4ec72287",
+      "camera_sha256": "c793f734c17591143e65a1fe569f543da4ed8560bd4104e8f58095a282f6bf39"
+    },
+    {
+      "id": "random_card_07",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2062,
+        "tip_progress_mm": [
+          2.1716535094765432,
+          4.379774467113329
+        ],
+        "progress_mm": [
+          2.084530535807197,
+          4.2656984471638015
+        ],
+        "slip_mm": [
+          0.08713068632043701,
+          0.11407895124770358
+        ]
+      },
+      "ms": 8380,
+      "speed_ratio": 0.6889098704104454,
+      "peak_digit_n": 1.2391136996289633,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "7800adac12781e54d7696c929e376346e6538ad9935ee11ce45b05d1dba4c252",
+      "control_sha256": "13692fe66b94f2636e8520a1b071c4e92cf6f0355565da2eef8ccf016eb17cc3",
+      "reference_sha256": "b01b4fc1661f0db8b1d9308692018b7d5e053cd16102c8b41380823a962135c4",
+      "camera_sha256": "7ab9cf724516a1766dd8b3149c4c9ec89b4cac07c49d649586dad3155bba8e53"
+    },
+    {
+      "id": "random_card_08",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2014,
+        "tip_progress_mm": [
+          1.6899733178295584,
+          4.2270039670892885
+        ],
+        "progress_mm": [
+          1.625592399508148,
+          4.16399698177691
+        ],
+        "slip_mm": [
+          0.09531076733839958,
+          0.08746469132241479
+        ]
+      },
+      "ms": 7920,
+      "speed_ratio": 0.6803187395255299,
+      "peak_digit_n": 1.0986895071909217,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "a72d7f8fd6934afe91fcf476d0e909510cafaf2c9f76c177c2a0234e3d3d7e87",
+      "control_sha256": "4a58e60b030d46ddfa957effa8755a1ddbde47eae174c01b22b25daa4a807373",
+      "reference_sha256": "1c2d867f0085ab13938908a767de12b257f43dfe09f0b474c95dfb8fb4d601c8",
+      "camera_sha256": "ef0a5f0ddfb06f96933d2748a2eff0342307aaa9561a16e7cd558307cbfd8859"
+    },
+    {
+      "id": "random_card_09",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2102,
+        "tip_progress_mm": [
+          2.378190857374734,
+          4.322440931539834
+        ],
+        "progress_mm": [
+          2.3302283751863553,
+          4.209429419804107
+        ],
+        "slip_mm": [
+          0.052888381614589676,
+          0.11343367773719727
+        ]
+      },
+      "ms": 8820,
+      "speed_ratio": 0.7007579696903887,
+      "peak_digit_n": 1.4326310058103262,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "52bdd7d2468e41ebd37d1317072f353b77c6ad08382237f862f1509325084c6f",
+      "control_sha256": "d60cb0eee9474e883e87a78c8a5876018266be21b4fdaa719498947c647279c6",
+      "reference_sha256": "375cd08f435124927e4b6f39cd7984ea788dc0bb4ea672cde3dae96bc5e4f189",
+      "camera_sha256": "b579e349650170e0d30157574eec2a51ef12e62217d8ab30a1eef0a008404c56"
+    },
+    {
+      "id": "random_card_10",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2092,
+        "tip_progress_mm": [
+          2.3576287418281288,
+          4.372551902677827
+        ],
+        "progress_mm": [
+          2.301144434329632,
+          4.289641276792487
+        ],
+        "slip_mm": [
+          0.05784639100470731,
+          0.08359059673726234
+        ]
+      },
+      "ms": 8700,
+      "speed_ratio": 0.6760098954603698,
+      "peak_digit_n": 1.1320044956125632,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "299bf071350c2847b81480a60fc92077edc6cfc0440984f6503c9fdf1110f7a6",
+      "control_sha256": "efd59ce23a5751920cba19c9a53a8cf0961f84bdab4e3e1012a77d1f9214baff",
+      "reference_sha256": "e9a69d1d9e8a7a0134bc1520e87dad293aff42075e72bc22d0be2b68bcdd2921",
+      "camera_sha256": "66b8e50cc1f6e511c6697255c517715285b864ff83545eb1dc42797d761d8f60"
+    },
+    {
+      "id": "random_card_11",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2092,
+        "tip_progress_mm": [
+          2.365412325649901,
+          4.381930238728223
+        ],
+        "progress_mm": [
+          2.287747810511535,
+          4.27352497702421
+        ],
+        "slip_mm": [
+          0.07779777786111003,
+          0.10870961125147138
+        ]
+      },
+      "ms": 8700,
+      "speed_ratio": 0.6857453264719126,
+      "peak_digit_n": 1.0340754636842775,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "590b49d4883fea6be49878050cf9360dc2a3c72b85f167e7d8d183349e78d33a",
+      "control_sha256": "7b029d6249b88ed13d9972c6e6132f7feda4292e371ab36a47dfb3dc68e79c15",
+      "reference_sha256": "4e9c58e09de02ac8d8f8cceb9766b70a903f55aed6f045bcba80434f03223021",
+      "camera_sha256": "114a583a76e2f92ee178016284ecf83f76a9b9e7bff6025f9b5c67ae7ebda821"
+    },
+    {
+      "id": "random_card_12",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1980,
+        "tip_progress_mm": [
+          1.451460527045442,
+          4.311716247265582
+        ],
+        "progress_mm": [
+          1.3828637490729943,
+          4.22513500760738
+        ],
+        "slip_mm": [
+          0.07184152165530383,
+          0.08692985480435372
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.6890151325387008,
+      "peak_digit_n": 1.205186022824792,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "616f6c184ef4af0520f158f0edf661fa247b7f3abeba89fe283793524e5b77a5",
+      "control_sha256": "3c4eec6d6e0af04bdff4cda6ea1889bf75576b2e00b383f39881067970b340c5",
+      "reference_sha256": "bee5613f62713fb2596b54fa993506b67061e66b70a7ce1d49e0d9026ab3ede8",
+      "camera_sha256": "fd3b529b3600e9244f188ee3083c230c2441c536fcebc5d97bb3653dcce6b709"
+    },
+    {
+      "id": "random_card_13",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2106,
+        "tip_progress_mm": [
+          2.4120479254877227,
+          4.349440123589096
+        ],
+        "progress_mm": [
+          2.3339846090219587,
+          4.251576748807435
+        ],
+        "slip_mm": [
+          0.07828197163883933,
+          0.09801850799095027
+        ]
+      },
+      "ms": 8860,
+      "speed_ratio": 0.7016884744688098,
+      "peak_digit_n": 1.176397463570288,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "d99bb091fe2ca9b414f2139b008a56b3121ecac8c4e1f0d7c3cc5ce988a3b314",
+      "control_sha256": "d470ba634bad8b2e2e25ac5e9fb530bd8eeb1786bb98c9de1b9464a516bceed1",
+      "reference_sha256": "6c0395d32352cb4a396da494cd25f4e7b16d5477d0a112df5d86d7a12be70337",
+      "camera_sha256": "7724849fc5fa387df1a35bc321143ccbbf89265e6b8ea6f97958fc17eb59a4fb"
+    },
+    {
+      "id": "random_card_14",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2012,
+        "tip_progress_mm": [
+          1.649100843771778,
+          4.1839192749150556
+        ],
+        "progress_mm": [
+          1.5942136863895597,
+          4.113632882266339
+        ],
+        "slip_mm": [
+          0.05856954117382738,
+          0.08007437218245192
+        ]
+      },
+      "ms": 7900,
+      "speed_ratio": 0.681118586019897,
+      "peak_digit_n": 1.2382419861776226,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "597ecf085c4fd9df08aece8e5a92ced2461cfce4dc365b6512420a726d3975bb",
+      "control_sha256": "a06f46cdece8e89d6a40d723bae8592dce3d4ef41be1e3c48486ac78ae8ec5ab",
+      "reference_sha256": "63cbc7205bf63aed5f16a5191d2f701b49d3f3b846730e676308d1e289a5cd16",
+      "camera_sha256": "4bc9cd8c65ade0631dcc920d556874f1976c2e6931d9dc866aa5ffcc51deffdc"
+    },
+    {
+      "id": "random_card_15",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2022,
+        "tip_progress_mm": [
+          1.8907014393406338,
+          4.393560851174619
+        ],
+        "progress_mm": [
+          1.830821098679018,
+          4.344551186179321
+        ],
+        "slip_mm": [
+          0.06182713725724763,
+          0.0493717869163091
+        ]
+      },
+      "ms": 7980,
+      "speed_ratio": 0.681456370524487,
+      "peak_digit_n": 1.000113307772232,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "8a945a8cf302547480b0f88d276fa92edd669e35434962146f8d7e57347a2729",
+      "control_sha256": "82ee96cce526b61a605d41acc95485c02a1d05b643dd0719f37dcfc060032cc7",
+      "reference_sha256": "3c3d86e54a448d96b0babbf9370244deeac8e239531f3ef944047c858da28f07",
+      "camera_sha256": "d7b996c4f2be646f35dec20ac2e97d6b0b0f59858da3da27f09db6e8b232999d"
+    },
+    {
+      "id": "random_card_16",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2038,
+        "tip_progress_mm": [
+          1.904012025816622,
+          4.257673673801996
+        ],
+        "progress_mm": [
+          1.8466196839251026,
+          4.178599558845551
+        ],
+        "slip_mm": [
+          0.07043159743407684,
+          0.0874217781948458
+        ]
+      },
+      "ms": 8140,
+      "speed_ratio": 0.673421203815492,
+      "peak_digit_n": 1.3353516577972577,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "ce1a16406e1d5d0ab675fa25ce9f769cfc0b89ecc14e970a20af828de2c151ec",
+      "control_sha256": "fa9d006e629b42dc2742d4bf6cd84ad7995b91758e403c4d407bcc330f3766c8",
+      "reference_sha256": "8258e619ad61fdc216c5c19c410bf9d86972cdb61dd47aa15d3ef5774d648b69",
+      "camera_sha256": "3828465cb7f1fea60ba5cc07a815474a921b629f6afa4a2c4f805b65060567c7"
+    },
+    {
+      "id": "random_card_17",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2054,
+        "tip_progress_mm": [
+          2.0779740418894774,
+          4.318042708851552
+        ],
+        "progress_mm": [
+          2.005353006400529,
+          4.214488122347125
+        ],
+        "slip_mm": [
+          0.0897674758644211,
+          0.11440770647969718
+        ]
+      },
+      "ms": 8300,
+      "speed_ratio": 0.673522195998595,
+      "peak_digit_n": 1.2311490159534384,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "a1b3bf3b4b7e0e294e53deedde76121e56fb5d3956dafdc613bafa5b41620b76",
+      "control_sha256": "7a007bbc695cca884c7cdb1d8282b20eebc2d3e62772f746ba0dc0249ef767e6",
+      "reference_sha256": "9f7c578a0bd810ad1e2b9c0f39fa01f3f681c876ecbbfa7a93cbcb24e3ac803b",
+      "camera_sha256": "7f6fcd45fd3bc392206db9ed0c6e567f3190f5d14a71af6974c1605378f8d337"
+    },
+    {
+      "id": "random_card_18",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1984,
+        "tip_progress_mm": [
+          1.5318799724298813,
+          4.314670026499593
+        ],
+        "progress_mm": [
+          1.455347594975518,
+          4.214911199030453
+        ],
+        "slip_mm": [
+          0.07664750136500056,
+          0.10079509877257521
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.6920577871981921,
+      "peak_digit_n": 1.0325109332394606,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "2ec92d5745989dff84cb0f4296445fe0f1cf25a5300c103a4670ae055e033f90",
+      "control_sha256": "a81d51c14da9555294886ea5f7cd224724a36e259a55e73e98d637bf3b60ca2f",
+      "reference_sha256": "4d9f19673990f441a85a9b21de84b5b75424dc418f89edcd1fcb96c56d279b09",
+      "camera_sha256": "91f10962ca3330b65ff77bb94af45338fc18f5fc644192b44150f691f2372822"
+    },
+    {
+      "id": "random_card_19",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2072,
+        "tip_progress_mm": [
+          2.1965266387195497,
+          4.303415144209262
+        ],
+        "progress_mm": [
+          2.091181293895474,
+          4.183881183026916
+        ],
+        "slip_mm": [
+          0.1059614425822076,
+          0.11959677791644849
+        ]
+      },
+      "ms": 8500,
+      "speed_ratio": 0.6850015131812877,
+      "peak_digit_n": 1.4120763771907494,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "85c77a639648fd82c685dca35c2187841d72a38d12242d342bac03b2bddc630e",
+      "control_sha256": "db26b518d3903e61c90a0a59538ad3ba93bfffab120f5f5d5012d95d79c4fa83",
+      "reference_sha256": "7c5543f424106159e2849c5adb55052c2defee0af4bdb127487e2ef4abf2ab64",
+      "camera_sha256": "5080dce7bf5936d81eeb7d72bfac2c4a30375e95247bdcae1a05a1f8bb28b1cd"
+    },
+    {
+      "id": "random_card_20",
+      "passed": false,
+      "failures": [
+        "not_held"
+      ],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2070,
+        "tip_progress_mm": [
+          2.2353034358175945,
+          4.384266861318834
+        ],
+        "progress_mm": [
+          2.139662483936798,
+          4.2604561936618595
+        ],
+        "slip_mm": [
+          0.09587934745595297,
+          0.12397002816160303
+        ]
+      },
+      "ms": 8460,
+      "speed_ratio": 0.6857658258854245,
+      "peak_digit_n": 1.5568287720971563,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "406f608d58ebb4b984c2f4811a16502cb572e04af6ab6333dc2903abbbbb165f",
+      "control_sha256": "5898530593a86a6df9b41b14d6b88f90093dd02772d6af221413adc4fa643558",
+      "reference_sha256": "1b60022f52acff066828ac6a9d7640616ea250dca7e65095dbd3db1f5b17cc11",
+      "camera_sha256": "70cc5ef9146775d24427c9f9f89c6b2e455c5c53c482b7e0f0c538644c578492"
+    },
+    {
+      "id": "random_card_21",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2086,
+        "tip_progress_mm": [
+          2.234264449755731,
+          4.265819510991769
+        ],
+        "progress_mm": [
+          2.185508107534223,
+          4.195116372780092
+        ],
+        "slip_mm": [
+          0.052947254652570185,
+          0.07463850376741112
+        ]
+      },
+      "ms": 8640,
+      "speed_ratio": 0.6678112431025042,
+      "peak_digit_n": 1.1804868486195534,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "46cfad63237eac9c851d366366859f83a5af3313a7152018abebe8626173205d",
+      "control_sha256": "737761de869c310e31961482316bc1efa8e10c4fae7913e934687cc0e9f4e915",
+      "reference_sha256": "c5ddc89b0622b3a7b6baf9088b30d6396f366e471a68a1732d37b4a47e565a34",
+      "camera_sha256": "eecc6aeef96885cf51e8953aa3236346ea1796c502d63187146b5f86e63a3233"
+    },
+    {
+      "id": "random_card_22",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2086,
+        "tip_progress_mm": [
+          2.3560051579528807,
+          4.3893689604971895
+        ],
+        "progress_mm": [
+          2.2591415126063996,
+          4.189865463490004
+        ],
+        "slip_mm": [
+          0.15689839247081722,
+          0.2572542477991531
+        ]
+      },
+      "ms": 8640,
+      "speed_ratio": 0.6914044024538493,
+      "peak_digit_n": 1.472411705320009,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "3491372badfb617939699c5e422a28345ce78e05cdaf708d349ca9ecfdaf088c",
+      "control_sha256": "3cba55b1d8a68358306cef0fb57bb7e5b8fd8a0b97a3e1a5f9de15aa50ffd157",
+      "reference_sha256": "684ed55430c586a3c28cc5964dda827ff9fc0677511ce12dba993f767d83d729",
+      "camera_sha256": "8a9371b1e3ce4a69d46ffbe4778b3f373926e92768b6c4a7bc0b3cd036c16b8a"
+    },
+    {
+      "id": "random_card_23",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1968,
+        "tip_progress_mm": [
+          1.3129050301663467,
+          4.3187959111515255
+        ],
+        "progress_mm": [
+          1.2741613550843807,
+          4.268449696317341
+        ],
+        "slip_mm": [
+          0.0438552665138067,
+          0.05934351762616712
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.6857920353748098,
+      "peak_digit_n": 1.0223034434439537,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "b5456f9f2a0941a7b540f5135a0c2c6f1da4ee010e0a0f419b27d1c9a5659eff",
+      "control_sha256": "01ce814207ce9e32dc047ac56db61f569608522ef9dd7ab2223423085de7b1ff",
+      "reference_sha256": "32b8518d45a1a942d7a454d4d62723acfe931c2c49e733d66b82125a4b6be70d",
+      "camera_sha256": "2938112008e39dd6cfc7774f0da32df1c6ed2969ab9e70729303c16dc9953726"
+    },
+    {
+      "id": "random_coin_00",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1988,
+        "tip_progress_mm": [
+          1.814939912633605,
+          4.725843031875212
+        ],
+        "progress_mm": [
+          1.5916874283273128,
+          4.4515500866078
+        ],
+        "slip_mm": [
+          0.2317320574588077,
+          0.27745088990732136
+        ]
+      },
+      "ms": 7680,
+      "speed_ratio": 0.6977693518918042,
+      "peak_digit_n": 1.5156936689832199,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "ca6a37a0c63e6fca271d2cf90c14181bbb855413629fcb1d6fbac0aae704eb79",
+      "control_sha256": "7cb1f6a9d7b9acc1fb87b9fba4f147b1cc346489ea82f11b8930bcf1937b0be6",
+      "reference_sha256": "039da59ac693a72fde53d0b61e749838f8b9baaf47f9f8145309df78fef417ae",
+      "camera_sha256": "216a7c6e2c38605d484fcc7d8afded93c59b09dcac526a9006aed2ba3efa6ae3"
+    },
+    {
+      "id": "random_coin_01",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2084,
+        "tip_progress_mm": [
+          2.522917636308187,
+          4.610344676892003
+        ],
+        "progress_mm": [
+          2.2303100664724647,
+          4.211787412317914
+        ],
+        "slip_mm": [
+          0.29334957697122566,
+          0.4034494378546982
+        ]
+      },
+      "ms": 8620,
+      "speed_ratio": 0.6747415445441972,
+      "peak_digit_n": 1.5908697499639946,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "c2dff4ee4845bfca3999a8f4334b98156c7fda5f8097af208f2931380e33790e",
+      "control_sha256": "752f4efa57ab9487a493960962929e02e6abaea2db512096109122c4248344e1",
+      "reference_sha256": "3d6dbc194b0bf6b4921062b8835cc61129c92d491385236b8e4ca9de78e3a769",
+      "camera_sha256": "eace21804d362f445f2d3814595fbe03f40eb9427ca86bfb9b4d7b0ed4b77fd0"
+    },
+    {
+      "id": "random_coin_02",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2012,
+        "tip_progress_mm": [
+          1.697436137132236,
+          4.252342363085807
+        ],
+        "progress_mm": [
+          1.5197130715561404,
+          3.928603358082418
+        ],
+        "slip_mm": [
+          0.2711267488671273,
+          0.39721096779070997
+        ]
+      },
+      "ms": 7900,
+      "speed_ratio": 0.6783965427805257,
+      "peak_digit_n": 1.5346282357032186,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "2f856ded8b46d1a0e8d084de2c0c192780c826e843e10b94915d0d2351a403d7",
+      "control_sha256": "ee26bbe799b1cd59da2adfa9b5920cc9e5db092bf86891a2a826795ab3669310",
+      "reference_sha256": "325d11ab7022fe33e904e23368df5b2a804da4976a5303f12423456a4fccfd2c",
+      "camera_sha256": "3a19da46112cef938d25df9d40a41402011c32a179e05920fb557ad5e1238698"
+    },
+    {
+      "id": "random_coin_03",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2078,
+        "tip_progress_mm": [
+          2.541024690940656,
+          4.675763092834284
+        ],
+        "progress_mm": [
+          2.205066154710834,
+          4.307735909566384
+        ],
+        "slip_mm": [
+          0.34948372620073226,
+          0.3792292166626575
+        ]
+      },
+      "ms": 8560,
+      "speed_ratio": 0.677677009235555,
+      "peak_digit_n": 1.6150389246115122,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "7f7f24cd6e13f37ba0a90d4f9e78710c754cf03286abd915e23248065cc3837b",
+      "control_sha256": "d96c6c456abe77910b8563051fff44e3508be9a51a1613dd34e1006ed0692b93",
+      "reference_sha256": "99669c59ae890c56bd543c75c829af05c660f746e6e77bc938096a2c469072ec",
+      "camera_sha256": "acf2bec454e81f82e01c473b9e288ab3f2f498b175e153651a3edf4a9dcab310"
+    },
+    {
+      "id": "random_coin_04",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2070,
+        "tip_progress_mm": [
+          2.583150763891339,
+          4.732205221943767
+        ],
+        "progress_mm": [
+          2.421274942687572,
+          4.470221532637916
+        ],
+        "slip_mm": [
+          0.1625871341753014,
+          0.26198640574533627
+        ]
+      },
+      "ms": 8480,
+      "speed_ratio": 0.6881598910164936,
+      "peak_digit_n": 1.442103952167546,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "bedff00eb4f5e98ad76acf36fd5fa4de41feffd2111dc72177ea6b22e4d4a81d",
+      "control_sha256": "649c7889020440c5d4092bb76606810b08ca06975a9d484cf452b3ccd07aefbf",
+      "reference_sha256": "25bf681f0866f9eaa49835460f6128603f183a5b9fab1497eccf861d3cd43e31",
+      "camera_sha256": "40d0b791a8f3d8b2fd0dd81a05068e0cbd5a4812f10bd3c1a42b9d4e8f88f391"
+    },
+    {
+      "id": "random_coin_05",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2040,
+        "tip_progress_mm": [
+          2.2018887672500136,
+          4.5740773064452425
+        ],
+        "progress_mm": [
+          1.9199931927593037,
+          4.336369684282675
+        ],
+        "slip_mm": [
+          0.2872100254568891,
+          0.24171868424725074
+        ]
+      },
+      "ms": 8160,
+      "speed_ratio": 0.6780728814014114,
+      "peak_digit_n": 1.5563409063912412,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "fd27eddd5d1f2e1f298888458e352609930437bada0bb7b200f7de5b3a34e646",
+      "control_sha256": "c3c22ee893d963f45cb5af7d3a649f9ec7b9b882803403b3df3394f3d4849f83",
+      "reference_sha256": "300e8cf7d83d814e09f795d45d2f18f0c237d83d09cfa31d56ec0ec2202d2b6b",
+      "camera_sha256": "d72e562be41b6a8447e9944ce122425ca7dca2376c5b636d9ea166f41b49b251"
+    },
+    {
+      "id": "random_coin_06",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2060,
+        "tip_progress_mm": [
+          2.452849931025336,
+          4.7095001120588735
+        ],
+        "progress_mm": [
+          2.258131773313981,
+          4.431156689763974
+        ],
+        "slip_mm": [
+          0.1981654794544029,
+          0.2818455901332919
+        ]
+      },
+      "ms": 8360,
+      "speed_ratio": 0.6843978069594705,
+      "peak_digit_n": 1.5630803293511486,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "3d352b93013c5be0a37158237b387e66617dbcfa5a912f1dd6e3ecab912669da",
+      "control_sha256": "4f13d495c053896c1add152a6913ef4ae695ad17a488480a2df10a4f60251b30",
+      "reference_sha256": "e3d38b47735aa22a6ab9aa212c7386bc40d09d1fa73d340c7aee0cd2283d4a14",
+      "camera_sha256": "0c359c79cdebaad8838360fac2f9f89e3d8e5a6ebfef2dcd36f81a5f7ba4fc5d"
+    },
+    {
+      "id": "random_coin_07",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2016,
+        "tip_progress_mm": [
+          1.9784699986353687,
+          4.5575519749013615
+        ],
+        "progress_mm": [
+          1.795350047224344,
+          4.312685716616354
+        ],
+        "slip_mm": [
+          0.20704320380323804,
+          0.2647011846017252
+        ]
+      },
+      "ms": 7940,
+      "speed_ratio": 0.6802254751612709,
+      "peak_digit_n": 1.6493340463344932,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "ab003f1c1e631986860cd61ed0532d3d3bb3736347ee896f39a6d1315c74a5ed",
+      "control_sha256": "f6da6e68972592fbe91a5f92de16265e1fbdf6e56ea02d909e81a4b47e399104",
+      "reference_sha256": "eddda31764fa7cc4f66c4d4481a1da2f8810d8d397ca70ecb96df113bd963807",
+      "camera_sha256": "e377507145fb91607bdf0d3c3ae0531267a3d5a546e7f4b34731b0408c9038ac"
+    },
+    {
+      "id": "random_coin_08",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1996,
+        "tip_progress_mm": [
+          1.7616767079154265,
+          4.4201176741218555
+        ],
+        "progress_mm": [
+          1.6691488075331296,
+          4.355059474903261
+        ],
+        "slip_mm": [
+          0.13148513110561283,
+          0.0778819810127195
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.689968820490171,
+      "peak_digit_n": 1.098438391480614,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "c5e2e255d5647a3d95239cd820acffa1cfcd0bf9233e20a12fb4542e7e64f657",
+      "control_sha256": "20b6bd6898579203a089e841bf129cd04c566f964521eba5d4986fde81f0cd4c",
+      "reference_sha256": "f2fecdb61fff9fec77324277f2527e69dcd7c1b12db74225c6835bdd7103105b",
+      "camera_sha256": "e791b93c961554dc0ead503114f0e45fd51c8a565be7302eab5fe01c463a25e5"
+    },
+    {
+      "id": "random_coin_09",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2006,
+        "tip_progress_mm": [
+          1.9032568910283987,
+          4.546341756271942
+        ],
+        "progress_mm": [
+          1.8286248402572465,
+          4.417334038524284
+        ],
+        "slip_mm": [
+          0.12412784122818407,
+          0.15494426377530304
+        ]
+      },
+      "ms": 7840,
+      "speed_ratio": 0.7076881623306158,
+      "peak_digit_n": 1.4571423703021533,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "bd270593b77ab8e2bdbd5ca5d314b8309b4c543534af25cf865c0a86e49d2256",
+      "control_sha256": "9c48653519234499aa0536f47a4fc00ec2e9225bb5739b814e48ece6710810c4",
+      "reference_sha256": "a66c84c358857f514c5a7cc60d46a2a8c4777c2973b29564178edf842cc93c74",
+      "camera_sha256": "acdce8e224b2a5e2e96068acc1e6ea0e9c35162217e7c16a7b1178696e86f4f1"
+    },
+    {
+      "id": "random_coin_10",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2078,
+        "tip_progress_mm": [
+          2.3904081550097547,
+          4.493410126999219
+        ],
+        "progress_mm": [
+          2.0829810491822633,
+          4.116070602894304
+        ],
+        "slip_mm": [
+          0.3114840744084043,
+          0.38065909821247884
+        ]
+      },
+      "ms": 8560,
+      "speed_ratio": 0.6714910310198536,
+      "peak_digit_n": 1.6356442013920462,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "5c77d5fbc2ac25ab941ef09128f20a82293a307b95b0beaa27933e366e7da4c4",
+      "control_sha256": "6c7556bb98e5376bcf764239a53cffa98c5f65d50d49cc3458c571da1f750b64",
+      "reference_sha256": "aa50ec24026a52b945660bcea302c18e922a7898c8ee18de95141e865299c1e4",
+      "camera_sha256": "e200394a7d954baa7adcf9b1a8521fe42a39966d281ccc7918591aaba4291af8"
+    },
+    {
+      "id": "random_coin_11",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1972,
+        "tip_progress_mm": [
+          1.4624736101535512,
+          4.4327574107044825
+        ],
+        "progress_mm": [
+          1.3435573382765367,
+          4.2789133898544405
+        ],
+        "slip_mm": [
+          0.17700557985109983,
+          0.17320332695917026
+        ]
+      },
+      "ms": 7560,
+      "speed_ratio": 0.6855579983839908,
+      "peak_digit_n": 1.5352825839224515,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "4ae63752f0c073a8888d38139cb9f6ae75096b9a86d7ab6acb96f39a10666fa5",
+      "control_sha256": "fa2456764ca819925af4dcc21622d9f6055591468bb922d05dc2b6b871a73a58",
+      "reference_sha256": "0eaffde9e021f055a06196cefd66754c6b038134633e33a1d07a549df66c8d77",
+      "camera_sha256": "9a44b3a33b41c400bded56c3e5bc3cc1918db80ff84f6dfad0bad67f6e008359"
+    },
+    {
+      "id": "random_coin_12",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2002,
+        "tip_progress_mm": [
+          1.879825697516784,
+          4.631624448749948
+        ],
+        "progress_mm": [
+          1.7312404891119861,
+          4.489847972164582
+        ],
+        "slip_mm": [
+          0.1725532276620564,
+          0.15536495486717644
+        ]
+      },
+      "ms": 7800,
+      "speed_ratio": 0.7057809035401086,
+      "peak_digit_n": 1.565549049304061,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "d57ef6feb34db90ceffc0236544a60405c2ed4f76350d9a982ebb8681ea09c6f",
+      "control_sha256": "80a1beb9b850759b583eb0b3b029cf869b69fc9a400785216a99b11c6eb14dd4",
+      "reference_sha256": "09e11ac922d960c507218f6ea053fdcbb60fcbd4f4ad7dae80803b35a7512266",
+      "camera_sha256": "e68ee7ce9b3e10c3b45f9afe1ec0926023765de5faf6d5d8e300b720c4d095e4"
+    },
+    {
+      "id": "random_coin_13",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1970,
+        "tip_progress_mm": [
+          1.4894977728434688,
+          4.565780200452583
+        ],
+        "progress_mm": [
+          1.363662603380617,
+          4.37495250694663
+        ],
+        "slip_mm": [
+          0.14291734403767886,
+          0.20920526237999867
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.7058469267030213,
+      "peak_digit_n": 1.5246560700166258,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "bd2d9f2a524934a5c399ad0ed28d8b13fe0ce30e867aadb197aec8b88ea02e96",
+      "control_sha256": "b3976722ae8e382e82ce12916703aa23836a99eea786ad3565f6dd188d597484",
+      "reference_sha256": "8759867ec7e1af99424f920faefb30b32eb47361defbab51fa710b483053e330",
+      "camera_sha256": "e13c54a99d273daec781e808e44090b446e88d0ddb905671409bae96a19260da"
+    },
+    {
+      "id": "random_coin_14",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1970,
+        "tip_progress_mm": [
+          1.5874827847813158,
+          4.616157537067681
+        ],
+        "progress_mm": [
+          1.4524774861443797,
+          4.413362784572146
+        ],
+        "slip_mm": [
+          0.16007468766030825,
+          0.22218756248733257
+        ]
+      },
+      "ms": 7540,
+      "speed_ratio": 0.6874964183998077,
+      "peak_digit_n": 1.3206399449165362,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "0afe0eed4b196179bfab67b794d284876096dceee00613cc2031736108498063",
+      "control_sha256": "df4733a635be6d1c591cc5a58d9e8987186ac91ac3d4aa6e3bf6abd9a6a8bae5",
+      "reference_sha256": "485b43c6edb5a308f42cd9cc20971769333c0b1e59b9a3421b31da4c08683dc5",
+      "camera_sha256": "e76cd5a47f5fd14b5b108a55d7056e5ccb8bfe23a94f6697e6299d20d5950d46"
+    },
+    {
+      "id": "random_coin_15",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2032,
+        "tip_progress_mm": [
+          1.9282919913873844,
+          4.337627099870753
+        ],
+        "progress_mm": [
+          1.7660165360155535,
+          4.112623238423624
+        ],
+        "slip_mm": [
+          0.2187620520040852,
+          0.24533273135839284
+        ]
+      },
+      "ms": 8080,
+      "speed_ratio": 0.6759731628587654,
+      "peak_digit_n": 1.3740088102552808,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "33d4ea246c594a6de6a9a6b6f7e174338cb435f5a337fba75fbf9379d4502a69",
+      "control_sha256": "edb34883028ddd9046acb97e404122f70eaef25e6ff0b8d257794f7ab13db1d3",
+      "reference_sha256": "967cdbbe272b871937a2eac6a44814277e7c899fcd145a19931412a38a31ccfd",
+      "camera_sha256": "e9326a10e364e17a2146f91c4f2287301a22a95773b014a4bc8c5fabbc6ec22a"
+    },
+    {
+      "id": "random_coin_16",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1998,
+        "tip_progress_mm": [
+          1.9462717244361323,
+          4.669934153600938
+        ],
+        "progress_mm": [
+          1.7705062757825558,
+          4.452618985437773
+        ],
+        "slip_mm": [
+          0.1782321059203326,
+          0.21800193693268619
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.6970290637412391,
+      "peak_digit_n": 1.2765229149521455,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "1439f796732ec148a4463ec326d1908db117099305da33ee289d8caccd7e1faf",
+      "control_sha256": "561289d2d54a060bdeb791a3d0ae047067048f8dcb26813403fc432f86da67a2",
+      "reference_sha256": "380ce062f4cbdf4203eea72b913c7ca28ae133445b77b81a03c4d2f487616b53",
+      "camera_sha256": "a9e21d23dba23005058e2aaf67469f9f7e87b656be1040c6ba154da9e899898e"
+    },
+    {
+      "id": "random_coin_17",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1978,
+        "tip_progress_mm": [
+          1.6857365439909973,
+          4.674974727282013
+        ],
+        "progress_mm": [
+          1.4842780479167357,
+          4.502374140806841
+        ],
+        "slip_mm": [
+          0.20657933295522937,
+          0.1757671488760071
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.7004295210314351,
+      "peak_digit_n": 1.4948707606427567,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "cf483d5e1a2c5fc726324f429064ee3411a006c58af250f006931ad79b60cced",
+      "control_sha256": "19e03d37d7d5d4e42896c3c7dafe9ff3f93bf0efc1a1c393befe48e189b9a77d",
+      "reference_sha256": "9d0c5e8c64aac24450098fd7f229110e92ccb566a79f88d9ab3b90e6baf1c97a",
+      "camera_sha256": "0de2b68a67257000595d4347ba36af7b14662ac3526a12e57bbf07ff28c51271"
+    },
+    {
+      "id": "random_coin_18",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2064,
+        "tip_progress_mm": [
+          2.5193143312777404,
+          4.767007330945586
+        ],
+        "progress_mm": [
+          2.2631216811063766,
+          4.500685768762115
+        ],
+        "slip_mm": [
+          0.25933117452069426,
+          0.26644368884513325
+        ]
+      },
+      "ms": 8400,
+      "speed_ratio": 0.6858900390251969,
+      "peak_digit_n": 1.5317048232853046,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "ed36fd01b780b102ce70e6857ad57638d622e08177f45a0beb00bcc626bb22a9",
+      "control_sha256": "0d4ecdb00c1cedf8ad83039f467e0c8f20a658492844976247c5a43da3b7a13d",
+      "reference_sha256": "a7798fcbfcce1e02d789fa64a9b62a0bbb0bdd3c95eb73b787b59ce7d71453ea",
+      "camera_sha256": "48726ad515be6db9770b79a4ff0dc690b5d33ebe0633a769cbd89cc7e903fcd6"
+    },
+    {
+      "id": "random_coin_19",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1988,
+        "tip_progress_mm": [
+          1.5126310196301578,
+          4.232139763114179
+        ],
+        "progress_mm": [
+          1.4127399097009221,
+          4.099764928624125
+        ],
+        "slip_mm": [
+          0.17873870992322752,
+          0.20844539532072523
+        ]
+      },
+      "ms": 7520,
+      "speed_ratio": 0.6886535186821525,
+      "peak_digit_n": 1.3385690089185864,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "d87dc3f3ed8eae54fe294cae1cf0981ba981c4c84327c8b4dd5b9c7c73abdb98",
+      "control_sha256": "2613f9279c4a06ade885e023870959e7a88f985138837caab2cffb3374f0d11a",
+      "reference_sha256": "2b812f1b001646804d76b7f8546a8f0d9604b6e4c2a62164a7e4dfe67214a555",
+      "camera_sha256": "7b360560ff4be376c4d144a843250333bb391b77f3df9ea549f6ddb16d2f44e2"
+    },
+    {
+      "id": "random_coin_20",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1990,
+        "tip_progress_mm": [
+          1.5104671157362382,
+          4.266817409952046
+        ],
+        "progress_mm": [
+          1.4052558999830174,
+          4.105073781374947
+        ],
+        "slip_mm": [
+          0.193287058877843,
+          0.2304037026301674
+        ]
+      },
+      "ms": 7700,
+      "speed_ratio": 0.6822334266786633,
+      "peak_digit_n": 1.2143873664968496,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "c515548d12e219e1d9ef631c27f519c21d60b4794062a664387fb73e9df48fb4",
+      "control_sha256": "bbb35c17bfb8ff526908b72a8ef44588f806bbdf2b0d1b1875cc4cdab51e6cb8",
+      "reference_sha256": "cc12492058788bda26ed758985653172c5ea0200f81d7e96a541ecce92024bfc",
+      "camera_sha256": "8f8644c702c7f6a669bc790e1a4a18b846033ace71c1f949982f4574c1595729"
+    },
+    {
+      "id": "random_coin_21",
+      "passed": false,
+      "failures": [
+        "no_slide_evidence"
+      ],
+      "outcome": "no_slide_evidence",
+      "probe": {
+        "ms": 2086,
+        "stop_xy_mm": [
+          153.82635340204442,
+          61.93067132152125
+        ]
+      },
+      "ms": 3666,
+      "speed_ratio": 0.6668756127587975,
+      "peak_digit_n": 0.8649960723374226,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "1f6d2b60da55bd3d275193596d7a63dbe81158a8e81e7ccdf86946228cb2b1c0",
+      "control_sha256": "5dcdea4bf27e725442896928ddeef80b9bd0cc3b97088612729ae18510c8e81a",
+      "reference_sha256": "4c730238d384003cff9d311ca84055426147a25b17193ab5e21e15c6e69a0d1e",
+      "camera_sha256": "fcf32b9cf050bfbd7c393678fb264d677abcd97c01c009ac115afb92098cf459",
+      "stop": {
+        "brake_ms": 326,
+        "max_tip_from_start_mm": 9.150298689256143,
+        "end_motion_mm": 8.74684823034075,
+        "settling_mm": 0.00046887234351392245,
+        "table_mean_n": 0.06392664599645576,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "random_coin_22",
+      "passed": false,
+      "failures": [
+        "no_slide_evidence"
+      ],
+      "outcome": "no_slide_evidence",
+      "probe": {
+        "ms": 2086,
+        "stop_xy_mm": [
+          152.40914268282182,
+          65.83447325422534
+        ]
+      },
+      "ms": 3666,
+      "speed_ratio": 0.6504828967892814,
+      "peak_digit_n": 0.7573140451002445,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "dfca272aa33c8feb54ee1431e17b6d2e7db8ee0b7d03ed49f80bd02b69a22e1b",
+      "control_sha256": "115408ac915724cf8245edaeeda3482c6c6cbec2c8ee113204709ebc2c6cd1c9",
+      "reference_sha256": "86378dc571042d1c277b6b6b53df7352067923a01e646e68e0e7a778e3105b27",
+      "camera_sha256": "b064fb80338d73b4a3b13826376c76682b031443cc21d725577e87ee8415886f",
+      "stop": {
+        "brake_ms": 326,
+        "max_tip_from_start_mm": 9.21716834999051,
+        "end_motion_mm": 8.956128235581472,
+        "settling_mm": 0.0004133947163015325,
+        "table_mean_n": 0.07031435187965548,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "random_coin_23",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 1978,
+        "tip_progress_mm": [
+          1.6212865081208787,
+          4.604753439842465
+        ],
+        "progress_mm": [
+          1.4226468188980668,
+          4.40590693062775
+        ],
+        "slip_mm": [
+          0.20316138037815798,
+          0.20090544101080351
+        ]
+      },
+      "ms": 7600,
+      "speed_ratio": 0.6861844486371876,
+      "peak_digit_n": 1.5566333886607318,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "9c93d3a9e5164809a6b8a89c3c781afcf450283dc29beb5e22fab2671118c1ee",
+      "control_sha256": "bb33bb7e3f373ee6f59e91d5dfe7c41a27c730899a2568354b258a4af71b33ee",
+      "reference_sha256": "63a1b2e01ee014c1c883f1ec9213a7c5b662a46daed43b8e04501068d30c80bb",
+      "camera_sha256": "0c368f6bb42b2fb20c6ce2b1d3c167388b0aa53cd9fddc25c912d41815d0b0b9"
+    },
+    {
+      "id": "slippery_card_00",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2054,
+        "tip_progress_mm": [
+          2.0653645925316453,
+          4.311169577366792
+        ],
+        "progress_mm": [
+          0.010162078115589062,
+          -0.04279290419799574
+        ],
+        "slip_mm": [
+          2.0569857868337564,
+          4.355395954572659
+        ],
+        "stop_xy_mm": [
+          138.59582991901004,
+          29.95617072055248
+        ]
+      },
+      "ms": 3634,
+      "speed_ratio": 0.6477280732147013,
+      "peak_digit_n": 0.7680738316282996,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "bbaaa746ff238d045888942cc27a3d498001f79116614919efb46683969205c1",
+      "control_sha256": "9a191193d90fa79e75fefad60050f444c5a6668506eec0b23798b22b5831c03a",
+      "reference_sha256": "1f8007a1f38f89d11415b4252f1654d1fd67cb315a766172a30e3c7d0895ced4",
+      "camera_sha256": "817073f7cdca66e4d12d5dfc8f351f1797ea3264593165b15e72ed5ce238d872",
+      "stop": {
+        "brake_ms": 294,
+        "max_tip_from_start_mm": 9.671136007465284,
+        "end_motion_mm": 0.024832369957646077,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.010628228902693547,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_01",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2108,
+        "tip_progress_mm": [
+          2.3591607353467863,
+          4.289014936965216
+        ],
+        "progress_mm": [
+          -0.026630434024876026,
+          -0.011967357440015071
+        ],
+        "slip_mm": [
+          2.3874039435040926,
+          4.3018201747221765
+        ],
+        "stop_xy_mm": [
+          183.95404667737054,
+          61.36670110433438
+        ]
+      },
+      "ms": 3688,
+      "speed_ratio": 0.7076965974935328,
+      "peak_digit_n": 0.551186353994888,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "e886dd5ba2e7a3d887f265bdb24aa14caaca50ed4e2d3228c24d0493e5eaf796",
+      "control_sha256": "6c999645ac84114001622c83e8c464ffd34521bb73e698606c301aae7d99a314",
+      "reference_sha256": "d00a0c12b04ce29954248a0263244038ec99c79c6e4a93b3589085602c6a44e5",
+      "camera_sha256": "b6b780bd194e41d7d1ef47de6475fa335e38d725f9b811bafeda9f6a4e084065",
+      "stop": {
+        "brake_ms": 348,
+        "max_tip_from_start_mm": 8.603714252100854,
+        "end_motion_mm": 0.019729160567532444,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.010909371114370986,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_02",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2012,
+        "tip_progress_mm": [
+          1.7611309032430262,
+          4.311807548358872
+        ],
+        "progress_mm": [
+          0.009537141218402219,
+          0.009537141218402219
+        ],
+        "slip_mm": [
+          1.7524580734042903,
+          4.3027621648311944
+        ],
+        "stop_xy_mm": [
+          105.62954667766859,
+          3.1873171966384115
+        ]
+      },
+      "ms": 3592,
+      "speed_ratio": 0.638986580173794,
+      "peak_digit_n": 0.6128334002982492,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "48fc452d26ca2c98d11aa3a76db098fa9702d8b6e35156e51d555c7d9498bafa",
+      "control_sha256": "a8b6b2e64d5720c9e178dc524cafc16dd983904008da6d6748c6d879815249a3",
+      "reference_sha256": "5f7e740837ea5db0da5a1f0fe3900ae700c0bea5f0872188952b9223264b0e9c",
+      "camera_sha256": "ed4a8d2aeb4088b7914c800adc708f5b7e4092e36204a7566222b8fa6462443a",
+      "stop": {
+        "brake_ms": 252,
+        "max_tip_from_start_mm": 10.82407401097478,
+        "end_motion_mm": 0.0175238983161813,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.010944976040874313,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_03",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 1984,
+        "tip_progress_mm": [
+          1.5418267933022705,
+          4.41195576928371
+        ],
+        "progress_mm": [
+          0.007612753302950906,
+          0.00368703707686723
+        ],
+        "slip_mm": [
+          1.538240105400025,
+          4.408648286511733
+        ],
+        "stop_xy_mm": [
+          64.35753891142001,
+          -46.38621135628557
+        ]
+      },
+      "ms": 3564,
+      "speed_ratio": 0.6177039708404366,
+      "peak_digit_n": 0.7453688597324583,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "740d1e1566c83e88ffe040daf8b22a2d2e3bf732a369607a732932e274567c91",
+      "control_sha256": "af7f1f3c010b1b660d8e5606768d89fbc4a1f0c1753f45fd992514a2c452e852",
+      "reference_sha256": "8cbe99e79f82359109cd9c1041a58c96964f32c3c03389c54f7c5d5a7d4ec6f8",
+      "camera_sha256": "fd925ea9b216c5994682fa2bbe515e3a1c06c36a6490260093ae34ef07dcfbd2",
+      "stop": {
+        "brake_ms": 224,
+        "max_tip_from_start_mm": 12.124084543233526,
+        "end_motion_mm": 0.015797485753329232,
+        "settling_mm": 6.880616557439769e-05,
+        "table_mean_n": 0.011064437586945012,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_04",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2102,
+        "tip_progress_mm": [
+          2.3038264479009767,
+          4.257558239005937
+        ],
+        "progress_mm": [
+          -0.012421454452063819,
+          0.04376644194992975
+        ],
+        "slip_mm": [
+          2.3192934304709145,
+          4.216395378078647
+        ],
+        "stop_xy_mm": [
+          174.07527297213753,
+          73.01613821037492
+        ]
+      },
+      "ms": 3682,
+      "speed_ratio": 0.6803157057675872,
+      "peak_digit_n": 0.45939794708801474,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "c8dba0d870973e245b00bf1017a281b84171d98310369b04aa304c9bcafb797a",
+      "control_sha256": "04aaabbf35c93bae8820a293900784c8e1660cc7953c03e11048a0db4c171482",
+      "reference_sha256": "a99cd0e80af828696900281b142089d691b5c301b3a899a548f3b3f256146dc0",
+      "camera_sha256": "9b543a532c619b18aa582a94a5aa11c5bc7ef34779a842c39508bdc63347e9f5",
+      "stop": {
+        "brake_ms": 342,
+        "max_tip_from_start_mm": 8.659043391007845,
+        "end_motion_mm": 0.022874400741665683,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.011598795536867783,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_05",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 1972,
+        "tip_progress_mm": [
+          1.382346686782382,
+          4.297574038243649
+        ],
+        "progress_mm": [
+          0.011355898468686563,
+          0.011355898468686563
+        ],
+        "slip_mm": [
+          1.371115823893941,
+          4.286276052050946
+        ],
+        "stop_xy_mm": [
+          55.96587023011601,
+          -32.126854621505366
+        ]
+      },
+      "ms": 3552,
+      "speed_ratio": 0.6190782216004228,
+      "peak_digit_n": 0.856540107187228,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "16262896c4f5560bac255470a9227aeb91caa010207c3df474988b19d09ddf99",
+      "control_sha256": "183cf863248147f53abbba0966d9d64a422d40c9db579a428efbf5ae34056b29",
+      "reference_sha256": "ecd3aaaba192dcf8fec8babd9bd0710d4a52f88027fe6f7ca02d401193e0c398",
+      "camera_sha256": "1e1407fec2201811411529beb0b813e6376679443a2ac17ce3d8657a6a775bab",
+      "stop": {
+        "brake_ms": 212,
+        "max_tip_from_start_mm": 12.29361500589901,
+        "end_motion_mm": 0.012356727098525883,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.012388500419010955,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_06",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2018,
+        "tip_progress_mm": [
+          1.798075635226633,
+          4.306075459171455
+        ],
+        "progress_mm": [
+          0.018506643944562088,
+          -0.0012425497991888678
+        ],
+        "slip_mm": [
+          1.7797866025563842,
+          4.307349257523489
+        ],
+        "stop_xy_mm": [
+          109.44966709546893,
+          -22.849571950884613
+        ]
+      },
+      "ms": 3598,
+      "speed_ratio": 0.6374605326144069,
+      "peak_digit_n": 0.6334216002739603,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "f55184644babbb37fb1f8792d5d69db03fea48ef86c0c1f28a471282674c7c7a",
+      "control_sha256": "6f54d2d796abe7deb835abad89e7f9221b053c71d97a9f3af30fbb6bad8af5e3",
+      "reference_sha256": "23f10fd455d6f314d8a52b782b0e690b61991e25f35eccfcb4f53d148395d260",
+      "camera_sha256": "fab3d8ffaf3fe8ba7c0cb97439912100b5f7261563743a5b3e4c9bd1651d276d",
+      "stop": {
+        "brake_ms": 258,
+        "max_tip_from_start_mm": 10.62136643411091,
+        "end_motion_mm": 0.020626550543661186,
+        "settling_mm": 0.0,
+        "table_mean_n": 0.010650412928809489,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_card_07",
+      "passed": true,
+      "failures": [],
+      "outcome": "confirmed",
+      "probe": {
+        "ms": 2042,
+        "tip_progress_mm": [
+          1.9871451769937853,
+          4.301624286480155
+        ],
+        "progress_mm": [
+          1.8989299218391933,
+          4.142416495646841
+        ],
+        "slip_mm": [
+          0.0893911336291334,
+          0.1592904065558946
+        ]
+      },
+      "ms": 8180,
+      "speed_ratio": 0.6790614196689742,
+      "peak_digit_n": 1.642258725391344,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "f228929596d64c8d0a3c48af87a1396bcf80ad6740e0b6a2a3865c1f8b7e43a7",
+      "control_sha256": "14ea0cfa504d8914a5716c13684ca6510c53b5faeea9f1a8d0f129cc8e71340c",
+      "reference_sha256": "8c7bc5b9e00abbfa6e17b4c0762b175ec7838b2135a49a6c1599a8f133d52c32",
+      "camera_sha256": "c5150f0df66e1934a9a78afb3f9dbc81a3e58138559192f1db99001eaea5042a"
+    },
+    {
+      "id": "slippery_coin_00",
+      "passed": false,
+      "failures": [
+        "coin_outside_pinch"
+      ],
+      "outcome": "coin_outside_pinch",
+      "probe": {
+        "ms": 2064,
+        "tip_progress_mm": [
+          2.4845696629586858,
+          4.728229253552677
+        ],
+        "progress_mm": [
+          1.8864232344928589,
+          4.041294689581237
+        ],
+        "slip_mm": [
+          0.6056406619147506,
+          0.6886255364679499
+        ]
+      },
+      "ms": 5260,
+      "speed_ratio": 0.6872144242408257,
+      "peak_digit_n": 1.474046328536046,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "35d5c092989e24489bc4093ba196eb92deb1c9a4149a8e363909719e2721c2b1",
+      "control_sha256": "0a5c5e0ffdb39fe84f4bce3b61bcd145ad4065e1fb46dacded4844c66df3068a",
+      "reference_sha256": "588fe868f3f4adb98b51f4a3aea37f0d2561da455db539d61b69d5400247320a",
+      "camera_sha256": "18afe6e1fa014a0b455a9d3828cf098d015263d683b06f258471553c319084ac"
+    },
+    {
+      "id": "slippery_coin_01",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2102,
+        "tip_progress_mm": [
+          2.667008240929382,
+          4.6451456588144415
+        ],
+        "progress_mm": [
+          0.06690943859374689,
+          0.09393613447717701
+        ],
+        "slip_mm": [
+          2.61009929225707,
+          4.5610428438487345
+        ],
+        "stop_xy_mm": [
+          179.6422656257335,
+          8.553459684026999
+        ]
+      },
+      "ms": 3682,
+      "speed_ratio": 0.6637813492062924,
+      "peak_digit_n": 0.6687105680689939,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "267e2ad33f48e4044e3c61d9bd7c555885e779cda88b72d678899f8f8da7dd9f",
+      "control_sha256": "8378a41d85020ea7a8db9e2215286c40d459ffe83ee224103adc106a0914eb72",
+      "reference_sha256": "aa73a022acc4b11f91829835a29bdbf51b74faefdbbd7b05751ebdd4a3c01927",
+      "camera_sha256": "0514d6dd493082df0558801ab58b2faffbed2673108abd4f7691b8ec5b15012b",
+      "stop": {
+        "brake_ms": 342,
+        "max_tip_from_start_mm": 9.125677154558412,
+        "end_motion_mm": 0.27910048847964164,
+        "settling_mm": 0.000484774029017962,
+        "table_mean_n": 0.08289065341505004,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_coin_02",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2046,
+        "tip_progress_mm": [
+          2.3448840780284335,
+          4.654238414721857
+        ],
+        "progress_mm": [
+          0.12471644065516556,
+          0.21065863503523846
+        ],
+        "slip_mm": [
+          2.222295277029134,
+          4.444495141532011
+        ],
+        "stop_xy_mm": [
+          108.278828567425,
+          -68.66693387491571
+        ]
+      },
+      "ms": 3626,
+      "speed_ratio": 0.6315855666848477,
+      "peak_digit_n": 0.6869677093603507,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "83b144e79f011ac664c72183d6cfd18c7b2f12a723ef2839f0a5026fa467ce77",
+      "control_sha256": "64e3af5afc377b826b4be2eae72e241221993a7087fb53da1f68075c6ba1c8b4",
+      "reference_sha256": "d45390273d4ccfeabf6861260275a88309bc8a180be87202a0f56dce815f15b5",
+      "camera_sha256": "99e4f1c13c148d52954685e666c5c2e76e3626d2e2bc947c89492f9a35547fe5",
+      "stop": {
+        "brake_ms": 286,
+        "max_tip_from_start_mm": 10.332471950762734,
+        "end_motion_mm": 0.6384847809828665,
+        "settling_mm": 0.00043163606232399384,
+        "table_mean_n": 0.07113989896455314,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_coin_03",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2090,
+        "tip_progress_mm": [
+          2.650126666522082,
+          4.684305666510487
+        ],
+        "progress_mm": [
+          0.10082302927419053,
+          0.19756182340497688
+        ],
+        "slip_mm": [
+          2.5518003244782212,
+          4.488207444036152
+        ],
+        "stop_xy_mm": [
+          165.99109674546364,
+          -34.69818700163618
+        ]
+      },
+      "ms": 3670,
+      "speed_ratio": 0.6674670327846619,
+      "peak_digit_n": 0.6646531587926521,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "6d8fdb0d389941be904aa2e2fa89dff53b39b2c6724199dd10e9203ca0da64ee",
+      "control_sha256": "1e9873300b10fd835c8aea1815e6a0c09e8210c9f3683369072147a7a0be5baf",
+      "reference_sha256": "8b1a551cc43978896f3d17e394ec50646df527df97de8fa27d4d0c2c36d84384",
+      "camera_sha256": "8046b755267728cf45573bd1f4b29acf3395d72b724867eb82d92882b877ce8e",
+      "stop": {
+        "brake_ms": 330,
+        "max_tip_from_start_mm": 9.334377317082847,
+        "end_motion_mm": 0.34260767357372857,
+        "settling_mm": 0.00045310602339869265,
+        "table_mean_n": 0.06468479824705856,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_coin_04",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 1974,
+        "tip_progress_mm": [
+          1.5880420610438408,
+          4.558293567701792
+        ],
+        "progress_mm": [
+          0.033111456042929636,
+          0.11028876636510704
+        ],
+        "slip_mm": [
+          1.559972896109584,
+          4.451423804921038
+        ],
+        "stop_xy_mm": [
+          67.16570044756148,
+          -5.209222548027856
+        ]
+      },
+      "ms": 3554,
+      "speed_ratio": 0.631479363332648,
+      "peak_digit_n": 0.8930784206385747,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "9a218b246f6ab3c68a6dd9b87bb366833651d91d0f066421de433fd0494e096d",
+      "control_sha256": "1550acb23e6da4a969a637e07baf736f2cf4e10f6d9f1fe485061a3f4dc66e6a",
+      "reference_sha256": "7d4367bfd996c67fd54591787a255668914c61543c62e52ed97ad11c9bc73697",
+      "camera_sha256": "2bd457cce08ad0d835298c094facc9e87b0d914faa70fb449271918c12330738",
+      "stop": {
+        "brake_ms": 214,
+        "max_tip_from_start_mm": 12.874923732143095,
+        "end_motion_mm": 0.4009751334122351,
+        "settling_mm": 0.000483409372509429,
+        "table_mean_n": 0.0704777578057836,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_coin_05",
+      "passed": false,
+      "failures": [
+        "coin_outside_pinch"
+      ],
+      "outcome": "coin_outside_pinch",
+      "probe": {
+        "ms": 2004,
+        "tip_progress_mm": [
+          1.4791834632156804,
+          4.0874667862728975
+        ],
+        "progress_mm": [
+          0.698455693765681,
+          2.9294040564895947
+        ],
+        "slip_mm": [
+          0.8544586491048695,
+          1.2079983843160347
+        ]
+      },
+      "ms": 4680,
+      "speed_ratio": 0.6787556262828156,
+      "peak_digit_n": 1.7162319574004816,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "e1b4c0e2fc57e4455c455347656df9ea8e7c16d5d72c3194ac769f464072a115",
+      "control_sha256": "8be64cf28ca4711ae7edd5b2e9ca2276b9ace0f4029730c5612cb2afd4991b31",
+      "reference_sha256": "2958c8b96b91db8a5aec7a47585c9481010f41ebfea48d3a35c8a271cacd7a0b",
+      "camera_sha256": "2535e3b9d2ac10b99105e7c292547ea50e9fda62f3e7ff17e0dfe6a2cbf27f3d"
+    },
+    {
+      "id": "slippery_coin_06",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 1982,
+        "tip_progress_mm": [
+          1.6984966784177264,
+          4.546660009989129
+        ],
+        "progress_mm": [
+          0.07805786600023014,
+          0.10503620786793025
+        ],
+        "slip_mm": [
+          1.6253366098677355,
+          4.443709362445095
+        ],
+        "stop_xy_mm": [
+          75.30621790121577,
+          -5.265888975738685
+        ]
+      },
+      "ms": 3562,
+      "speed_ratio": 0.6327983251928386,
+      "peak_digit_n": 0.6438115048181294,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "5d8747ee60ee7566e26b07e311fc37a051dbe5a1a21d2cbe1921f40ea27792ec",
+      "control_sha256": "963e37a88bc0a2c86d4fa163fa3b1f5cdc49bb22f4d92987d0169efde7cb5206",
+      "reference_sha256": "c682c06da2734d4e2f9edcd63cbab5c7499491319fe25104b854a2c5c3118b48",
+      "camera_sha256": "9389fe7a3a057371b79944a315cd776ecb288682a162a351757523f5f9c576ab",
+      "stop": {
+        "brake_ms": 222,
+        "max_tip_from_start_mm": 12.303990810143349,
+        "end_motion_mm": 0.3119282333628196,
+        "settling_mm": 0.00044753144093302635,
+        "table_mean_n": 0.06532116801229082,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    },
+    {
+      "id": "slippery_coin_07",
+      "passed": false,
+      "failures": [
+        "lost_traction"
+      ],
+      "outcome": "lost_traction",
+      "probe": {
+        "ms": 2072,
+        "tip_progress_mm": [
+          2.549044663694133,
+          4.697452939222039
+        ],
+        "progress_mm": [
+          0.08817363245692195,
+          0.24403487573021862
+        ],
+        "slip_mm": [
+          2.462062490125003,
+          4.45387317940625
+        ],
+        "stop_xy_mm": [
+          129.70070279269072,
+          -77.83857544321617
+        ]
+      },
+      "ms": 3652,
+      "speed_ratio": 0.6481188807401813,
+      "peak_digit_n": 0.6158807464397636,
+      "unexpected_overlap_mm": 0.0,
+      "state_sha256": "ab4e1388b778657d9450f7452f1fb7deceb860a929dc6f884d16eb0eae39f0f1",
+      "control_sha256": "ffdf3f7ba85985df0ea4a77c2504dfc694dc5625852e1101ac692aaf43b5ac9d",
+      "reference_sha256": "8b787f5ea6e73aa2700a09f5085726a75f2e914436651345cdea00601f29d2ef",
+      "camera_sha256": "476fde60ec33024732a90518a56313e143450a3a79c0bb7c6faeddaad908690b",
+      "stop": {
+        "brake_ms": 312,
+        "max_tip_from_start_mm": 9.73320145736584,
+        "end_motion_mm": 0.4994653225358635,
+        "settling_mm": 0.00030895934762443974,
+        "table_mean_n": 0.07526324523882597,
+        "hand_peak_n": 0.0,
+        "clean_return": true
+      }
+    }
+  ]
+}

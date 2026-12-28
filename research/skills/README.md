@@ -68,10 +68,15 @@ scripts/skill_run.sh film --poster
 ```bash
 scripts/skill_run.sh coin --mode guard
 scripts/skill_run.sh guard --reference reports/skills --jobs 3
+scripts/skill_run.sh guard --check --reference reports/skills --report reports/skills/guard.json
 scripts/skill_run.sh resolution
 ```
 
-[提前撤手回归](../../scripts/skill_guard.py)使用已跑过的条件检查改动，对照所有通过与失败项。另检查退回前最后 250 ms 的手部接触、桌面承重和道具漂移。默认保留在 `outputs/skills/guard/`。[分辨率复查](../../scripts/skill_resolution.py)需要先生成配对试验原始记录。选取常规牌的第一组与所有出现 `not_held` 的预测组，使用相同策略分别从初态再次运行，只改变时间步长和被动分段数。
+[提前撤手回归](../../scripts/skill_guard.py)使用已跑过的条件检查改动，对照所有通过与失败项。另检查退回前最后 250 ms 的手部接触、桌面承重和道具漂移。默认保留在 `outputs/skills/guard/`。
+
+[64 组撤手回归明细](../../reports/skills/guard.json)中，13 组曾经拖空的道具均触发撤手，额外碰撞从 13 起降到 0 起。制动与卸力期间，食指距起始点最远 12.88 mm，最终道具移动不超过 0.64 mm。两组常规硬币被误拒，`random_coin_21` 的第一帧无法识别，`random_coin_22` 两帧都无法识别。因此常规牌仍通过 23/24，常规币由 24/24 降至 22/24，低抓力牌和币分别保持 1/8 和 0/8。共 15 次提前退出，末段都已撤手且物体留在桌上。其余 49 次的电机输入与全状态轨迹与原预测组逐位相同。
+
+[分辨率复查](../../scripts/skill_resolution.py)需要先生成配对试验原始记录。选取常规牌的第一组与所有出现 `not_held` 的预测组，使用相同策略分别从初态再次运行，只改变时间步长和被动分段数。
 
 [复查明细](../../reports/skills/resolution.json)中两组都举起了牌，但双指接触占比对数值设置敏感。各次低于门槛的间隔都只有一个积分步，全部位于拇指。若先按 1 ms 平均力则占比全为 100%。主表仍按预定的逐步标准判定，不能据此认定连续接触已经收敛。
 
