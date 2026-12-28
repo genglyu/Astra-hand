@@ -1,12 +1,12 @@
-.venv/
+/.venv
 .cache/
 .ruff_cache/
 __pycache__/
-assets/sharpa/
+/assets/sharpa
 MUJOCO_LOG.TXT
 outputs/
 
-assets/engineai/
+/assets/engineai
 
 # Local secrets, editor state and derived experiment logs
 .env
