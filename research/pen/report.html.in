@@ -179,7 +179,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 </section>
 <section class="chapter" id="compare">
 <div class="heading"><div><div class="kicker">04 / 控制对照</div><h2>哪项改变让更多场景通过？</h2></div></div>
-<p class="lead">表内同一行按初始场景配对。前三次内的整场成功率相减，单位为百分点。区间按场景组分层、成对重采样 6,000 次。不同试验的分母与基线独立。</p>
+<p class="lead">表内同一行按初始场景配对。前三次内的整场成功率相减，单位为百分点。区间按场景组分层、成对重采样 6,000 次。执行器探索组的 80 场取自该项 240 场的同一批起点。不同试验的样本数不能相加。标为仅取笔的项目到提稳即止。</p>
 <div class="overflow" tabindex="0" aria-label="整场控制对照，可横向滚动"><table>
 <thead><tr><th>改变</th><th>总场数</th><th>原先通过</th><th>改变后通过</th><th>差值</th><th>95% 区间</th></tr></thead><tbody>@@COMPARE@@</tbody></table></div>
 <div class="columns emplace">
@@ -246,6 +246,10 @@ function pairInfo(a,b) {
     if(d.adjustment_actions){
         const names={pinch_draw:"轴向夹拉",rake:"拨回",roll_in:"横滚",tip_draw:"近端夹拉"}
         html+='<p>调整顺序 '+d.adjustment_actions.split("|").map(k=>names[k]||"移动").join(" → ")+'</p>'
+    }
+    if(d.drops_ms) {
+        const moments=d.drops_ms.split("|").map(t=>(Number(t)/1000).toFixed(3)+" s")
+        html+='<p>掉落 '+moments.join("、")+'。'+(d.recovered_drop?"曾重新提稳。":"")+(d.last_drop_unrecovered?"末次未重新提稳。":"")+'</p>'
     }
     if(d.first_violation_stage) {
         html+='<p class="negative">'+(stages[d.first_violation_stage]||"动作")+'期间首次越界，发生在 '+(d.first_violation_ms/1000).toFixed(3)+' s。全场涉及'+d.violations.split('|').map(k=>reasons[k]||"限制").join("、")+'。</p>'
