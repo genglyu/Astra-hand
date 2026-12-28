@@ -14,16 +14,55 @@ MODES = ("constant", "strong", "average", "feedback", "switches")
 MOMENTS = np.array([410, 435, 480, 505, 525, 550, 620, 760])
 
 
-def calibrate(net, grips):
-    with np.load(DATA) as f:
+def reference(source):
+    """Training-only median histories, sufficient for the average-action arm."""
+    with np.load(source, allow_pickle=False) as f:
+        if "history" in f.files:
+            np.testing.assert_array_equal(f["gates"], GATES)
+            np.testing.assert_array_equal(f["lags"], HIST)
+            history = f["history"]
+            angles = f["angles"]
+            if (
+                history.shape != (len(angles), len(GATES), len(HIST), 13)
+                or not np.isfinite(history).all()
+            ):
+                raise ValueError("invalid median calibration")
+            return dict(zip(angles, history, strict=True))
         n = int(0.86 * len(f["config"]))
         ang = f["config"][:n, 0]
         x = f["observed"][:n]
         times = f["t"]
+    return {
+        a: np.stack(
+            [np.median(x[ang == a, np.argmin(abs(times - t))], axis=0) for t in GATES]
+        )
+        for a in np.unique(ang)
+    }
+
+
+def freeze_reference(source, destination):
+    scales = reference(source)
+    with np.load(source, allow_pickle=False) as f:
+        n = len(f["config"])
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    with destination.open("xb") as stream:
+        np.savez_compressed(
+            stream,
+            observations=n,
+            train_rows=int(0.86 * n),
+            source_sha256=checksum(source),
+            gates=GATES,
+            lags=HIST,
+            angles=list(scales),
+            history=np.stack(list(scales.values())),
+        )
+
+
+def calibrate(net, grips, source=DATA):
+    scales = reference(source)
     for a, g in grips.items():
         prior = np.zeros(7)
-        for i, t in enumerate(GATES):
-            h = np.median(x[ang == a, np.argmin(abs(times - t))], axis=0)
+        for i, h in enumerate(scales[a]):
             obs = sense(net, i, a, g.close, h, np.full(3, -1.0), prior)
             net[f"average_{int(i)}_{int(a)}"] = obs
             prior = policy(net, i, obs)
@@ -114,7 +153,7 @@ def main(o):
     net = dict(np.load(o.weights))
     lab = Jig(o.jobs)
     grips = load()
-    calibrate(net, grips)
+    calibrate(net, grips, o.calibration)
     rows = {}
     metrics = {}
     try:
@@ -144,6 +183,16 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=3072)
     ap.add_argument("--seed", type=int, default=946985)
     ap.add_argument("--weights", type=Path, default=OUT)
+    ap.add_argument("--calibration", type=Path, default=DATA)
     ap.add_argument("--folder", type=Path, default=RESULTS / "reflex")
     ap.add_argument("--jobs", type=int, default=9)
-    main(ap.parse_args())
+    ap.add_argument(
+        "--write-reference",
+        type=Path,
+        help="Save the two training medians per grip instead of simulating",
+    )
+    opt = ap.parse_args()
+    if opt.write_reference:
+        freeze_reference(opt.calibration, opt.write_reference)
+    else:
+        main(opt)

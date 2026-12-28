@@ -13,8 +13,6 @@ from hand import ROOT, axis
 from pass_lab import held_out
 from pen_lab import WORK
 from pen_policy import END
-from pulse_bank import concatenate, select
-from pulse_lab import Fixture, batch, domain, retry, start
 from spin import FWD
 
 STEP = 20
@@ -139,6 +137,9 @@ def measured(files):
 
 
 def main(o):
+    from pulse_bank import concatenate, select
+    from pulse_lab import Fixture, batch, domain, retry, start
+
     nets = [dict(np.load(name)) for name in o.net]
     data = dict(np.load(o.data))
     rng = np.random.default_rng(o.seed)

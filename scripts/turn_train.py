@@ -16,15 +16,13 @@ from hand import ROOT
 from pen_lab import WORK
 from pulse_bank import select
 from torch import nn
+from turn_batch import replay, signals
 from turn_sense import (
-    REVISE,
     SCALES,
     STEP,
     STEPS,
     decision,
     decode,
-    feature,
-    recurrence,
     summarize,
 )
 
@@ -85,24 +83,6 @@ def template(train):
     }
 
 
-def signals(model, data, mask=False):
-    q = data["q"]
-    px = np.full((len(q), STEPS, 4), np.nan, dtype="f")
-    if not mask:
-        px[:, ::2] = data["px"]
-    d = data["d"][:, (np.arange(STEPS) >= REVISE).astype(int)]
-    return feature(
-        model,
-        np.arange(STEPS),
-        q,
-        np.concatenate([q[:, :1], q[:, :-1]], axis=1),
-        data["u"],
-        px,
-        d,
-        data["repeat"][:, None],
-    )
-
-
 def tensors(model, data):
     x = signals(model, data)
     pos = position(data)
@@ -159,15 +139,6 @@ class Observer(nn.Module):
         return dict(
             model, **{k: v.detach().cpu().numpy().copy() for k, v in arrays.items()}
         )
-
-
-def replay(model, x):
-    h = np.zeros((len(x), model["wh"].shape[0]), dtype="f")
-    raw = []
-    for i in range(STEPS):
-        h, y = recurrence(model, h, x[:, i])
-        raw.append(y)
-    return np.stack(raw, axis=1)
 
 
 def setting(model, data, raw):

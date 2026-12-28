@@ -9,6 +9,7 @@ from time import monotonic
 
 import numpy as np
 from hand_stack import Mission
+from pass_delay import MODES
 from pass_judge import evaluate
 from pass_path import OFFSET, Routes
 from pass_skill import Handoff
@@ -39,9 +40,24 @@ def run(args, rows, index, moving):
         stop=args.stop,
     )
     output = []
+    variations = getattr(args, "grip_delta_mm_deg", None)
+    prior_pair = None
     start = monotonic()
     try:
         for k, c in rows:
+            if output and getattr(args, "isolated_planner", False):
+                # The IK workspace also contains the opposite arm. Its previous
+                # pose can change a Jacobian by roundoff across shuffled runs.
+                # Isolate it per scene, never between attempts of one mission.
+                ik = HandoverSolver(io.model, prior=None if args.no_prior else PRIOR)
+                skill.planner = ik
+                skill.routes = Routes(io.model)
+                prior_pair = None
+            if variations is not None and k // 2 != prior_pair:
+                from pass_variation import VariedRoutes
+
+                skill.routes = VariedRoutes(io.model, variations[k // 2])
+                prior_pair = k // 2
             target = None
             if c["pair"] < args.record:
                 target = args.out / (c["group"] + f"_{c['pair']}_{c['sign']:+d}.npz")
@@ -142,7 +158,7 @@ def main():
     ap.add_argument("--binary", action="store_true")
     ap.add_argument(
         "--policy",
-        choices=["adaptive", "forget", "slow", "entry", "no_pulse"],
+        choices=["adaptive", "forget", "slow", "entry", "no_pulse", *MODES],
         default="adaptive",
     )
     ap.add_argument("--no-prior", action="store_true")
@@ -151,6 +167,16 @@ def main():
         "--stop",
         action="store_true",
         help="Permit a retained, sensor-confirmed sequence to end the trial",
+    )
+    ap.add_argument(
+        "--grip-seed",
+        type=int,
+        help="Vary the handover target physically. Pairs receive identical variations.",
+    )
+    ap.add_argument(
+        "--isolated-planner",
+        action="store_true",
+        help="Build a fresh IK workspace at each new scene, preserving all retries.",
     )
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT / "desk")
@@ -166,6 +192,15 @@ def main():
         )
     )
     moving = any("disturbance" in c for c in data)
+    variation = {}
+    if args.grip_seed is not None:
+        from pass_variation import perturbations
+
+        args.grip_delta_mm_deg = perturbations(args.grip_seed, data)
+        variation = {
+            "grip_seed": args.grip_seed,
+            "grip_delta_mm_deg": args.grip_delta_mm_deg,
+        }
     args.out.mkdir(parents=True, exist_ok=True)
     if args.samples:
         (args.out / "samples").mkdir(exist_ok=True)
@@ -188,6 +223,8 @@ def main():
             "observer": checksum(args.sense) if args.sense else None,
             "stop_on_confidence": args.stop,
             "carry_prior": None if args.no_prior else checksum(PRIOR),
+            **variation,
+            **({"isolated_planner": True} if args.isolated_planner else {}),
         },
     )
     parts = [
