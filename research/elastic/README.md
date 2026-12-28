@@ -1,6 +1,6 @@
 # 独立卷簧、开合精度与持握出力
 
-[拖动角度观察往返力矩](../../reports/elastic/curves.html) · [29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [圆柱传力实例](../../reports/elastic/path_trace.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
+[拖动角度观察往返力矩](../../reports/elastic/curves.html) · [29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [圆柱传力实例](../../reports/elastic/path_trace.png) · [小指与无名指的接触](../../reports/elastic/restore_trace.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
 
 **建议保留每根轴独立的预紧与滞回状态，按动作阶段分配电机出力。** 张开时补偿弹簧，握稳后逐步将支撑交给弹簧。固定腕空手开合的独立复核中，考虑换向历史使配对跟踪误差中位数降低 27.7%。带载时需要同时看姿态、各电机持续出力和再张开代价。弹簧越强，松手后保持张开越费力。
 
@@ -193,7 +193,8 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 mixed mixed-load mixed-review mixed-restore restore-pairs restore-edge restore-validation restore-guard \
+    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release cross cross6 mixed mixed-load mixed-review mixed-restore \
+    restore-pairs restore-edge restore-validation restore-guard restore-replicate restore-rebound restore-trace \
     buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor paths original-paths path-trace \
     fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
