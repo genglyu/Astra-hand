@@ -231,13 +231,16 @@ def prepare(c):
         tab["law"] = preload(TAPER)
     physical = vary(m, case, law=tab["law"])
     if c.system == "spiral":
-        from glove_hysteresis import Spiral, nominal, plant, thumb_variant
+        from glove_hysteresis import Spiral, damping_only, nominal, plant, thumb_variant
 
         cfg = Spiral(model=getattr(c, "model", "memory"), scatter=bool(c.scatter))
         damper = getattr(c, "damper", 0.0)
         thumb = getattr(c, "thumb", 1.0)
         tab["law"] = thumb_variant(nominal(cfg.model, damper), thumb)
-        physical = plant(case, cfg, damper, thumb=thumb)
+        springs = getattr(c, "springs", True)
+        if not springs:
+            tab["law"] = damping_only(tab["law"])
+        physical = plant(case, cfg, damper, thumb=thumb, springs=springs)
     if c.system == "torsion":
         damper = getattr(c, "damper", 1.0)
         tab["law"] = torsion_profile(damper)
