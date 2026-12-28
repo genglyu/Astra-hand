@@ -150,8 +150,18 @@ def check_holds(report):
         assert {params(v) for v in holds["validation_tangent", k]} == {
             params(v) for v in holds["validation", k] if int(v["case"][:3]) < 32
         }
+    for run, n, arms in (
+        ("thumb", 12, 10),
+        ("duty", 32, 10),
+        ("duty_tangent", 16, 10),
+        ("duty_long", 6, 4),
+    ):
+        check_cycle_costs(report, run, n, arms)
+
+
+def check_cycle_costs(report, run, n, arms):
     variants = defaultdict(list)
-    for v in data("thumb", 120):
+    for v in data(run, n * arms):
         check_load(v)
         variants[v["case"].split("_")[1]].append(v)
         assert np.isclose(
@@ -159,11 +169,17 @@ def check_holds(report):
             float(v["cycle_Nm2s"]),
             rtol=1e-12,
         )
-    assert len(variants) == 10
+    assert len(variants) == arms
     for name, trial in variants.items():
-        assert len(trial) == 12
-        s = report["thumb"][name]
-        for k in ("thumb_static_Nm2", "cycle_Nm2s"):
+        assert len(trial) == n
+        s = report[run][name]
+        assert sum(v["aligned"] == "True" for v in trial) == s["aligned"]
+        if run != "thumb":
+            assert (
+                sum(float(v["travel_excess_deg"]) > 1e-6 for v in trial)
+                == s["past_stop"]
+            )
+        for k in ("thumb_static_Nm2", "static_cost_Nm2", "cycle_Nm2s"):
             check_stats(trial, k, s)
             check_pair(variants["stock"], trial, k, s["reduction_percent_" + k])
 
