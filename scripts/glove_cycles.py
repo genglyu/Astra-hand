@@ -210,6 +210,7 @@ def main(opts):
             name,
             replace(
                 c,
+                solver=opts.solver or c.solver,
                 shell=opts.shell,
                 system=opts.system,
                 model=opts.model,
@@ -242,6 +243,7 @@ def main(opts):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--run", default="development")
+    p.add_argument("--solver", choices=("native", "firmer", "tangent", "noslip"))
     p.add_argument("--shell", type=int, choices=(0, 60, 70, 85), default=0)
     p.add_argument(
         "--system", choices=("preload", "torsion", "spiral"), default="preload"

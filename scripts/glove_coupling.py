@@ -41,8 +41,9 @@ def counterflex(q):
 
 
 class Probe(Sequence):
-    def __init__(self, step, policy):
+    def __init__(self, step, policy, duration_ms=1500):
         super().__init__(False, "guard", "plan")
+        self.duration_ms = duration_ms
         self.step = step
         self.policy = policy
         self.stabilize = policy != "baseline"
@@ -50,7 +51,9 @@ class Probe(Sequence):
     def closing(self, measured):
         q, v, a = super().closing(measured)
         # Keep gripping with no reset while holding the test instrument.
-        q, v, a = [np.pad(x, ((0, 1500), (0, 0)), mode="edge") for x in (q, v, a)]
+        q, v, a = [
+            np.pad(x, ((0, self.duration_ms), (0, 0)), mode="edge") for x in (q, v, a)
+        ]
         t = np.arange(len(q)) - START
         for z, f in zip((q, v, a), minimum_jerk(t, 200), strict=True):
             z[:, J] += self.step * f
@@ -84,10 +87,10 @@ class Probe(Sequence):
             y, measured, goal, lead[k] - lead[CUT + 3], age_s=(i - t + 2) * 0.001
         )
         u = self.command + (self.nominal[k] - self.nominal[CUT])
-        if self.policy=="compliant":
+        if self.policy == "compliant":
             # Leave the same finger's two distal joints compliant about
             # the existing motor setpoints. No changes to their commands.
-            delta[11:13]=0.
+            delta[11:13] = 0.0
         rate = self.balance + delta
         return (
             u.clip(LOW, HIGH),
@@ -97,14 +100,19 @@ class Probe(Sequence):
 
 
 def run(pair):
-    dest, i, spec, policy, system, model = pair
+    dest, i, spec, policy, system, model, dwell, damper = pair
     c = replace(
-        spec, mode="powered", duration=1.5, system=system, model=model, damper=0.0
+        spec,
+        mode="powered",
+        duration=dwell * 0.001,
+        system=system,
+        model=model,
+        damper=damper,
     )
     sign = 1.0 if i % 2 == 0 else -1.0
     tests = []
     for step in (0.0, np.deg2rad(sign)):
-        tests.append(simulate(c, sequence=Probe(step, policy)))
+        tests.append(simulate(c, sequence=Probe(step, policy, dwell)))
     (base, b), (test, t) = tests
     other = DIGIT != DIGIT[J]
     still = other if policy == "finger" else np.arange(22) != J
@@ -127,6 +135,12 @@ def run(pair):
         "raw_peak_other_deg": float(abs(raw[:, other]).max()),
         "raw_actual_deg": float(sign * raw[-250:, J].mean()),
         "tail_pp_all_deg": float(np.ptp(raw[-250:], axis=0).max()),
+        "final_600ms_pp_deg": float(np.ptp(raw[-600:], axis=0).max()),
+        "idle_600ms_pp_deg": float(
+            np.rad2deg(np.ptp(b["q"][end - 600 : end, :22], axis=0)).max()
+        ),
+        "other_600ms_pp_deg": float(np.ptp(raw[-600:, other], axis=0).max()),
+        "final_600ms_other_deg": float(abs(delta[-600:, other]).max()),
         "peak_motor_ratio": float((abs(t["tau"][window]) / t["limit"]).max()),
         "sequence": i,
         "sign": sign,
@@ -166,7 +180,7 @@ def main(o):
     dest = OUT / o.run / "coupling"
     dest.mkdir(exist_ok=True, parents=True)
     tasks = [
-        (dest, i, c, o.policy, o.system, o.model)
+        (dest, i, c, o.policy, o.system, o.model, o.dwell_ms, o.damper)
         for i, c in block("cylinder", o.n, o.seed)
     ]
     with get_context("spawn").Pool(o.jobs) as pool:
@@ -183,6 +197,10 @@ def main(o):
         "raw_actual_deg",
         "tail_pp_all_deg",
         "peak_motor_ratio",
+        "final_600ms_pp_deg",
+        "idle_600ms_pp_deg",
+        "other_600ms_pp_deg",
+        "final_600ms_other_deg",
         "peak_other_deg",
         "settled_other_deg",
         "peak_other_torque_Nm",
@@ -204,9 +222,16 @@ if __name__ == "__main__":
     p.add_argument("--system", choices=("torsion", "spiral"), default="torsion")
     p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
     p.add_argument(
-        "--policy", choices=("baseline", "anchor", "finger","compliant"), default="baseline"
+        "--policy",
+        choices=("baseline", "anchor", "finger", "compliant"),
+        default="baseline",
     )
     p.add_argument("--seed", type=int, default=128913)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=32)
-    main(p.parse_args())
+    p.add_argument("--dwell-ms", type=int, default=1500)
+    p.add_argument("--damper", type=float, default=0.0)
+    o = p.parse_args()
+    if o.dwell_ms < 1200 or o.dwell_ms % 2 or o.damper < 0:
+        p.error("Use an even hold of at least 1200 ms and non-negative damping.")
+    main(o)
