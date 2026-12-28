@@ -283,6 +283,7 @@ def check_alignment(root, fusion):
 
 
 def check_follow(root, rows):
+    import skill_readback
     import skill_separation
     from skill_gap import Settings
     from skill_handoff import finger_ok
@@ -292,9 +293,20 @@ def check_follow(root, rows):
         "demo_references"
     ]
     evidence = []
-    for case in skill_separation.CASES:
+    # Additional filmed example selected after evaluation. It is the only
+    # successful full run in which the optical correction rotated the wrist.
+    turned = [
+        r["id"] for r in rows if r["score"]["passed"] and r["tilt"]["applied_deg"]
+    ]
+    assert turned == ["slippery_coin_08"]
+    for case in (*skill_separation.CASES, *turned):
         data = json.loads((root / f"follow_{case}.json").read_text())
-        evidence.append(data)
+        if case in skill_separation.CASES:
+            evidence.append(data)
+        elif case == skill_readback.CASE:
+            skill_readback.check(
+                json.loads((root / "follow_readback.json").read_text()), data
+            )
         r = data["report"]
         audit = data["audit"]
         assert skill_cycles.compact(case, r) == source[case]

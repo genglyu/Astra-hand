@@ -170,6 +170,20 @@ def validate_examples(root, fresh):
         assert data["report"]["sample"] == row["sample"]
         assert data["audit"]["reconstructed"]["force"] == sample["force_sha256"]
         assert sample["continued"] == ("demo_show" in row["times_ms"])
+    turned = [r for r in fresh if (r["tilt"] or {}).get("applied_deg", 0)]
+    assert [r["id"] for r in turned if r["score"]["passed"]] == ["slippery_coin_08"]
+    example = read(root, "follow_slippery_coin_08")
+    assert example["report"]["score"] == by_id["slippery_coin_08"]["score"]
+    observed = read(root, "follow_readback")
+    assert observed["state_sha256"] == example["report"]["score"]["state_sha256"]
+    assert observed["control_sha256"] == example["report"]["score"]["control_sha256"]
+    assert observed["force_sha256"] == example["audit"]["reconstructed"]["force"]
+    assert (
+        observed["brake_at_ms"] < observed["left_contact_ms"] <= observed["shared_ms"]
+    )
+    assert observed["brake_at_ms"] == next(
+        i * 2 for i, f in enumerate(observed["relief_n"]) if f > 1e-4
+    )
     paused = read(root, "pause")
     assert [r["id"] for r in paused] == ["random_coin_01", "slippery_coin_01"]
     for row in paused:

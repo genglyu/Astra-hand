@@ -272,6 +272,24 @@ scripts/skill_run.sh outcomes
 
 生成的原始轨迹在 `outputs/skills/cycles_brake_fusion_oriented/`。每次运行均保存完整决策日志，失败组、两种条件的首组和实际发生转腕校正的组还保存逐步 `.npz`。中断后使用相同参数附加 `--resume`。异常接触脚本默认从上述本地目录读取材料。汇总图默认从 Git 跟踪的两批记录生成。
 
+### 转腕角度和制动时刻的实测
+
+![低抓力第 8 组，右手按双腕图像调整夹点和夹持方向](../../reports/skills/follow.png)
+
+[低抓力第 8 组](../../reports/skills/follow_slippery_coin_08.json)是独立批次中唯一实际转腕并完成三次交接的样本，按结果选作动作特写。其余 7 组成功样本的偏斜量都没有触发转腕。该例距桌沿 113.03 mm，横向偏移 −30.87 mm，从桌面到左手带走硬币连续运行 28.70 秒。三段四指共夹 459.25、396.875、225 ms，左手最后将币带离 91.60 mm。复演核对了 229,600 个积分步、58 个曝光时刻和 17 项故障测试。
+
+[实测脚本](../../scripts/skill_readback.py)将机器人的 73 路关节角送进无道具的运动学模型，按原标定的夹点坐标系反算位移与角度。19.96 秒开始校正，两腕测得沿接币直径的倾角为 −4.58° 和 −4.68°，指令取 −4.6320°。到 20.48 秒，右腕实际转过 −4.6318°，标定夹点移动 0.829 mm。双腕重拍后估计的夹点偏差由 0.829 降至 0.068 mm。23.58 秒恢复原起姿，右腕相对校正前的同轴角度为 0.0034°。
+
+[制动复核](../../reports/skills/follow_readback.json)把第三段左手每 2 ms 发出的指令减去未制动参考，逐项核对这个差值是否完全沿标定的预载方向。合指后 488 ms，预载指令减幅首次超过 0.0001 N。左指腹法向力首次超过 0.02 N 在 503.125 ms，四指同时超过 0.03 N 在 521.25 ms。该次实际提前量是 15.125 ms。28 ms 指控制器预测未来指距的时间跨度。减力依据只有关节角历史，接触时刻由轨迹结束后的独立复演测得。
+
+```bash
+record=outputs/skills/cycles_brake_fusion_oriented/slippery_coin_08.json
+audit=reports/skills/follow_slippery_coin_08.json
+scripts/skill_run.sh handoff --record "$record" --audit
+scripts/skill_run.sh readback
+scripts/skill_run.sh transfer-film --record "$record" --audit "$audit" --still-ms 20380 --out outputs/skills/film/follow.png
+```
+
 ### 左手靠近时的提前接触
 
 [异常接触复核](../../scripts/skill_incidents.py)从桌面初态起逐步重放电机指令，用 `mj_contactForce` 对照每步的法向力，按实际发生碰撞的几何体记录接触区间和峰值。初始关节角以外的整条轨迹只用于核对。[复核记录](../../reports/skills/incidents.json)给出了每个碰撞体的名称和腕部曝光时刻。

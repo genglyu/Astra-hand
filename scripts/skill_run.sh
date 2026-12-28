@@ -7,6 +7,7 @@ export CUDA_VISIBLE_DEVICES="" MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THRE
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 case "${1:-}" in
   transfer-film) shift; exec .venv/bin/python scripts/skill_exchange_film.py "$@" ;;
+  readback) shift; exec .venv/bin/python scripts/skill_readback.py "$@" ;;
   closure) shift; exec .venv/bin/python scripts/skill_closure.py "$@" ;;
   pause) shift; exec .venv/bin/python scripts/skill_pause.py "$@" ;;
   incidents) shift; exec .venv/bin/python scripts/skill_incidents.py "$@" ;;
@@ -28,5 +29,5 @@ case "${1:-}" in
   film) shift; exec .venv/bin/python scripts/skill_film.py "$@" ;;
   trials) shift; exec .venv/bin/python scripts/skill_trials.py "$@" ;;
   card|coin|auto) exec .venv/bin/python scripts/skill_entry.py "$@" ;;
-  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|cycles|probe|transfer-film|closure|alignment|incidents|separation|pause|outcomes|timestep|timing|tables|check} [--check] [--out DIR]" >&2; exit 2 ;;
+  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|handoff|pairs|cycles|probe|transfer-film|closure|readback|alignment|incidents|separation|pause|outcomes|timestep|timing|tables|check} [--check] [--out DIR]" >&2; exit 2 ;;
 esac
