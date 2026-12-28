@@ -241,6 +241,12 @@ case "${1:-smoke}" in
     cross)
         .venv/bin/python -B scripts/glove_cross.py --jobs "$workers"
         ;;
+    path-trace)
+        export MUJOCO_GL=egl LP_NUM_THREADS=1 LIBGL_ALWAYS_SOFTWARE=1
+        export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+        .venv/bin/python -B scripts/glove_paths.py --trace
+        .venv/bin/python -B scripts/glove_path_figure.py
+        ;;
     paths)
         .venv/bin/python -B scripts/glove_paths.py --jobs "$workers"
         ;;
@@ -294,5 +300,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|duration|margin|feed|end-pilot|end-pairs|reopen|settle-tune|settle-test|neighbor|paths|cross|cross6|mixed|mixed-load|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|duration|margin|feed|end-pilot|end-pairs|reopen|settle-tune|settle-test|neighbor|paths|path-trace|cross|cross6|mixed|mixed-load|hold' >&2; exit 2 ;;
 esac

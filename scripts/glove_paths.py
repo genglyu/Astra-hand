@@ -89,7 +89,7 @@ class CutPath(Gauge):
             self.data["path_force"][i, j] += self.force[0]
 
 
-def replay(job):
+def replay(job, *, record_trace=False):
     spec, row, mask, roots = job
     axis, sign = int(row["axis"]), float(row["sign"])
     base = Mount(
@@ -172,6 +172,26 @@ def replay(job):
         "other_load_peak_N": float(force[2]),
         "both_retained": bool(base_info["retained"] and test_info["retained"]),
     }
+    if record_trace:
+        # The trace is relative to the separate zero-command replay of this mask.
+        if row["case"] != "014_01" or row["policy"] != "pad" or roots != "both":
+            raise ValueError("The trace uses the compensated thumb pulse only")
+        name = DEST / (MASKS[mask] + ".npz")
+        name.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            name,
+            ms=np.arange(len(change)),
+            thumb_ref_deg=np.rad2deg(t["command"][w, axis] - b["command"][w, axis]),
+            thumb_deg=change[:, axis],
+            object_mm=1000 * np.linalg.norm(x[:, 22:25], axis=1),
+            middle_ref_deg=np.rad2deg(t["command"][w, 12] - b["command"][w, 12]),
+            middle_deg=change[:, 12],
+            middle_motor_Nm=t["tau"][w, 12] - b["tau"][w, 12],
+            middle_spring_Nm=t["passive"][w, 12] - b["passive"][w, 12],
+            middle_contact_N=t["contacts"][w, 3] - b["contacts"][w, 3],
+            posture=t["q"][FIRST + k],
+            peak=k,
+        )
     if roots == "shared" and not mask:
         for field in (
             "peak_other_deg",
@@ -229,4 +249,13 @@ def main(jobs):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=3)
-    main(parser.parse_args().jobs)
+    parser.add_argument("--trace", action="store_true")
+    opt = parser.parse_args()
+    if opt.trace:
+        for job in tasks():
+            _, row, mask, roots = job
+            if roots == "both" and row["case"] == "014_01" and row["policy"] == "pad":
+                result = replay(job, record_trace=True)
+                print(result["mode"], result["peak_other_deg"])
+    else:
+        main(opt.jobs)
