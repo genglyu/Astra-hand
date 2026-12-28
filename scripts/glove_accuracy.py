@@ -270,10 +270,23 @@ def drive(m, d, u, ff, drive_mode):
 
 
 def simulate(
-    c, mode="local", gains=DEFAULT_GAINS, *, damper=None, trajectory=None, spiral=None
+    c,
+    mode="local",
+    gains=DEFAULT_GAINS,
+    *,
+    damper=None,
+    trajectory=None,
+    spiral=None,
+    reference_law=None,
+    test_spring=None,
 ):
     if mj.get_mjcb_passive():
         raise RuntimeError("callback must be private to this worker")
+    if reference_law is not None or test_spring is not None:
+        if reference_law is None or test_spring is None or spiral is not None:
+            raise ValueError("Supply distinct plant and controller models together")
+        if damper is None:
+            raise ValueError("Custom curves need the bare hand and independent damping")
     if spiral is not None:
         from glove_hysteresis import nominal, plant
 
@@ -287,6 +300,8 @@ def simulate(
         tab["law"] = (
             profile(damper) if spiral is None else nominal(spiral.model, damper)
         )
+    if reference_law is not None:
+        tab["law"] = reference_law
     ctl = Local(tab, mode, gains, dt=0.001 * STEP)
     q, v, a, windows = program(c) if trajectory is None else trajectory
     lead = precompute(c, ctl, q, v, a)
@@ -294,7 +309,9 @@ def simulate(
     m = scene(setting(c), empty=True)
     assert m.opt.timestep == 0.001
     spring = vary(m, c)
-    if spiral is not None:
+    if test_spring is not None:
+        spring = test_spring
+    elif spiral is not None:
         spring = plant(c, spiral, damper)
     elif damper is not None:
         damping = install(m, c, damper)

@@ -7,9 +7,11 @@ object channels are strictly diagnostics.
 """
 
 import argparse
+from copy import copy
 from dataclasses import replace
 from multiprocessing import get_context
 
+import mujoco as mj
 import numpy as np
 from glove_accuracy import minimum_jerk, reference_model, rne
 from glove_contact import CUT, simulate
@@ -25,7 +27,8 @@ J = 9
 RAMP = 640
 SETTLE = 1100
 TRANSFER_MS = 1500
-AFTER_TRANSFER = ("seated", "tangent")
+PAD_POLICIES = ("pad", "pad_local")
+AFTER_TRANSFER = ("seated", "tangent", *PAD_POLICIES)
 
 
 def counterflex(q):
@@ -46,7 +49,28 @@ def counterflex(q):
     return -g[0] * g[1:] / (g[1:] @ g[1:] + 1.0e-8)
 
 
-def tangent_step(ctl, axis, y, command, feed):
+def pad_step(m, d, axis):
+    """Damped least squares for the nominal pad on the same finger only."""
+    same = DIGIT == DIGIT[axis]
+    finger = int(m.jnt_bodyid[np.flatnonzero(same)[-1]])
+    (pad,) = [
+        i
+        for i in np.flatnonzero(m.geom_bodyid == finger)
+        if m.geom_contype[i] != 0 and "elastomer" in m.geom(i).name
+    ]
+    point = d.xpos[finger] + d.xmat[finger].reshape(3, 3) @ m.geom_pos[pad]
+    jac = np.empty((3, 22))
+    mj.mj_jac(m, d, jac, None, point, finger)
+    same[axis] = False
+    other = jac[:, same]
+    helper = np.zeros(22)
+    helper[same] = -other.T @ np.linalg.solve(
+        other @ other.T + 0.005**2 * np.eye(3), jac[:, axis]
+    )
+    return helper / max(1.0, np.linalg.norm(helper) / 2.5)
+
+
+def tangent_step(ctl, axis, y, command, feed, *, pad=False):
     """Keep the local estimate of contact work small, using one digit only.
 
     Approximate the direction of the constraint wrench with the quasi-static
@@ -66,6 +90,8 @@ def tangent_step(ctl, axis, y, command, feed):
     same = DIGIT == DIGIT[axis]
     if np.linalg.norm(g[same]) < 0.05:
         return zero
+    if pad:
+        return pad_step(m, d, axis)
     demand = g[axis]
     g[~same] = 0.0
     g[axis] = 0.0
@@ -136,8 +162,10 @@ class Probe(Sequence):
             self.pose = y.copy()
             self.command = previous.copy()
             self.balance = ff.copy()
-            if self.policy == "tangent":
-                helper = tangent_step(ctl, self.axis, y, previous, ff)
+            if self.policy in ("tangent", *PAD_POLICIES):
+                helper = tangent_step(
+                    ctl, self.axis, y, previous, ff, pad=self.policy in PAD_POLICIES
+                )
                 amount = self.nominal[:, self.axis] - self.nominal[CUT, self.axis]
                 self.nominal += amount[:, None] * helper
             if self.policy == "finger":
@@ -145,6 +173,15 @@ class Probe(Sequence):
                     :, None
                 ] * counterflex(y)[None, :]
             ctl.reset()
+            if self.policy == "pad_local":
+                # Temporarily double only the integral slope during the
+                # anchored interval. Keep the calibrated slow P and limits.
+                # The original controller resumes on release.
+                self.anchored = copy(ctl)
+                self.anchored.g = replace(ctl.g, hold_trim=17.0)
+                self.anchored.reset()
+        if self.policy == "pad_local":
+            ctl = self.anchored
         # Capture a compliant equilibrium, without integrating the error
         # between an obstructed grip and its unloaded target.
         measured = self.pose + self.nominal[t] - self.nominal[CUT]
@@ -195,7 +232,11 @@ def run(pair):
 
 def measure(dest, label, policy, axis, i, sign, base, b, test, t):
     other = DIGIT != DIGIT[axis]
-    still = other if policy in ("finger", "tangent") else np.arange(22) != axis
+    still = (
+        other
+        if policy in ("finger", "tangent", *PAD_POLICIES)
+        else np.arange(22) != axis
+    )
     end = int(t["stop"])
     start = START - 4 + (TRANSFER_MS if policy in AFTER_TRANSFER else 0)
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
