@@ -66,6 +66,10 @@ def count(rows, scores):
     assert scores["n"] == len(rows) > 0
     passed = [int(r["success"]) for r in rows]
     assert scores["success"] == sum(passed)
+    if "final_height_mm" in rows[0]:
+        assert scores["ended_below_desk"] == sum(
+            float(r["final_height_mm"]) < 0 for r in rows
+        )
     assert scores["both"] == sum(
         x * y for x, y in zip(passed[::2], passed[1::2], strict=True)
     )

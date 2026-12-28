@@ -31,6 +31,7 @@ from pen_policy import END
 from pick_check import cases
 from pick_corner import corner_cases
 from pick_world import OUT, ROOT
+from table_vision import DECK
 
 REPORT = ROOT / "reports/pen"
 COMPARE = ("forget", "slow", "pulse", "stop")
@@ -314,9 +315,25 @@ def check_source(root, kind):
             path.name if kind.startswith("guidance/") else "predict"
         )
         assert cfg["period"] == 32 and cfg["delay"] == 24
-        assert all(
-            r["success"] == (r["declared"] and r["held"] and r["safe"]) for r in rows
-        )
+        for r in rows:
+            holds = [e["t"] for e in r["events"] if e["state"] == "held"]
+            end = holds[-1] if holds else r["elapsed_ms"]
+            assert r["declared"] == bool(holds)
+            assert r["held"] == (
+                end >= 300
+                and r["min_rise_mm"] > 70
+                and r["holding"] > 0.9
+                and r["drift_mm"] < 4
+                and r["tilt_deg"] < 12
+            )
+            assert r["safe"] == (
+                max(r["depth_mm"]) < 1.3
+                and r["depth_mm"][3] < 0.12
+                and r["speed"] <= 1.0
+                and not r["clips"]
+                and r["result"] != "veto"
+            )
+            assert r["success"] == (r["declared"] and r["held"] and r["safe"])
     scores = read(path / "metrics.json")
     for name, a in groups(rows):
         assert scores[name]["n"] == len(a)
@@ -445,6 +462,7 @@ def compact(source, r, variations=None):
         "placements": r["regrips"],
         "nudges": r["nudges"],
         "forced_release_ms": r["drop_ms"],
+        "final_height_mm": round(r["last_mm"][2] - 1000 * DECK, 5),
         "recoveries": "|".join(e["reason"] for e in slips),
         "transfers": sum(bool(e.get("approved")) for e in transfers),
         "spin_attempts": len(a),
@@ -610,6 +628,7 @@ def counts(rows):
         "with_reposition": sum(r["regrips"] > 0 for r in rows),
         "with_repeat_pick": sum(r["tries"] > 1 for r in rows),
         "forced_open": sum(r["drop_ms"] is not None for r in rows),
+        "ended_below_desk": sum(r["last_mm"][2] < 1000 * DECK for r in rows),
         "max_waist_arm_mrad": max((s["wrist_mrad"] for s in turns), default=None),
         "other_hand_ms": sum(s["other_hand_ms"] for s in turns),
         "before": errors(pre),
@@ -736,6 +755,7 @@ def pickup(root, sources, out, partial, core=False):
                 sum(r["success"] and r["tries"] <= i for r in data) for i in (1, 2, 3)
             ],
             "false_accept": sum(r["declared"] and not r["held"] for r in data),
+            "ended_below_desk": sum(r["last_mm"][2] < 1000 * DECK for r in data),
             "safe": sum(r["safe"] for r in data),
             "median_ms": float(np.median([r["elapsed_ms"] for r in data])),
             "failures": dict(
@@ -781,6 +801,11 @@ def pickup(root, sources, out, partial, core=False):
                 "held": int(r["held"]),
                 "reason": r["reason"],
                 "elapsed_ms": r["elapsed_ms"],
+                "final_height_mm": round(r["last_mm"][2] - 1000 * DECK, 5),
+                "min_rise_mm": r["min_rise_mm"],
+                "holding": r["holding"],
+                "drift_mm": r["drift_mm"],
+                "tilt_deg": r["tilt_deg"],
                 "x_mm": round(c["xy"][0] * 1000, 4),
                 "y_mm": round(c["xy"][1] * 1000, 4),
             }
