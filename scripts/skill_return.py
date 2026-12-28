@@ -1,0 +1,188 @@
+"""Complete the original outgoing right-hand rim pose through two real transfers."""
+
+from dataclasses import replace
+from functools import lru_cache
+
+import numpy as np
+from dual_pass import aperture, consistent
+from dual_trial import MIRROR
+from dual_vision import observe
+from pass_plan import MEETING, controls, frames, receive, retract
+from pass_stereo import fit
+from skill_handoff import Approach, Exchange, PairEyes, crop, finger_ok
+from skill_policy import require
+from skill_receive import RIGHT_CENTER, kinematic, reach, receive_path
+from wrist_profile import DISK, disk
+from wrist_review import pair
+from wrist_sensor import CAM, LEFT_CAM
+
+
+class BothEyes(PairEyes):
+    """Pack two synchronized 640x400 native views without resampling or compression."""
+
+    both = False
+
+    def read(self, sample, q):
+        rgb = super().read(sample, q)
+        if not self.both:
+            return rgb
+        assert self.wrist
+        self.reader.camera = CAM
+        try:
+            right = self.reader.read(q)
+        finally:
+            self.reader.camera = LEFT_CAM
+        return np.concatenate([crop(rgb), right], axis=0).transpose(1, 0, 2).copy()
+
+
+def unpack(frame):
+    left, right = np.split(frame.rgb.transpose(1, 0, 2), 2, axis=0)
+    return {"left": left, "right": right}
+
+
+@lru_cache
+def start_pose():
+    """Recreate the references used by pass_plan.plan, without its object initializer."""
+    m = kinematic()
+    left, right = frames(m)
+    axis = right @ disk()[:, 2]
+    approach = retract(m, "right", right, -axis, 90)
+    parked = retract(m, "left", left, axis, 90)
+    hold = controls(right[2], grip=0.38)[0]
+    open_left = controls(left[2] @ MIRROR)[1]
+    grab = receive(m, np.arange(0, 2300, 2), right[2], balanced=True)[0]
+    return approach, parked, hold, open_left, grab
+
+
+class Return(Exchange):
+    def observe(self, reply, stage, *, solo=False):
+        inputs = [unpack(f) for f in reply.frames]
+        sides = ("right",) if solo else ("right", "left")
+        evidence = []
+        m = kinematic()
+        for f, images in zip(reply.frames, inputs, strict=True):
+            obs = {side: observe(images[side], side) for side in sides}
+            row = {
+                "stage": stage,
+                "ms": f.t,
+                "used_ms": reply.tick,
+                "reading": obs,
+                "gap_mm": aperture(m, f.q, "right"),
+            }
+            if not solo:
+                row["comparison"] = consistent(m, f.q, obs)
+                row["fit"] = fit(m, f.q, images, obs)
+            evidence.append(row)
+        self.log["return"].extend(evidence)
+        for side in sides:
+            a, b = (e["reading"][side] for e in evidence)
+            require(
+                not np.array_equal(inputs[0][side], inputs[1][side])
+                and pair(a, b, "pinch"),
+                stage + "_rgb",
+            )
+        widths = [e["gap_mm"] for e in evidence]
+        if stage in ("ret_align", "ret_aim"):
+            require(min(widths) > 35, stage + "_not_open")
+        else:
+            require(finger_ok(widths), stage + "_gap")
+        if solo:
+            return None
+        require(
+            all(e["comparison"]["accepted"] and e["fit"]["accepted"] for e in evidence),
+            stage + "_stereo",
+        )
+        a, b = [np.array(e["fit"]["slot_error_mm"]["right"]) for e in evidence]
+        require(np.linalg.norm(a - b) < 0.45, stage + "_drift")
+        return 0.5 * (a + b)
+
+    def task(self):
+        from skill_exchange import target
+
+        self.log["return"] = []
+        yield from super().task()
+        rec = self.plan
+        approach, parked, hold, open_left, grab = start_pose()
+        yield rec.move("ret_wait", 940, 160, ar=approach, right=grab[0])
+        r = yield rec.move("ret_align", 880, 140, ar=MEETING[7:], look=True)
+        delta = self.observe(r, "ret_align")
+        self.log["return_shift_mm"] = delta.tolist()
+        _, right = frames(kinematic())
+        xyz, _ = target()
+        # reach() indexes the face-grip reference. Convert the desired shift
+        # back to that reference before solving IK for the right rim grip.
+        goal = xyz + right @ (RIGHT_CENTER - DISK + delta)
+        aim = reach("right", goal, right, MEETING[7:])
+        r = yield rec.move("ret_aim", 380, 140, ar=aim, look=True)
+        residual = self.observe(r, "ret_aim")
+        self.log["return_residual_mm"] = residual.tolist()
+        require(np.linalg.norm(residual) < 0.65, "return_misaligned")
+        r = yield rec.move("ret_rim", 500, 300, right=receive_path(grab), look=True)
+        residual = self.observe(r, "ret_rim")
+        require(np.linalg.norm(residual) < 1.0, "return_off_center")
+        r = yield rec.move(
+            "ret_open", 320, 100, left=open_left, right=grab[940:1150], look=True
+        )
+        self.observe(r, "ret_open")
+        r = yield rec.move("ret_away", 880, 180, al=parked, head=[0.16, 0.0], look=True)
+        self.observe(r, "ret_away", solo=True)
+        r = yield rec.move("ret_back", 420, 400, ar=MEETING[7:], right=hold, look=True)
+        self.observe(r, "ret_back", solo=True)
+        # First 200 ms of the old donor's hold. Reuse its actual 80/150 ms
+        # sample times and require two distinct right images before proceeding.
+        ready = rec.move("ready", 160, 40)
+        r = yield replace(ready, photos=(120, 50))
+        self.observe(r, "ready", solo=True)
+
+
+class EarlyReturn(Return, Approach):
+    """The same return using the standoff view on the first approach."""
+
+
+def empty_right(step_us=125):
+    """Check the receiving right hand with no disk, no desk and the left parked."""
+    from copy import copy
+
+    import mujoco as mj
+    from dual_trial import simulate
+    from skill_plan import HEAD as LOOK
+    from skill_receive import Receiver
+    from t800_dual import AL, AR, HEAD, LH, RH
+
+    m = copy(kinematic())
+    m.opt.timestep = step_us * 1e-6
+    m.opt.iterations = 50
+    m.opt.impratio = 14
+    m.opt.integrator = mj.mjtIntegrator.mjINT_IMPLICIT
+    n = round(0.001 / m.opt.timestep)
+    rec = Receiver(np.zeros(58))
+    rec.last[:] = 0
+    approach, parked, _, open_left, grab = start_pose()
+    left, right = frames(kinematic())
+    rec.last[HEAD] = LOOK
+    rec.last[AL], rec.last[AR] = parked, approach
+    rec.last[LH], rec.last[RH] = controls(left[2] @ MIRROR)[2], controls(right[2])[2]
+    rec.hands = np.r_[grab[0], open_left]
+    d = mj.MjData(m)
+    d.qpos[:] = rec.last
+    mj.mj_forward(m, d)
+    assert not d.ncon
+    blocks = [
+        rec.move("ret_wait", 940, 160),
+        rec.move("ret_align", 880, 140, ar=MEETING[7:]),
+        rec.move("ret_aim", 380, 140),
+        rec.move("ret_rim", 500, 300, right=receive_path(grab)),
+    ]
+    arm = np.concatenate(
+        [b.path[0][:, :-1] for b in blocks] + [blocks[-1].path[0][:, -1:]], axis=1
+    )
+    u = np.concatenate([b.path[1] for b in blocks]).repeat(2 * n, axis=0)
+    result = simulate(m, d, arm, u, objects=[])
+    assert not result["clip_count"] and not result["other_contacts"]
+    return {
+        "step_us": step_us,
+        "gap_mm": {
+            str(t): aperture(m, result["qpos"][(2640 + t) * n], "right")
+            for t in (540, 600, 640, 700, 760, 798)
+        },
+    }

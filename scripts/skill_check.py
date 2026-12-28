@@ -71,8 +71,83 @@ def check_handoff(root):
     )
 
 
+def check_return(root):
+    from skill_handoff import finger_ok
+    from skill_pairs import COUNT, SEED, conditions
+
+    first = json.loads((root / "handoff.json").read_text())["report"]
+    record = json.loads((root / "return.json").read_text())
+    report = record["report"]
+    score = report["score"]
+    t = report["times_ms"]
+    assert report["sample"] == first["sample"] and first["score"] == score["handoff"]
+    assert score["passed"] and not score["failures"] and score["unsupported_steps"] == 0
+    assert t["ret_wait"] == first["times_ms"]["end"] and t["ready"] + 200 == t["end"]
+    assert (
+        score["steps"] == t["end"] * 8
+        and score["frames"] == first["score"]["frames"] + score["wrist_pairs"]
+    )
+    a, b = score["shared_window_ms"]
+    assert b - a == score["shared_ms"] >= 100 and a < t["ret_open"] < b
+    assert score["right_min_n"] > 0.03 and score["left_max_n"] == 0
+    assert score["body_error_rad"] <= 0.002 and score["hand_command_error_rad"] <= 1e-13
+    assert (
+        score["normal_deg"] <= 8
+        and score["error_mm"] <= 2.5
+        and score["settling_mm"] <= 0.35
+    )
+    assert score["peak_digit_n"] <= 2.75 and max(score["overlap_mm"][1:]) <= 0.16
+    rows = report["policy"]["return"]
+    assert len(rows) == score["wrist_pairs"] and all(
+        r["used_ms"] - r["ms"] >= 40 for r in rows
+    )
+    assert [r["ms"] - t["ready"] for r in rows[-2:]] == [80, 150]
+    assert all(
+        r["fit"]["accepted"] and r["comparison"]["accepted"] for r in rows if "fit" in r
+    )
+    assert finger_ok([r["gap_mm"] for r in rows if r["stage"] == "ret_rim"])
+    empty = json.loads((root / "empty_right.json").read_text())
+    assert [r["step_us"] for r in empty] == [250, 125, 62.5]
+    for test in empty:
+        assert not finger_ok([test["gap_mm"][k] for k in ("700", "760")])
+    audit = record["audit"]
+    for key, label in (("qpos", "state"), ("rgb", "camera")):
+        assert audit["reconstructed"][key] == score[label + "_sha256"]
+    tests = audit["faults"]
+    assert len(tests) == 11
+    assert {k for k, r in tests.items() if r["left_opened"]} == {
+        "ready_wrist",
+        "ready_frozen",
+    }
+    for key in ("ret_align_wrist", "ret_rim_wrist", "ret_rim_encoders"):
+        assert tests[key]["opened"] and not tests[key]["left_opened"]
+    dev = [
+        json.loads(line)
+        for line in (root / "approach_development.jsonl").read_text().splitlines()
+    ]
+    source = dict(conditions(SEED, COUNT))
+    assert [row["id"] for row in dev] == ["nominal", "random_coin_00", "random_coin_04"]
+    for row in dev:
+        assert row["sample"] == (
+            first["sample"] if row["id"] == "nominal" else asdict(source[row["id"]])
+        )
+        assert row["standoff_mm"] == 40 and row["score"]["passed"] == (
+            not row["score"]["failures"]
+        )
+    print(
+        "return",
+        score["steps"],
+        "steps",
+        score["shared_ms"],
+        "ms shared",
+        len(tests),
+        "faults",
+    )
+
+
 def check(root):
     check_handoff(root)
+    check_return(root)
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
     before = [r for r in primary if r["mode"] == "predict"]

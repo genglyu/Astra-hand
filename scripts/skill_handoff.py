@@ -17,7 +17,7 @@ from wrist_coin import DIRECTIONS, PINCH_NORMAL, brass
 from wrist_profile import CHAMFER, DIAMETER, DISK, LOW, SIZE, THICKNESS, UV, F, R
 from wrist_sensor import LEFT_CAM, Reader
 
-WRIST_STAGES = {"align_left", "trim", "rim", "open", "back", "restore"}
+WRIST_STAGES = {"precheck", "align_left", "trim", "rim", "open", "back", "restore"}
 
 
 def crop(rgb):
@@ -56,7 +56,7 @@ class PairEyes(Eyes):
         super().close()
 
 
-def arc(rgb):
+def arc(rgb, clearance=0.0):
     """Robustly fit visible supports of a beveled disk under thumb occlusion.
 
     This model applies only near the planned common grip. The receiving wrist
@@ -68,9 +68,11 @@ def arc(rgb):
         return None
     v, u = np.nonzero(cc == 1 + sizes.argmax())
     pts = np.c_[u + 0.5, v + 0.5] - UV
+    center = DISK + PINCH_NORMAL * clearance
+    scale = ((DISK - LOW) @ R[:, 2]) / ((center - LOW) @ R[:, 2])
     if not (
-        2700 <= len(u) <= 4950
-        and np.min(np.ptp(pts, axis=0)) > 50
+        2700 * scale**2 <= len(u) <= 4950 * scale**2
+        and np.min(np.ptp(pts, axis=0)) > 50 * scale
         and np.all(abs(pts) < UV - 3)
     ):
         return None
@@ -86,7 +88,7 @@ def arc(rgb):
     )
 
     def error(x):
-        delta = DISK + x - LOW
+        delta = center + x - LOW
         residual = (planes @ delta + radius) * (F / (delta @ R[:, 2]))
         return np.r_[residual, x @ PINCH_NORMAL]
 
@@ -97,11 +99,11 @@ def arc(rgb):
         not fit.success
         or valid.sum() < 34
         or np.min(errors) < -1
-        or np.linalg.norm(fit.x) > 2.5
+        or np.linalg.norm(fit.x) > (6 if clearance else 2.5)
     ):
         return None
     return {
-        "center_mm": (DISK + fit.x).tolist(),
+        "center_mm": (center + fit.x).tolist(),
         "directions": int(valid.sum()),
         "pixels": len(u),
         "rms_px": float(np.sqrt(np.mean(errors[valid] ** 2))),
@@ -121,12 +123,12 @@ class Exchange:
         self.plan = Receiver(self.pickup.plan.robot)
         self.log = {"pickup": self.pickup.log, "correct": correct, "wrist": []}
 
-    def examine(self, reply, stage, *, solo=False):
+    def examine(self, reply, stage, *, solo=False, clearance=0.0):
         centers = []
         widths = []
         for f in reply.frames:
             rgb = crop(f.rgb)
-            observation = observe(rgb, "left") if solo else arc(rgb)
+            observation = observe(rgb, "left") if solo else arc(rgb, clearance)
             reading = aperture(kinematic(), f.q, "left")
             self.log["wrist"].append(
                 {
@@ -144,11 +146,11 @@ class Exchange:
             len(centers) == 2 and np.linalg.norm(centers[0] - centers[1]) < 0.55,
             stage + "_rgb",
         )
-        if stage in ("align_left", "trim"):
+        if stage in ("precheck", "align_left", "trim"):
             require(min(widths) > 35, stage + "_not_open")
         else:
             require(finger_ok(widths), stage + "_gap")
-        return np.mean(centers, axis=0) - DISK
+        return np.mean(centers, axis=0) - (DISK + clearance * PINCH_NORMAL)
 
     def task(self):
         rec = self.plan
@@ -162,23 +164,7 @@ class Exchange:
                 break
         require(self.pickup.log["outcome"] == "confirmed", "pickup_stopped")
         require(self.pickup.log["detected"] == "coin", "need_coin")
-        reply = yield rec.move("transfer", 2100, 280, ar=rec.joint[7:])
-        self.log["right_gap_mm"] = gap(single(reply.q))
-        require(1.55 < self.log["right_gap_mm"] < 2.4, "face_gap")
-        reply = yield rec.move("align_left", 1040, 200, al=rec.joint[:7], look=True)
-        shift = self.examine(reply, "align_left")
-        self.log["shift_mm"] = shift.tolist()
-        require(np.linalg.norm(shift) < 2, "outside_receiver")
-        if self.correct:
-            delta = 0.85 * rec.left @ MIRROR @ shift
-            aim = reach("left", rec.a + delta, rec.left, rec.joint[:7])
-        else:
-            aim = rec.joint[:7]
-        # Identical observation times and gates in the paired no-correction run.
-        reply = yield rec.move("trim", 360, 160, al=aim, look=True)
-        shift = self.examine(reply, "trim")
-        self.log["residual_mm"] = shift.tolist()
-        require(np.linalg.norm(shift) < 2, "trim_missed")
+        yield from self.align()
         reply = yield rec.move("rim", 500, 300, left=receive_path(rec.grab), look=True)
         shift = self.examine(reply, "rim")
         require(np.linalg.norm(shift) < 1.6, "rim_offset")
@@ -197,6 +183,26 @@ class Exchange:
         reply = yield rec.move("restore", 1260, 560, al=MEETING[:7], look=True)
         self.examine(reply, "restore", solo=True)
 
+    def align(self):
+        rec = self.plan
+        reply = yield rec.move("transfer", 2100, 280, ar=rec.joint[7:])
+        self.log["right_gap_mm"] = gap(single(reply.q))
+        require(1.55 < self.log["right_gap_mm"] < 2.4, "face_gap")
+        reply = yield rec.move("align_left", 1040, 200, al=rec.joint[:7], look=True)
+        shift = self.examine(reply, "align_left")
+        self.log["shift_mm"] = shift.tolist()
+        require(np.linalg.norm(shift) < 2, "outside_receiver")
+        if self.correct:
+            delta = 0.85 * rec.left @ MIRROR @ shift
+            aim = reach("left", rec.a + delta, rec.left, rec.joint[:7])
+        else:
+            aim = rec.joint[:7]
+        # Identical observation times and gates in the paired no-correction run.
+        reply = yield rec.move("trim", 360, 160, al=aim, look=True)
+        shift = self.examine(reply, "trim")
+        self.log["residual_mm"] = shift.tolist()
+        require(np.linalg.norm(shift) < 2, "trim_missed")
+
     def run(self):
         try:
             yield from self.task()
@@ -204,3 +210,41 @@ class Exchange:
             self.log["outcome"] = str(exc)
         else:
             self.log["outcome"] = "confirmed"
+
+
+class Approach(Exchange):
+    """Read the receiving camera from a standoff before entering the pinch."""
+
+    clearance = 40.0
+
+    def __init__(self, correct=True):
+        super().__init__(correct)
+        self.log["standoff_mm"] = self.clearance
+
+    def align(self):
+        rec = self.plan
+        basis = rec.left @ MIRROR
+        hover = rec.a - self.clearance * (basis @ PINCH_NORMAL)
+        wait = reach("left", hover, rec.left, rec.joint[:7])
+        reply = yield rec.move("transfer", 2100, 280, ar=rec.joint[7:], al=wait)
+        self.log["right_gap_mm"] = gap(single(reply.q))
+        require(1.55 < self.log["right_gap_mm"] < 2.4, "face_gap")
+        reply = yield rec.move("precheck", 100, 40, look=True)
+        shift = self.examine(reply, "precheck", clearance=self.clearance)
+        self.log["early_mm"] = shift.tolist()
+        require(np.linalg.norm(shift) < 4.5, "missed_corridor")
+        center = rec.a + basis @ shift
+        approach = reach("left", center, rec.left, rec.joint[:7])
+        reply = yield rec.move("align_left", 680, 160, al=approach, look=True)
+        shift = self.examine(reply, "align_left")
+        self.log["shift_mm"] = shift.tolist()
+        require(np.linalg.norm(shift) < 2, "outside_receiver")
+        aim = (
+            reach("left", center + 0.85 * basis @ shift, rec.left, rec.joint[:7])
+            if self.correct
+            else approach
+        )
+        reply = yield rec.move("trim", 360, 160, al=aim, look=True)
+        shift = self.examine(reply, "trim")
+        self.log["residual_mm"] = shift.tolist()
+        require(np.linalg.norm(shift) < 2, "trim_missed")

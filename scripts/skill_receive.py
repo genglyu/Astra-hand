@@ -11,7 +11,7 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 from skill_drive import Block, Frame, Reply
 from skill_plan import blend, mix, path
-from t800_dual import AL, AR, FROM_SINGLE, LEFT_PALM, LH, NATIVE, NQ, PALM, RH
+from t800_dual import AL, AR, FROM_SINGLE, HEAD, LEFT_PALM, LH, NATIVE, NQ, PALM, RH
 from t800_model import build
 from t800_trial import HAND
 from wrist_profile import DISK, disk
@@ -150,6 +150,7 @@ class Receiver:
         *,
         al=None,
         ar=None,
+        head=None,
         right=None,
         left=None,
         look=False,
@@ -157,17 +158,22 @@ class Receiver:
         total = duration + hold
         t = np.arange(0, total + 1, 20)
         q = np.tile(self.last, (len(t), 1))
-        for joint, goal in ((AL, al), (AR, ar)):
+        for joint, goal in ((AL, al), (AR, ar), (HEAD, head)):
             if goal is not None:
                 q[:, joint] = blend(self.last[joint], goal, mix(t, 0, duration))
         self.last = q[-1]
         u = np.tile(self.hands, (total // 2, 1))
-        if right is not None:
-            u[:, :22] = blend(
-                self.hands[:22], right, mix(np.arange(0, total, 2), 0, duration)
-            )
-        if left is not None:
-            u[:, 22:] = left
+        for segment, cmd in ((slice(0, 22), right), (slice(22, 44), left)):
+            if cmd is not None:
+                u[:, segment] = (
+                    blend(
+                        self.hands[segment],
+                        cmd,
+                        mix(np.arange(0, total, 2), 0, duration),
+                    )
+                    if cmd.ndim == 1
+                    else cmd
+                )
         self.hands = u[-1]
         return Block(stage, (path(t, q), u), (100, 40) if look else ())
 

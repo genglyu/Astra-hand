@@ -15,7 +15,7 @@ from skill_world import OUT, Sample, build, initial
 def reconstruct(report, tape, eyes, *, dual=False):
     """Recompute every contact through mj_contactForce, independent of the logger.
 
-    The only initial values read from the trajectory are the robot's 58 angles.
+    The only initial values read from the trajectory are the robot's angles.
     The object's initial state is rebuilt from the trial specification.
     """
     sample = Sample(**report["sample"])
@@ -39,7 +39,12 @@ def reconstruct(report, tape, eyes, *, dual=False):
         check["qpos"][k] = d.qpos
         if k in frames:
             if dual:
-                eyes.wrist = k >= times.get("align_left", times["end"]) * n
+                if "return" in report["policy"]:
+                    eyes.both = k >= times.get("ret_wait", times["end"]) * n
+                eyes.wrist = (
+                    k
+                    >= times.get("precheck", times.get("align_left", times["end"])) * n
+                )
             rgb = eyes.read(sample, d.qpos)
             if sample.rgb_sigma:
                 camera = (
