@@ -12,6 +12,7 @@ from glove_contact import CUT, Gauge, Test, cases, simulate
 from glove_model import write_json
 from glove_phase import MARGIN, Sequence
 from glove_preload import PRE
+from glove_servo import CONTACT_GAINS
 from spin import SPEED
 
 CYCLES = PRE / "cycles"
@@ -34,6 +35,7 @@ class Cycle(Test):
     blend_ms: int = 0
     damper: float = 1.0
     model: str = "memory"
+    control: str = "guarded"
 
     @property
     def dark(self):
@@ -191,7 +193,8 @@ def run_one(params):
     archive = dst / (name + ".npz")
     if reuse and path.exists() and (not store or archive.exists()):
         x = json.loads(path.read_text())
-        assert x["test"] == asdict(c)
+        if {"control": "guarded", **x["test"]} != asdict(c):
+            raise ValueError(f"{path} saved with different conditions")
     else:
         x, r = trial(c)
         if store:
@@ -214,6 +217,7 @@ def main(opts):
                 shell=opts.shell,
                 system=opts.system,
                 model=opts.model,
+                control=opts.control,
                 damper=opts.damper,
                 feedback_ms=opts.feedback_ms,
                 blend_ms=opts.blend_ms,
@@ -248,6 +252,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--system", choices=("preload", "torsion", "spiral"), default="preload"
     )
+    p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
     p.add_argument("--damper", type=float, default=1.0)
     p.add_argument("--fade-ms", type=int, default=0)

@@ -1,6 +1,6 @@
 """Separate mechanical cross-coupling from a shared object in the hand.
 
-One commanded MCP moves while the other 21 references are unchanged.
+One commanded axis moves while the other 21 references are unchanged.
 Compare to the exact same initial state with no pulse. All contact and
 object channels are strictly diagnostics.
 """
@@ -16,6 +16,7 @@ from glove_cycles import block
 from glove_isolation import OUT
 from glove_model import write_json
 from glove_phase import DIGIT, Sequence
+from glove_servo import CONTACT_GAINS
 from spin import HIGH, LOW
 
 START = CUT + 300
@@ -41,7 +42,10 @@ def counterflex(q):
 
 
 class Probe(Sequence):
-    def __init__(self, step, policy, duration_ms=1500):
+    def __init__(self, step, policy, duration_ms=1500, axis=J):
+        if axis not in range(22) or (axis != J and policy in ("finger", "compliant")):
+            raise ValueError("The planar compensation model is for the middle MCP only")
+        self.axis = axis
         super().__init__(False, "guard", "plan")
         self.duration_ms = duration_ms
         self.step = step
@@ -56,7 +60,7 @@ class Probe(Sequence):
         ]
         t = np.arange(len(q)) - START
         for z, f in zip((q, v, a), minimum_jerk(t, 200), strict=True):
-            z[:, J] += self.step * f
+            z[:, self.axis] += self.step * f
         self.nominal = q.copy()
         return q, v, a
 
@@ -100,7 +104,7 @@ class Probe(Sequence):
 
 
 def run(pair):
-    dest, i, spec, policy, system, model, dwell, damper = pair
+    dest, i, spec, policy, system, model, dwell, damper, axes = pair
     c = replace(
         spec,
         mode="powered",
@@ -110,12 +114,19 @@ def run(pair):
         damper=damper,
     )
     sign = 1.0 if i % 2 == 0 else -1.0
-    tests = []
-    for step in (0.0, np.deg2rad(sign)):
-        tests.append(simulate(c, sequence=Probe(step, policy, dwell)))
-    (base, b), (test, t) = tests
-    other = DIGIT != DIGIT[J]
-    still = other if policy == "finger" else np.arange(22) != J
+    # Only the pulse changes. Reuse one identical quiet trial per hand.
+    base, b = simulate(c, sequence=Probe(0.0, policy, dwell))
+    records = {}
+    for axis in axes:
+        label = i if len(axes) == 1 else f"{i:03}_{axis:02}"
+        test, t = simulate(c, sequence=Probe(np.deg2rad(sign), policy, dwell, axis))
+        records[label] = measure(dest, label, policy, axis, i, sign, base, b, test, t)
+    return records
+
+
+def measure(dest, label, policy, axis, i, sign, base, b, test, t):
+    other = DIGIT != DIGIT[axis]
+    still = other if policy == "finger" else np.arange(22) != axis
     end = int(t["stop"])
     start = START - 4
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
@@ -129,11 +140,13 @@ def run(pair):
     raw = np.rad2deg(t["q"][window, :22] - t["q"][start, :22])
     item = {
         "policy": policy,
+        "axis": axis,
+        "digit": int(DIGIT[axis]),
         "command_delta_deg": np.rad2deg(
             t["command"][end - 1] - b["command"][end - 1]
         ).tolist(),
         "raw_peak_other_deg": float(abs(raw[:, other]).max()),
-        "raw_actual_deg": float(sign * raw[-250:, J].mean()),
+        "raw_actual_deg": float(sign * raw[-250:, axis].mean()),
         "tail_pp_all_deg": float(np.ptp(raw[-250:], axis=0).max()),
         "final_600ms_pp_deg": float(np.ptp(raw[-600:], axis=0).max()),
         "idle_600ms_pp_deg": float(
@@ -149,9 +162,9 @@ def run(pair):
         "bench_contact": bool(
             base["support_peak_N"] > 0.01 or test["support_peak_N"] > 0.01
         ),
-        "actual_deg": sign * float(delta[-250:, J].mean()),
+        "actual_deg": sign * float(delta[-250:, axis].mean()),
         "commanded_deg": sign
-        * float(np.rad2deg(t["command"][end - 1, J] - b["command"][end - 1, J])),
+        * float(np.rad2deg(t["command"][end - 1, axis] - b["command"][end - 1, axis])),
         "max_change_by_joint_deg": abs(delta).max(0).tolist(),
         "peak_other_deg": float(abs(delta[:, other]).max()),
         "settled_other_deg": float(abs(delta[-250:, other]).max()),
@@ -167,24 +180,37 @@ def run(pair):
     }
     if i < 2:
         np.savez_compressed(
-            dest / f"example_{i}.npz",
+            dest / f"example_{label}.npz",
             q=t["q"][window],
             idle=b["q"][window],
             change_deg=delta,
             normal=force,
         )
-    return i, item
+    return item
 
 
 def main(o):
     dest = OUT / o.run / "coupling"
     dest.mkdir(exist_ok=True, parents=True)
     tasks = [
-        (dest, i, c, o.policy, o.system, o.model, o.dwell_ms, o.damper)
+        (
+            dest,
+            i,
+            replace(c, control=o.control),
+            o.policy,
+            o.system,
+            o.model,
+            o.dwell_ms,
+            o.damper,
+            tuple(range(22)) if o.all_axes else (J,),
+        )
         for i, c in block("cylinder", o.n, o.seed)
     ]
     with get_context("spawn").Pool(o.jobs) as pool:
-        data = dict(pool.imap(run, tasks))
+        data = {}
+        for part in pool.imap(run, tasks):
+            data.update(part)
+            print(len(data), "measurements", flush=True)
     summary = {
         "n": len(data),
         "retained": sum(v["both_retained"] for v in data.values()),
@@ -226,12 +252,16 @@ if __name__ == "__main__":
         choices=("baseline", "anchor", "finger", "compliant"),
         default="baseline",
     )
+    p.add_argument("--all-axes", action="store_true")
+    p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--seed", type=int, default=128913)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=32)
     p.add_argument("--dwell-ms", type=int, default=1500)
     p.add_argument("--damper", type=float, default=0.0)
     o = p.parse_args()
+    if o.all_axes and o.policy in ("finger", "compliant"):
+        p.error("Only baseline and anchor support all-axis measurements")
     if o.dwell_ms < 1200 or o.dwell_ms % 2 or o.damper < 0:
         p.error("Use an even hold of at least 1200 ms and non-negative damping.")
     main(o)

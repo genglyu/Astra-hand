@@ -17,7 +17,16 @@ from glove_model import write_json
 from glove_phase import DIGIT
 from glove_precision import compile_rows, protocol
 from glove_preload import PRE
-from glove_servo import ADAPTIVE, CAPPED, DAMPED, INDEPENDENT, PREDICT, SPIRAL, TORSION
+from glove_servo import (
+    ADAPTIVE,
+    BALANCED,
+    CAPPED,
+    DAMPED,
+    INDEPENDENT,
+    PREDICT,
+    SPIRAL,
+    TORSION,
+)
 
 OUT = PRE / "torsion"
 BEFORE = 1200
@@ -70,7 +79,9 @@ def measure_pair(a, b, j, sign):
 
 def one(task):
     dest, name, c, mode, j, sign, damp, save, stable, spiral = task
-    gains = (ADAPTIVE, TORSION, INDEPENDENT, SPIRAL, DAMPED, PREDICT, CAPPED)[stable]
+    gains = (ADAPTIVE, TORSION, INDEPENDENT, SPIRAL, DAMPED, PREDICT, CAPPED, BALANCED)[
+        stable
+    ]
     if stable:
         c = replace(c, estimate_ms=6 if stable >= 2 else 4)
     path = pulse(j, sign) if j is not None else None
@@ -128,7 +139,7 @@ def jobs(o):
 def main(o):
     dest = OUT / o.run / o.phase
     dest.mkdir(exist_ok=True, parents=True)
-    versions = (o.stable, o.reserve, o.margin, o.split, o.project, o.cap)
+    versions = (o.stable, o.reserve, o.margin, o.split, o.project, o.cap, o.balanced)
     design = max(
         (i for i, enabled in enumerate(versions, start=1) if enabled), default=0
     )
@@ -203,6 +214,7 @@ if __name__ == "__main__":
     p.add_argument("--run", default="dry")
     p.add_argument("--stable", action="store_true")
     p.add_argument("--reserve", action="store_true")
+    p.add_argument("--balanced", action="store_true")
     p.add_argument("--cap", action="store_true")
     p.add_argument("--project", action="store_true")
     p.add_argument("--split", action="store_true")

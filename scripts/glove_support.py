@@ -17,6 +17,7 @@ from glove_coupling import Probe
 from glove_cycles import Cycle, block, trial
 from glove_isolation import OUT
 from glove_model import write_json
+from glove_servo import CONTACT_GAINS
 from spin import HIGH, LOW
 
 CONDITIONS = ("stock", "cancel", "transfer", "off")
@@ -144,7 +145,7 @@ def main(opts):
     dest = OUT / opts.run / "support"
     dest.mkdir(exist_ok=True, parents=True)
     cases = [
-        (i, replace(c, duration=opts.seconds, solver=opts.solver))
+        (i, replace(c, duration=opts.seconds, solver=opts.solver, control=opts.control))
         for i, c in block("cylinder", opts.n, opts.seed)
     ]
     if not opts.n:
@@ -156,6 +157,7 @@ def main(opts):
                     init="ready",
                     duration=opts.seconds,
                     solver=opts.solver,
+                    control=opts.control,
                 ),
             )
         ]
@@ -192,6 +194,7 @@ if __name__ == "__main__":
     )
     p.add_argument("--seed", type=int, default=46511370)
     p.add_argument("--jobs", type=int, default=3)
+    p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
     opts = p.parse_args()
     if opts.seconds < 3 or opts.n < 0:

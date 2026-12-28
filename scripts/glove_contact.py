@@ -38,7 +38,7 @@ from glove_rig import (
     rotation_error,
     scene,
 )
-from glove_servo import GUARDED, RESTORE_MS, THUMB_LEAD_MS, Local, authority
+from glove_servo import CONTACT_GAINS, RESTORE_MS, THUMB_LEAD_MS, Local, authority
 from glove_torsion import install as install_springs
 from glove_torsion import profile as torsion_profile
 from spin import HIGH, LOW, SPEED
@@ -343,7 +343,8 @@ def simulate(c, *, sequence=None, record=None):
     tab, m, d, physical = prepare(c)
     obs = Gauge(m, c.empty)
     drive_mode = c.interface == "drive"
-    ctl = Local(tab, "drive" if drive_mode else "local", GUARDED, dt=0.002)
+    gains = CONTACT_GAINS[getattr(c, "control", "guarded")]
+    ctl = Local(tab, "drive" if drive_mode else "local", gains, dt=0.002)
     start = CUT
     native = c.system == "torsion"
     if native:
