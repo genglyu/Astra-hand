@@ -216,6 +216,7 @@ def check(report_dir):
         print(
             key, [(mode, record[mode]["passed"], record[mode]["n"]) for mode in MODES]
         )
+    return rows
 
 
 def main():

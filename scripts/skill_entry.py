@@ -271,6 +271,18 @@ def automatic(seed, slippery=False):
     return f"{regime}_{seed}", sample
 
 
+def auto_record(key, report):
+    from skill_trials import compact
+
+    policy = report["policy"]
+    return compact(key, report) | {
+        "detected": policy.get("detected"),
+        "observations": len(policy["images"]),
+        "rim_push": "slide_goal_mm" in policy,
+        "relock": policy.get("relock"),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=("card", "coin", "auto"))
@@ -333,10 +345,8 @@ def main():
         if eyes is not None:
             eyes.close()
     if args.count > 1:
-        from skill_trials import compact
-
         text = "".join(
-            json.dumps(compact(key, report), allow_nan=False, separators=(",", ":"))
+            json.dumps(auto_record(key, report), allow_nan=False, separators=(",", ":"))
             + "\n"
             for key, report in records
         )

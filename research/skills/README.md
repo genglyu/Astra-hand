@@ -14,9 +14,15 @@
 scripts/skill_run.sh auto --seed 0
 scripts/skill_run.sh auto --seed 1
 scripts/skill_run.sh auto --seed 0 --check
+scripts/skill_run.sh film --record outputs/skills/auto/push/random_0.json
+scripts/skill_run.sh check
 ```
 
 `auto` 只把抽到的种类、位置和接触参数交给仿真环境。策略从同一悬空手型出发，在两帧图像中识别道具。牌用带提前撤手的食指拖动，币用食指与中指从后缘推进。两条路径都用同一拇食指夹持和试提流程。加 `--slippery` 可换低抓力条件，`--count N` 连续运行 N 个种子。记录保存在 `outputs/skills/auto/push/`，每次都核对所有手指命令和逐步轨迹。
+
+[连续 12 个场景](../../reports/skills/auto.jsonl)采用种子 0 到 11，命令为 `scripts/skill_run.sh auto --seed 0 --count 12`。识别出 7 张牌、5 枚硬币，均通过。净抬升 74.41–74.92 mm，末端误差中位数 0.549 mm，最大 1.402 mm。每条轨迹都从电机命令单独复演。这个小样本检查的是同一个入口能否自行选择动作，只涉及常规摩擦参数。
+
+`film --record` 读取任一完整记录的 JSON 与同名 NPZ，保留失败和提前退出。输出为 `outputs/skills/film/记录名.mp4`，加 `--preview` 可仅生成各段中间帧与末帧。主画面的跟踪镜头使用离线轨迹，策略只看右侧的固定相机。[快速核对](../../scripts/skill_check.py)用已提交的摘要重建各组抽样条件、复算配对统计、核对复核样本和决策故障记录，无需下载原始轨迹。逐步复演需要本地重新运行生成完整记录。
 
 ## 新条件下的硬币对照
 
@@ -27,7 +33,7 @@ scripts/skill_run.sh auto --seed 0 --check
 | 常规币 | 23/24 | 24/24 | 7.92 → 8.72 | 0.288 → 0.523 |
 | 低抓力币 | 4/24 | 23/24 | 7.91 → 9.16 | 0.953 → 0.454 |
 
-双指推进在常规条件下多用约 0.8 秒，居中误差也更大。低抓力条件下，食指拖动通过的 4 组在推进时均通过，另有 19 组只在推进时通过。推进样本中仅 `slippery_coin_15` 用到一次松手后重新定位。两种方法都失败的 `slippery_coin_04` 从距桌沿 182.42 mm 处开始，推进了 174.90 mm。松开后视觉估计币心仍距桌沿 7.59 mm，超出夹取门限，手没有闭合。47 组成功推进中，试提至结束每一步都满足双指接触标准，净抬升均超过 74.8 mm。
+双指推进在常规条件下多用约 0.8 秒，居中误差也更大。低抓力条件下，食指拖动通过的 4 组在推进时均通过，另有 19 组只在推进时通过。推进样本中仅 `slippery_coin_15` 用到一次松手后重新定位。两种方法都失败的 [`slippery_coin_04`](../../reports/skills/short.png) 从距桌沿 182.42 mm 处开始，推进了 174.90 mm。松开后视觉估计币心仍距桌沿 7.59 mm，超出夹取门限，手没有闭合。47 组成功推进中，试提至结束每一步都满足双指接触标准，净抬升均超过 74.8 mm。
 
 [实速对照影片](../../reports/skills/recovery.mp4)和[逐步复核](../../reports/skills/recovery.json)取开发样本 `slippery_coin_01`。前后是相同初态下的两次独立仿真。食指拖空后撤手。双指推进遇到滑移后松开 2.047 秒，两帧新图测得币心距桌沿 59.05 mm，从那里继续推。最终净抬升 74.90 mm，持稳时中心误差 0.372 mm。每段内部连续积分，含完整的撤手时间。复核仓库中的配对统计可运行 `scripts/skill_run.sh coins --check --report reports/skills`。
 

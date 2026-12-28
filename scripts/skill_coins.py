@@ -162,6 +162,11 @@ def main():
         (dest / "coins.json").write_text(
             json.dumps(result, indent=2, allow_nan=False) + "\n"
         )
+    check(dest)
+
+
+def check(dest):
+    path = dest / "coin_pairs.jsonl"
     result = json.loads((dest / "coins.json").read_text())
     text = path.read_text()
     assert result["rows_sha256"] == hashlib.sha256(text.encode()).hexdigest()
@@ -169,6 +174,7 @@ def main():
     assert result["summary"] == summary(rows, result["seed"], result["n_per_regime"])
     for name, data in result["summary"].items():
         print(name, [(mode, data[mode]["passed"], data[mode]["n"]) for mode in MODES])
+    return rows
 
 
 if __name__ == "__main__":

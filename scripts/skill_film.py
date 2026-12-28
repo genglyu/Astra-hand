@@ -1,9 +1,10 @@
-"""Render the first paired trials directly from their simulated coordinates."""
+"""Render paired trials or any saved pickup, including early stops, from recorded dynamics."""
 
 import argparse
 import json
 import subprocess
 from contextlib import contextmanager
+from itertools import pairwise
 from pathlib import Path
 
 import mujoco as mj
@@ -15,7 +16,8 @@ from skill_world import OUT, Sample, W, build, desk, world
 
 
 class Recording:
-    def __init__(self, path):
+    def __init__(self, path, *, single=False):
+        self.single = single
         self.report = json.loads(path.with_suffix(".json").read_text())
         self.times = self.report["times_ms"]
         self.sample = Sample(**self.report["sample"])
@@ -30,10 +32,14 @@ class Recording:
         assert len(self.q) == self.n * self.times["end"] + 1
         assert sha(self.rgb) == self.score["camera_sha256"]
         self.exposures = self.report["policy"]["images"]
+        if not self.exposures and self.report["policy"]["outcome"] == "no_desk":
+            self.exposures = [
+                {"ms": int(ms), "used_ms": self.times["end"]} for ms in self.ms
+            ]
         assert [f["ms"] for f in self.exposures] == self.ms.tolist()
         self.card = self.sample.kind == "card"
         self.mode = self.report["policy"]["mode"]
-        self.recovery = self.mode in ("guard", "push")
+        self.recovery = not self.card and self.mode in ("guard", "push")
         self.dist = desk(self.q[:: self.n, 58:61])[:, 0]
         self.color = MINT if self.card or self.mode == "push" else AMBER
         self.lift = desk(self.q[:: self.n, 58:61])[:, 2] - desk(self.q[0, 58:61])[2]
@@ -107,6 +113,19 @@ def shot(rec, ms):
     """Camera cuts and movements in the independent side view only."""
     t = rec.times
     x, y, _ = rec.score["initial_mm"]
+    if rec.single:
+        # This view is for offline inspection. Follow the recorded body even
+        # on a failed trial and never assume a later stage was reached.
+        center = desk(rec.q[ms * rec.n, 58:61]) - [0, 0, rec.sample.height]
+        if ms < 1100:
+            return [0.42 * x, 0.5 * y, 18], -77, 49, 265
+        if ms < t.get("withdraw", np.inf):
+            return center + [4, 0, 9], 35, 42, 142 if rec.card else 92
+        if ms < t.get("pinch", np.inf) + 580:
+            return center + [-33, 0, 15], -72, 33, 166
+        if ms < t.get("present", np.inf):
+            return center + [-9, 0, 0], -84, 9, 85 if rec.card else 60
+        return center + [-13, 0, -5], -62, 35, 137 if rec.card else 101
     if rec.recovery:
         if ms < 1060:
             return [61, y * 0.55, 19], -78, 47, 258
@@ -160,8 +179,41 @@ def shot(rec, ms):
     )
 
 
+def recorded_stage(rec, ms):
+    """Look up actual block start times, including a possible second stroke."""
+    t = rec.times
+    log = rec.report["policy"]
+    if not rec.score["passed"] and ms >= t["end"] - 500:
+        return "未通过", f"离线判定    {rec.score['failures'][0]}"
+    if ms >= t.get("present", np.inf) and ms >= t["end"] - 600:
+        return "持稳", "保持 600 ms，检查道具是否跟随"
+    windows = log.get("push_windows_ms", [])
+    if len(windows) > 1 and windows[1][0] <= ms < windows[1][1]:
+        return "继续推进", "从两帧图像测得的位置继续向桌边推进"
+    stage = max((key for key in t if key != "end" and t[key] <= ms), key=t.get)
+    return {
+        "seek": ("观察", "估计桌面位置并识别道具"),
+        "reach": ("接近", "靠近硬币后缘" if windows else "将食指移向道具中心"),
+        "align": ("对准", "食指和中指靠近币缘"),
+        "probe": ("试拖", "由图像判断道具是否跟随指腹"),
+        "drag": ("双指推进", "观察指缝内的币缘")
+        if windows
+        else ("单指拖动", "将道具向桌边移动"),
+        "brake": ("减速", "停止本次移动"),
+        "uncover": ("重新观察", "抬起手指，让出视野"),
+        "reseat": ("再接触", "根据道具当前位置重新对准"),
+        "withdraw": ("撤手", "松开道具，退回桌沿外"),
+        "turn": ("翻腕", "观察道具露出桌边的长度"),
+        "pinch": ("夹取", "食指从下方托住，拇指闭合"),
+        "proof": ("试提", "向外和向上各移动 12 mm"),
+        "present": ("抬起", "继续向上移动 63 mm"),
+    }[stage]
+
+
 def subtitle(rec, ms):
     t = rec.times
+    if rec.single:
+        return recorded_stage(rec, ms)
     if ms < t["reach"]:
         return "定位桌面", "用三条桌边估计桌高和相机偏移"
     if rec.mode == "guard":
@@ -215,7 +267,25 @@ def compose(view, ms):
     im = Image.new("RGB", (1600, 900), BG)
     draw, put = layout(im)
     accent = rec.color
-    if rec.recovery:
+    if rec.single:
+        passed = rec.score["passed"]
+        put(36, 54, "单手取牌" if rec.card else "单手取币", 40, face="bold")
+        put(
+            244,
+            58,
+            "通过" if passed else "未通过",
+            27,
+            MINT if passed else AMBER,
+            "bold",
+        )
+        put(
+            370,
+            60,
+            f"摩擦系数   桌面 {rec.sample.surface:.3f}   指腹 {rec.sample.pad:.3f}",
+            24,
+            MUTED,
+        )
+    elif rec.recovery:
         first = rec.mode == "guard"
         put(36, 58, "01" if first else "02", 36, accent, "mono")
         put(106, 54, "单指试拖" if first else "双指推币", 40, face="bold")
@@ -422,13 +492,22 @@ def main():
     source_type = parser.add_mutually_exclusive_group()
     source_type.add_argument("--demo", action="store_true")
     source_type.add_argument("--recovery", action="store_true")
+    source_type.add_argument(
+        "--record", type=Path, help="path to any saved trial .json or .npz"
+    )
     parser.add_argument("--source", type=Path)
     parser.add_argument("--out", type=Path, default=OUT / "film")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--poster", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.recovery:
+    if args.record:
+        if args.source or args.poster:
+            parser.error(
+                "--record reads one trajectory and cannot use --source or --poster"
+            )
+        recs = [Recording(args.record, single=True)]
+    elif args.recovery:
         source = args.source or OUT / "comparison"
         recs = [Recording(source / name) for name in ("guard", "push")]
         assert recs[0].sample == recs[1].sample
@@ -453,6 +532,15 @@ def main():
         for rec in recs:
             view = Studio(rec)
             t = rec.times
+            if args.record:
+                try:
+                    times = [(a + b) // 2 for a, b in pairwise(sorted(t.values()))]
+                    times.append(t["end"])
+                    for j, ms in enumerate(times):
+                        compose(view, ms).save(args.out / f"{args.record.stem}-{j}.png")
+                finally:
+                    view.close()
+                continue
             if args.recovery:
                 times = (
                     [1450, 2120, 2840]
@@ -482,6 +570,8 @@ def main():
                 view.close()
         return
     target = args.out / ("recovery.mp4" if args.recovery else "entry.mp4")
+    if args.record:
+        target = args.out / (args.record.stem + ".mp4")
     frames = 0
     with encode(target) as stream:
         for rec in recs:

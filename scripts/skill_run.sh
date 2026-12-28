@@ -6,6 +6,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export CUDA_VISIBLE_DEVICES="" MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
 export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 case "${1:-}" in
+  check) shift; exec .venv/bin/python scripts/skill_check.py "$@" ;;
   coins) shift; exec .venv/bin/python scripts/skill_coins.py "$@" ;;
   guard) shift; exec .venv/bin/python scripts/skill_guard.py "$@" ;;
   resolution) shift; exec .venv/bin/python scripts/skill_resolution.py "$@" ;;
@@ -13,5 +14,5 @@ case "${1:-}" in
   film) shift; exec .venv/bin/python scripts/skill_film.py "$@" ;;
   trials) shift; exec .venv/bin/python scripts/skill_trials.py "$@" ;;
   card|coin|auto) exec .venv/bin/python scripts/skill_entry.py "$@" ;;
-  *) echo "Usage: scripts/skill_run.sh {card|coin|auto|trials|film|audit|guard|resolution|coins} [--check] [--out DIR]" >&2; exit 2 ;;
+  *) echo "Usage: scripts/skill_run.sh {auto|card|coin|trials|film|audit|guard|resolution|coins|check} [--check] [--out DIR]" >&2; exit 2 ;;
 esac
