@@ -1,0 +1,9 @@
+mode,policy,id,group,pair,sign,round,prefix,local_failure,episode_violations
+natural,frozen,19,opposite,9,1,1,1,radius_catch,
+natural,frozen,43,opposite,21,1,1,1,radius_catch,
+one_side,frozen,36,opposite,18,-1,2,1,radius_turn1,
+one_side,frozen,43,opposite,21,1,1,1,radius_catch,
+one_side,frozen,49,mixed,0,1,1,1,radius_turn4|radius_turn5,
+one_side,frozen,80,mixed,16,-1,1,1,radius_turn5,
+one_side,horizons,36,opposite,18,-1,2,1,radius_turn1,
+one_side,agreement,36,opposite,18,-1,2,1,radius_turn1,
