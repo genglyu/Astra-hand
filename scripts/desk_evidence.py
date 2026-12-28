@@ -12,6 +12,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import desk_landing
+import desk_sweep
 import numpy as np
 from hand_stack import Executive, Mission
 from hand_stats import (
@@ -55,6 +57,8 @@ def protocol(kind):
             "area": 40,
             "rim": 24,
         }
+    if kind in desk_sweep.RUNS:
+        return desk_sweep.SEED, desk_sweep.SIZES
     if kind in EDGES:
         return TASK_SEED, {"corner": TASK_PAIRS}
     if kind in PROBES:
@@ -94,6 +98,18 @@ def protocol(kind):
             "rim": 48,
         }
     raise ValueError(kind)
+
+
+def grip_seed(kind):
+    if kind in desk_sweep.RUNS:
+        return desk_sweep.GRIP
+    if kind in EDGES:
+        return TASK_GRIP
+    if kind in PROBES:
+        return 39102914
+    if kind == "grips/random":
+        return 39102854
+    return None
 
 
 def sha(path):
@@ -268,6 +284,13 @@ def check_source(root, kind):
         assert cfg["case_file"] == sha(root / "corners/cases.json")
         assert cfg["cases"] == read(root / "corners/cases.json") == corner_cases()
         assert cfg.get("edge_guard", False) == (path.name == "guard")
+    elif kind in desk_sweep.RUNS:
+        assert cfg["seed"] == desk_sweep.SEED
+        file = root / "sweep/cases.json"
+        assert cfg["case_file"] == sha(file)
+        assert cfg["cases"] == read(file) == desk_sweep.sweep_cases()
+        for r in rows:
+            desk_landing.verify(r, path)
     elif kind in EDGES:
         assert cfg["seed"] == TASK_SEED
         file = root / "corner_spin/cases.json"
@@ -295,21 +318,24 @@ def check_source(root, kind):
             else "adaptive"
         )
         assert cfg["stop_on_confidence"] == (
-            kind == "stop"
+            kind in ("stop", "sweep/sensor")
             or kind.startswith("response/")
             or kind in (*GRIPS, *PROBES, *EDGES)
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
-        assert cfg.get("isolated_planner", False) == (kind in (*GRIPS, *PROBES, *EDGES))
+        assert cfg.get("isolated_planner", False) == (
+            kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS)
+        )
+        assert cfg.get("landing_audit", False) == (kind in desk_sweep.RUNS)
         if kind == "probe/fused":
             assert cfg["probe_load"] == sha(ROOT / "models/training/probe_load.npz")
         else:
             assert "probe_load" not in cfg
-        assert cfg.get("edge_guard", False) == (kind == "corner_spin/guard")
-        if kind == "grips/random" or kind in (*PROBES, *EDGES):
-            assert cfg["grip_seed"] == (
-                TASK_GRIP if kind in EDGES else 39102914 if kind in PROBES else 39102854
-            )
+        assert cfg.get("edge_guard", False) == (
+            kind in ("corner_spin/guard", *desk_sweep.RUNS)
+        )
+        if grip_seed(kind) is not None:
+            assert cfg["grip_seed"] == grip_seed(kind)
             assert cfg["grip_delta_mm_deg"] == perturbations(
                 cfg["grip_seed"], cfg["cases"]
             )
@@ -456,6 +482,7 @@ def compact(source, r, variations=None):
 
     return {
         "run": source,
+        **desk_landing.compact(r),
         "id": r["id"],
         "group": c["group"],
         "pair": c["pair"],
@@ -604,6 +631,11 @@ def counts(rows):
 
     return {
         "n": len(rows),
+        **(
+            {"landing": desk_landing.statistics(rows)}
+            if "landing_audit" in rows[0]
+            else {}
+        ),
         "attempts_started": [sum(len(r["spin"]) >= i for r in rows) for i in (1, 2, 3)],
         "within_full_safe": [
             sum(any(s["success"] for s in r["spin"][:i]) for r in success)
@@ -978,6 +1010,7 @@ def report(root, out, partial=False, core=False):
         *GRIPS,
         *PROBES,
         *EDGES,
+        *desk_sweep.RUNS,
     ):
         if core and name not in ("desk", *COMPARE):
             continue
@@ -1022,6 +1055,14 @@ def report(root, out, partial=False, core=False):
                     for x, y in matched
                 ]
             ),
+        }
+    if all(name in study for name in desk_sweep.RUNS):
+        planned, sensor = (study[name] for name in desk_sweep.RUNS)
+        evidence["sweep"] = {
+            "contrast": comparison(sensor, planned),
+            "prefix": desk_landing.paired_checks(planned, sensor),
+            "pose_seed": desk_sweep.POSE,
+            "grip_seed": desk_sweep.GRIP,
         }
     if all(name in study for name in EDGES):
         base, guard = (study[name] for name in EDGES)

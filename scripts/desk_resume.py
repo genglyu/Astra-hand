@@ -12,6 +12,8 @@ import shutil
 from pathlib import Path
 from types import SimpleNamespace
 
+import desk_landing
+import desk_sweep
 import desk_trial
 import pick_check
 from desk_evidence import (
@@ -22,13 +24,14 @@ from desk_evidence import (
     PROBES,
     RESPONSE,
     check_episode,
+    grip_seed,
     protocol,
 )
 from hand_stats import read
 from pass_path import OFFSET
 from pass_variation import perturbations
 from pen_protocol import checksum, dump
-from pick_corner import TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
+from pick_corner import TASK_PAIRS, TASK_SEED, corner_cases
 from pick_place import PRIOR
 from pick_world import OUT, ROOT
 
@@ -41,6 +44,7 @@ KINDS = (
     *GRIPS,
     *PROBES,
     *EDGES,
+    *desk_sweep.RUNS,
 )
 
 
@@ -92,7 +96,9 @@ def options(kind, folder, cfg):
     sense = ROOT / "models/turn_sense.npz"
     study = kind.startswith("response/")
     expected = {
-        "cases": corner_cases(TASK_SEED, TASK_PAIRS)
+        "cases": desk_sweep.sweep_cases()
+        if kind in desk_sweep.RUNS
+        else corner_cases(TASK_SEED, TASK_PAIRS)
         if kind in EDGES
         else pick_check.cases(seed, sizes),
         "seed": seed,
@@ -108,7 +114,7 @@ def options(kind, folder, cfg):
         "policy": kind.split("/")[-1]
         if study or kind in ("forget", "slow")
         else "adaptive",
-        "stop_on_confidence": kind == "stop"
+        "stop_on_confidence": kind in ("stop", "sweep/sensor")
         or study
         or kind in (*GRIPS, *PROBES, *EDGES),
         "carry_prior": checksum(PRIOR),
@@ -117,19 +123,19 @@ def options(kind, folder, cfg):
     if kind == "probe/fused":
         probe = ROOT / "models/training/probe_load.npz"
         expected["probe_load"] = checksum(probe)
-    if kind in (*GRIPS, *PROBES, *EDGES):
+    if kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS):
         expected.update(isolated_planner=True)
-    if kind in EDGES:
+    if kind in desk_sweep.RUNS:
+        expected.update(landing_audit=True)
+    if kind in (*EDGES, *desk_sweep.RUNS):
         expected["case_file"] = checksum(folder.parent / "cases.json")
-        if kind == "corner_spin/guard":
+        if kind in ("corner_spin/guard", *desk_sweep.RUNS):
             expected["edge_guard"] = True
-    if kind == "grips/random" or kind in (*PROBES, *EDGES):
-        grip_seed = (
-            TASK_GRIP if kind in EDGES else 39102914 if kind in PROBES else 39102854
-        )
+    target_seed = grip_seed(kind)
+    if target_seed is not None:
         expected.update(
-            grip_seed=grip_seed,
-            grip_delta_mm_deg=perturbations(grip_seed, expected["cases"]),
+            grip_seed=target_seed,
+            grip_delta_mm_deg=perturbations(target_seed, expected["cases"]),
         )
     assert cfg == expected, "frozen protocol or model differs"
     return SimpleNamespace(
@@ -173,6 +179,8 @@ def existing(parts, cfg, opt):
             assert row["case"] == case
             if "actor" in cfg:
                 check_episode(row, cfg)
+                if cfg.get("landing_audit"):
+                    desk_landing.verify(row, opt.out)
             else:
                 assert row["success"] == (
                     row["declared"] and row["held"] and row["safe"]

@@ -7,8 +7,10 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 from desk_evidence import check_turn, probability
+from desk_landing import returns, verified_holds
 from desk_pair import placement
 from desk_resume import existing
+from desk_sweep import GRIP, SIZES, sweep_cases
 from hand import ROOT
 from hand_stack import Veto
 from pass_delay import CHANNELS, NOMINAL_MS, CalibratedStream, opening_delay
@@ -21,7 +23,8 @@ from pen_response import pre
 from pick_check import cases
 from pick_corner import PAIRS, TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
 from pick_slide import instructions, support_margin
-from table_vision import Sight
+from pick_world import NQ
+from table_vision import DECK, Sight
 from turn_batch import replay, signals
 from turn_sense import REVISE, STEPS
 
@@ -179,6 +182,54 @@ class Recovery(unittest.TestCase):
         part.read_bytes.return_value = raw + b'{"id":\n'
         with self.assertRaises(json.JSONDecodeError):
             existing([part], cfg, opt)
+
+
+class DeskSweep(unittest.TestCase):
+    def test_prespecified_areas_and_transfer_pairing(self):
+        data = sweep_cases()
+        self.assertEqual(data, sweep_cases())
+        self.assertEqual(len(perturbations(GRIP, data)), sum(SIZES.values()))
+        self.assertEqual(
+            {k: sum(r["group"] == k for r in data[::2]) for k in SIZES}, SIZES
+        )
+        for r in data[::2]:
+            x, y = r["xy"]
+            reach = 0.065 * np.abs([np.cos(r["yaw"]), np.sin(r["yaw"])]) + 0.006
+            gap = min(np.array([min(x - 0.157, 0.817 - x), 0.585 - abs(y)]) - reach)
+            self.assertGreaterEqual(gap, 0.0015)
+            if r["group"] == "rim":
+                self.assertLessEqual(gap, 0.0185)
+            self.assertEqual(r["drop"], r["group"] == "drop")
+            self.assertEqual(r["perturb"] == "hardware", r["group"] == "hardware")
+
+    def test_confirm_free_return_once_and_exclude_placed_pen(self):
+        h = np.full(84, 90.0)
+        pad = np.zeros(84, dtype=bool)
+        pad[3:15] = True
+        touch = np.zeros_like(pad)
+        touch[[25, 32, 57]] = True
+        self.assertEqual(returns(h, pad, touch, []), [26])
+        self.assertEqual(returns(h, pad, touch, [(12, 26)]), [])
+        pad[15] = True
+        self.assertEqual(returns(h, pad, touch, []), [])
+        pad[33:42] = True
+        h[52:] = -2
+        self.assertEqual(returns(h, pad, touch, []), [53])
+        self.assertEqual(returns(h, np.zeros_like(pad), touch, []), [])
+
+    def test_recovered_requires_a_declared_physical_hold(self):
+        row = {"events": [{"state": "held", "t": 300, "hand": "left"}]}
+        q = np.zeros((301, NQ + 7))
+        q[:, NQ + 2] = DECK + 0.09
+        q[:, NQ + 3] = q[:, NQ + 5] = 2**-0.5
+        hits = np.zeros((300, 2), int)
+        hits[:, 1] = 3
+        self.assertEqual(verified_holds(row, q, hits), [300])
+        hits[:30, 1] = 0
+        self.assertEqual(verified_holds(row, q, hits), [])
+        hits[:, 1] = 3
+        q[-1, NQ] += 0.005
+        self.assertEqual(verified_holds(row, q, hits), [])
 
 
 class CustomPlacement(unittest.TestCase):
