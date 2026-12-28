@@ -197,16 +197,16 @@ def program(c):
     return q, v, a, times
 
 
-@lru_cache(maxsize=2)
-def reference_model(bare):
-    m = scene(setting(Case(bare=bare), True), empty=True)
+@lru_cache(maxsize=4)
+def reference_model(bare, split_palm=False):
+    m = scene(setting(Case(bare=bare), True), empty=True, split_palm=split_palm)
     return m, mj.MjData(m)
 
 
-def precompute(c, ctl, q, v, a):
+def precompute(c, ctl, q, v, a, *, split_palm=False):
     # Only desired states enter RNE. Include rotor inertia explicitly, as
     # mj_rne omits it. Never use the simulated contact forces or actual qacc.
-    m, d = reference_model(c.bare)
+    m, d = reference_model(c.bare, True) if split_palm else reference_model(c.bare)
     if ctl.glove:
         ctl.glove.reset_memory()
     lead = np.empty_like(q)

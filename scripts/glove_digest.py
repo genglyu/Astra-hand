@@ -854,6 +854,34 @@ def sized_pulses(rows, dst):
     return summary
 
 
+def paths(src, dst):
+    records = load(src / "paths/metrics.json", 196)
+    save(dst, "paths", records)
+    totals = {}
+    for roots in ("shared", "both", "plant", "reference"):
+        totals[roots] = {}
+        for mode in ("normal", "no_digits", "no_load", "neither"):
+            rows = [v for v in records if v["roots"] == roots and v["mode"] == mode]
+            if not rows:
+                continue
+            totals[roots][mode] = {
+                **summarize(
+                    rows,
+                    (
+                        "peak_other_deg",
+                        "delta_object_mm",
+                        "digit_pair_peak_N",
+                        "digit_load_peak_N",
+                        "peak_other_torque_Nm",
+                        "peak_other_feed_Nm",
+                    ),
+                ),
+                "retained": sum(v["both_retained"] for v in rows),
+                "exact": sum(v["peak_other_deg"] == 0 for v in rows),
+            }
+    return totals
+
+
 def loaded(src, dst):
     rows, summary, matched = [], {}, {}
     for run, n in (
@@ -1156,6 +1184,7 @@ def main():
         "hold": hold(src, dst),
         "coupling": coupling,
         "coupling_by_hand": paired_by_hand,
+        "paths": paths(src, dst),
         "release": releases(src, dst),
         "reserve": reserve(src, dst),
         "sizing": sizing(src, dst),
