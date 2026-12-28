@@ -191,6 +191,10 @@ case "${1:-smoke}" in
     size-fit)
         .venv/bin/python -B scripts/glove_balance.py train --jobs "$workers"
         ;;
+    size-edge)
+        ./run.sh glove-compact --sizing models/glove/reserve.json \
+            --dest outputs/glove/clamped/preload/torsion/fit/controller
+        ;;
     size-motion)
         sizing=(--sizing models/glove/reserve.json --cap)
         for model in linear elastic memory; do
@@ -230,5 +234,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|hold' >&2; exit 2 ;;
 esac
