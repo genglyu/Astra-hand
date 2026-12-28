@@ -14,6 +14,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from glove_digest import FINGERS, FLAGS, RELEASE, RMS, SIZED_PULSES
 from glove_response import WEIGHTS, read_weights
 from glove_results import describe, paired
+from glove_settle_report import (
+    AXES,
+    EFFECTS,
+    MEASURES,
+    METHODS,
+    NEIGHBOR,
+    PARTS,
+    PREVIOUS,
+)
 from glove_sizing_report import (
     BUFFER,
     CLEARANCE,
@@ -441,6 +450,96 @@ def check_buffer(report):
         assert np.isclose(gaps.min(), float(ref["min_gap_deg"]))
 
 
+def check_terminal(report):
+    tracks = data("settle", 576)
+    windows = {v["key"]: v for v in data("settle_trace", 576)}
+    s = report["settle"]
+    assert len(s["arms"]) == 36 and len(s["local_vs"]) == 27
+    by_name = grouped(tracks, "arm")
+    assert len(windows) == len(tracks) and len(by_name) == 36
+    for (name,), batch in by_name.items():
+        check_endpoints(batch, s["arms"][name], MEASURES)
+        assert {int(v["case"]) for v in batch} == set(range(16))
+        if name.endswith("_local"):
+            continue
+        alt = by_name[name.rsplit("_", 1)[0] + "_local",]
+        for key in EFFECTS:
+            check_pair(batch, alt, key, s["local_vs"][name][key], reduction=False)
+    for (case, mode, pct), batch in grouped(tracks, "case", "mode", "percent").items():
+        assert len(batch) == 4 and {v["method"] for v in batch} == set(METHODS)
+        raw = next(v for v in batch if v["method"] == "raw")
+        for v in batch:
+            assert v["arm"] == "_".join((mode, pct, v["method"]))
+            assert v["key"] == case + "_" + v["arm"]
+            assert int(v["seed"]) == 15479310 + 101 * int(case)
+            for k in MATCHED + (
+                "seed",
+                "mass",
+                "radius",
+                "wrist",
+                "mu",
+                "command_sha256",
+            ):
+                assert v[k] == raw[k]
+            if v["method"] != "all":
+                for k in PREVIOUS:
+                    assert v[k] == raw[k]
+            if mode != "powered":
+                assert float(v["motor_peak_all_dark_Nm"]) == float(v["hold_Nm2s"]) == 0
+            assert np.isclose(
+                float(v["reopen_Nm2s"]),
+                float(v["effort_upto_Nm2s"]) + float(v["effort_after_Nm2s"]),
+                atol=1e-11,
+                rtol=1e-11,
+            )
+            err = [float(v[f"terminal_{j:02}_deg"]) for j in range(22)]
+            assert max(err) == float(v["reopen_max_abs_deg"])
+            assert err.index(max(err)) == int(v["terminal_axis"])
+            trace = windows[v["key"]]
+            count = 61 if mode == "powered" else 81
+            y = [float(trace[f"ms_{20 * j:04}"]) for j in range(count)]
+            assert all(trace[f"ms_{20 * j:04}"] == "" for j in range(count, 81))
+            assert max(y) == float(v["max_after_deg"]) and max(y[-30:]) == max(err)
+            misses = [i for i, z in enumerate(y) if z > 0.10]
+            t = int(v["last_over_0_10_ms"])
+            assert (t - 1) // 20 == misses[-1] if misses else t == 0
+            assert int(v["early_ms_before_tail"]) == 20 * count - 600
+            assert 4 <= float(v["peak_hz"]) <= 100
+            assert 0 <= int(v["peak_joint"]) < 22
+    joint_data = data("neighbor", 64)
+    raw_by_case = {r["case"]: r for r in by_name["sudden_120_raw",]}
+    assert {int(v["axis"]) for v in joint_data} == set(AXES)
+    for (k,), rows in grouped(joint_data, "axis").items():
+        axis = int(k)
+        s = report["neighbor"][k]
+        assert len(rows) == s["n"] == 16 and {r["case"] for r in rows} == set(
+            raw_by_case
+        )
+        for col in NEIGHBOR:
+            check_stats(rows, col, s)
+        for v in rows:
+            raw = raw_by_case[v["case"]]
+            assert int(v["digit"]) == FINGERS[axis]
+            for col in PREVIOUS + (
+                "seed",
+                "mass",
+                "radius",
+                "mu",
+                "wrist",
+                "motor_peak_all_dark_Nm",
+            ):
+                assert v[col] == raw[col]
+            for col in PARTS:
+                x = [float(v[f"{col}_{j:02}"]) for j in range(22)]
+                assert min(x) >= 0 and x[axis] == float(v[f"axis_{col}"])
+                assert max(
+                    x[j] for j in range(22) if FINGERS[j] != FINGERS[axis]
+                ) == float(v[f"neighbor_{col}"])
+                assert max(
+                    x[j] for j in range(22) if FINGERS[j] == FINGERS[axis] and j != axis
+                ) == float(v[f"same_{col}"])
+
+
 def check_reopen(report):
     rows = data("reopen", 288)
     stats = report["reopen"]
@@ -845,6 +944,7 @@ def main():
         check_duration,
         check_end_stops,
         check_reopen,
+        check_terminal,
         check_replays,
     ):
         fn(report)
