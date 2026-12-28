@@ -116,8 +116,14 @@ case "${1:-help}" in
         done
         .venv/bin/python research/pen/media.py --root "$OUT"
         ;;
+    grip-film)
+        "$py" scripts/desk_film.py --desk "$OUT/grips/random" --group random --out "$OUT"
+        "$py" research/pen/media.py --root "$OUT" --groups random
+        ;;
     media)
-        .venv/bin/python research/pen/media.py --root "$OUT"
+        groups=(mixed drop)
+        if [[ -f "$OUT/desk_random.json" ]]; then groups+=(random); fi
+        "$py" research/pen/media.py --root "$OUT" --groups "${groups[@]}"
         ;;
     evidence|core)
         scope=()
@@ -129,7 +135,7 @@ case "${1:-help}" in
         python3 research/pen/site.py --root "$OUT"
         ;;
     full)
-        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe load-check film evidence site; do
+        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe load-check film grip-film evidence site; do
             research/pen/run.sh "$study"
         done
         ;;
@@ -142,7 +148,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | grips [ARM] | fit | probe [ARM]
-  film | media | pixels | pixels-check | load-check | core | evidence | site
+  film | grip-film | media | pixels | pixels-check | load-check | core | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

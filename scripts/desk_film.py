@@ -38,7 +38,7 @@ AQUA = "#69ead0"
 AMBER = "#ffc56b"
 BLUE = "#8abfff"
 RED = "#ff9083"
-COMPARISONS = ("mixed", "drop", "opposite")
+COMPARISONS = ("mixed", "drop", "opposite", "random")
 
 
 def smooth(value):
@@ -154,8 +154,10 @@ class Cameras:
 
 
 class Clip:
-    def __init__(self, path, row, audit, cameras):
+    def __init__(self, path, row, audit, cameras, variation=None):
         self.row = row
+        self.variation = variation
+        self.last_frame = None
         self.cfg = row["case"]
         self.end = row["elapsed_ms"]
         self.events = row["events"]
@@ -178,8 +180,16 @@ class Clip:
             self.crop = z["roi"]
             self.close = z["close_t"]
             self.near = z["close_rgb"]
-        if len(self.q) != self.end + 1 or len(self.spins) != 3:
-            raise ValueError("Expected a continuous three-attempt record")
+        if len(self.q) != self.end + 1 or not 1 <= len(self.spins) <= 3:
+            raise ValueError("Expected a continuous record with one to three attempts")
+        if self.variation is None and len(self.spins) != 3:
+            raise ValueError("The scheduled examples require three attempts")
+        if self.variation is not None and (
+            self.spins[-1]["t"] + self.spins[-1]["probe_ms"] + END != self.end
+            or any(e["probe_ms"] for e in self.spins[1:])
+            or sum(e["state"] == "transfer" for e in self.events) != 1
+        ):
+            raise ValueError("Expected a single transfer and contiguous attempts")
         d = cameras.d
         d.qpos[:] = self.q[self.spins[0]["t"]]
         mj.mj_kinematics(cameras.m, d)
@@ -232,7 +242,10 @@ def text(im, x, y, content, size=23, color=INK, *, bold=False, right=False, mono
 
 
 def header(im, group, pair, case, t, end, freeze):
-    title = "松指掉笔后，重新从桌面拿起" if group == "drop" else "同一外形，反向配重"
+    title = {
+        "drop": "松指掉笔后，重新从桌面拿起",
+        "random": "随机交接，模型判断何时停",
+    }.get(group, "同一外形，反向配重")
     mass, _, mu = case["z"]
     d = ImageDraw.Draw(im)
     d.rectangle((40, 29, 65, 35), fill=AQUA)
@@ -357,6 +370,8 @@ def sensor(im, left, top, clip, t, tint):
 
 def phase_name(clip, t):
     if t == clip.end:
+        if clip.variation is not None:
+            return f"结束定格  ·  {t / 1000:.3f} s"
         return "本场结束"
     if clip.row["drop_ms"] is not None and 0 <= t - clip.row["drop_ms"] < 320:
         return "注入故障 · 手指松开"
@@ -416,7 +431,11 @@ def metrics(im, left, top, clip, t, tint):
         values = [
             (
                 "估计重心偏移",
-                "待估计" if estimate is None else f"{estimate:+.2f} mm",
+                "待估计"
+                if estimate is None
+                else "未判断"
+                if clip.variation is not None and estimate == 0
+                else f"{estimate:+.2f} mm",
                 INK,
             ),
             ("净转角", f"{phase:z.2f} 圈" if dms >= 0 else "待起转", INK),
@@ -445,9 +464,11 @@ def metrics(im, left, top, clip, t, tint):
     for k in range(3):
         x = left + k * 122
         done = k < settled
-        ok = clip.row["spin"][k]["success"]
+        ok = done and clip.row["spin"][k]["success"]
         color = (AQUA if ok else RED) if done else (INK if k == j else SUB)
         result = ("通过" if ok else "失败") if done else "进行" if k == j else "等待"
+        if t == clip.end and not done:
+            result = "未用"
         d.line((x, top + 296, x + 103, top + 296), color, 3)
         text(im, x, top + 326, f"{k + 1}  {result}", 22, color, bold=done)
     if settled:
@@ -462,7 +483,12 @@ def metrics(im, left, top, clip, t, tint):
 def episode_row(im, y, clip, t, index, cameras):
     tint = (AQUA, AMBER)[index]
     t = min(t, clip.end)
-    body, detail = cameras.frame(clip, t)
+    if t == clip.end and clip.last_frame is not None:
+        body, detail = clip.last_frame
+    else:
+        body, detail = cameras.frame(clip, t)
+        if t == clip.end:
+            clip.last_frame = body, detail
     im.paste(body, (40, y))
     im.paste(detail, (422, y))
     d = ImageDraw.Draw(im)
@@ -476,8 +502,46 @@ def episode_row(im, y, clip, t, index, cameras):
     metrics(im, 1512, y, clip, t, tint)
 
 
+def grip_note(clips, t, finished):
+    if finished:
+        result = []
+        for name, item in zip(("A", "B"), clips, strict=True):
+            if item.row["confirmed_success"]:
+                result.append(f"{name} 第 {len(item.spins)} 次转稳并获传感确认")
+            else:
+                result.append(
+                    name
+                    + (" 转稳，未获完整确认" if item.row["success"] else " 整场未通过")
+                )
+        return "，".join(result) + "。三次预算内，未重置手指和笔。"
+    a, b = clips
+    if t < a.give["t"]:
+        return "两场从相同桌面位置开始。内部重心分别偏向蓝端和黄端，控制器只能看到图像与关节反馈。"
+    if t < a.spins[0]["t"]:
+        x, y, z, pitch, yaw = a.variation
+        return f"两场共用随机交接目标。三轴偏移 {x:+.2f}、{y:+.2f}、{z:+.2f} mm，倾角 {pitch:+.2f}°、{yaw:+.2f}°。"
+    if t < min(a.end, b.end):
+        if t < a.spins[0]["t"] + 800:
+            return "交接后探测 80 ms。若三帧中少于两帧可见完整端点，暂不判断配重方向。"
+        return "首圈结束后更新重心估计。即使净转角接近五圈，每圈中笔轴投影半径仍须始终大于 0.08。"
+    first, other, label = (a, b, "A") if a.end <= b.end else (b, a, "B")
+    done = sum(t >= e["t"] + e["probe_ms"] + END for e in other.spins)
+    later = "B" if label == "A" else "A"
+    message = f"{label} 在 {first.end / 1000:.3f} s 结束并定格。"
+    if done:
+        prior = other.row["spin"][done - 1]
+        if prior["min_radius"] <= 0.08:
+            return (
+                message
+                + f"{later} 第 {done} 次最小投影半径 {prior['min_radius']:.3f}，低于 0.08，继续持笔重试。"
+            )
+    return message + f"{later} 仍在原握姿上继续，沿用上次估计。"
+
+
 def note(clips, t, finished):
     clip = clips[0]
+    if clip.variation is not None:
+        return grip_note(clips, t, finished)
     if finished:
         result = []
         for name, item in zip(("A", "B"), clips, strict=True):
@@ -522,14 +586,16 @@ def note(clips, t, finished):
 def compose(clips, cameras, t, end, freeze=False):
     im = Image.new("RGB", (W, H), BG)
     case = clips[0].cfg
-    header(im, case["group"], case["pair"], case, t, end, freeze)
+    group = "random" if clips[0].variation is not None else case["group"]
+    header(im, group, case["pair"], case, t, end, freeze)
     for k, y in enumerate((133, 539)):
         episode_row(im, y, clips[k], t, k, cameras)
     d = ImageDraw.Draw(im)
     x = 40 + round(1840 * t / end)
     d.rectangle((40, 949, 1879, 953), fill=LINE)
     d.rectangle((40, 949, x, 953), fill=AQUA)
-    for e in (clips[0].give, *clips[0].spins):
+    markers = max(clips, key=lambda c: len(c.spins))
+    for e in (markers.give, *markers.spins):
         x = 40 + round(1840 * e["t"] / end)
         d.line((x, 944, x, 957), INK, 2)
     text(im, 40, 993, note(clips, t, freeze), 24, INK, bold=True)
@@ -609,6 +675,16 @@ def render(clips, cameras, out, fps, group, preview):
         target.with_suffix(".json"),
         {
             "group": group,
+            **(
+                {
+                    "study": "grips/random",
+                    "case_group": "opposite",
+                    "grip_delta_mm_deg": clips[0].variation,
+                    "clock": "Each row shows min(source_ms, end_ms). The earlier finish is labelled and held.",
+                }
+                if group == "random"
+                else {}
+            ),
             "selection": "First recorded opposite-ballast pair in this group. No retakes.",
             "speed": 1,
             "fps": fps,
@@ -621,6 +697,16 @@ def render(clips, cameras, out, fps, group, preview):
                     "archive": c.file.name,
                     "sha256": c.sha,
                     "end_ms": c.end,
+                    **(
+                        {
+                            "sensor_ended": c.row["sensor_stop"],
+                            "confirmed_success": c.row["confirmed_success"],
+                            "min_radius": [s["min_radius"] for s in c.row["spin"]],
+                            "first_probe_frames": c.spins[0]["probe_valid"],
+                        }
+                        if group == "random"
+                        else {}
+                    ),
                     "pass": [s["success"] for s in c.row["spin"]],
                     "sensor_stop": [
                         e["retained"] and e["forecast"]["approved"] for e in c.spins
@@ -642,11 +728,23 @@ def main():
     p.add_argument("--preview", type=int, nargs="+")
     opt = p.parse_args()
     opt.out.mkdir(parents=True, exist_ok=True)
-    cfg, rows, checks = selection(opt.desk, opt.group, 0)
+    random = opt.group == "random"
+    cfg, rows, checks = selection(opt.desk, "opposite" if random else opt.group, 0)
+    delta = None
+    if random:
+        assert cfg["seed"] == 39102853 and cfg["grip_seed"] == 39102854
+        assert cfg["stop_on_confidence"]
+        delta = cfg["grip_delta_mm_deg"][0]
     cameras = Cameras(cfg["moving"])
     try:
         clips = [
-            Clip(opt.desk / checks[r["id"]]["archive"], r, checks[r["id"]], cameras)
+            Clip(
+                opt.desk / checks[r["id"]]["archive"],
+                r,
+                checks[r["id"]],
+                cameras,
+                delta,
+            )
             for r in rows
         ]
         render(clips, cameras, opt.out, opt.fps, opt.group, opt.preview)

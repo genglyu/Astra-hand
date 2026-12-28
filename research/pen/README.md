@@ -47,6 +47,7 @@ PEN_GL=mesa research/pen/run.sh coverage
 research/pen/run.sh core
 research/pen/run.sh response
 research/pen/run.sh grips
+research/pen/run.sh grip-film
 research/pen/run.sh probe
 research/pen/run.sh load-check
 PEN_GL=mesa research/pen/run.sh corners
@@ -79,7 +80,7 @@ research/pen/run.sh pixels-check
 | [fit、probe](PROBE.md) | 39102913、39102914 | 48 对新桌面任务，多处关节角补估重心。总分母保留全部场景 |
 | load-check | desk 和 probe/default 的归档样本 | 对照原始起转状态及传递手放开前的相同起姿，仅改变内部配重，离线重算角度反馈 |
 | pixels、pixels-check | 已存档的首个桌面和近景曝光 | 依次用 `PEN_GL=mesa` 和 `PEN_GL=nvidia` 各运行一次 pixels，再执行 pixels-check 比较，不参与控制 |
-| film、media | 首个 mixed 和 drop 对 | 以 1× 仿真原速渲染并逐帧校验两部中文影片。可用 `media` 单独验证 |
+| film、grip-film、media | 主试验首个 mixed 和 drop 对，随机交接首个 opposite 对 | 以 1× 仿真原速渲染。两场并排播放，先结束的一侧标出时刻并定格。可用 `media` 逐帧验证 |
 | core | 沿用主试验 | 校验五组整机试验及独立取笔、跟踪和台架对照，生成不含四个扩展试验的汇总 |
 | evidence、site | 沿用全部记录 | 重算 `evidence/` 下的两份逐场 CSV 和汇总，再生成可离线打开的 `index.html` |
 
@@ -95,6 +96,7 @@ research/pen/run.sh score
 
 可将 `stop` 换成 `desk`、`forget`、`slow`、`pulse`、`response/calibrate`、`corners/base`、`grips/random` 等。新子试验恢复后运行 `.venv/bin/python scripts/hand_audit.py "$OUT/grips/random"`，最后一个参数对应恢复的目录。四场检查的恢复方式是把 `OUT` 指向该次 `smoke.*` 文件夹，再执行 `research/pen/run.sh resume smoke`。
 
+- `desk_random.json` 记录随机交接目标、终止时刻、最小笔轴投影半径和每次传感许可。原速并列回放时，各行使用公共时间和该行结束时间的较小值。先结束的画面有定格提示。原始影片和网页在 `$OUT`，可用 `python3 research/pen/site.py --root "$OUT" --publish "$OUT/share"` 生成轻量副本。压缩时保留原片 SHA-256、1920 × 1080 大小、帧数、时间戳和全部物理来源。两段影片足够浏览随机交接和混合笔对照，松指重取片保留在本地完整版。
 - 影片元数据 `desk_mixed.json` 和 `desk_drop.json` 的 `sensor_stop` 数组按次记录是否满足传感结束条件。这两场来自计划重复组，许可没有让原试验提前终止。逐场 CSV 中同名的单值字段表示当场实际依据传感许可结束。
 - 评分端 [desk_evidence.py](../../scripts/desk_evidence.py)复核完整状态机、每圈物理门槛、首个违规时刻、交接许可与配对。它同时验证已归档电机流的哈希与重放误差。原始全量轨迹仅保存在运行机 `outputs/`，仓库保留可复算的逐场指标、摘要和代表性影片。
 - [validate.py](validate.py)仅用标准库检查发布表的内容摘要、配对、分母、动作预算和累计成绩。它可以在无图形硬件、无仿真环境的机器上运行，不能替代从电机指令重新积分。

@@ -91,6 +91,9 @@ details p{max-width:75em;margin-top:8px}
 .no{background:#f7e8e3;color:var(--red)}
 .none{background:#e4e8e6;color:var(--muted)}
 .emplace{padding-top:15px}
+#match:not(:empty){margin-top:10px}
+#adapt h3{margin:22px 0 8px}
+.landing .note+.note{padding-top:8px}
 #footnote{display:flex;gap:14px;flex-wrap:wrap}
 footer{padding:28px 0 56px;border-top:1px solid var(--line)}
 footer p{font-size:14px;max-width:78em;margin-bottom:20px}
@@ -115,11 +118,12 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <p>从桌面拿笔，双手交接，固定手腕连续转五圈后停稳。每场最多三次，掉笔只能靠机器人自己重拾。</p>
 <div class="hero-number"><b>@@RATE@@%</b><small>@@PASS@@ 场</small></div>
 <p class="note">计划重复组的整场成功率。按配重对重采样，95% 区间为 @@CI@@。</p>
+@@EXTRA@@
 </div>
 <figure>
 <div class="filmbar"><div>@@VIDEOS@@</div><span class="kicker">1× 原速 &nbsp; / &nbsp; 1080P</span></div>
-<video id="movie" controls preload="metadata" playsinline poster="desk_mixed.jpg" src="desk_mixed.mp4" aria-label="配重相反两支笔的整机与手部同步仿真"></video>
-<figcaption><span id="filmnote">@@FILMNOTE@@</span><a id="filmlink" href="desk_mixed.mp4">打开 MP4 ↗</a></figcaption>
+<video id="movie" controls preload="metadata" playsinline poster="@@FILM@@.jpg" src="@@FILM@@.mp4" aria-label="配重相反两支笔的整机与手部同步仿真"></video>
+<figcaption><span id="filmnote">@@FILMNOTE@@</span><a id="filmlink" href="@@FILM@@.mp4">打开 MP4 ↗</a></figcaption>
 </figure>
 </section>
 <div class="keyline">
@@ -135,6 +139,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <p class="lead">下表和位置图使用同一批记录。三次内表示某一次独立完成五圈，并且从桌面开始到实际结束都满足物理限制。未拿起、未交接和未开始的场景全部计入分母。</p>
 <div class="overflow" tabindex="0" aria-label="各组结果，可横向滚动">
 <table><thead><tr><th>初始条件</th><th>总场数</th><th>一次内</th><th>两次内</th><th>三次内</th><th>成功率</th><th>成对都通过</th></tr></thead><tbody id="summary">@@CARDS@@</tbody></table></div>
+<p class="note emplace" id="condition">@@CONDITION@@</p>
 <details><summary>每一圈如何评分，哪些情况会使整场失败</summary>
 <p>每圈 480 ms。单圈和累计转角容差都是 0.125 圈，笔轴在计数平面的最小投影长度须大于 0.08，每圈均值大于 0.29，接收手支撑超过 90%。腰和接收侧七个手臂关节的最大位移须小于 10 mrad，另一只手不得提供支撑。</p>
 <p>制动 720 ms 后，净转角距五圈小于 0.06 圈，最后 500 ms 滑动范围小于 2 mm、角度跨度小于 7°，支撑超过 95%。超速、扭矩截断、碰撞穿透超限或本地否决均会使整场失败。每场最多 60 s，最多 5 次拨回、3 次取笔、3 次转动。</p></details>
@@ -154,6 +159,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <button type="button" id="prev" aria-label="上一对">←</button>
 <button type="button" id="next" aria-label="下一对">→</button>
 </div>
+<div class="controls" id="match"></div>
 <div id="detail" aria-live="polite"></div>
 <p class="note emplace">每块表示一次转动的局部物理评分。整场还要验证之前和之后有没有越界。重心估计分别取自首次探测开始后 80 ms 和 800 ms。</p>
 </div></div>
@@ -180,11 +186,12 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <p>在 @@NSTOP@@ 场允许传感器提前结束的仿真里，有 @@VOTES@@ 场得到许可，@@VOTEBAD@@ 场未满足整场条件。若要求模型自己确认且从桌面起全程合规，成绩为 <strong>@@CONFIRMED@@ / @@NSTOP@@</strong>。只要求三次内完成且全程合规时有 <strong>@@ACTUAL@@ / @@NSTOP@@</strong> 场通过。</p></div>
 <div class="side"><h3>目标变化从哪里产生</h3><p>随机交接通过双臂运动改变笔进入手指时的位置和方向。执行器修正只在首次张手期间估计响应。桌角保护对照只统计取笔，保留所有无路径姿态。</p></div></div>
 </section>
+@@FOLLOWUP@@
 </main>
 <footer id="data">
 <p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 @@REPLAYS@@ 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>
 <nav aria-label="下载数据与说明">
-<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a><a href="desk_mixed.json">影片时标</a>
+<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a>@@TIMELINES@@
 <a href="@@STACK@@">评分方法</a><a href="@@EDGE@@">端侧包</a><a href="@@METHOD@@">复现命令</a>
 </nav>
 </footer>
@@ -238,6 +245,7 @@ function pairInfo(a,b) {
     if(d.first_violation_stage) {
         html+='<p class="negative">'+(stages[d.first_violation_stage]||"动作")+'期间首次越界，发生在 '+(d.first_violation_ms/1000).toFixed(3)+' s。全场涉及'+d.violations.split('|').map(k=>reasons[k]||"限制").join("、")+'。</p>'
     } else if(d.confirmed) html+='<p class="positive">传感许可结束，整场物理评分通过。</p>'
+    if(d.final_height_mm!==null && d.final_height_mm<0)html+='<p class="negative">结束时笔心低于桌面 '+(-d.final_height_mm).toFixed(1)+' mm。</p>'
     info.innerHTML=html
     return info
 }
@@ -278,6 +286,24 @@ function show() {
     detail.className="pairlist"
     detail.append(pairInfo(a,0),pairInfo(a,1))
     byId("detail").replaceChildren(text,detail)
+    const choices=data.matches[study.value].filter(key=>data.runs[key].some(b=>b[0]===a[0]&&b[1]===a[1]))
+    const same=byId("match")
+    same.replaceChildren()
+    if(choices.length){
+        const fresh=document.createElement("select")
+        fresh.setAttribute("aria-label","同场景切换控制策略")
+        const names=[study.value,...choices].map(key=>[key,data.names[key]])
+        setOptions(fresh,names,study.value)
+        fresh.addEventListener("change",()=>{
+            study.value=fresh.value
+            changeStudy()
+            byId("match").querySelector("select").focus({preventScroll:true})
+        })
+        const title=document.createElement("span")
+        title.className="note"
+        title.textContent="同场景切换策略"
+        same.append(title,fresh)
+    }
     drawMap(rows,a)
 }
 function selectGroup(key,number=0) {
@@ -289,6 +315,7 @@ function selectGroup(key,number=0) {
 function changeStudy(){
     const keys=[...new Set(data.runs[study.value].map(p=>p[0]))]
     byId("summary").innerHTML=data.tables[study.value]
+    byId("condition").textContent=data.conditions[study.value]
     setOptions(group,keys.map(k=>[k,data.groups[k]]),group.value||"mixed")
     selectGroup(group.value,Number(picker.value))
 }

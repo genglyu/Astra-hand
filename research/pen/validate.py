@@ -107,6 +107,17 @@ def check_desk(label, rows, stats):
     for group, s in stats.items():
         a = [r for r in rows if group == "all" or r["group"] == group]
         count(a, s)
+        if "success_no_placement" in s:
+            assert s["success_no_placement"] == sum(
+                int(r["success"]) and not int(r["placements"]) for r in a
+            )
+            assert s["success_first_pick_no_nudge"] == sum(
+                int(r["success"])
+                and int(r["pickup_attempts"]) == 1
+                and not int(r["placements"])
+                and not int(r["nudges"])
+                for r in a
+            )
         assert (
             s["median_s"] == statistics.median(int(r["elapsed_ms"]) for r in a) / 1000
         )

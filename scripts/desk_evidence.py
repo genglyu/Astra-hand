@@ -33,7 +33,6 @@ from pick_corner import corner_cases
 from pick_world import OUT, ROOT
 from table_vision import DECK
 
-REPORT = ROOT / "reports/pen"
 COMPARE = ("forget", "slow", "pulse", "stop")
 RESPONSE = ("adaptive", "calibrate", "lead", "relieve")
 FAULT = ("hardware", "recovery")
@@ -626,6 +625,10 @@ def counts(rows):
         "confirmed": sum(r["confirmed_success"] for r in rows),
         "with_nudge": sum(r["nudges"] > 0 for r in rows),
         "with_reposition": sum(r["regrips"] > 0 for r in rows),
+        "success_no_placement": sum(not r["regrips"] for r in success),
+        "success_first_pick_no_nudge": sum(
+            r["tries"] == 1 and not r["regrips"] and not r["nudges"] for r in success
+        ),
         "with_repeat_pick": sum(r["tries"] > 1 for r in rows),
         "forced_open": sum(r["drop_ms"] is not None for r in rows),
         "ended_below_desk": sum(r["last_mm"][2] < 1000 * DECK for r in rows),
@@ -1002,7 +1005,7 @@ def report(root, out, partial=False, core=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=OUT)
-    ap.add_argument("--out", type=Path, default=REPORT)
+    ap.add_argument("--out", type=Path)
     scope = ap.add_mutually_exclusive_group()
     scope.add_argument(
         "--core",
@@ -1015,4 +1018,4 @@ if __name__ == "__main__":
         help="Permit unfinished comparison arms during a long run",
     )
     opts = ap.parse_args()
-    report(opts.root, opts.out, opts.partial, opts.core)
+    report(opts.root, opts.out or (opts.root / "evidence"), opts.partial, opts.core)
