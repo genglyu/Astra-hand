@@ -222,6 +222,17 @@ case "${1:-smoke}" in
     buffer-check)
         .venv/bin/python -B scripts/glove_buffer.py confirm --jobs "$workers"
         ;;
+    size-fingers)
+        for setup in plain buffered; do
+            hardware=(--fitted)
+            if [[ $setup == buffered ]]; then hardware+=(--buffer); fi
+            for policy in seated pad; do
+                ./run.sh glove-coupling --system spiral --policy "$policy" --run "${setup}_$policy" \
+                    --n 12 --seed 50937417 --jobs "$workers" --control capped \
+                    --all-axes --both-directions --damper 1 --dwell-ms 5700 "${hardware[@]}"
+            done
+        done
+        ;;
     retention)
         for spec in validation validation_tangent extended; do
             count=64
@@ -246,5 +257,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|hold' >&2; exit 2 ;;
 esac

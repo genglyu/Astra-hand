@@ -8,7 +8,7 @@ object channels are strictly diagnostics.
 
 import argparse
 from copy import copy
-from dataclasses import replace
+from dataclasses import asdict, replace
 from multiprocessing import get_context
 
 import mujoco as mj
@@ -306,6 +306,18 @@ def measure(dest, label, policy, axis, i, sign, base, b, test, t):
             base["firmware_violations"] + test["firmware_violations"]
         ),
     }
+    if "buffer" in base["test"]:
+        # Measure any consequence of the local stop for the rest of the hand.
+        low, high = reference_model(True)[0].jnt_range[:22].T
+        q = t["q"][window, :22]
+        item.update(
+            buffer_peak_Nm=float(t["passive"][window, 17].max()),
+            buffer_quiet_peak_Nm=float(b["passive"][window, 17].max()),
+            past_stop_deg=float(
+                np.rad2deg(np.maximum(low - q, q - high).clip(min=0).max())
+            ),
+            largest_other_axis=int(np.argmax(np.where(other, abs(delta).max(0), -1))),
+        )
     if i < 2:
         np.savez_compressed(
             dest / f"example_{label}.npz",
@@ -321,6 +333,23 @@ def main(o):
     dest = OUT / o.run / "coupling"
     dest.mkdir(exist_ok=True, parents=True)
     physical = list(block("cylinder", o.n, o.seed))
+    if o.fitted:
+        from glove_balance import weights
+        from glove_buffer import Hardware
+
+        physical = [
+            (
+                i,
+                Hardware(
+                    **asdict(c),
+                    thumb=0.5,
+                    springs=True,
+                    ratios=weights(),
+                    buffer=o.buffer,
+                ),
+            )
+            for i, c in physical
+        ]
     if o.both_directions:
         physical = [(2 * i + j, c) for i, c in physical for j in (0, 1)]
     tasks = [
@@ -387,6 +416,12 @@ if __name__ == "__main__":
     p.add_argument("--all-axes", action="store_true")
     p.add_argument("--both-directions", action="store_true")
     p.add_argument("--save-response", action="store_true")
+    p.add_argument(
+        "--fitted", action="store_true", help="Install the frozen fitted elements"
+    )
+    p.add_argument(
+        "--buffer", action="store_true", help="Include the local metacarpal stop"
+    )
     p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
     p.add_argument("--seed", type=int, default=128913)
     p.add_argument("--jobs", type=int, default=4)
@@ -394,6 +429,10 @@ if __name__ == "__main__":
     p.add_argument("--dwell-ms", type=int, default=1500)
     p.add_argument("--damper", type=float, default=0.0)
     o = p.parse_args()
+    if o.buffer and not o.fitted:
+        p.error("The buffer cohort requires --fitted")
+    if o.fitted and o.system != "spiral":
+        p.error("The fitted elements require --system spiral")
     if o.save_response and not (o.all_axes and o.policy == "seated"):
         p.error("Response identification needs all individual axes after transfer")
     if o.all_axes and o.policy in ("finger", "compliant"):
