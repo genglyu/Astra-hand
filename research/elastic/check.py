@@ -11,8 +11,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "reports/elastic"
 sys.path.insert(0, str(ROOT / "scripts"))
-from glove_digest import FINGERS, FLAGS, RELEASE, RESERVE_COSTS, RMS, describe, paired
+from glove_digest import FINGERS, FLAGS, RELEASE, RMS
 from glove_response import WEIGHTS, read_weights
+from glove_results import describe, paired
+from glove_sizing_report import RESERVE_COSTS
 
 
 def data(name, n):
@@ -52,8 +54,8 @@ def check_pair(first, second, key, target):
 
 
 def check_tracking(report):
-    batches = grouped(data("tracking", 9 * 512), "run")
-    assert len(batches) == 9
+    batches = grouped(data("tracking", 12 * 512), "run")
+    assert len(batches) == 12
     for (name,), cases in batches.items():
         stats = report["tracking"][name]
         assert len(cases) == stats["n"] == 512
@@ -118,7 +120,11 @@ def check_load(v):
         == v["aligned"]
     )
     if v["policy"] == "off":
-        assert not motor.any() and float(v["terminal_motor_ratio"]) == 0
+        assert not motor.any()
+        if "terminal_motor_ratio" in v:
+            assert float(v["terminal_motor_ratio"]) == 0
+        else:
+            assert float(v["motor_peak_all_dark_Nm"]) == float(v["hold_Nm2s"]) == 0
 
 
 def check_holds(report):
@@ -184,13 +190,11 @@ def check_cycle_costs(report, run, n, arms):
             check_pair(variants["stock"], trial, k, s["reduction_percent_" + k])
 
 
-def check_reserve(report):
-    record = report["reserve"]
-    rows = data("reserve", 480)
+def check_design_arms(rows, record, seed0, n, arm_count):
     arms = grouped(rows, "arm")
-    assert len(arms) == len(record["arms"]) == 10
+    assert len(arms) == len(record["arms"]) == arm_count
     for seed, batch in grouped(rows, "seed").items():
-        assert len(batch) == 10
+        assert len(batch) == arm_count
         for k in (
             "case",
             "mass",
@@ -202,17 +206,21 @@ def check_reserve(report):
             "reference_sha256",
         ):
             assert len({v[k] for v in batch}) == 1
-        assert int(seed[0]) == 60095417 + 101 * int(batch[0]["case"])
-        for group in (("damped", "active"), ("stock",), ("passive",)):
-            assert len({v["close_sha256"] for v in batch if v["policy"] in group}) == 1
+        assert int(seed[0]) == seed0 + 101 * int(batch[0]["case"])
+        if arm_count == 10:
+            for group in (("damped", "active"), ("stock",), ("passive",)):
+                assert (
+                    len({v["close_sha256"] for v in batch if v["policy"] in group}) == 1
+                )
     for (key,), batch in arms.items():
         s = record["arms"][key]
-        assert len(batch) == s["n"] == 48
+        assert len(batch) == s["n"] == n
         for v in batch:
             check_load(v)
-            peak = [float(v[f"emulation_{j:02}_Nm"]) for j in range(22)]
-            assert bool(max(peak)) == (key == "active000")
-            assert not any(peak[j] for j in (3, 5, 6, 7, 8, 17))
+            if arm_count == 10:
+                peak = [float(v[f"emulation_{j:02}_Nm"]) for j in range(22)]
+                assert bool(max(peak)) == (key == "active000")
+                assert not any(peak[j] for j in (3, 5, 6, 7, 8, 17))
             assert np.isclose(
                 sum(float(v[q + "_Nm2s"]) for q in ("close", "hold", "reopen")),
                 float(v["cycle_Nm2s"]),
@@ -243,6 +251,52 @@ def check_reserve(report):
             continue
         for k in RESERVE_COSTS:
             check_pair(*pair, k, t[k])
+
+
+def check_reserve(report):
+    check_design_arms(data("reserve", 480), report["reserve"], 60095417, 48, 10)
+    s = report["sizing"]
+    fit = json.loads((ROOT / "models/glove/reserve.json").read_text())
+    details = data("element_fit", 16)
+    assert (
+        [int(v["axis"]) for v in details]
+        == fit["joints"]
+        == [0, 1, 2, 4, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21]
+    )
+    for v, r in zip(details, fit["ratio"], strict=True):
+        ms, ss = [float(v[f"mean_{k}_Nm2"]) for k in ("ms", "ss")]
+        assert (
+            r
+            == float(v["relative"])
+            == np.clip((ms + 0.0002) / (ss + 0.0004), 0.25, 1.0)
+        )
+        assert r * (0.5 if int(v["axis"]) < 5 else 1.0) == float(v["absolute"])
+    phases = grouped(data("sizing", 448), "phase")
+    for name in ("verify", "tangent", "off", "long"):
+        batch = phases[name,]
+        assert all(int(v["seed"]) not in fit["seeds"] for v in batch)
+        check_design_arms(batch, s[name], 80541261, 64 if name == "verify" else 16, 4)
+    weights = data(
+        "joint_weights", len(s["verify"]["comparisons"]["stock_to_fitted"]["cases"])
+    )
+    d = {(v["arm"], v["case"]): v for v in phases["verify",]}
+
+    def power(arm, case):
+        row = d[arm, case]
+        return np.square([float(row[f"rms_{j:02}_Nm"]) for j in range(22)])
+
+    for v in weights:
+        delta = power("fitted", v["case"]) - power("stock", v["case"])
+        assert float(v["added_Nm2"]) == delta.clip(min=0).sum()
+        assert float(v["removed_Nm2"]) == (-delta).clip(min=0).sum()
+    for ratio, count in s["weight_sensitivity"].items():
+        assert (
+            sum(
+                float(v["removed_Nm2"]) > float(ratio) * float(v["added_Nm2"])
+                for v in weights
+            )
+            == count
+        )
 
 
 def check_release(report):
@@ -292,7 +346,7 @@ def check_digits(report):
     with np.load(WEIGHTS, allow_pickle=False) as m:
         training = set(m["seeds"])
     assert len(training) == 8
-    free = grouped(data("isolation", 1056), "run")
+    free = grouped(data("isolation", 1408), "run")
     for (name,), items in free.items():
         assert len({(v["seed"], v["axis"]) for v in items}) == 352
         for v in items:
