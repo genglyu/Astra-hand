@@ -15,6 +15,26 @@ from encoder_brake import AngleBrake
 from pass_policy import END, Retention
 
 SOURCES = {"sweep/sensor": 10, "response/relieve": 10, "relief/relieve": 4}
+# The remaining archived first pairs include planned repetitions. "stop" means
+# the visual AND retention condition, even when the planner ignored that vote.
+OTHERS = {
+    "corner_spin/base": 2,
+    "corner_spin/guard": 2,
+    "desk": 18,
+    "forget": 8,
+    "grips/nominal": 4,
+    "grips/random": 4,
+    "probe/default": 6,
+    "probe/fused": 6,
+    "pulse": 8,
+    "relief/adaptive": 4,
+    "response/adaptive": 10,
+    "response/calibrate": 10,
+    "response/lead": 10,
+    "slow": 8,
+    "stop": 8,
+    "sweep/planned": 10,
+}
 WIDTHS = (2, 5, 11, 21)
 DEST = ROOT / "reports/timing/brake"
 
@@ -77,8 +97,12 @@ def extract(base, destination, sources):
                 attempts += 1
                 end = event["t"] + event["probe_ms"] + END
                 side = event["side"]
+                # An empty hand may physically retreat before the next event
+                # "recover" is emitted. Its brake still ends at the scheduled time.
+                after = row["events"][i + 1]
+                retreat = after["state"] == "recover" and not event["retained"]
                 assert (
-                    row["events"][i + 1]["t"] == end
+                    (after["t"] == end or (retreat and after["t"] > end))
                     and side in (0, 1)
                     and end <= len(q)
                 )
@@ -265,10 +289,16 @@ if __name__ == "__main__":
     )
     args.add_argument("--dir", type=Path, default=DEST)
     args.add_argument("--write", action="store_true")
+    args.add_argument(
+        "--others", action="store_true", help="Replay the other archived first pairs"
+    )
     opts = args.parse_args()
+    sources = OTHERS if opts.others else SOURCES
+    if opts.others:
+        opts.dir = opts.dir / "others"
     if opts.extract:
         if not opts.write:
             args.error("Re-extraction requires --write")
-        extract(opts.extract, opts.dir, SOURCES)
-    report(verify(opts.dir, SOURCES), opts.dir, opts.write)
+        extract(opts.extract, opts.dir, sources)
+    report(verify(opts.dir, sources), opts.dir, opts.write)
     assert {"torch", "mujoco", "scipy"}.isdisjoint(sys.modules)

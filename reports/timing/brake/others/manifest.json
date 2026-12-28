@@ -1,0 +1,5726 @@
+{
+  "episodes": [
+    {
+      "episode": 0,
+      "filename": "corner_0_-1.npz",
+      "group": "corner",
+      "sign": -1,
+      "source": "corner_spin/base",
+      "source_sha256": "f5ccf9c5bd35e9bd89d25ff6b7e55cb06cdd4cdc8907abbf04f461a5a7298eb3",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "corner_0_+1.npz",
+      "group": "corner",
+      "sign": 1,
+      "source": "corner_spin/base",
+      "source_sha256": "b5c42f99a9abe54469076428201a169aaee722e3d16bda263b255bd33109d6b5",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "corner_0_-1.npz",
+      "group": "corner",
+      "sign": -1,
+      "source": "corner_spin/guard",
+      "source_sha256": "4644b96bd4e9cc3c907cf859972b920a752866a800e6e9d023043e18cfcf3540",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "corner_0_+1.npz",
+      "group": "corner",
+      "sign": 1,
+      "source": "corner_spin/guard",
+      "source_sha256": "3e0df29d08efbcf013a7c58e6a03316980e888bf2090465bbf6cab3e396f6a09",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "f3f25d7a194678b862a34c511823c853e63de1d79f03a86222a06bcb4bdee72d",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "d368162582c9d7cca31db8b7e6a574305e77f9b4e9b7710f50e4ee6901a7e03a",
+      "spins": 3
+    },
+    {
+      "episode": 128,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "467745165ddeb8126b98dbe15b944befdd89416ae3645dfb6c60481f8eb951d8",
+      "spins": 3
+    },
+    {
+      "episode": 129,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "5a9acffa610328cb24fb05f135f82545ba0b9894c0cbde96cc0c7cb6ed6df4b3",
+      "spins": 3
+    },
+    {
+      "episode": 256,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "cdf649dfc88d78a335363a545fd696ce4302cdf80c1529ad7bb5ef2ef60814e3",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "875e318be167b78c7059f16301e17ca9b37b58a6cfb56215b38d9cbab5e0d32b",
+      "spins": 3
+    },
+    {
+      "episode": 352,
+      "filename": "boundary_0_-1.npz",
+      "group": "boundary",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "c63c80858a85f0f07e17774c3f8419c87fb2fb9b182c5697857f88c5e7bd56a8",
+      "spins": 3
+    },
+    {
+      "episode": 353,
+      "filename": "boundary_0_+1.npz",
+      "group": "boundary",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "df4cbbf9ad2786d20e06e26d499e66ff70c3be4e2dacaaa19fe9560ccaf5073f",
+      "spins": 3
+    },
+    {
+      "episode": 400,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+      "spins": 3
+    },
+    {
+      "episode": 401,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "77c8272ca1227178cb6473b9c24459fa8fe5dfb22736e45992d028c3ee0c06c1",
+      "spins": 3
+    },
+    {
+      "episode": 448,
+      "filename": "drop_0_-1.npz",
+      "group": "drop",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "052ca92a4adb7712801073f732c269ce367ede62712e5994569e75fdfbb3b601",
+      "spins": 3
+    },
+    {
+      "episode": 449,
+      "filename": "drop_0_+1.npz",
+      "group": "drop",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "13415e02d91dd49adb1e340e726d1eac2c1f2be0b70e9bdc6be773ca7b599b8d",
+      "spins": 3
+    },
+    {
+      "episode": 480,
+      "filename": "recovery_0_-1.npz",
+      "group": "recovery",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "94ffe0f061a659478caa57d4a450c1d1c71c02c538072d6797e11d4d9537f893",
+      "spins": 2
+    },
+    {
+      "episode": 481,
+      "filename": "recovery_0_+1.npz",
+      "group": "recovery",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "29043b5ce2fe2654ce27f2fbec18392504280f71bfce1853c1a57a449fc9d6fb",
+      "spins": 3
+    },
+    {
+      "episode": 512,
+      "filename": "area_0_-1.npz",
+      "group": "area",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "af981343e8149c357926b7ed8b58e0688ce5745d035654fcd1ac1fc7b7b5685a",
+      "spins": 3
+    },
+    {
+      "episode": 513,
+      "filename": "area_0_+1.npz",
+      "group": "area",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "feae37d919313f53f9086d8d286cadc6b8b9e9569c942fe156afd92471e9f9ed",
+      "spins": 3
+    },
+    {
+      "episode": 592,
+      "filename": "rim_0_-1.npz",
+      "group": "rim",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "1609b25c4b90da5f7aa8869f0eff839a34aedbd1ed1aead270690a3eb51cbada",
+      "spins": 3
+    },
+    {
+      "episode": 593,
+      "filename": "rim_0_+1.npz",
+      "group": "rim",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "9a32fc1ea58adec888e75fff87371973aa1938d32a2f0f3dfac3f15908fe147b",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "88b0a036ec6366882968590d083a9b722940d27fae1d6006b0e5897c746c0798",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "d68a573987d2db6160a440a2f59e5f04ee94262e2dee49f32d54002e3a8ef3a4",
+      "spins": 3
+    },
+    {
+      "episode": 128,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "1297aa54abe94effaad69b06beb7e00de4f47a704660049c9a1b69f53939ec6d",
+      "spins": 3
+    },
+    {
+      "episode": 129,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "9c91811a1ee2b1560b79dff14cbf6cfc7cf4150fb0f79db140fc8fdef6a60aba",
+      "spins": 3
+    },
+    {
+      "episode": 256,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "22cdff547ab291a77add74611c97d8d0844b58580f4249cd89211c890cd0ee3f",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "4f3e5b26901f6fbcad92b0447e3636eb85390eb3b14037499b64ab9a28674992",
+      "spins": 3
+    },
+    {
+      "episode": 320,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "4ef93b804055edca06e786e0b9ea4603a62871bf8ec73c58ccbd3b30aed90023",
+      "spins": 3
+    },
+    {
+      "episode": 321,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "8ff6464fd85ae2480fdbec0a3205378d81464c65809402205cd528df232d1275",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "grips/nominal",
+      "source_sha256": "08c5e68e6e8c375ed5c7c488e52fde130e753c207f47166ae4165f48b81bf8a4",
+      "spins": 2
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "grips/nominal",
+      "source_sha256": "64f431c705446a9761d4d6eb1d1d9ffcb4c65ab3e20b4225debfedeba89b5a59",
+      "spins": 1
+    },
+    {
+      "episode": 48,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "grips/nominal",
+      "source_sha256": "c529a00d3e74272e10329d3094ab79965879d5f88be7c5412c5656ff08890a9b",
+      "spins": 1
+    },
+    {
+      "episode": 49,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "grips/nominal",
+      "source_sha256": "14062bfe0ad0054983b24073e8ce88dba69aabb2a6da3d4aff36de153d04182e",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "grips/random",
+      "source_sha256": "4ee957c6e6327bf7d1de60eb2f339d3f56db1124ffe7e3572dc52e93fd2c8847",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "grips/random",
+      "source_sha256": "a9b3cdc9b27cf53045ce29864cbca97ee1d7ab47e8bbe1f2ed6f96b757bf6290",
+      "spins": 3
+    },
+    {
+      "episode": 48,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "grips/random",
+      "source_sha256": "a4d36f36d9c591253d33e4e9af08b064daa3f18820ea08f0a7811dbbd73614c1",
+      "spins": 1
+    },
+    {
+      "episode": 49,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "grips/random",
+      "source_sha256": "b0a111a90ec558de470d35fb06417388725fb10546283ddfbed189e6173d5ab3",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "probe/default",
+      "source_sha256": "80c7a6cf8bba42ad03587a8f815c10a8feb82d44f8b4db7b761a7305f04adc50",
+      "spins": 2
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "probe/default",
+      "source_sha256": "813742b30e0b81ecc78ccfe8fd776f2d99e2d9967d1a5be8d7b03ef17e8e952c",
+      "spins": 3
+    },
+    {
+      "episode": 32,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "probe/default",
+      "source_sha256": "7739e7e87793746a452de2e241e133bc8daa03350b2d182ad101e37626a9d39f",
+      "spins": 1
+    },
+    {
+      "episode": 33,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "probe/default",
+      "source_sha256": "ed3577fdfba1b5b875455004b49c23edfa9bf606bba38e4e4a4e50ae5f43c5e1",
+      "spins": 1
+    },
+    {
+      "episode": 80,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "probe/default",
+      "source_sha256": "7591bbf75beb2de55277699d6193d14f68481b7d73d337cb17039fec28dbf569",
+      "spins": 1
+    },
+    {
+      "episode": 81,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "probe/default",
+      "source_sha256": "36c4256c588bced33af869697bdf44a4c23717047668a04d9e27786dc9a11774",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "probe/fused",
+      "source_sha256": "80c7a6cf8bba42ad03587a8f815c10a8feb82d44f8b4db7b761a7305f04adc50",
+      "spins": 2
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "probe/fused",
+      "source_sha256": "6bfd5e0fb42cef6e25e1ab69a1b7b1833fdee47f099c346c49c30165ccfe57e6",
+      "spins": 2
+    },
+    {
+      "episode": 32,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "probe/fused",
+      "source_sha256": "7739e7e87793746a452de2e241e133bc8daa03350b2d182ad101e37626a9d39f",
+      "spins": 1
+    },
+    {
+      "episode": 33,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "probe/fused",
+      "source_sha256": "ed3577fdfba1b5b875455004b49c23edfa9bf606bba38e4e4a4e50ae5f43c5e1",
+      "spins": 1
+    },
+    {
+      "episode": 80,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "probe/fused",
+      "source_sha256": "69dae7146cffa218a22fa7b0628a7e7854a6508a0e422577e644743344457a0b",
+      "spins": 3
+    },
+    {
+      "episode": 81,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "probe/fused",
+      "source_sha256": "36c4256c588bced33af869697bdf44a4c23717047668a04d9e27786dc9a11774",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "pulse",
+      "source_sha256": "efee477e8b77ae167ce31e3bbfa5f5b1738116ec4e1d29571eabd5a564c8096f",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "pulse",
+      "source_sha256": "c6b40cdae80b400a69dade1fb967e8f196ce3feb2d6f0f17f4df2863b7251916",
+      "spins": 3
+    },
+    {
+      "episode": 128,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "pulse",
+      "source_sha256": "147db19128030952e8467b3f3d7da3893fccef28ec92da67f9d79e44964a40ac",
+      "spins": 3
+    },
+    {
+      "episode": 129,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "pulse",
+      "source_sha256": "b836dd18393a59f0fa232cc64572a448ace9af511fe8b02bf8caf166aa2d089f",
+      "spins": 3
+    },
+    {
+      "episode": 256,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "pulse",
+      "source_sha256": "f2f6d2ab45292357953d9cd3dd89e1a99f151f9797c3923a62fb64f3ccea1f50",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "pulse",
+      "source_sha256": "04425868d7b0cff31d2872b5fbaf25cfb4653ff54111ad45b5ee2263000c04dc",
+      "spins": 3
+    },
+    {
+      "episode": 320,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "pulse",
+      "source_sha256": "0d90d8f2311b07f67cf976a059e7d664f99ace612bfc4c85697cfaed7a57c698",
+      "spins": 3
+    },
+    {
+      "episode": 321,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "pulse",
+      "source_sha256": "ba7acadeb06b7f6dad47d1c57c06aaa4e57e9742a23e9396f3a5b857d9768b01",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "relief/adaptive",
+      "source_sha256": "7e87c6b6ab8896f895e8c475123213ccab43b7680bb78f30bf5252c53b546874",
+      "spins": 2
+    },
+    {
+      "episode": 1,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "relief/adaptive",
+      "source_sha256": "5352abeffb1b98b25a778b99c7bed4408a037a0e0e03c8c7bc3992df63f04ba7",
+      "spins": 3
+    },
+    {
+      "episode": 128,
+      "filename": "recovery_0_-1.npz",
+      "group": "recovery",
+      "sign": -1,
+      "source": "relief/adaptive",
+      "source_sha256": "daf24e045159dd257c03d4ebb89c124ae1efe06fd43c299ac9204a90484f1a2d",
+      "spins": 1
+    },
+    {
+      "episode": 129,
+      "filename": "recovery_0_+1.npz",
+      "group": "recovery",
+      "sign": 1,
+      "source": "relief/adaptive",
+      "source_sha256": "95006b7aa917e7a8206378e6b352b643be7aeef7ee627be7c14a7cb37cc696b9",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "ccb112abe5a4e8d350dc1dff559777cece99cae2e93da5df78be6da47c63dcda",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "4d0f70f3968067dc8b4877147d25c2a36fec2afcb02f4d65979ed63db5536528",
+      "spins": 3
+    },
+    {
+      "episode": 192,
+      "filename": "recovery_0_-1.npz",
+      "group": "recovery",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "40182c2ab62f94bd3c70c00a6017de534fcb19a0f36b05d21562e985e58f4b2b",
+      "spins": 3
+    },
+    {
+      "episode": 193,
+      "filename": "recovery_0_+1.npz",
+      "group": "recovery",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "99f99c7d740325a81c887c673d00d0c06b2bffea29ea0fefa05a90f13de53efc",
+      "spins": 2
+    },
+    {
+      "episode": 240,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "fa7e99c96b8d45b309380e0815aa09a3dfeb6fa173d0b3a54fc50cd26c97b099",
+      "spins": 3
+    },
+    {
+      "episode": 241,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "ae6a5ca2b354d1a2cbcb58be1cc4a39fcf922933594e4206e0d2557fa5540eef",
+      "spins": 2
+    },
+    {
+      "episode": 256,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "9e3de6494e87301ac78ac79b26bcc03ace9c99ca26816b2cd7f9895ac549424f",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "7a088bff1c9a14fb9f601063d8b27457e6f7dfa78dca0866014ce027a1a6da32",
+      "spins": 3
+    },
+    {
+      "episode": 272,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "a6bc9a42a56c57bbf7ff7e1461585926b1359e84481297d1f5a8237be0baaed3",
+      "spins": 2
+    },
+    {
+      "episode": 273,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "bb634a374d181f274b5bb47b59b61d16819012042273ef79e4c9136051fbd284",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "097586167fe0c256a5b638f3ebfda35d94a97148d1be34a08e2318ba096c235b",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "9c79ae151e5dcbbc9507b1aa3015b0f8af855a3de261bb1ef8b18e683725efff",
+      "spins": 1
+    },
+    {
+      "episode": 192,
+      "filename": "recovery_0_-1.npz",
+      "group": "recovery",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "cf3aed30fb8ce67ef1faeaff54f579ea1557197a88721e78518e04b8477023d6",
+      "spins": 3
+    },
+    {
+      "episode": 193,
+      "filename": "recovery_0_+1.npz",
+      "group": "recovery",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "42c30bf2f37bc591858a1a08192d116a91bc48036df2f41d81aaab91f633a69b",
+      "spins": 3
+    },
+    {
+      "episode": 240,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "fa7e99c96b8d45b309380e0815aa09a3dfeb6fa173d0b3a54fc50cd26c97b099",
+      "spins": 3
+    },
+    {
+      "episode": 241,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "ae6a5ca2b354d1a2cbcb58be1cc4a39fcf922933594e4206e0d2557fa5540eef",
+      "spins": 2
+    },
+    {
+      "episode": 256,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "9e3de6494e87301ac78ac79b26bcc03ace9c99ca26816b2cd7f9895ac549424f",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "7a088bff1c9a14fb9f601063d8b27457e6f7dfa78dca0866014ce027a1a6da32",
+      "spins": 3
+    },
+    {
+      "episode": 272,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "a6bc9a42a56c57bbf7ff7e1461585926b1359e84481297d1f5a8237be0baaed3",
+      "spins": 2
+    },
+    {
+      "episode": 273,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "bb634a374d181f274b5bb47b59b61d16819012042273ef79e4c9136051fbd284",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "0d9a1905e7134d601b082033b00ec20a4e0818a2042272f637492c1e78231835",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "bd6b8ebb08f82f107b2c9249b480e69a3c9d764a6ab507db56bdcfa995e94850",
+      "spins": 3
+    },
+    {
+      "episode": 64,
+      "filename": "recovery_0_-1.npz",
+      "group": "recovery",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "0b0a36c8643a9131711997976223fd5bfd755777b595660ab0e7cf828230adf6",
+      "spins": 3
+    },
+    {
+      "episode": 65,
+      "filename": "recovery_0_+1.npz",
+      "group": "recovery",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "b4c7e87f35c24bd96126dd486074321e6d7d4d129e5e7a4285163fde57449af4",
+      "spins": 2
+    },
+    {
+      "episode": 80,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "fa7e99c96b8d45b309380e0815aa09a3dfeb6fa173d0b3a54fc50cd26c97b099",
+      "spins": 3
+    },
+    {
+      "episode": 81,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "ae6a5ca2b354d1a2cbcb58be1cc4a39fcf922933594e4206e0d2557fa5540eef",
+      "spins": 2
+    },
+    {
+      "episode": 84,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "e565f9e5e3d7ca2180200c07cfed0f447d8caf9c1a0b1a924fd59ef58f815745",
+      "spins": 3
+    },
+    {
+      "episode": 85,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "7a088bff1c9a14fb9f601063d8b27457e6f7dfa78dca0866014ce027a1a6da32",
+      "spins": 3
+    },
+    {
+      "episode": 88,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "8cd5bea3cb1d43fd7aaa3208207c3a9bc22452c645cca22bf61715983156754e",
+      "spins": 2
+    },
+    {
+      "episode": 89,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "bb634a374d181f274b5bb47b59b61d16819012042273ef79e4c9136051fbd284",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "274f694cddcc4d450fd2ba37b06019905a103f7f0357a527d0c992e5c249d979",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "0c88e0075a082444466b32828f8b0258dafbeb4bffe518deb22b018bc7da3ef1",
+      "spins": 3
+    },
+    {
+      "episode": 128,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "2bf6d1eb200e7e8920cd935e48aa9eef3b5b623ab07a7529b5c70d6b5fe1fea3",
+      "spins": 3
+    },
+    {
+      "episode": 129,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "21a805231792fdfd1985aa07605018901b8991e83f388138c48b25d3c0e2f297",
+      "spins": 3
+    },
+    {
+      "episode": 256,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "ad4f1923ec7703edb1d36a3f6b09527148cc0b6fe413645874764f8d3933006d",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "afc7fa7bce8d1744af27b61216c422837672f0d526eb85844c95a724969d3310",
+      "spins": 3
+    },
+    {
+      "episode": 320,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "811e34dca39c26dc84bf9c8f1015af7c437c017383299b10c1624f080bdd7397",
+      "spins": 3
+    },
+    {
+      "episode": 321,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "155ce25e453e4db36b2e88b2445f271f649a20cbbeb833b3937a9ba43294a988",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "stop",
+      "source_sha256": "ba48bb6d5a253796d3cfe323ef1b0b33b4fca4b00a9b642c78b31fd75f27b258",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "stop",
+      "source_sha256": "f9a11601a9914ad986ceb6b24d2298ec15113192a97d2ad15f11de7ad72ab2b0",
+      "spins": 1
+    },
+    {
+      "episode": 128,
+      "filename": "mixed_0_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "stop",
+      "source_sha256": "5c2786322981bb1ba33e003a0b6e55d1d980f9ec294dad3ae9289c8ce197d1d4",
+      "spins": 2
+    },
+    {
+      "episode": 129,
+      "filename": "mixed_0_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "stop",
+      "source_sha256": "52c81addb4e0a35f2abc551a25be4da10a5e867aca1855d28165d2f6e35ac81c",
+      "spins": 2
+    },
+    {
+      "episode": 256,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "stop",
+      "source_sha256": "0db1f48eaa1b5c0a535d73168283267bd860e7e311e40b17ae10f2849dedbd7b",
+      "spins": 3
+    },
+    {
+      "episode": 257,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "stop",
+      "source_sha256": "cf848e5be31e442232d880c866c33b2d907d5df88c57030c31f197ddc236bc6c",
+      "spins": 2
+    },
+    {
+      "episode": 320,
+      "filename": "roll_0_-1.npz",
+      "group": "roll",
+      "sign": -1,
+      "source": "stop",
+      "source_sha256": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+      "spins": 3
+    },
+    {
+      "episode": 321,
+      "filename": "roll_0_+1.npz",
+      "group": "roll",
+      "sign": 1,
+      "source": "stop",
+      "source_sha256": "608e37bc190d685a61efce0c93870e0881bff65377272b5343e21e8f16c5e49b",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "sweep/planned",
+      "source_sha256": "c34304979d45dd803ed19cc94201d43a04dba61bdc1af70f3a1caba605c43897",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "sweep/planned",
+      "source_sha256": "d0fb275316a9d10738eadacb836db8a38c2c21ea50e263824553d2cefac6b6a2",
+      "spins": 3
+    },
+    {
+      "episode": 48,
+      "filename": "area_0_-1.npz",
+      "group": "area",
+      "sign": -1,
+      "source": "sweep/planned",
+      "source_sha256": "2763fb77546a0643323adba3699d59b0902f263c584f962d01a2afcd9bb9c003",
+      "spins": 3
+    },
+    {
+      "episode": 49,
+      "filename": "area_0_+1.npz",
+      "group": "area",
+      "sign": 1,
+      "source": "sweep/planned",
+      "source_sha256": "c17339aba3c4f6cffd2e9210dc3d6fec2e97df818b95638f7ba935ac3f7e904e",
+      "spins": 3
+    },
+    {
+      "episode": 96,
+      "filename": "rim_0_-1.npz",
+      "group": "rim",
+      "sign": -1,
+      "source": "sweep/planned",
+      "source_sha256": "9fb5d3aeb6f0d92aab2caaf990780334d65c6534e4f1d40173fce6e5fcbc0f84",
+      "spins": 3
+    },
+    {
+      "episode": 97,
+      "filename": "rim_0_+1.npz",
+      "group": "rim",
+      "sign": 1,
+      "source": "sweep/planned",
+      "source_sha256": "0cad07d6175634170b7827569b999a9145ea55d4443d8df311a5b702f39ecd7d",
+      "spins": 3
+    },
+    {
+      "episode": 144,
+      "filename": "hardware_0_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "sweep/planned",
+      "source_sha256": "348c274d850afbd08ed76f938259c0a21db19b37e5418394728b64d683d3a286",
+      "spins": 3
+    },
+    {
+      "episode": 145,
+      "filename": "hardware_0_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "sweep/planned",
+      "source_sha256": "e0dcc4355d9cddfc3e5b043ff5bd0a4795a51ac197435cac39e4cba6212f0677",
+      "spins": 3
+    },
+    {
+      "episode": 168,
+      "filename": "drop_0_-1.npz",
+      "group": "drop",
+      "sign": -1,
+      "source": "sweep/planned",
+      "source_sha256": "cb5379f70e9e41b6064713fbb47bbe045d3cdbf936bc8d393901b0ce98a7dd02",
+      "spins": 3
+    },
+    {
+      "episode": 169,
+      "filename": "drop_0_+1.npz",
+      "group": "drop",
+      "sign": 1,
+      "source": "sweep/planned",
+      "source_sha256": "5682a5ed231b8a4e9f064d178571e7dad2dcfbeab480a5738e39b20876b477f9",
+      "spins": 3
+    }
+  ],
+  "reference": "674f1fecae6fe26bf5f293ef7e61630f015d4da19a11b0456a3d2bf9f9a35c45",
+  "samples": "631edff573de88b0241666af449a26fa5cdea4c098c3b22c5f0962734654d91d",
+  "windows": [
+    {
+      "brake_load_mrad": [
+        56.69621148793538,
+        71.72123505691889
+      ],
+      "brake_speed": 0.023986552595226102,
+      "end_ms": 33099,
+      "episode": 0,
+      "group": "corner",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "corner_spin/base",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.07209271565987,
+        79.83626863043689
+      ],
+      "brake_speed": 0.03738348751937932,
+      "end_ms": 33328,
+      "episode": 1,
+      "group": "corner",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "corner_spin/base",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.50921383292415,
+        71.05041976845077
+      ],
+      "brake_speed": 0.024943811731855156,
+      "end_ms": 26487,
+      "episode": 0,
+      "group": "corner",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "corner_spin/guard",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.77188813846195,
+        82.10416018888812
+      ],
+      "brake_speed": 0.03264367666300279,
+      "end_ms": 26483,
+      "episode": 1,
+      "group": "corner",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "corner_spin/guard",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.943401024601044,
+        75.12143527666726
+      ],
+      "brake_speed": 0.03196434217909814,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.42215619022069,
+        71.89289187057713
+      ],
+      "brake_speed": 0.02507194637237805,
+      "end_ms": 14131,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.780215007965786,
+        76.47708241902815
+      ],
+      "brake_speed": 0.035115057858627535,
+      "end_ms": 17491,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.67540661606311,
+        85.24430939239322
+      ],
+      "brake_speed": 0.03242897967782965,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.45377130264321,
+        85.65798759207935
+      ],
+      "brake_speed": 0.02937653682794313,
+      "end_ms": 14131,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.585021325742844,
+        87.32121958703915
+      ],
+      "brake_speed": 0.03412936731931287,
+      "end_ms": 17491,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.78054349814,
+        69.59034256417648
+      ],
+      "brake_speed": 0.11104739304863798,
+      "end_ms": 10930,
+      "episode": 128,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.85061590396646,
+        76.27902341640622
+      ],
+      "brake_speed": 0.03590934479791153,
+      "end_ms": 14290,
+      "episode": 128,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.56802898095762,
+        76.02754344939179
+      ],
+      "brake_speed": 0.06447283708796604,
+      "end_ms": 17650,
+      "episode": 128,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.78180246413778,
+        85.38208919424753
+      ],
+      "brake_speed": 0.03311307796955293,
+      "end_ms": 10930,
+      "episode": 129,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.826340807405764,
+        85.98960434254158
+      ],
+      "brake_speed": 0.040008568535142564,
+      "end_ms": 14290,
+      "episode": 129,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.56374019469363,
+        86.68823393789998
+      ],
+      "brake_speed": 0.03630782586934187,
+      "end_ms": 17650,
+      "episode": 129,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.76318825909734,
+        71.48135965294959
+      ],
+      "brake_speed": 0.025796419614731714,
+      "end_ms": 20965,
+      "episode": 256,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.02005934294953,
+        71.91427219764495
+      ],
+      "brake_speed": 0.02788059574860868,
+      "end_ms": 24325,
+      "episode": 256,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.834407897967495,
+        71.92450672577866
+      ],
+      "brake_speed": 0.026870120157867796,
+      "end_ms": 27685,
+      "episode": 256,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.075427245708475,
+        71.21114349691281
+      ],
+      "brake_speed": 0.023575138146801098,
+      "end_ms": 19390,
+      "episode": 257,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.2118193057563,
+        73.2803304541731
+      ],
+      "brake_speed": 0.060926713124540496,
+      "end_ms": 22750,
+      "episode": 257,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.111010286664595,
+        72.56637558954957
+      ],
+      "brake_speed": 0.03116843012678314,
+      "end_ms": 26110,
+      "episode": 257,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        67.74334981377203,
+        83.87087366508952
+      ],
+      "brake_speed": 0.03582179496566724,
+      "end_ms": 25476,
+      "episode": 352,
+      "group": "boundary",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.258588737050424,
+        77.3664283628581
+      ],
+      "brake_speed": 0.031599715345612255,
+      "end_ms": 28836,
+      "episode": 352,
+      "group": "boundary",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.86736564777661,
+        74.87100333858781
+      ],
+      "brake_speed": 0.0320619394705742,
+      "end_ms": 32196,
+      "episode": 352,
+      "group": "boundary",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.551217178451076,
+        74.91313363768667
+      ],
+      "brake_speed": 0.0310724625813652,
+      "end_ms": 25437,
+      "episode": 353,
+      "group": "boundary",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.30157339106402,
+        74.49961166412675
+      ],
+      "brake_speed": 0.03248945844404427,
+      "end_ms": 28797,
+      "episode": 353,
+      "group": "boundary",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.73352353457038,
+        74.74279004255222
+      ],
+      "brake_speed": 0.02867093015176818,
+      "end_ms": 32157,
+      "episode": 353,
+      "group": "boundary",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.454457855582405,
+        79.94448621555547
+      ],
+      "brake_speed": 0.03362978413958592,
+      "end_ms": 10418,
+      "episode": 400,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.69772112608392,
+        82.35229649790762
+      ],
+      "brake_speed": 0.03569996121565373,
+      "end_ms": 13778,
+      "episode": 400,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.25920064237806,
+        83.51415416371687
+      ],
+      "brake_speed": 0.036461717018265206,
+      "end_ms": 17138,
+      "episode": 400,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.09857671082341,
+        73.28432971800747
+      ],
+      "brake_speed": 0.027903490684949815,
+      "end_ms": 10418,
+      "episode": 401,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.370160919098076,
+        70.26752846391867
+      ],
+      "brake_speed": 0.028530631487760267,
+      "end_ms": 13778,
+      "episode": 401,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.61189227873,
+        74.47616027510057
+      ],
+      "brake_speed": 0.03784931672919958,
+      "end_ms": 17138,
+      "episode": 401,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.06278130315025,
+        84.5522776364545
+      ],
+      "brake_speed": 0.035895641598386215,
+      "end_ms": 14927,
+      "episode": 448,
+      "group": "drop",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.54153711379035,
+        85.6988169331172
+      ],
+      "brake_speed": 0.03820198886312579,
+      "end_ms": 18287,
+      "episode": 448,
+      "group": "drop",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.231532851714505,
+        85.60599546573616
+      ],
+      "brake_speed": 0.033110192782581434,
+      "end_ms": 21647,
+      "episode": 448,
+      "group": "drop",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.395321528871385,
+        75.30161580134212
+      ],
+      "brake_speed": 0.031552325349718656,
+      "end_ms": 14850,
+      "episode": 449,
+      "group": "drop",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.854699971554034,
+        73.29018666967971
+      ],
+      "brake_speed": 0.03058831278867865,
+      "end_ms": 18210,
+      "episode": 449,
+      "group": "drop",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.85164257599089,
+        76.06051806882486
+      ],
+      "brake_speed": 0.034790659272019,
+      "end_ms": 21570,
+      "episode": 449,
+      "group": "drop",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.48966298214485,
+        66.50859075874548
+      ],
+      "brake_speed": 0.021726975387874107,
+      "end_ms": 15041,
+      "episode": 480,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        4.072599953217439,
+        4.6416438679416085
+      ],
+      "brake_speed": 0.011137742809398905,
+      "end_ms": 18401,
+      "episode": 480,
+      "group": "recovery",
+      "number": 2,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.20200640169818,
+        69.2165407562069
+      ],
+      "brake_speed": 0.02286646706864922,
+      "end_ms": 15036,
+      "episode": 481,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.681611146952605,
+        68.44616200433391
+      ],
+      "brake_speed": 0.019982369480004942,
+      "end_ms": 18396,
+      "episode": 481,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        4.2871946129240595,
+        4.493649501722879
+      ],
+      "brake_speed": 0.01055643828682846,
+      "end_ms": 21756,
+      "episode": 481,
+      "group": "recovery",
+      "number": 3,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.73702341657056,
+        72.6030307998012
+      ],
+      "brake_speed": 0.03471937117105543,
+      "end_ms": 11257,
+      "episode": 512,
+      "group": "area",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.2187497878127,
+        77.03472586125206
+      ],
+      "brake_speed": 0.03491865524594068,
+      "end_ms": 14617,
+      "episode": 512,
+      "group": "area",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        65.57920917350127,
+        76.99778781991535
+      ],
+      "brake_speed": 0.030261831609544036,
+      "end_ms": 17977,
+      "episode": 512,
+      "group": "area",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.917741763462956,
+        73.45806823656694
+      ],
+      "brake_speed": 0.025983837649012152,
+      "end_ms": 11257,
+      "episode": 513,
+      "group": "area",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.87934226772242,
+        73.14074034276634
+      ],
+      "brake_speed": 0.027464942978064365,
+      "end_ms": 14617,
+      "episode": 513,
+      "group": "area",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.86921352301814,
+        74.88672972605399
+      ],
+      "brake_speed": 0.027417640459495785,
+      "end_ms": 17977,
+      "episode": 513,
+      "group": "area",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.87039141190185,
+        72.73096561846758
+      ],
+      "brake_speed": 0.025043870391807044,
+      "end_ms": 10691,
+      "episode": 592,
+      "group": "rim",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.606630029008244,
+        73.24133216220716
+      ],
+      "brake_speed": 0.026585353317376995,
+      "end_ms": 14051,
+      "episode": 592,
+      "group": "rim",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        16.57116964110914,
+        22.436781746158314
+      ],
+      "brake_speed": 0.01659493614788195,
+      "end_ms": 17411,
+      "episode": 592,
+      "group": "rim",
+      "number": 3,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.247112527326976,
+        71.15889053962368
+      ],
+      "brake_speed": 0.022314420736496136,
+      "end_ms": 10691,
+      "episode": 593,
+      "group": "rim",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.34630200651934,
+        72.36471738706356
+      ],
+      "brake_speed": 0.02412737693296253,
+      "end_ms": 14051,
+      "episode": 593,
+      "group": "rim",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        41.404238807540764,
+        47.8466517419508
+      ],
+      "brake_speed": 0.016648191710490576,
+      "end_ms": 17411,
+      "episode": 593,
+      "group": "rim",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.943401024601044,
+        75.12143527666726
+      ],
+      "brake_speed": 0.03196434217909814,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.169016314828326,
+        77.2215536660457
+      ],
+      "brake_speed": 0.04032764386776786,
+      "end_ms": 14131,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.477575259044485,
+        73.43961391315571
+      ],
+      "brake_speed": 0.03882213653718481,
+      "end_ms": 17491,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.67540661612774,
+        85.24430939230402
+      ],
+      "brake_speed": 0.032428979679099836,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.08736398775017,
+        84.74766275971967
+      ],
+      "brake_speed": 0.03498295857644215,
+      "end_ms": 14131,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.78381535676345,
+        86.51841223575258
+      ],
+      "brake_speed": 0.02944747045280444,
+      "end_ms": 17491,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.78054349814,
+        69.59034256417648
+      ],
+      "brake_speed": 0.11104739304863798,
+      "end_ms": 10930,
+      "episode": 128,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.78893979444779,
+        75.75126728163877
+      ],
+      "brake_speed": 0.029278837374458747,
+      "end_ms": 14290,
+      "episode": 128,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.476584388122696,
+        77.2756203871121
+      ],
+      "brake_speed": 0.036966755144303975,
+      "end_ms": 17650,
+      "episode": 128,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.781802464239476,
+        85.3820891941076
+      ],
+      "brake_speed": 0.03311307796953179,
+      "end_ms": 10930,
+      "episode": 129,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.834880148680845,
+        85.79623243357611
+      ],
+      "brake_speed": 0.03882617129329935,
+      "end_ms": 14290,
+      "episode": 129,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.13604769844899,
+        86.36380527489399
+      ],
+      "brake_speed": 0.03509843524080552,
+      "end_ms": 17650,
+      "episode": 129,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.763188259101405,
+        71.48135965288132
+      ],
+      "brake_speed": 0.02579641961533722,
+      "end_ms": 20965,
+      "episode": 256,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.42255427052856,
+        71.42620553542706
+      ],
+      "brake_speed": 0.027775029850034636,
+      "end_ms": 24325,
+      "episode": 256,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.14033877834576,
+        71.08327533064981
+      ],
+      "brake_speed": 0.02790411458266337,
+      "end_ms": 27685,
+      "episode": 256,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.07542725949729,
+        71.21114348727458
+      ],
+      "brake_speed": 0.023575138183783827,
+      "end_ms": 19390,
+      "episode": 257,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.29271208500772,
+        73.36329181982055
+      ],
+      "brake_speed": 0.029871726097808155,
+      "end_ms": 22750,
+      "episode": 257,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.328021078345294,
+        70.83407366594241
+      ],
+      "brake_speed": 0.02703993507733544,
+      "end_ms": 26110,
+      "episode": 257,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.454457855582405,
+        79.94448621555547
+      ],
+      "brake_speed": 0.03362978413958592,
+      "end_ms": 10418,
+      "episode": 320,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.644528092562766,
+        82.48013388597872
+      ],
+      "brake_speed": 0.03621274166584232,
+      "end_ms": 13778,
+      "episode": 320,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.136768531420046,
+        83.56311519268577
+      ],
+      "brake_speed": 0.035556051606124864,
+      "end_ms": 17138,
+      "episode": 320,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.09857671900829,
+        73.28432971873963
+      ],
+      "brake_speed": 0.02790349069434557,
+      "end_ms": 10418,
+      "episode": 321,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.996012027989,
+        70.48025060244318
+      ],
+      "brake_speed": 0.03225184217825956,
+      "end_ms": 13778,
+      "episode": 321,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.567511156319675,
+        73.12906070035557
+      ],
+      "brake_speed": 0.031828248416016516,
+      "end_ms": 17138,
+      "episode": 321,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.19854696982265,
+        76.32945902682079
+      ],
+      "brake_speed": 0.03241262231180892,
+      "end_ms": 10299,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/nominal",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.36233870317527,
+        71.70322420392124
+      ],
+      "brake_speed": 0.02755959383901254,
+      "end_ms": 13659,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/nominal",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.97915757239324,
+        84.50476843813749
+      ],
+      "brake_speed": 0.035957990884771425,
+      "end_ms": 10299,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/nominal",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.98947193459857,
+        86.68015116909302
+      ],
+      "brake_speed": 0.03564397176226579,
+      "end_ms": 10255,
+      "episode": 48,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/nominal",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.201032981472544,
+        82.71771426003085
+      ],
+      "brake_speed": 0.029154510669093314,
+      "end_ms": 10255,
+      "episode": 49,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/nominal",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.58485473817151,
+        86.40626579166063
+      ],
+      "brake_speed": 0.036972737990003245,
+      "end_ms": 13615,
+      "episode": 49,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/nominal",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.585267485842365,
+        87.4413578159825
+      ],
+      "brake_speed": 0.03919312992065903,
+      "end_ms": 16975,
+      "episode": 49,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/nominal",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.50709001571985,
+        75.18071845836968
+      ],
+      "brake_speed": 0.030966231063642196,
+      "end_ms": 10299,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/random",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.44520718017635,
+        82.81221696803614
+      ],
+      "brake_speed": 0.030605021068410544,
+      "end_ms": 10299,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.68384479025266,
+        85.7901295578162
+      ],
+      "brake_speed": 0.03786888930724506,
+      "end_ms": 13659,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.591899678907076,
+        86.46328693814334
+      ],
+      "brake_speed": 0.03247192221237277,
+      "end_ms": 17019,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.966445130941324,
+        83.3350069736681
+      ],
+      "brake_speed": 0.0402393507573915,
+      "end_ms": 10255,
+      "episode": 48,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/random",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.966348126970104,
+        82.87405801782536
+      ],
+      "brake_speed": 0.028472245153474855,
+      "end_ms": 10255,
+      "episode": 49,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.664554932267635,
+        86.47912742758876
+      ],
+      "brake_speed": 0.037214896026036066,
+      "end_ms": 13615,
+      "episode": 49,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.55607770147845,
+        87.79133336097328
+      ],
+      "brake_speed": 0.036727852062121175,
+      "end_ms": 16975,
+      "episode": 49,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/random",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.6559412378488,
+        74.1473153162729
+      ],
+      "brake_speed": 0.05302225011981025,
+      "end_ms": 10577,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.100819246723965,
+        75.21262161120937
+      ],
+      "brake_speed": 0.026597957930404308,
+      "end_ms": 13937,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/default",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.33732167784487,
+        83.34609214945532
+      ],
+      "brake_speed": 0.03542070392273341,
+      "end_ms": 10577,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.02519049821822,
+        84.92019328976916
+      ],
+      "brake_speed": 0.028661523310915857,
+      "end_ms": 13937,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.490563720553006,
+        84.88361816973348
+      ],
+      "brake_speed": 0.03662369390265563,
+      "end_ms": 17297,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.29031527856689,
+        71.5550982802206
+      ],
+      "brake_speed": 0.02372628832550205,
+      "end_ms": 10794,
+      "episode": 32,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/default",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.448658243856094,
+        80.55499704210517
+      ],
+      "brake_speed": 0.027507970186769086,
+      "end_ms": 10794,
+      "episode": 33,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.68296306042338,
+        72.99719349602113
+      ],
+      "brake_speed": 0.033282791430874654,
+      "end_ms": 23265,
+      "episode": 80,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/default",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.557847695742254,
+        77.0235614647977
+      ],
+      "brake_speed": 0.036367838136640976,
+      "end_ms": 10787,
+      "episode": 81,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.284765584174174,
+        74.94049154016147
+      ],
+      "brake_speed": 0.036635337140786726,
+      "end_ms": 14147,
+      "episode": 81,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.16432670991696,
+        74.09219113547334
+      ],
+      "brake_speed": 0.03217396496929368,
+      "end_ms": 17507,
+      "episode": 81,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/default",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.6559412378488,
+        74.1473153162729
+      ],
+      "brake_speed": 0.05302225011981025,
+      "end_ms": 10577,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.100819246723965,
+        75.21262161120937
+      ],
+      "brake_speed": 0.026597957930404308,
+      "end_ms": 13937,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.789349125628725,
+        85.15737522599979
+      ],
+      "brake_speed": 0.032547256205874245,
+      "end_ms": 10577,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.81071078221015,
+        84.8439916092137
+      ],
+      "brake_speed": 0.034755793886555884,
+      "end_ms": 13937,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.29031527856689,
+        71.5550982802206
+      ],
+      "brake_speed": 0.02372628832550205,
+      "end_ms": 10794,
+      "episode": 32,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.448658243856094,
+        80.55499704210517
+      ],
+      "brake_speed": 0.027507970186769086,
+      "end_ms": 10794,
+      "episode": 33,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.06089388867252,
+        73.55867383490076
+      ],
+      "brake_speed": 0.028279106428541294,
+      "end_ms": 23265,
+      "episode": 80,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.49624073715077,
+        74.70245358662008
+      ],
+      "brake_speed": 0.0364946914496854,
+      "end_ms": 26625,
+      "episode": 80,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.92672325395128,
+        75.03895904582622
+      ],
+      "brake_speed": 0.039914687528730994,
+      "end_ms": 29985,
+      "episode": 80,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "probe/fused",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.557847695742254,
+        77.0235614647977
+      ],
+      "brake_speed": 0.036367838136640976,
+      "end_ms": 10787,
+      "episode": 81,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.284765584174174,
+        74.94049154016147
+      ],
+      "brake_speed": 0.036635337140786726,
+      "end_ms": 14147,
+      "episode": 81,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.16432670991696,
+        74.09219113547334
+      ],
+      "brake_speed": 0.03217396496929368,
+      "end_ms": 17507,
+      "episode": 81,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "probe/fused",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.24350762014005,
+        75.12830876649882
+      ],
+      "brake_speed": 0.026753894801944043,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.2901679352225,
+        75.37500493147553
+      ],
+      "brake_speed": 0.030466895116085628,
+      "end_ms": 14131,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.17522291477387,
+        71.85214488395702
+      ],
+      "brake_speed": 0.025259900749525367,
+      "end_ms": 17491,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.73401411869134,
+        85.12991166684824
+      ],
+      "brake_speed": 0.032689440145286464,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.853369059573254,
+        85.08066493619964
+      ],
+      "brake_speed": 0.036780400825992064,
+      "end_ms": 14131,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.14236389257288,
+        85.53887188417679
+      ],
+      "brake_speed": 0.04318895174738487,
+      "end_ms": 17491,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.01251042237377,
+        70.55688988192288
+      ],
+      "brake_speed": 0.11534834486092767,
+      "end_ms": 10930,
+      "episode": 128,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.60569445627027,
+        76.09379626446466
+      ],
+      "brake_speed": 0.03486230293288718,
+      "end_ms": 14290,
+      "episode": 128,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.07677102594589,
+        77.05509542847747
+      ],
+      "brake_speed": 0.038995442033719435,
+      "end_ms": 17650,
+      "episode": 128,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.38976433894711,
+        84.15025418925956
+      ],
+      "brake_speed": 0.03262819772401911,
+      "end_ms": 10930,
+      "episode": 129,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.84827815032934,
+        85.41256672036805
+      ],
+      "brake_speed": 0.037570849249281155,
+      "end_ms": 14290,
+      "episode": 129,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.855633704918425,
+        85.96600973494273
+      ],
+      "brake_speed": 0.04324031559223246,
+      "end_ms": 17650,
+      "episode": 129,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.65031553335606,
+        71.41721318418791
+      ],
+      "brake_speed": 0.027403119015079448,
+      "end_ms": 20965,
+      "episode": 256,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.578679475911485,
+        71.98534150396702
+      ],
+      "brake_speed": 0.02850040969113695,
+      "end_ms": 24325,
+      "episode": 256,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.02178599018457,
+        71.2809962528864
+      ],
+      "brake_speed": 0.028124892440550008,
+      "end_ms": 27685,
+      "episode": 256,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.20050394780577,
+        70.96881028496027
+      ],
+      "brake_speed": 0.023396232875833367,
+      "end_ms": 19390,
+      "episode": 257,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.71142971202195,
+        73.69242686071684
+      ],
+      "brake_speed": 0.04931029523516294,
+      "end_ms": 22750,
+      "episode": 257,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.72258123756798,
+        72.44390139502588
+      ],
+      "brake_speed": 0.03015727729059195,
+      "end_ms": 26110,
+      "episode": 257,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.78305930898115,
+        77.55695362344338
+      ],
+      "brake_speed": 0.10437906988766753,
+      "end_ms": 10418,
+      "episode": 320,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.70684762772953,
+        82.18832579243495
+      ],
+      "brake_speed": 0.029860111262203833,
+      "end_ms": 13778,
+      "episode": 320,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.86818734422831,
+        83.23667740106056
+      ],
+      "brake_speed": 0.02999149877300376,
+      "end_ms": 17138,
+      "episode": 320,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.77089783499625,
+        72.5972512482794
+      ],
+      "brake_speed": 0.02794336062788586,
+      "end_ms": 10418,
+      "episode": 321,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        54.44064275690328,
+        69.03496423740363
+      ],
+      "brake_speed": 0.026069263497093268,
+      "end_ms": 13778,
+      "episode": 321,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.67765489575293,
+        70.62168238511332
+      ],
+      "brake_speed": 0.03211155699154013,
+      "end_ms": 17138,
+      "episode": 321,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "pulse",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        66.12630747536768,
+        80.38428680057852
+      ],
+      "brake_speed": 0.03072269067223559,
+      "end_ms": 11110,
+      "episode": 0,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "relief/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        65.53473604586549,
+        80.47555273838306
+      ],
+      "brake_speed": 0.03674763321216425,
+      "end_ms": 14470,
+      "episode": 0,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "relief/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        67.86591295676297,
+        74.86331184243008
+      ],
+      "brake_speed": 0.1717179832665935,
+      "end_ms": 11110,
+      "episode": 1,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "relief/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        66.19705181791194,
+        79.45623081011743
+      ],
+      "brake_speed": 0.027969192388243615,
+      "end_ms": 14470,
+      "episode": 1,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "relief/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        66.1168446980815,
+        79.6390407732368
+      ],
+      "brake_speed": 0.06097830526123028,
+      "end_ms": 17830,
+      "episode": 1,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "relief/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        54.2757430266256,
+        69.68072118046058
+      ],
+      "brake_speed": 0.02538074248822865,
+      "end_ms": 16120,
+      "episode": 128,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "relief/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.9940550652264,
+        73.68087121055088
+      ],
+      "brake_speed": 0.03303926311280933,
+      "end_ms": 16121,
+      "episode": 129,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "relief/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.932615500166094,
+        75.82619122267637
+      ],
+      "brake_speed": 0.03715097982615668,
+      "end_ms": 10303,
+      "episode": 0,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        66.0037464174807,
+        77.56274982558095
+      ],
+      "brake_speed": 0.017649015132014095,
+      "end_ms": 10303,
+      "episode": 1,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.88217442556038,
+        82.62966312101844
+      ],
+      "brake_speed": 0.0354453579389511,
+      "end_ms": 13663,
+      "episode": 1,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.18461039634544,
+        85.21700312818808
+      ],
+      "brake_speed": 0.03993198009243614,
+      "end_ms": 17023,
+      "episode": 1,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.21446647816495,
+        82.96857294762617
+      ],
+      "brake_speed": 0.03797549340546837,
+      "end_ms": 22175,
+      "episode": 192,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.05725524014269,
+        82.01783901720003
+      ],
+      "brake_speed": 0.029119014887068105,
+      "end_ms": 25535,
+      "episode": 192,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        65.7142184268825,
+        82.50034916670337
+      ],
+      "brake_speed": 0.028658103865948394,
+      "end_ms": 28895,
+      "episode": 192,
+      "group": "recovery",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.09842463499243,
+        83.467297539903
+      ],
+      "brake_speed": 0.03338767192714644,
+      "end_ms": 22181,
+      "episode": 193,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.83686738927036,
+        84.19576536273658
+      ],
+      "brake_speed": 0.029879398054940852,
+      "end_ms": 25541,
+      "episode": 193,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.53683414151087,
+        72.2238270725849
+      ],
+      "brake_speed": 0.027296491877858795,
+      "end_ms": 17711,
+      "episode": 240,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.94102428396754,
+        73.66592180237137
+      ],
+      "brake_speed": 0.026511809779086376,
+      "end_ms": 21071,
+      "episode": 240,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.65998240262764,
+        71.06440120425437
+      ],
+      "brake_speed": 0.03241629842774126,
+      "end_ms": 24431,
+      "episode": 240,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.04355846219134,
+        74.82467323509783
+      ],
+      "brake_speed": 0.027756509041443358,
+      "end_ms": 17718,
+      "episode": 241,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.83296068133994,
+        74.47759803835808
+      ],
+      "brake_speed": 0.028904777796355204,
+      "end_ms": 21078,
+      "episode": 241,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.85121295344913,
+        75.1722883581107
+      ],
+      "brake_speed": 0.0272477531534098,
+      "end_ms": 10779,
+      "episode": 256,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.18292741994339,
+        75.1122220996861
+      ],
+      "brake_speed": 0.026688249680465848,
+      "end_ms": 14139,
+      "episode": 256,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.379804106219886,
+        76.02382701641925
+      ],
+      "brake_speed": 0.03316585652408319,
+      "end_ms": 17499,
+      "episode": 256,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.21431535984033,
+        83.7180225557253
+      ],
+      "brake_speed": 0.03475562584923542,
+      "end_ms": 10779,
+      "episode": 257,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.68644442821858,
+        85.00316015135083
+      ],
+      "brake_speed": 0.03630371550983786,
+      "end_ms": 14139,
+      "episode": 257,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.243308557292885,
+        86.13247461097154
+      ],
+      "brake_speed": 0.03252741891907081,
+      "end_ms": 17499,
+      "episode": 257,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.46529625487075,
+        86.78671909421288
+      ],
+      "brake_speed": 0.03493152629794729,
+      "end_ms": 19583,
+      "episode": 272,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.36007871685045,
+        86.0232716859005
+      ],
+      "brake_speed": 0.0347766507421253,
+      "end_ms": 22943,
+      "episode": 272,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        66.69652423176298,
+        83.93028234904435
+      ],
+      "brake_speed": 0.04840096236304251,
+      "end_ms": 19543,
+      "episode": 273,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.393757825101986,
+        76.09241257115892
+      ],
+      "brake_speed": 0.03714767997921768,
+      "end_ms": 10303,
+      "episode": 0,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.249707469189175,
+        73.89218071129561
+      ],
+      "brake_speed": 0.02884931233332089,
+      "end_ms": 13663,
+      "episode": 0,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -3.49396272899327,
+        4.854141877494769
+      ],
+      "brake_speed": 0.012351335937969802,
+      "end_ms": 17023,
+      "episode": 0,
+      "group": "hardware",
+      "number": 3,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.37617788121858,
+        73.71545143980453
+      ],
+      "brake_speed": 0.035783468672288564,
+      "end_ms": 10303,
+      "episode": 1,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.62123334212931,
+        78.43285437469882
+      ],
+      "brake_speed": 0.037569146703975397,
+      "end_ms": 22175,
+      "episode": 192,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.10644525932262,
+        83.6775791071785
+      ],
+      "brake_speed": 0.029500528691868404,
+      "end_ms": 25535,
+      "episode": 192,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.7285631037748,
+        84.5601685261625
+      ],
+      "brake_speed": 0.2703632117598111,
+      "end_ms": 28895,
+      "episode": 192,
+      "group": "recovery",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.24044239028441,
+        79.033605178264
+      ],
+      "brake_speed": 0.027393020396907778,
+      "end_ms": 22181,
+      "episode": 193,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.76622648391207,
+        83.97478367916197
+      ],
+      "brake_speed": 0.03225988993784325,
+      "end_ms": 25541,
+      "episode": 193,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.97023845524956,
+        84.60873959544537
+      ],
+      "brake_speed": 0.025448292463868954,
+      "end_ms": 28901,
+      "episode": 193,
+      "group": "recovery",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.53683414151087,
+        72.2238270725849
+      ],
+      "brake_speed": 0.027296491877858795,
+      "end_ms": 17711,
+      "episode": 240,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.94102428396754,
+        73.66592180237137
+      ],
+      "brake_speed": 0.026511809779086376,
+      "end_ms": 21071,
+      "episode": 240,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.65998240262764,
+        71.06440120425437
+      ],
+      "brake_speed": 0.03241629842774126,
+      "end_ms": 24431,
+      "episode": 240,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.04355846219134,
+        74.82467323509783
+      ],
+      "brake_speed": 0.027756509041443358,
+      "end_ms": 17718,
+      "episode": 241,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.83296068133994,
+        74.47759803835808
+      ],
+      "brake_speed": 0.028904777796355204,
+      "end_ms": 21078,
+      "episode": 241,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.85121295344913,
+        75.1722883581107
+      ],
+      "brake_speed": 0.0272477531534098,
+      "end_ms": 10779,
+      "episode": 256,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.18292741994339,
+        75.1122220996861
+      ],
+      "brake_speed": 0.026688249680465848,
+      "end_ms": 14139,
+      "episode": 256,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.379804106219886,
+        76.02382701641925
+      ],
+      "brake_speed": 0.03316585652408319,
+      "end_ms": 17499,
+      "episode": 256,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.21431535984033,
+        83.7180225557253
+      ],
+      "brake_speed": 0.03475562584923542,
+      "end_ms": 10779,
+      "episode": 257,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.68644442821858,
+        85.00316015135083
+      ],
+      "brake_speed": 0.03630371550983786,
+      "end_ms": 14139,
+      "episode": 257,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.243308557292885,
+        86.13247461097154
+      ],
+      "brake_speed": 0.03252741891907081,
+      "end_ms": 17499,
+      "episode": 257,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.46529625487075,
+        86.78671909421288
+      ],
+      "brake_speed": 0.03493152629794729,
+      "end_ms": 19583,
+      "episode": 272,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.36007871685045,
+        86.0232716859005
+      ],
+      "brake_speed": 0.0347766507421253,
+      "end_ms": 22943,
+      "episode": 272,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        66.69652423176298,
+        83.93028234904435
+      ],
+      "brake_speed": 0.04840096236304251,
+      "end_ms": 19543,
+      "episode": 273,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.336552194869654,
+        73.52355497323845
+      ],
+      "brake_speed": 0.04615885667141524,
+      "end_ms": 10303,
+      "episode": 0,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.238204847522226,
+        75.49374737503872
+      ],
+      "brake_speed": 0.033372937692524945,
+      "end_ms": 13663,
+      "episode": 0,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        44.335014880523225,
+        51.27438246150117
+      ],
+      "brake_speed": 0.016179901504509018,
+      "end_ms": 17023,
+      "episode": 0,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.92719742839124,
+        73.72801368640489
+      ],
+      "brake_speed": 0.028672983817003388,
+      "end_ms": 10303,
+      "episode": 1,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.64403642947308,
+        72.64744477135471
+      ],
+      "brake_speed": 0.03005442453757361,
+      "end_ms": 13663,
+      "episode": 1,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        44.5221331687769,
+        49.79507289040881
+      ],
+      "brake_speed": 0.014800940793474004,
+      "end_ms": 17023,
+      "episode": 1,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.377287293963285,
+        79.11720130078714
+      ],
+      "brake_speed": 0.03561985338859828,
+      "end_ms": 22175,
+      "episode": 64,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.98371359874547,
+        83.60846977692087
+      ],
+      "brake_speed": 0.034744891407512565,
+      "end_ms": 25535,
+      "episode": 64,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.95261964706735,
+        84.06959731741294
+      ],
+      "brake_speed": 0.03212756277421904,
+      "end_ms": 28895,
+      "episode": 64,
+      "group": "recovery",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.380708188961144,
+        84.41872633357383
+      ],
+      "brake_speed": 0.03244551274212407,
+      "end_ms": 22181,
+      "episode": 65,
+      "group": "recovery",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.83518038413605,
+        83.80550678825594
+      ],
+      "brake_speed": 0.03158648933619198,
+      "end_ms": 25541,
+      "episode": 65,
+      "group": "recovery",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.53683414151087,
+        72.2238270725849
+      ],
+      "brake_speed": 0.027296491877858795,
+      "end_ms": 17711,
+      "episode": 80,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.94102428396754,
+        73.66592180237137
+      ],
+      "brake_speed": 0.026511809779086376,
+      "end_ms": 21071,
+      "episode": 80,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.65998240262764,
+        71.06440120425437
+      ],
+      "brake_speed": 0.03241629842774126,
+      "end_ms": 24431,
+      "episode": 80,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.04355846219134,
+        74.82467323509783
+      ],
+      "brake_speed": 0.027756509041443358,
+      "end_ms": 17718,
+      "episode": 81,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.83296068133994,
+        74.47759803835808
+      ],
+      "brake_speed": 0.028904777796355204,
+      "end_ms": 21078,
+      "episode": 81,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.85121306373026,
+        75.17228843344557
+      ],
+      "brake_speed": 0.02724775321942908,
+      "end_ms": 10779,
+      "episode": 84,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.503196376993266,
+        75.19543813002569
+      ],
+      "brake_speed": 0.027935573684084152,
+      "end_ms": 14139,
+      "episode": 84,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.108152925706754,
+        76.28825004549566
+      ],
+      "brake_speed": 0.035413951137467564,
+      "end_ms": 17499,
+      "episode": 84,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.21431535984033,
+        83.7180225557253
+      ],
+      "brake_speed": 0.03475562584923542,
+      "end_ms": 10779,
+      "episode": 85,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.68644442821858,
+        85.00316015135083
+      ],
+      "brake_speed": 0.03630371550983786,
+      "end_ms": 14139,
+      "episode": 85,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.243308557292885,
+        86.13247461097154
+      ],
+      "brake_speed": 0.03252741891907081,
+      "end_ms": 17499,
+      "episode": 85,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.465296254710076,
+        86.7867190939878
+      ],
+      "brake_speed": 0.034931526298699216,
+      "end_ms": 19583,
+      "episode": 88,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.3600787158879,
+        86.02327168704332
+      ],
+      "brake_speed": 0.03477665074290463,
+      "end_ms": 22943,
+      "episode": 88,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        66.69652423176298,
+        83.93028234904435
+      ],
+      "brake_speed": 0.04840096236304251,
+      "end_ms": 19543,
+      "episode": 89,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.73260654013503,
+        73.18617769401182
+      ],
+      "brake_speed": 0.07886951995500385,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.02768613499904,
+        73.24934563399238
+      ],
+      "brake_speed": 0.02523898128238328,
+      "end_ms": 14131,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        49.6431194520007,
+        53.43737431168911
+      ],
+      "brake_speed": 0.2934811844029663,
+      "end_ms": 17491,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.54831432967212,
+        83.79995265606946
+      ],
+      "brake_speed": 0.034840980810545784,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.92881741332113,
+        84.90043295911313
+      ],
+      "brake_speed": 0.03646190589743314,
+      "end_ms": 14131,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.3623776717564,
+        84.86531956091316
+      ],
+      "brake_speed": 0.03264883627908661,
+      "end_ms": 17491,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.80475431138732,
+        69.58224544764124
+      ],
+      "brake_speed": 0.08332629938645478,
+      "end_ms": 10930,
+      "episode": 128,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.26544175415169,
+        75.45439553952262
+      ],
+      "brake_speed": 0.028942925268772127,
+      "end_ms": 14290,
+      "episode": 128,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.002884844611614,
+        76.7183783711492
+      ],
+      "brake_speed": 0.037999231908101866,
+      "end_ms": 17650,
+      "episode": 128,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.76570053644463,
+        85.36845320444291
+      ],
+      "brake_speed": 0.03282238857927282,
+      "end_ms": 10930,
+      "episode": 129,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.56060219038692,
+        85.95084843012945
+      ],
+      "brake_speed": 0.03597091256611824,
+      "end_ms": 14290,
+      "episode": 129,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.02619569628728,
+        86.20645461909257
+      ],
+      "brake_speed": 0.034960047168246355,
+      "end_ms": 17650,
+      "episode": 129,
+      "group": "mixed",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.717471220359975,
+        71.31778743656164
+      ],
+      "brake_speed": 0.0250058381345972,
+      "end_ms": 20965,
+      "episode": 256,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.64347679401184,
+        71.79018228090119
+      ],
+      "brake_speed": 0.026961247845228117,
+      "end_ms": 24325,
+      "episode": 256,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        35.48626457994375,
+        42.562638433019174
+      ],
+      "brake_speed": 0.015022823772753647,
+      "end_ms": 27685,
+      "episode": 256,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.00699118288569,
+        70.77922850564558
+      ],
+      "brake_speed": 0.023248476896571536,
+      "end_ms": 19390,
+      "episode": 257,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.830471752961834,
+        71.37966363152695
+      ],
+      "brake_speed": 0.024631688708343757,
+      "end_ms": 22750,
+      "episode": 257,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.27018065256412,
+        71.43490292729386
+      ],
+      "brake_speed": 0.027160928708850906,
+      "end_ms": 26110,
+      "episode": 257,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.24295510782018,
+        78.21327296249035
+      ],
+      "brake_speed": 0.036945343774036785,
+      "end_ms": 10418,
+      "episode": 320,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.57814526311275,
+        82.69093325138917
+      ],
+      "brake_speed": 0.036190281489511526,
+      "end_ms": 13778,
+      "episode": 320,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.0989736458874,
+        82.31193062014339
+      ],
+      "brake_speed": 0.032141603297447634,
+      "end_ms": 17138,
+      "episode": 320,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        54.97683051529451,
+        68.67110747578384
+      ],
+      "brake_speed": 0.024634369152094913,
+      "end_ms": 10418,
+      "episode": 321,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        53.826260338971586,
+        69.34008752713136
+      ],
+      "brake_speed": 0.026743235556651725,
+      "end_ms": 13778,
+      "episode": 321,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.192210374252454,
+        73.90288213553217
+      ],
+      "brake_speed": 0.03379288597743642,
+      "end_ms": 17138,
+      "episode": 321,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.943401024601044,
+        75.12143527666726
+      ],
+      "brake_speed": 0.03196434217909814,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.67540661612774,
+        85.24430939230402
+      ],
+      "brake_speed": 0.032428979679099836,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.78054349814,
+        69.59034256417648
+      ],
+      "brake_speed": 0.11104739304863798,
+      "end_ms": 10930,
+      "episode": 128,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.85061590396646,
+        76.27902341640622
+      ],
+      "brake_speed": 0.03590934479791153,
+      "end_ms": 14290,
+      "episode": 128,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.781802464239476,
+        85.3820891941076
+      ],
+      "brake_speed": 0.03311307796953179,
+      "end_ms": 10930,
+      "episode": 129,
+      "group": "mixed",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.82634080744501,
+        85.9896043425092
+      ],
+      "brake_speed": 0.04000856853505112,
+      "end_ms": 14290,
+      "episode": 129,
+      "group": "mixed",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.763188259101405,
+        71.48135965288132
+      ],
+      "brake_speed": 0.02579641961533722,
+      "end_ms": 20965,
+      "episode": 256,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.02005934313394,
+        71.91427219794832
+      ],
+      "brake_speed": 0.027880595747593884,
+      "end_ms": 24325,
+      "episode": 256,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.83440789792656,
+        71.92450672506034
+      ],
+      "brake_speed": 0.026870120160533945,
+      "end_ms": 27685,
+      "episode": 256,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.07542725949729,
+        71.21114348727458
+      ],
+      "brake_speed": 0.023575138183783827,
+      "end_ms": 19390,
+      "episode": 257,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.211819423132575,
+        73.28033052906241
+      ],
+      "brake_speed": 0.06092671374999784,
+      "end_ms": 22750,
+      "episode": 257,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.454457855582405,
+        79.94448621555547
+      ],
+      "brake_speed": 0.03362978413958592,
+      "end_ms": 10418,
+      "episode": 320,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.69772112608392,
+        82.35229649790762
+      ],
+      "brake_speed": 0.03569996121565373,
+      "end_ms": 13778,
+      "episode": 320,
+      "group": "roll",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "stop",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.25920064237806,
+        83.51415416371687
+      ],
+      "brake_speed": 0.036461717018265206,
+      "end_ms": 17138,
+      "episode": 320,
+      "group": "roll",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.09857671900829,
+        73.28432971873963
+      ],
+      "brake_speed": 0.02790349069434557,
+      "end_ms": 10418,
+      "episode": 321,
+      "group": "roll",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "stop",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.61375759237938,
+        75.93352912206724
+      ],
+      "brake_speed": 0.03176526891931669,
+      "end_ms": 10567,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.44011093172824,
+        75.04191209295801
+      ],
+      "brake_speed": 0.07622212034064792,
+      "end_ms": 13927,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.6279332760333,
+        75.2481293388431
+      ],
+      "brake_speed": 0.032949304037906836,
+      "end_ms": 17287,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.12049240887596,
+        74.5882569731569
+      ],
+      "brake_speed": 0.030498090544585285,
+      "end_ms": 10567,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.82596143234254,
+        76.07655812464026
+      ],
+      "brake_speed": 0.10569669746845206,
+      "end_ms": 13927,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.08181239113458,
+        76.22612959559544
+      ],
+      "brake_speed": 0.03288046487350779,
+      "end_ms": 17287,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.176184755131025,
+        78.92367845417999
+      ],
+      "brake_speed": 0.037368717449740074,
+      "end_ms": 10313,
+      "episode": 48,
+      "group": "area",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.299103593732326,
+        83.84126190395764
+      ],
+      "brake_speed": 0.032025161893546074,
+      "end_ms": 13673,
+      "episode": 48,
+      "group": "area",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.16808518736322,
+        84.14254880784088
+      ],
+      "brake_speed": 0.035097457132010235,
+      "end_ms": 17033,
+      "episode": 48,
+      "group": "area",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.51742752679207,
+        83.74261497206022
+      ],
+      "brake_speed": 0.03060181623543595,
+      "end_ms": 10313,
+      "episode": 49,
+      "group": "area",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.20032021480454,
+        83.8176186507227
+      ],
+      "brake_speed": 0.03630318615898942,
+      "end_ms": 13673,
+      "episode": 49,
+      "group": "area",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.267376647767215,
+        84.00510538724106
+      ],
+      "brake_speed": 0.037506564254289484,
+      "end_ms": 17033,
+      "episode": 49,
+      "group": "area",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.11386813288767,
+        80.9551561574245
+      ],
+      "brake_speed": 0.029514588293319512,
+      "end_ms": 29396,
+      "episode": 96,
+      "group": "rim",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.31846270448185,
+        85.88938515238907
+      ],
+      "brake_speed": 0.03719494018876829,
+      "end_ms": 32756,
+      "episode": 96,
+      "group": "rim",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.19132101978606,
+        86.45695742595755
+      ],
+      "brake_speed": 0.03491679036944275,
+      "end_ms": 36116,
+      "episode": 96,
+      "group": "rim",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.74925164944709,
+        72.29033436659829
+      ],
+      "brake_speed": 0.086129695562678,
+      "end_ms": 29346,
+      "episode": 97,
+      "group": "rim",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.2122407651271,
+        71.60143504413325
+      ],
+      "brake_speed": 0.027601073106986777,
+      "end_ms": 32706,
+      "episode": 97,
+      "group": "rim",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.44583477462222,
+        77.50824852098914
+      ],
+      "brake_speed": 0.03695981215622328,
+      "end_ms": 36066,
+      "episode": 97,
+      "group": "rim",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.6253762971857,
+        71.52438535061972
+      ],
+      "brake_speed": 0.029871711313514886,
+      "end_ms": 31623,
+      "episode": 144,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.46111594487361,
+        71.21023777095304
+      ],
+      "brake_speed": 0.02690781473688209,
+      "end_ms": 34983,
+      "episode": 144,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        1.928568494730703,
+        4.824527500109463
+      ],
+      "brake_speed": 0.013143725576529762,
+      "end_ms": 38343,
+      "episode": 144,
+      "group": "hardware",
+      "number": 3,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.69826435588264,
+        75.19733919391949
+      ],
+      "brake_speed": 0.03463125473648427,
+      "end_ms": 19247,
+      "episode": 145,
+      "group": "hardware",
+      "number": 1,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.16300499805151,
+        74.44274854341701
+      ],
+      "brake_speed": 0.031023886057635303,
+      "end_ms": 22607,
+      "episode": 145,
+      "group": "hardware",
+      "number": 2,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.64240860471931,
+        75.28831851926851
+      ],
+      "brake_speed": 0.0377800626994332,
+      "end_ms": 25967,
+      "episode": 145,
+      "group": "hardware",
+      "number": 3,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.460146088002105,
+        74.80719814745355
+      ],
+      "brake_speed": 0.026375193325124037,
+      "end_ms": 25840,
+      "episode": 168,
+      "group": "drop",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.74162412746124,
+        73.86559618395299
+      ],
+      "brake_speed": 0.026037821523786028,
+      "end_ms": 29200,
+      "episode": 168,
+      "group": "drop",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.1759514307117,
+        75.62751522737877
+      ],
+      "brake_speed": 0.03332987771460973,
+      "end_ms": 32560,
+      "episode": 168,
+      "group": "drop",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.14237883968923,
+        84.05603991303833
+      ],
+      "brake_speed": 0.031242948748080552,
+      "end_ms": 26101,
+      "episode": 169,
+      "group": "drop",
+      "number": 1,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.0693306078656,
+        84.87208048953494
+      ],
+      "brake_speed": 0.0367710429775829,
+      "end_ms": 29461,
+      "episode": 169,
+      "group": "drop",
+      "number": 2,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.932162311131776,
+        85.94970194309984
+      ],
+      "brake_speed": 0.03201958961572234,
+      "end_ms": 32821,
+      "episode": 169,
+      "group": "drop",
+      "number": 3,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "sweep/planned",
+      "visual": true
+    }
+  ]
+}
