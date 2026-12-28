@@ -78,6 +78,11 @@ def run(args):
         fade_ms=0,
         control="capped",
     )
+    result = collect(c, kind, percent)
+    return f"{i:03}_{kind}{percent:03}", result
+
+
+def collect(c, kind, percent):
     seq = FixedReserve(c, percent, kind == "active")
     x, r = simulate(c, sequence=seq, record=Monitor)
     a, b = CUT, int(r["stop"])
@@ -123,7 +128,9 @@ def run(args):
             )
         },
     )
-    return f"{i:03}_{kind}{percent:03}", result
+    if c.off:
+        result["motor_peak_all_dark_Nm"] = x["motor_peak_all_dark_Nm"]
+    return result
 
 
 def main(o):
