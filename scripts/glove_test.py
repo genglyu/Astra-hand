@@ -585,6 +585,52 @@ class SpringTests(unittest.TestCase):
         self.assertEqual(tau[3], tau[4])
         self.assertGreater(tau[3], tau[-1])
 
+    def test_selection_keeps_axes_and_scoring_independent(self):
+        from copy import deepcopy
+
+        folder = Path(__file__).resolve().parents[1] / "research/elastic"
+        scans = read(folder / "middle_mcp_synthetic.csv")
+        with self.assertRaises(ValueError):
+            identify(scans, select=True)
+        # A second axis copied only for the unit test. Altering either
+        # scoring torque, or fitting the other joint, cannot alter axis 9.
+        scans[9]["select"] = deepcopy(scans[9]["test"])
+        scans[13] = deepcopy(scans[9])
+        controls, rows = identify(scans, select=True)
+        self.assertEqual(
+            [v["model"] for v in rows if v["chosen"]], ["memory", "memory"]
+        )
+        for q, v, tau in scans[13]["fit"] + scans[13]["select"]:
+            tau[:] = 0.29 - 0.14 * q - 0.02 * v
+        scans[9]["test"][0][2][:] -= 0.2
+        changed, scores = identify(scans, select=True)
+        self.assertEqual(
+            [v["model"] for v in scores if v["chosen"]], ["memory", "linear"]
+        )
+        for key in ("Nm", "J", "Ns", "range_rad"):
+            np.testing.assert_array_equal(
+                controls["chosen"][key][0], changed["chosen"][key][0]
+            )
+        for law in (controls, changed):
+            np.testing.assert_array_equal(
+                law["chosen"]["plateau"][:, 0], law["memory"]["plateau"][:, 0]
+            )
+        self.assertFalse(changed["chosen"]["plateau"][:, 1].any())
+        self.assertEqual(
+            [r["select_rms_mNm"] for r in rows[:3]],
+            [r["select_rms_mNm"] for r in scores[:3]],
+        )
+        self.assertGreater(scores[2]["rms_mNm"], 190)
+        with TemporaryDirectory() as dst:
+            csvfile = Path(dst) / "reused.csv"
+            csvfile.write_text(
+                ",".join(FIELDS) + "\n9,select,a,0,0,0,0\n9,test,a,0,0,0,0\n"
+            )
+            with self.assertRaisesRegex(ValueError, "more than one"):
+                read(csvfile, select=True)
+            with self.assertRaisesRegex(ValueError, "Invalid scan label"):
+                read(csvfile)
+
     def test_full_identified_controller_requires_consistent_tables(self):
         # Use an artificial but physically signed table with four separate
         # sliders. Every coordinate must cover the full command interval.

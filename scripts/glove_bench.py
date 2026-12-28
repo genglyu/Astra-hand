@@ -108,14 +108,18 @@ def motion(segments):
     return lo + np.asarray(u)[:, None] * span, np.asarray(du)[:, None] * span
 
 
-def synthesize(folder, seed):
+def synthesize(folder, seed, *, bench=None, selection=None):
     rng = np.random.default_rng(seed + 191)
     folder.mkdir(parents=True, exist_ok=True)
-    bench = unknown(seed)
+    if bench is None:
+        bench = unknown(seed)
+    scans = list(sweeps())
+    if selection is not None:
+        scans.append(("select", "reversal", selection))
     with (folder / "sweeps.csv").open("w", newline="") as dst:
         w = csv.writer(dst, lineterminator="\n")
         w.writerow(FIELDS)
-        for part, key, segments in sweeps():
+        for part, key, segments in scans:
             device = Glove(bench, viscous=1.0)
             q, v = motion(segments)
             x, y = np.zeros(22), np.zeros(22)
@@ -139,7 +143,8 @@ def synthesize(folder, seed):
                             round(float(measured[i, col]), 8),
                         ]
                     )
-    laws, rows = identify(read(folder / "sweeps.csv"))
+    select = selection is not None
+    laws, rows = identify(read(folder / "sweeps.csv", select=select), select=select)
     for model, law in laws.items():
         np.savez_compressed(folder / f"{model}.npz", **law)
     write_json(folder / "residuals.json", rows)
