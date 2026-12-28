@@ -1,0 +1,253 @@
+{
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "vendor": "Mesa",
+  "relative_ms": [
+    -100,
+    -60,
+    -20,
+    20,
+    60,
+    100,
+    140,
+    180,
+    220,
+    260,
+    700,
+    1660,
+    2660,
+    3300
+  ],
+  "mesa_control": {
+    "n": 14,
+    "exact": 14,
+    "original_seen": 12,
+    "mesa_seen": 12,
+    "visibility_changes": 0,
+    "coordinates_changed": 0,
+    "mae": 0.0,
+    "changed_pixel_fraction": 0.0,
+    "both_seen": 12,
+    "max_joint_px": 0.0
+  },
+  "planned": {
+    "archives": 10,
+    "with_first_round": 10,
+    "all": {
+      "n": 140,
+      "exact": 0,
+      "original_seen": 131,
+      "mesa_seen": 132,
+      "visibility_changes": 7,
+      "coordinates_changed": 135,
+      "mae": 0.585604,
+      "changed_pixel_fraction": 0.420667,
+      "both_seen": 128,
+      "max_joint_px": 0.567033
+    },
+    "probe_readiness": {
+      "usable_counts": {
+        "0": [
+          2,
+          2
+        ],
+        "1": [
+          3,
+          2
+        ],
+        "48": [
+          1,
+          1
+        ],
+        "49": [
+          1,
+          2
+        ],
+        "96": [
+          3,
+          3
+        ],
+        "97": [
+          3,
+          3
+        ],
+        "144": [
+          3,
+          3
+        ],
+        "145": [
+          3,
+          3
+        ],
+        "168": [
+          3,
+          3
+        ],
+        "169": [
+          1,
+          3
+        ]
+      },
+      "gained": [
+        49,
+        169
+      ],
+      "lost": []
+    },
+    "reversed": 0,
+    "probe": {
+      "n": 30,
+      "exact": 0,
+      "original_seen": 23,
+      "mesa_seen": 25,
+      "visibility_changes": 6,
+      "coordinates_changed": 27,
+      "mae": 0.658149,
+      "changed_pixel_fraction": 0.394955,
+      "both_seen": 21,
+      "max_joint_px": 0.567033
+    },
+    "to_240_ms": {
+      "n": 60,
+      "exact": 0,
+      "original_seen": 60,
+      "mesa_seen": 60,
+      "visibility_changes": 0,
+      "coordinates_changed": 60,
+      "mae": 0.592186,
+      "changed_pixel_fraction": 0.416059,
+      "both_seen": 60,
+      "max_joint_px": 0.517087
+    }
+  },
+  "nominal": {
+    "archives": 4,
+    "with_first_round": 4,
+    "all": {
+      "n": 56,
+      "exact": 0,
+      "original_seen": 48,
+      "mesa_seen": 50,
+      "visibility_changes": 4,
+      "coordinates_changed": 51,
+      "mae": 0.58163,
+      "changed_pixel_fraction": 0.420311,
+      "both_seen": 47,
+      "max_joint_px": 0.51864
+    },
+    "probe_readiness": {
+      "usable_counts": {
+        "0": [
+          3,
+          3
+        ],
+        "1": [
+          0,
+          1
+        ],
+        "48": [
+          1,
+          3
+        ],
+        "49": [
+          3,
+          3
+        ]
+      },
+      "gained": [
+        48
+      ],
+      "lost": []
+    },
+    "reversed": 0,
+    "probe": {
+      "n": 12,
+      "exact": 0,
+      "original_seen": 7,
+      "mesa_seen": 10,
+      "visibility_changes": 3,
+      "coordinates_changed": 10,
+      "mae": 0.657463,
+      "changed_pixel_fraction": 0.390329,
+      "both_seen": 7,
+      "max_joint_px": 0.454396
+    },
+    "to_240_ms": {
+      "n": 24,
+      "exact": 0,
+      "original_seen": 24,
+      "mesa_seen": 24,
+      "visibility_changes": 0,
+      "coordinates_changed": 24,
+      "mae": 0.592034,
+      "changed_pixel_fraction": 0.416115,
+      "both_seen": 24,
+      "max_joint_px": 0.311906
+    }
+  },
+  "random": {
+    "archives": 4,
+    "with_first_round": 4,
+    "all": {
+      "n": 56,
+      "exact": 0,
+      "original_seen": 47,
+      "mesa_seen": 49,
+      "visibility_changes": 2,
+      "coordinates_changed": 49,
+      "mae": 0.590366,
+      "changed_pixel_fraction": 0.418112,
+      "both_seen": 47,
+      "max_joint_px": 0.798736
+    },
+    "probe_readiness": {
+      "usable_counts": {
+        "0": [
+          3,
+          3
+        ],
+        "1": [
+          1,
+          1
+        ],
+        "48": [
+          1,
+          2
+        ],
+        "49": [
+          1,
+          2
+        ]
+      },
+      "gained": [
+        48,
+        49
+      ],
+      "lost": []
+    },
+    "reversed": 0,
+    "probe": {
+      "n": 12,
+      "exact": 0,
+      "original_seen": 6,
+      "mesa_seen": 8,
+      "visibility_changes": 2,
+      "coordinates_changed": 8,
+      "mae": 0.663173,
+      "changed_pixel_fraction": 0.389634,
+      "both_seen": 6,
+      "max_joint_px": 0.579443
+    },
+    "to_240_ms": {
+      "n": 24,
+      "exact": 0,
+      "original_seen": 24,
+      "mesa_seen": 24,
+      "visibility_changes": 0,
+      "coordinates_changed": 24,
+      "mae": 0.600303,
+      "changed_pixel_fraction": 0.414447,
+      "both_seen": 24,
+      "max_joint_px": 0.798736
+    }
+  }
+}

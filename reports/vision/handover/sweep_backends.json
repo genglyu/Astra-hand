@@ -1,0 +1,838 @@
+{
+  "planned": {
+    "protocol_sha256": "87cba014837a1acad96d1b3b6712e35ddd769bb9338be4ddf2fe75a6ba83fb8a",
+    "original_sha256": "c6515fd89285205f498f67a736bb7893d20eea4e2416717630ed42ada35b8cd1",
+    "mesa_sha256": "9ce72dd643eaf0fb782811a2c14f404760a3c4a7fb278fe18da516f290402459",
+    "all": {
+      "placements": 192,
+      "pairs": 96,
+      "both_no_spin": 6,
+      "same_spin_events": 6,
+      "same_prefix_ms": 33,
+      "same_motor_sha256": 4,
+      "same_position_sha256": 4,
+      "identical_prefix": 4,
+      "held": {
+        "original": 188,
+        "mesa": 188,
+        "lost": 0,
+        "gained": 0,
+        "delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "transferred": {
+        "original": 172,
+        "mesa": 171,
+        "lost": 5,
+        "gained": 4,
+        "delta_pp": [
+          -0.52083,
+          -3.64583,
+          2.60417
+        ]
+      },
+      "success": {
+        "original": 146,
+        "mesa": 146,
+        "lost": 12,
+        "gained": 12,
+        "delta_pp": [
+          0.0,
+          -4.6875,
+          4.6875
+        ]
+      },
+      "safe": {
+        "original": 156,
+        "mesa": 155,
+        "lost": 11,
+        "gained": 10,
+        "delta_pp": [
+          -0.52083,
+          -5.20833,
+          4.16667
+        ]
+      },
+      "prior_call_round": {
+        "original": 147,
+        "mesa": 148,
+        "lost": 17,
+        "gained": 18,
+        "delta_pp": [
+          0.52083,
+          -5.72917,
+          6.77083
+        ]
+      },
+      "prior_confirmed": {
+        "original": 136,
+        "mesa": 137,
+        "lost": 18,
+        "gained": 19,
+        "delta_pp": [
+          0.52083,
+          -5.72917,
+          6.77083
+        ]
+      },
+      "prior_wrong_local": {
+        "original": 1,
+        "mesa": 0,
+        "lost": 1,
+        "gained": 0,
+        "delta_pp": [
+          -0.52083,
+          -1.5625,
+          0.0
+        ]
+      },
+      "prior_invalid_prefix": {
+        "original": 10,
+        "mesa": 11,
+        "lost": 4,
+        "gained": 5,
+        "delta_pp": [
+          0.52083,
+          -2.60417,
+          3.64583
+        ]
+      },
+      "start_sign": {
+        "original": 63,
+        "mesa": 72,
+        "lost": 5,
+        "gained": 14,
+        "delta_pp": [
+          4.6875,
+          0.52083,
+          9.375
+        ]
+      },
+      "revision_sign": {
+        "original": 126,
+        "mesa": 124,
+        "lost": 6,
+        "gained": 4,
+        "delta_pp": [
+          -1.04167,
+          -4.16667,
+          2.08333
+        ]
+      },
+      "start_raw_wrong": {
+        "original": 12,
+        "mesa": 14,
+        "lost": 2,
+        "gained": 4,
+        "delta_pp": [
+          1.04167,
+          -1.5625,
+          3.64583
+        ]
+      },
+      "revision_raw_wrong": {
+        "original": 2,
+        "mesa": 2,
+        "lost": 0,
+        "gained": 0,
+        "delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "drops": {
+        "original": 52,
+        "mesa": 54,
+        "lost": 4,
+        "gained": 6,
+        "delta_pp": [
+          1.04167,
+          -2.08333,
+          4.6875
+        ]
+      },
+      "recovered": {
+        "original": 44,
+        "mesa": 42,
+        "lost": 6,
+        "gained": 4,
+        "delta_pp": [
+          -1.04167,
+          -4.16667,
+          2.08333
+        ]
+      },
+      "start_shared": {
+        "measured_in_both": 110,
+        "absolute_difference_mm_mean_p90": [
+          1.06401,
+          2.48068
+        ],
+        "opposite_signs": 3,
+        "opposite_both_reported": 0
+      },
+      "revision_shared": {
+        "measured_in_both": 183,
+        "absolute_difference_mm_mean_p90": [
+          0.98182,
+          2.4434
+        ],
+        "opposite_signs": 0,
+        "opposite_both_reported": 0
+      }
+    },
+    "strata": {
+      "opposite": {
+        "placements": 48,
+        "pairs": 24,
+        "both_no_spin": 0,
+        "same_spin_events": 0,
+        "same_prefix_ms": 7,
+        "same_motor_sha256": 0,
+        "same_position_sha256": 0,
+        "identical_prefix": 0,
+        "held": {
+          "original": 48,
+          "mesa": 48,
+          "lost": 0,
+          "gained": 0
+        },
+        "transferred": {
+          "original": 48,
+          "mesa": 48,
+          "lost": 0,
+          "gained": 0
+        },
+        "success": {
+          "original": 44,
+          "mesa": 45,
+          "lost": 2,
+          "gained": 3
+        },
+        "safe": {
+          "original": 46,
+          "mesa": 46,
+          "lost": 2,
+          "gained": 2
+        },
+        "prior_call_round": {
+          "original": 40,
+          "mesa": 41,
+          "lost": 5,
+          "gained": 6
+        },
+        "prior_confirmed": {
+          "original": 38,
+          "mesa": 40,
+          "lost": 6,
+          "gained": 8
+        },
+        "prior_wrong_local": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "prior_invalid_prefix": {
+          "original": 2,
+          "mesa": 1,
+          "lost": 2,
+          "gained": 1
+        },
+        "start_sign": {
+          "original": 25,
+          "mesa": 25,
+          "lost": 3,
+          "gained": 3
+        },
+        "revision_sign": {
+          "original": 47,
+          "mesa": 48,
+          "lost": 0,
+          "gained": 1
+        },
+        "start_raw_wrong": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "revision_raw_wrong": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "drops": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "recovered": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "start_shared": {
+          "measured_in_both": 31,
+          "absolute_difference_mm_mean_p90": [
+            1.24552,
+            3.05314
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        },
+        "revision_shared": {
+          "measured_in_both": 48,
+          "absolute_difference_mm_mean_p90": [
+            1.0357,
+            2.52536
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        }
+      },
+      "area": {
+        "placements": 48,
+        "pairs": 24,
+        "both_no_spin": 0,
+        "same_spin_events": 0,
+        "same_prefix_ms": 13,
+        "same_motor_sha256": 0,
+        "same_position_sha256": 0,
+        "identical_prefix": 0,
+        "held": {
+          "original": 48,
+          "mesa": 48,
+          "lost": 0,
+          "gained": 0
+        },
+        "transferred": {
+          "original": 45,
+          "mesa": 46,
+          "lost": 1,
+          "gained": 2
+        },
+        "success": {
+          "original": 39,
+          "mesa": 38,
+          "lost": 4,
+          "gained": 3
+        },
+        "safe": {
+          "original": 40,
+          "mesa": 39,
+          "lost": 5,
+          "gained": 4
+        },
+        "prior_call_round": {
+          "original": 39,
+          "mesa": 38,
+          "lost": 4,
+          "gained": 3
+        },
+        "prior_confirmed": {
+          "original": 38,
+          "mesa": 38,
+          "lost": 4,
+          "gained": 4
+        },
+        "prior_wrong_local": {
+          "original": 1,
+          "mesa": 0,
+          "lost": 1,
+          "gained": 0
+        },
+        "prior_invalid_prefix": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "start_sign": {
+          "original": 12,
+          "mesa": 13,
+          "lost": 1,
+          "gained": 2
+        },
+        "revision_sign": {
+          "original": 21,
+          "mesa": 20,
+          "lost": 2,
+          "gained": 1
+        },
+        "start_raw_wrong": {
+          "original": 2,
+          "mesa": 4,
+          "lost": 0,
+          "gained": 2
+        },
+        "revision_raw_wrong": {
+          "original": 1,
+          "mesa": 1,
+          "lost": 0,
+          "gained": 0
+        },
+        "drops": {
+          "original": 6,
+          "mesa": 9,
+          "lost": 2,
+          "gained": 5
+        },
+        "recovered": {
+          "original": 3,
+          "mesa": 2,
+          "lost": 2,
+          "gained": 1
+        },
+        "start_shared": {
+          "measured_in_both": 24,
+          "absolute_difference_mm_mean_p90": [
+            0.77749,
+            1.81487
+          ],
+          "opposite_signs": 1,
+          "opposite_both_reported": 0
+        },
+        "revision_shared": {
+          "measured_in_both": 48,
+          "absolute_difference_mm_mean_p90": [
+            0.91927,
+            2.4192
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        }
+      },
+      "rim": {
+        "placements": 48,
+        "pairs": 24,
+        "both_no_spin": 5,
+        "same_spin_events": 5,
+        "same_prefix_ms": 8,
+        "same_motor_sha256": 4,
+        "same_position_sha256": 4,
+        "identical_prefix": 4,
+        "held": {
+          "original": 44,
+          "mesa": 44,
+          "lost": 0,
+          "gained": 0
+        },
+        "transferred": {
+          "original": 38,
+          "mesa": 37,
+          "lost": 2,
+          "gained": 1
+        },
+        "success": {
+          "original": 33,
+          "mesa": 33,
+          "lost": 3,
+          "gained": 3
+        },
+        "safe": {
+          "original": 38,
+          "mesa": 38,
+          "lost": 2,
+          "gained": 2
+        },
+        "prior_call_round": {
+          "original": 31,
+          "mesa": 32,
+          "lost": 3,
+          "gained": 4
+        },
+        "prior_confirmed": {
+          "original": 29,
+          "mesa": 28,
+          "lost": 4,
+          "gained": 3
+        },
+        "prior_wrong_local": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "prior_invalid_prefix": {
+          "original": 2,
+          "mesa": 4,
+          "lost": 0,
+          "gained": 2
+        },
+        "start_sign": {
+          "original": 9,
+          "mesa": 13,
+          "lost": 0,
+          "gained": 4
+        },
+        "revision_sign": {
+          "original": 22,
+          "mesa": 21,
+          "lost": 2,
+          "gained": 1
+        },
+        "start_raw_wrong": {
+          "original": 7,
+          "mesa": 7,
+          "lost": 1,
+          "gained": 1
+        },
+        "revision_raw_wrong": {
+          "original": 1,
+          "mesa": 1,
+          "lost": 0,
+          "gained": 0
+        },
+        "drops": {
+          "original": 12,
+          "mesa": 11,
+          "lost": 1,
+          "gained": 0
+        },
+        "recovered": {
+          "original": 9,
+          "mesa": 7,
+          "lost": 3,
+          "gained": 1
+        },
+        "start_shared": {
+          "measured_in_both": 31,
+          "absolute_difference_mm_mean_p90": [
+            0.94009,
+            2.36872
+          ],
+          "opposite_signs": 1,
+          "opposite_both_reported": 0
+        },
+        "revision_shared": {
+          "measured_in_both": 43,
+          "absolute_difference_mm_mean_p90": [
+            0.90347,
+            2.05972
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        }
+      },
+      "hardware": {
+        "placements": 24,
+        "pairs": 12,
+        "both_no_spin": 1,
+        "same_spin_events": 1,
+        "same_prefix_ms": 4,
+        "same_motor_sha256": 0,
+        "same_position_sha256": 0,
+        "identical_prefix": 0,
+        "held": {
+          "original": 24,
+          "mesa": 24,
+          "lost": 0,
+          "gained": 0
+        },
+        "transferred": {
+          "original": 17,
+          "mesa": 17,
+          "lost": 1,
+          "gained": 1
+        },
+        "success": {
+          "original": 11,
+          "mesa": 9,
+          "lost": 2,
+          "gained": 0
+        },
+        "safe": {
+          "original": 11,
+          "mesa": 10,
+          "lost": 2,
+          "gained": 1
+        },
+        "prior_call_round": {
+          "original": 17,
+          "mesa": 15,
+          "lost": 4,
+          "gained": 2
+        },
+        "prior_confirmed": {
+          "original": 14,
+          "mesa": 11,
+          "lost": 3,
+          "gained": 0
+        },
+        "prior_wrong_local": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "prior_invalid_prefix": {
+          "original": 3,
+          "mesa": 4,
+          "lost": 1,
+          "gained": 2
+        },
+        "start_sign": {
+          "original": 7,
+          "mesa": 7,
+          "lost": 0,
+          "gained": 0
+        },
+        "revision_sign": {
+          "original": 14,
+          "mesa": 13,
+          "lost": 1,
+          "gained": 0
+        },
+        "start_raw_wrong": {
+          "original": 2,
+          "mesa": 3,
+          "lost": 0,
+          "gained": 1
+        },
+        "revision_raw_wrong": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "drops": {
+          "original": 10,
+          "mesa": 10,
+          "lost": 1,
+          "gained": 1
+        },
+        "recovered": {
+          "original": 8,
+          "mesa": 9,
+          "lost": 1,
+          "gained": 2
+        },
+        "start_shared": {
+          "measured_in_both": 13,
+          "absolute_difference_mm_mean_p90": [
+            1.53275,
+            4.23762
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        },
+        "revision_shared": {
+          "measured_in_both": 21,
+          "absolute_difference_mm_mean_p90": [
+            0.82026,
+            2.02032
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        }
+      },
+      "drop": {
+        "placements": 24,
+        "pairs": 12,
+        "both_no_spin": 0,
+        "same_spin_events": 0,
+        "same_prefix_ms": 1,
+        "same_motor_sha256": 0,
+        "same_position_sha256": 0,
+        "identical_prefix": 0,
+        "held": {
+          "original": 24,
+          "mesa": 24,
+          "lost": 0,
+          "gained": 0
+        },
+        "transferred": {
+          "original": 24,
+          "mesa": 23,
+          "lost": 1,
+          "gained": 0
+        },
+        "success": {
+          "original": 19,
+          "mesa": 21,
+          "lost": 1,
+          "gained": 3
+        },
+        "safe": {
+          "original": 21,
+          "mesa": 22,
+          "lost": 0,
+          "gained": 1
+        },
+        "prior_call_round": {
+          "original": 20,
+          "mesa": 22,
+          "lost": 1,
+          "gained": 3
+        },
+        "prior_confirmed": {
+          "original": 17,
+          "mesa": 20,
+          "lost": 1,
+          "gained": 4
+        },
+        "prior_wrong_local": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "prior_invalid_prefix": {
+          "original": 3,
+          "mesa": 2,
+          "lost": 1,
+          "gained": 0
+        },
+        "start_sign": {
+          "original": 10,
+          "mesa": 14,
+          "lost": 1,
+          "gained": 5
+        },
+        "revision_sign": {
+          "original": 22,
+          "mesa": 22,
+          "lost": 1,
+          "gained": 1
+        },
+        "start_raw_wrong": {
+          "original": 1,
+          "mesa": 0,
+          "lost": 1,
+          "gained": 0
+        },
+        "revision_raw_wrong": {
+          "original": 0,
+          "mesa": 0,
+          "lost": 0,
+          "gained": 0
+        },
+        "drops": {
+          "original": 24,
+          "mesa": 24,
+          "lost": 0,
+          "gained": 0
+        },
+        "recovered": {
+          "original": 24,
+          "mesa": 24,
+          "lost": 0,
+          "gained": 0
+        },
+        "start_shared": {
+          "measured_in_both": 11,
+          "absolute_difference_mm_mean_p90": [
+            0.97291,
+            1.74845
+          ],
+          "opposite_signs": 1,
+          "opposite_both_reported": 0
+        },
+        "revision_shared": {
+          "measured_in_both": 23,
+          "absolute_difference_mm_mean_p90": [
+            1.29392,
+            2.9499
+          ],
+          "opposite_signs": 0,
+          "opposite_both_reported": 0
+        }
+      }
+    },
+    "cameras": {
+      "raw_pairs": 10,
+      "rgb": {
+        "original": 81,
+        "mesa": 81,
+        "matched": {
+          "n": 31,
+          "exact": 0,
+          "original_seen": 186,
+          "mesa_seen": 186,
+          "visibility_changes": 0,
+          "coordinates_changed": 31,
+          "mae": 0.285444,
+          "changed_pixel_fraction": 0.437218,
+          "both_seen": 31,
+          "max_joint_px": 0.507027
+        },
+        "identical_state": {
+          "n": 30,
+          "exact": 0,
+          "original_seen": 180,
+          "mesa_seen": 180,
+          "visibility_changes": 0,
+          "coordinates_changed": 30,
+          "mae": 0.285357,
+          "changed_pixel_fraction": 0.437204,
+          "both_seen": 30,
+          "max_joint_px": 0.507027
+        }
+      },
+      "roi": {
+        "original": 1043,
+        "mesa": 1045,
+        "matched": {
+          "n": 490,
+          "exact": 0,
+          "original_seen": 2232,
+          "mesa_seen": 2220,
+          "visibility_changes": 50,
+          "coordinates_changed": 490,
+          "mae": 2.278677,
+          "changed_pixel_fraction": 0.612584,
+          "both_seen": 490,
+          "max_joint_px": 2.806204
+        },
+        "identical_state": {
+          "n": 8,
+          "exact": 0,
+          "original_seen": 48,
+          "mesa_seen": 48,
+          "visibility_changes": 0,
+          "coordinates_changed": 8,
+          "mae": 0.44339,
+          "changed_pixel_fraction": 0.586051,
+          "both_seen": 8,
+          "max_joint_px": 0.507027
+        }
+      },
+      "close_rgb": {
+        "original": 2638,
+        "mesa": 2638,
+        "matched": {
+          "n": 526,
+          "exact": 0,
+          "original_seen": 397,
+          "mesa_seen": 332,
+          "visibility_changes": 183,
+          "coordinates_changed": 456,
+          "mae": 3.04652,
+          "changed_pixel_fraction": 0.470671,
+          "both_seen": 273,
+          "max_joint_px": 90.913456
+        },
+        "identical_state": {
+          "n": 0,
+          "exact": 0,
+          "original_seen": 0,
+          "mesa_seen": 0,
+          "visibility_changes": 0,
+          "coordinates_changed": 0,
+          "mae": null,
+          "changed_pixel_fraction": null,
+          "both_seen": 0,
+          "max_joint_px": null
+        }
+      }
+    }
+  }
+}

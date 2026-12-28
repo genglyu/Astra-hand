@@ -75,6 +75,24 @@ def optical_check(rig, folder, row, control=False):
     return records
 
 
+def readiness(records):
+    probes = {}
+    for item in records:
+        if int(item["relative_ms"]) < 0:
+            probes.setdefault(int(item["id"]), []).append(item)
+    counts = {}
+    for key, frames in probes.items():
+        assert len(frames) == 3
+        counts[key] = [
+            sum(int(f[name]) for f in frames) for name in ("original_seen", "mesa_seen")
+        ]
+    return {
+        "usable_counts": counts,
+        "gained": [i for i, (a, b) in counts.items() if a < 2 <= b],
+        "lost": [i for i, (a, b) in counts.items() if b < 2 <= a],
+    }
+
+
 def run():
     if (
         os.environ.get("MUJOCO_GL") != "egl"
@@ -118,6 +136,7 @@ def run():
                     "archives": len(chosen),
                     "with_first_round": len({x["id"] for x in photos}),
                     "all": statistics(photos),
+                    "probe_readiness": readiness(photos),
                     "reversed": sum(x["reversed"] for x in photos),
                     "probe": statistics([x for x in photos if x["relative_ms"] < 0]),
                     "to_240_ms": statistics(
