@@ -65,7 +65,7 @@ case "${1:-help}" in
         "$py" scripts/pass_load_fit.py --out "$OUT/probe/training.json"
         ;;
     probe)
-        research/pen/probe.sh "${2:-all}"
+        exec research/pen/probe.sh "${2:-all}"
         ;;
     load-check)
         "$py" scripts/pass_load_check.py --root "$OUT" --out "$OUT/probe/load_probe.json"
@@ -86,7 +86,7 @@ case "${1:-help}" in
         python3 research/pen/pixels.py --root "$OUT"
         ;;
     grips)
-        research/pen/grips.sh "${2:-all}"
+        exec research/pen/grips.sh "${2:-all}"
         ;;
     relief-clock)
         shift
@@ -98,13 +98,13 @@ case "${1:-help}" in
         "$py" research/pen/relief_replay.py "$OUT/$batch/relieve_device"
         ;;
     relief)
-        research/pen/relief.sh "${2:-all}"
+        exec research/pen/relief.sh "${2:-all}"
         ;;
     sweep)
-        research/pen/sweep.sh "${2:-all}"
+        exec research/pen/sweep.sh "${2:-all}"
         ;;
     corner-spin)
-        research/pen/corner_spin.sh "${2:-all}"
+        exec research/pen/corner_spin.sh "${2:-all}"
         ;;
     corners)
         research/pen/corners.sh

@@ -313,15 +313,50 @@ def sweep(meta):
     sensor = meta["groups"]["sweep/sensor"]
     all_runs = sensor["all"]
     land = all_runs["landing"]
+    detail = ""
+    if "decision_paths" in meta["sweep"]:
+        paths = meta["sweep"]["decision_paths"]
+        detail = (
+            f'<p class="note">只看许可前轨迹完全相同的场景，'
+            f"{len(paths['shortened'])} 场提前结束。"
+            f"{len(paths['avoided_later_violation'])} 场避免了后续重试中的违规，因而通过。"
+            f"{len(paths['missed_later_pass'])} 场过早结束，失去了后续成功机会。</p>"
+            '<div id="retrieval" class="controls emplace"><label>逐场核对<select id="specific"></select></label>'
+            '<button id="inspect" type="button">去看这对笔 ↑</button></div>'
+        )
     rows = []
+    accepted = []
     for key, group in sensor.items():
         label = GROUPS.get(key, "全体场景")
         stats = group["landing"]
+        budgets = group.get("confirmed_budgets")
+        if budgets:
+            a, b, c = budgets["spin_attempts"]["scenes"]
+            both = budgets["both"]
+            paid = budgets["spin_plus_extra_pickups"]["scenes"][2]
+            accepted.append(
+                f'<tr><th scope="row">{label}</th><td>{group["n"]}</td><td>{group["sensor_stop"]}</td>'
+                f"<td>{a}</td><td>{b}</td><td>{c}</td>"
+                f"<td>{both} / {group['n'] // 2}</td><td>{paid}</td></tr>"
+            )
         rows.append(
             f'<tr><th scope="row">{label}</th><td>{group["n"]}</td><td>{stats["returned"]}</td>'
             f"<td>{stats['recovered']}</td><td>{stats['unrecovered_last']}</td>"
             f"<td>{stats['recovered_and_passed']}</td><td>{group['success']}</td>"
             f"<td>{group['confirmed']}</td></tr>"
+        )
+    confirmed = ""
+    if accepted:
+        confirmed = (
+            '<h3 class="emplace">机器人自己判完，物理复核也通过了吗？</h3>'
+            f'<p class="lead">整场通过按事后物理评分统计。{all_runs["n"]} 场中有 {all_runs["sensor_stop"]} 场实际收到许可，'
+            f"{all_runs['confirmed']} 场同时满足整场合规、末次完成和自主确认。"
+            f"曾失手的 {land['returned']} 场里，重新提稳后又获确认并通过的有 {land['recovered_and_confirmed']} 场。</p>"
+            '<div class="overflow" tabindex="0" aria-label="实际确认的成功数，可横向滚动">'
+            "<table><thead><tr><th>分组</th><th>总场数</th><th>发出许可</th><th>一次内确认</th><th>两次内确认</th>"
+            "<th>三次内确认</th><th>成对都确认</th><th>重取也占一次</th></tr></thead><tbody>"
+            + "".join(accepted)
+            + '</tbody></table></div><p class="note emplace">确认均要求整场合规、最后一次通过。原任务最多取笔三次、转笔三次，重取后继续累计转笔次数。最后一列另按转笔次数加额外取笔次数不超过三次复算，保留全部分母。</p>'
         )
     return (
         f"""
@@ -332,6 +367,8 @@ def sweep(meta):
         """
         + "".join(rows)
         + f'</tbody></table></div><p class="note emplace">排除正常放回。掉落要求笔心抬离桌面至少 36 mm，回桌或跌下前连续 10 ms 失去指垫支撑。重取须再通过 300 ms 提稳检查。一场可能先重取、又掉落。曾掉落且整场未通过 {land["drop_failure"]} 场。放回也计失败时，仍有 {all_runs["success_no_placement"]} / {all_runs["n"]} 场通过。该抽样无法证明所有机械可达位置均已覆盖。</p>'
+        + detail
+        + confirmed
     )
 
 
@@ -429,6 +466,7 @@ def build(root, publish=None, partial=False):
                 assert point is None or point == row[:8]
     details = {
         "runs": runs,
+        "decisions": meta.get("sweep", {}).get("decision_paths", {}),
         "names": selected,
         "groups": GROUPS,
         "fields": FIELDS,
@@ -451,8 +489,23 @@ def build(root, publish=None, partial=False):
         extra = f'<p class="note"><a href="#adapt">独立随机交接试验</a>通过 <strong>{g["success"]} / {g["n"]}</strong> 场。</p>'
     if "sweep" in meta:
         s = meta["groups"]["sweep/sensor"]["all"]
-        extra += f'<p class="note"><a href="#sweep">全桌面及边缘试验</a>通过 <strong>{s["success"]} / {s["n"]}</strong> 场，含掉落后恢复。</p>'
+        extra += f'<p class="note"><a href="#sweep">全桌面及边缘试验</a>通过 <strong>{s["success"]} / {s["n"]}</strong> 场，其中 <strong>{s["confirmed"]} 场</strong>获得传感许可且末次通过。</p>'
+    wrist = wrist_link = ""
+    if (base / "wrist.json").exists():
+        result = read(base / "wrist.json")["all_archives"]
+        lost = result["lost_in_moving_frame"]
+        gained = result["gained_in_moving_frame"]
+        wrist = (
+            f"<p>另查 {result['archives']} 份带完整轨迹的整机记录。"
+            f"从探测开始，持续握笔重试时保持同一参考姿态。腕部最大空间位移 {result['wrist_mm']:.4f} mm，"
+            f"最大转角 {result['rotation_mrad']:.4f} mrad。"
+            f"按随手掌移动的坐标系重算 {result['attempts'] - result['interrupted']} 次局部判据，"
+            f"{lost} 次从成功变为失败，{gained} 次从失败变为成功。</p>"
+        )
+        wrist_link = f'<a href="{data_prefix}wrist.json">固定腕空间复核</a>'
     values = {
+        "WRIST": wrist,
+        "WRISTLINK": wrist_link,
         "EXTRA": extra,
         "CONDITION": conditions(meta, "desk"),
         "FOLLOWUP": followup(meta),

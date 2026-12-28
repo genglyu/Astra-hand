@@ -121,6 +121,8 @@ def check_desk(label, rows, stats):
             sum(int(r["success"]) for r in a if int(r["sign"]) == sign)
             for sign in (-1, 1)
         ]
+        if "confirmed_budgets" in s:
+            check_budgets(a, s["confirmed_budgets"])
         if "tip_draw_scenes" in s:
             assert s["tip_draw_scenes"] == sum(
                 "tip_draw" in r["adjustment_actions"].split("|") for r in a
@@ -176,6 +178,37 @@ def check_desk(label, rows, stats):
             ("confirmed", "confirmed"),
         ):
             assert sum(int(r[field]) for r in a) == s[key]
+
+
+def check_budgets(rows, stats):
+    ok = [r for r in rows if r["confirmed"] == "1"]
+    assert stats["n"] == len(rows)
+    assert stats["fraction"] == len(ok) / len(rows)
+    assert stats["by_sign"] == [
+        sum(int(r["sign"]) == side for r in ok) for side in (-1, 1)
+    ]
+    assert stats["no_placement"] == sum(int(r["placements"]) == 0 for r in ok)
+    assert stats["first_pick_no_nudge"] == sum(
+        int(r["pickup_attempts"]) == 1
+        and int(r["placements"]) == 0
+        and int(r["nudges"]) == 0
+        for r in ok
+    )
+    for key in ("spin_attempts", "pickup_attempts", "spin_plus_extra_pickups"):
+        for limit in (1, 2, 3):
+            passed = []
+            for r in rows:
+                cost = (
+                    int(r["spin_attempts"]) + int(r["pickup_attempts"]) - 1
+                    if key == "spin_plus_extra_pickups"
+                    else int(r[key])
+                )
+                passed.append(r["confirmed"] == "1" and 1 <= cost <= limit)
+            assert stats[key]["scenes"][limit - 1] == sum(passed)
+            assert stats[key]["both"][limit - 1] == sum(
+                a and b for a, b in zip(passed[::2], passed[1::2], strict=True)
+            )
+    assert stats["both"] == stats["spin_attempts"]["both"][-1]
 
 
 def check_landings(rows, scores):
@@ -252,6 +285,29 @@ def check_sweep(runs, scores):
         "mismatched_ids": mismatch,
     }
     assert scores["pose_seed"] == 39103382 and scores["grip_seed"] == 39103383
+    if "decision_paths" in scores:
+        paths = scores["decision_paths"]
+        checks = {key: [] for key in paths}
+        for i, (a, b) in enumerate(zip(planned, sensor, strict=True)):
+            if i in mismatch:
+                continue
+            assert a["turn_pass"].startswith(b["turn_pass"])
+            if b["sensor_stop"] == "1":
+                if int(a["elapsed_ms"]) > int(b["elapsed_ms"]):
+                    checks["shortened"].append(i)
+                if b["full_safe"] == "0":
+                    checks["stopped_after_violation"].append(i)
+                if b["turn_pass"].endswith("0"):
+                    checks["stopped_without_local_pass"].append(i)
+            elif b["success"] == "1":
+                checks["passed_without_stop"].append(i)
+            if b["success"] > a["success"]:
+                assert int(a["first_violation_ms"]) > int(b["elapsed_ms"])
+                checks["avoided_later_violation"].append(i)
+            if a["success"] > b["success"]:
+                assert "1" in a["turn_pass"][len(b["turn_pass"]) :]
+                checks["missed_later_pass"].append(i)
+        assert checks == paths
     assert scores["contrast"]["success"]["values"] == [
         sum(int(r["success"]) for r in rows) for rows in (sensor, planned)
     ]

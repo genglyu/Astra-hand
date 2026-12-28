@@ -624,6 +624,36 @@ def initial_grip(rows):
     }
 
 
+def confirmed_budgets(rows):
+    """All assigned scenes stay in every denominator, including no-starts."""
+    flags = np.asarray([r["confirmed_success"] for r in rows], dtype=bool)
+    spins = np.asarray([len(r["spin"]) for r in rows])
+    pickups = np.asarray([r["tries"] for r in rows])
+    assert ((pickups >= 1) & (spins >= 1) | ~flags).all()
+
+    def cumulative(cost):
+        masks = [flags & (cost <= t) for t in (1, 2, 3)]
+        return {
+            "scenes": [int(m.sum()) for m in masks],
+            "both": [int(m.reshape(-1, 2).all(1).sum()) for m in masks],
+        }
+
+    passed = [r for r in rows if r["confirmed_success"]]
+    return {
+        "n": len(rows),
+        "by_sign": [sum(r["case"]["sign"] == sign for r in passed) for sign in (-1, 1)],
+        "no_placement": sum(not r["regrips"] for r in passed),
+        "first_pick_no_nudge": sum(
+            r["tries"] == 1 and not r["regrips"] and not r["nudges"] for r in passed
+        ),
+        "spin_attempts": cumulative(spins),
+        "pickup_attempts": cumulative(pickups),
+        # Secondary, retrospective accounting. Do not reset the count on re-grasp.
+        "spin_plus_extra_pickups": cumulative(spins + np.maximum(pickups - 1, 0)),
+        **probability([dict(r, success=r["confirmed_success"]) for r in rows]),
+    }
+
+
 def counts(rows):
     success = [r for r in rows if r["success"]]
     turns = [s for r in rows for s in r["spin"] if "net" in s]
@@ -696,6 +726,7 @@ def counts(rows):
             r["sensor_stop"] and r["spin"][-1]["success"] for r in rows
         ),
         "confirmed": sum(r["confirmed_success"] for r in rows),
+        "confirmed_budgets": confirmed_budgets(rows),
         "with_nudge": sum(r["nudges"] > 0 for r in rows),
         "tip_draw_scenes": sum(
             any(e.get("skill") == "tip_draw" for e in r["events"]) for r in rows
@@ -951,6 +982,46 @@ def pickup(root, sources, out, partial, core=False):
     return result
 
 
+def decision_paths(planned, sensor):
+    """Explain the effect of stopping only where both trajectories share a prefix."""
+    paired = desk_landing.paired_checks(planned, sensor)
+    unpaired = set(paired["mismatched_ids"])
+    labels = (
+        "shortened",
+        "avoided_later_violation",
+        "missed_later_pass",
+        "stopped_after_violation",
+        "stopped_without_local_pass",
+        "passed_without_stop",
+    )
+    paths = {key: [] for key in labels}
+    for a, b in zip(planned, sensor, strict=True):
+        i = b["id"]
+        if i in unpaired:
+            continue
+        n = len(b["spin"])
+        assert a["spin"][:n] == b["spin"]
+        assert a["elapsed_ms"] >= b["elapsed_ms"]
+        if b["sensor_stop"]:
+            if a["elapsed_ms"] > b["elapsed_ms"]:
+                paths["shortened"].append(i)
+            if not b["safe"]:
+                paths["stopped_after_violation"].append(i)
+            if not b["spin"][-1]["success"]:
+                paths["stopped_without_local_pass"].append(i)
+        elif b["success"]:
+            paths["passed_without_stop"].append(i)
+        if b["success"] and not a["success"]:
+            assert (
+                b["sensor_stop"] and min(a["violations_ms"].values()) > b["elapsed_ms"]
+            )
+            paths["avoided_later_violation"].append(i)
+        if a["success"] and not b["success"]:
+            assert b["sensor_stop"] and any(s["success"] for s in a["spin"][n:])
+            paths["missed_later_pass"].append(i)
+    return paths
+
+
 def first_decisions(rows):
     """Describe first-attempt permit coverage before retry counts can diverge."""
     started = [r for r in rows if r["spin"]]
@@ -1127,6 +1198,7 @@ def report(root, out, partial=False, core=False, survey=False):
         evidence["sweep"] = {
             "contrast": comparison(sensor, planned),
             "prefix": desk_landing.paired_checks(planned, sensor),
+            "decision_paths": decision_paths(planned, sensor),
             "pose_seed": desk_sweep.POSE,
             "grip_seed": desk_sweep.GRIP,
         }

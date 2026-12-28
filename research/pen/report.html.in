@@ -74,6 +74,8 @@ details p{max-width:75em;margin-top:8px}
 .mapwrap{position:relative}
 #deskmap{width:100%;display:block;background:#edf1eb;border-radius:4px;touch-action:manipulation}
 #deskmap circle{cursor:pointer}
+#retrieval label{max-width:100%;flex-wrap:wrap}
+#specific{max-width:100%}
 #deskmap .hit:hover{stroke:#102832;stroke-width:2}
 #deskmap text{font:13px var(--mono);fill:#607573}
 #deskmap .noselect{pointer-events:none}
@@ -143,7 +145,9 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <p class="note emplace" id="condition">@@CONDITION@@</p>
 <details><summary>每一圈如何评分，哪些情况会使整场失败</summary>
 <p>每圈 480 ms。单圈和累计转角容差都是 0.125 圈，笔轴在计数平面的最小投影长度须大于 0.08，每圈均值大于 0.29，接收手支撑超过 90%。腰和接收侧七个手臂关节的最大位移须小于 10 mrad，另一只手不得提供支撑。</p>
-<p>制动 720 ms 后，净转角距五圈小于 0.06 圈，最后 500 ms 滑动范围小于 2 mm、角度跨度小于 7°，支撑超过 95%。超速、扭矩截断、碰撞穿透超限或本地否决均会使整场失败。每场最多 60 s，最多 5 次拨回、3 次取笔、3 次转动。</p></details>
+<p>制动 720 ms 后，净转角距五圈小于 0.06 圈，最后 500 ms 滑动范围小于 2 mm、角度跨度小于 7°，支撑超过 95%。超速、扭矩截断、碰撞穿透超限或本地否决均会使整场失败。每场最多 60 s，最多 5 次拨回、3 次取笔、3 次转动。</p>
+@@WRIST@@
+</details>
 </section>
 <section class="chapter" id="pairs">
 <div class="heading"><div><div class="kicker">02 / 逐对查验</div><h2>点选桌面上的一对笔</h2></div></div>
@@ -185,14 +189,14 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <div class="columns emplace">
 <div class="side"><h3>模型说完成了，物理评分也同意吗？</h3>
 <p>在 @@NSTOP@@ 场允许传感器提前结束的仿真里，有 @@VOTES@@ 场得到许可，@@VOTEBAD@@ 场未满足整场条件。若要求模型自己确认且从桌面起全程合规，成绩为 <strong>@@CONFIRMED@@ / @@NSTOP@@</strong>。只要求三次内完成且全程合规时有 <strong>@@ACTUAL@@ / @@NSTOP@@</strong> 场通过。</p></div>
-<div class="side"><h3>目标变化从哪里产生</h3><p>随机交接通过双臂运动改变笔进入手指时的位置和方向。执行器修正只在首次张手期间估计响应。桌角保护对照只统计取笔，保留所有无路径姿态。</p></div></div>
+<div class="side"><h3>目标变化从哪里产生</h3><p>随机交接通过双臂运动改变笔进入手指时的位置和方向。执行器修正只在首次张手期间估计响应。桌角保护分别测试取稳和完整转笔，均保留无路径的起姿。</p></div></div>
 </section>
 @@FOLLOWUP@@
 </main>
 <footer id="data">
 <p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 @@REPLAYS@@ 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>
 <nav aria-label="下载数据与说明">
-<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a>@@TIMELINES@@
+<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a>@@WRISTLINK@@@@TIMELINES@@
 <a href="@@STACK@@">评分方法</a><a href="@@EDGE@@">端侧包</a><a href="@@METHOD@@">复现命令</a>
 </nav>
 </footer>
@@ -339,6 +343,39 @@ for(const [id,step] of [["prev",-1],["next",1]])byId(id).addEventListener("click
     show()
 })
 changeStudy()
+if(byId("specific")) {
+    const cases=data.runs["sweep/sensor"]
+    const options=[]
+    const add=(id,reason)=>{
+        const p=cases[Math.floor(id/2)]
+        const label=reason+" · "+data.groups[p[0]]+" 第 "+p[1]+" 对 "+(id%2?"B":"A")
+        options.push([id,label])
+    }
+    data.decisions.avoided_later_violation.forEach(id=>add(id,"避免后续越界"))
+    data.decisions.missed_later_pass.forEach(id=>add(id,"错过后续成功"))
+    cases.forEach((pair,i)=>{
+        for(const side of [0,1]){
+            const row=dictionary(pair[8+side])
+            if(row.recovered_drop)add(i*2+side,row.success?"恢复后通过":"恢复未通过")
+            if(row.last_drop_unrecovered)add(i*2+side,"末次未重取")
+        }
+    })
+    if(!options.length)byId("retrieval").remove()
+    else{
+        const box=byId("specific")
+        setOptions(box,options,options[0][0])
+        byId("inspect").addEventListener("click",()=>{
+            const id=Number(box.value)
+            const pair=cases[Math.floor(id/2)]
+            byId("movie").pause()
+            study.value="sweep/sensor"
+            changeStudy()
+            selectGroup(pair[0],pair[1])
+            byId("pairs").scrollIntoView()
+            group.focus({preventScroll:true})
+        })
+    }
+}
 byId("filmdata").addEventListener("click",()=>{
     const film=data.films[Number(document.querySelector('[data-film][aria-pressed="true"]').dataset.film)]
     byId("movie").pause()
