@@ -25,7 +25,7 @@ def evaluate(sample, m, tape, log, times, clips):
     n = round(0.001 / tape["dt"])
     q = tape["qpos"]
     f = tape["force"]
-    xyz = desk(q[:, 58:61])
+    xyz = desk(q[:, 58:61]) - [0, 0, sample.height]
     tilt = np.degrees(
         np.arccos(
             np.clip(
@@ -74,6 +74,12 @@ def evaluate(sample, m, tape, log, times, clips):
         "state_sha256": sha(q),
         "camera_sha256": sha(tape["rgb"]),
     }
+    if "registration_mm" in log:
+        reg = np.asarray(log["registration_mm"])
+        result.update(
+            height_error_mm=float(reg[2] - sample.height),
+            camera_offset_error_mm=float(np.linalg.norm(reg[:2] - sample.eye[:2])),
+        )
     if "start_mm" in log:
         result["start_error_mm"] = float(np.linalg.norm(xyz[0, :2] - log["start_mm"]))
     if "turn" in times:

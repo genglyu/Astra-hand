@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import mujoco as mj
 import numpy as np
 from skill_camera import Camera
-from skill_world import Sample, build, initial
+from skill_world import SCENE, Sample, build, initial, world
 from t800_trial import HAND, RBT, gains
 
 
@@ -42,6 +42,11 @@ class Eyes:
             canonical = Sample(kind=sample.kind, panels=sample.panels)
             self.views[key] = Camera(build(canonical, visual=True))
         camera = self.views[key]
+        # Change the virtual hardware and scenery before exposing the frame.
+        camera.m.cam_pos[camera.m.camera(SCENE).id] = world(sample.eye)
+        camera.m.geom_pos[camera.m.geom("surface").id] = world(
+            [185, 0, sample.height - 14]
+        )
         if camera.renderer._gl_context:
             camera.renderer._gl_context.make_current()
         return camera.read(q)
@@ -124,6 +129,7 @@ class Drive:
 
     def __init__(self, sample, robot, eyes):
         self.sample = sample
+        self.rng = np.random.default_rng(sample.seed)
         self.eyes = eyes
         self.m = m = build(sample)
         np.testing.assert_array_equal(m.actuator_trnid[:, 0], np.r_[HAND, RBT])
@@ -160,6 +166,9 @@ class Drive:
         for i in range(n):
             if i in shots:
                 rgb = self.eyes.read(self.sample, d.qpos)
+                if self.sample.rgb_sigma:
+                    noise = self.rng.normal(0.0, self.sample.rgb_sigma, rgb.shape)
+                    rgb = np.clip(np.rint(rgb + noise), 0, 255).astype(np.uint8)
                 f = Frame(self.tick + i // N, d.qpos[:58].copy(), rgb)
                 self.trace.views.append(f)
                 frames.append(f)

@@ -2,8 +2,8 @@
 
 import numpy as np
 from skill_drive import Block
-from skill_plan import Plan, gap, pull
-from skill_rgb import CARD, RADIUS, axes, locate
+from skill_plan import Plan, Unreachable, gap, pull
+from skill_rgb import CARD, RADIUS, axes, locate, register
 from t800_trial import HAND
 
 EXPOSURES = (100, 40)
@@ -49,6 +49,8 @@ def motion(arm, hand, start, end):
 
 class Policy:
     def __init__(self, mode="predict"):
+        if mode not in ("fixed", "predict"):
+            raise ValueError("Unknown tabletop policy")
         self.plan = Plan()
         self.mode = mode
         self.log = {"mode": mode, "images": [], "updates": [], "gaps": []}
@@ -56,7 +58,7 @@ class Policy:
     def see(self, reply, previous=None, lift=0.0):
         reads = []
         for frame in reply.frames:
-            s = locate(frame.rgb, previous=previous, lift=lift)
+            s = locate(frame.rgb, self.registration, previous=previous, lift=lift)
             entry = {"ms": frame.t, "used_ms": reply.tick, "valid": s is not None}
             if s:
                 entry.update(
@@ -120,6 +122,13 @@ class Policy:
     def task(self):
         p = self.plan
         r = yield Block("seek", p.idle(), EXPOSURES)
+        a, b = (register(frame.rgb) for frame in r.frames)
+        require(
+            a is not None and b is not None and np.linalg.norm(a - b) < 0.22, "no_desk"
+        )
+        self.registration = (a + b) / 2
+        self.log["registration_mm"] = self.registration.tolist()
+        p.height = self.registration[2]
         s = self.stable(r, "no_stable_target")
         require(on_desk(s), "not_supported")
         h = s.thickness
@@ -154,6 +163,9 @@ class Policy:
     def run(self):
         try:
             yield from self.task()
+        except Unreachable as exc:
+            self.log["outcome"] = "unreachable"
+            self.log["reach_note"] = str(exc)
         except Stop as exc:
             self.log["outcome"] = str(exc)
         else:

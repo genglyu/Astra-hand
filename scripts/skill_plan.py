@@ -131,11 +131,16 @@ def robot_model():
     return build("empty", False, dual=False)
 
 
+class Unreachable(Exception):
+    """No arm solution within the geometric tolerance."""
+
+
 class Plan:
     def __init__(self):
         m = robot_model()
         self.ik = Solver(m)
         self.ik.hi[1] = 0.31
+        self.height = 0.0
         self.robot = defaults(m, 1)[0]
         self.robot[56:58] = HEAD
         self.robot[HAND] = pull().q
@@ -148,7 +153,7 @@ class Plan:
             ref, _ = self.ik.solve(pos, W @ rot)
         q, err = self.ik.solve(pos, W @ rot, ref=ref, reg=0.015)
         if err > 0.01:
-            raise ValueError(f"unreachable grip {xyz}, residual {err:.4f}")
+            raise Unreachable(f"unreachable grip {xyz}, residual {err:.4f}")
         return q
 
     def trace(self, p, tip, rot, ref):
@@ -169,7 +174,7 @@ class Plan:
 
     def reach(self, xy, thickness):
         pad = pull()
-        self.point = np.r_[xy, thickness]
+        self.point = np.r_[xy, thickness + self.height]
         t = np.arange(0, 1621, 20)
         hover = self.point + [0, 0, 32.0]
         traj = blend(HOME, hover, mix(t, 0, 900))
@@ -244,7 +249,7 @@ class Plan:
         pre = 0.006 if thickness < 1 else 0.04
         self.hold = grip.cmd + np.r_[-f + pre, f + pre] @ grip.load
         t = np.arange(0, 1461, 20)
-        self.where = np.r_[xy, thickness * 0.5]
+        self.where = np.r_[xy, thickness * 0.5 + self.height]
         traj = blend([-78, 0, 0], self.where, mix(t, 40, 620))
         arm = path(t, self.trace(traj, self.opened.tip, ROT, self.last))
         t2 = np.arange(0, 1460, 2)

@@ -18,6 +18,8 @@ SCENE = "desk_rgb"
 SIZE = (800, 640)
 FOCAL = 1100.0
 EYE = np.r_[80.0, 0.0, 700.0]
+# Skew each edge across multiple pixel rows or columns.
+ROLL = euler("z", 7.2)
 
 
 def world(xyz):
@@ -39,7 +41,20 @@ class Sample:
     modulus: float = 3.0
     mass_ratio: float = 1.0
     panels: int = 9
-    step_us: int = 125
+    step_us: float | None = None
+    height: float = 0.0
+    offset_x: float = 0.0
+    offset_y: float = 0.0
+    rgb_sigma: float = 0.0
+    seed: int = 1
+
+    def __post_init__(self):
+        if self.step_us is None:
+            object.__setattr__(self, "step_us", 62.5 if self.kind == "card" else 125.0)
+
+    @property
+    def eye(self):
+        return EYE + [self.offset_x, self.offset_y, 0.0]
 
     @property
     def thickness(self):
@@ -61,7 +76,7 @@ def build(sample, *, visual=False):
         name="surface",
         type="box",
         size=".185 .176 .014",
-        pos=text(world([185, 0, -14])),
+        pos=text(world([185, 0, -14 + sample.height])),
         quat=text(quat(W)),
         rgba=".11 .26 .31 1",
         priority="3",
@@ -74,8 +89,8 @@ def build(sample, *, visual=False):
         scene,
         "camera",
         name=SCENE,
-        pos=text(world(EYE)),
-        quat=text(quat(W)),
+        pos=text(world(sample.eye)),
+        quat=text(quat(W @ ROLL)),
         fovy=str(np.degrees(2 * np.arctan(SIZE[1] * 0.5 / FOCAL))),
     )
     if sample.kind == "card":
@@ -111,7 +126,9 @@ def build(sample, *, visual=False):
 def initial(m, sample, robot):
     d = mj.MjData(m)
     d.qpos[:58] = robot
-    d.qpos[58:61] = world([sample.x, sample.y, sample.thickness * 0.5 + 0.005])
+    d.qpos[58:61] = world(
+        [sample.x, sample.y, sample.height + sample.thickness * 0.5 + 0.005]
+    )
     d.qpos[61:65] = quat(W @ euler("z", sample.yaw))
     mj.mj_forward(m, d)
     if d.ncon:

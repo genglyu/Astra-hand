@@ -6,7 +6,7 @@ import numpy as np
 from scipy import ndimage
 from scipy.optimize import minimize_scalar
 from scipy.spatial import ConvexHull
-from skill_world import EYE, FOCAL, SIZE
+from skill_world import EYE, FOCAL, ROLL, SIZE
 
 CARD = np.array([63.5, 88.9])
 RADIUS = 14.0
@@ -110,7 +110,56 @@ def circle(points):
     return xy, 0.0
 
 
-def locate(rgb, *, previous=None, lift=0.0):
+def register(rgb):
+    """Read the desk's near edge and its two ends. The visible span is 352 mm.
+
+    The camera's roll, focal length and base height are calibrated. Its lateral
+    offset and the height of the desk are unknown. No marker or object is used.
+    """
+    if rgb is None or rgb.shape != (SIZE[1], SIZE[0], 3):
+        return None
+    r, g, b = np.moveaxis(rgb.astype(float), -1, 0)
+    mask = (g - r > 27) & (b - g > 3) & (b - g < 22) & (g < 125)
+
+    def edge(field, binary, cols):
+        # Resolve the fractional pixel from the integral of the color step.
+        # Estimate the inside/outside values locally from a 9-pixel window.
+        first = np.argmax(binary[:, cols], axis=0)
+        first = np.clip(first, 4, len(field) - 5)
+        segment = field[first[None, :] + np.arange(-4, 5)[:, None], cols[None, :]]
+        a = segment[:2].mean(0)
+        b = segment[-2:].mean(0)
+        a = ndimage.uniform_filter1d(a, size=19)
+        b = ndimage.uniform_filter1d(b, size=19)
+        amount = (segment - a) / np.maximum(6, b - a)
+        return first + 5 - amount.sum(0)
+
+    col = np.arange(380, 640)
+    row = np.arange(95, 547)
+    top = edge(g - r, mask, col)
+    bottom = SIZE[1] - edge((g - r)[::-1], mask[::-1], col)
+    near = edge((g - r).T, mask.T, row)
+    values = []
+    for x in (
+        np.c_[col + 0.5 - SIZE[0] / 2, SIZE[1] / 2 - top] @ ROLL[1, :2],
+        np.c_[col + 0.5 - SIZE[0] / 2, SIZE[1] / 2 - bottom] @ ROLL[1, :2],
+        np.c_[near - SIZE[0] / 2, SIZE[1] / 2 - row - 0.5] @ ROLL[0, :2],
+    ):
+        keep = x[abs(x - np.median(x)) < 0.75]
+        if len(keep) < len(x) * 0.75 or keep.std() > 0.30:
+            return None
+        values.append(keep.mean())
+    hi, lo, minimum = values
+    if hi - lo < 525:
+        return None
+    scale = 352 / (hi - lo)
+    xyz = np.r_[-minimum * scale, -(hi + lo) * scale / 2, EYE[2] - scale * FOCAL]
+    if np.linalg.norm(xyz[:2] - EYE[:2]) > 8 or abs(xyz[2]) > 6:
+        return None
+    return xyz
+
+
+def locate(rgb, calibration, *, previous=None, lift=0.0):
     """Use full contours to authorize a pickup and partial ones for tracking."""
     if rgb is None or rgb.shape != (SIZE[1], SIZE[0], 3) or rgb.dtype != np.uint8:
         return None
@@ -120,12 +169,12 @@ def locate(rgb, *, previous=None, lift=0.0):
         pix = region(rgb, kind)
         if pix is None:
             continue
-        scale = (EYE[2] - THICK[kind] - lift) / FOCAL
+        scale = (EYE[2] - calibration[2] - THICK[kind] - lift) / FOCAL
         area = CARD.prod() if kind == "card" else np.pi * RADIUS**2
         frac = len(pix) * scale**2 / area
         if not ((0.28 if known else 0.91) < frac < 1.08):
             continue
-        points = EYE[:2] + scale * pix
+        points = calibration[:2] + scale * (pix @ ROLL[:2, :2].T)
         if np.min(np.ptp(points, axis=0)) < 9:
             continue
         result = (
