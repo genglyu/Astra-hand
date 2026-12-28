@@ -1,0 +1,497 @@
+{
+  "nominal": {
+    "protocol_sha256": "c83dc7106f65d3779eb2aee4e81a9e5d268f62b78a7a4b1e777b8e1388403b15",
+    "results_sha256": "e0926c2a99eb6684013a1b2a51566c14de012e3e450cc42241a50cf34d5f66d3",
+    "raw_archives": 4,
+    "sensor_samples": 0,
+    "logged_decisions": {
+      "wrong_local": 0,
+      "prior_invalid": 2,
+      "confirmed": 76,
+      "called": 78,
+      "no_call": 18
+    },
+    "all": {
+      "spins": 178,
+      "complete": 178,
+      "segments": 98,
+      "more_than_one_handover": 3,
+      "axis_frame_changed": 2,
+      "hand_changed": 1,
+      "empty_probe": 39,
+      "blank_round": 1,
+      "transferred": 92,
+      "safe": 86,
+      "success": 85,
+      "sensor_stop": 78,
+      "early_stop": 65,
+      "prior_wrong_local": 0,
+      "prior_invalid_prefix": 2,
+      "prior_confirmed": 76,
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "uncompleted": 0,
+      "set_down": 20,
+      "prior_called": 78,
+      "start": {
+        "valid_values": 59,
+        "raw_wrong": 1,
+        "first_reported": 43,
+        "first_silent": 53,
+        "first_wrong": 0,
+        "both_correct": 7,
+        "ever_reported": 43,
+        "ever_wrong": 0,
+        "mae": [
+          2.07471,
+          3.42547,
+          0.06268
+        ]
+      },
+      "revision": {
+        "valid_values": 95,
+        "raw_wrong": 0,
+        "first_reported": 77,
+        "first_silent": 19,
+        "first_wrong": 0,
+        "both_correct": 36,
+        "ever_reported": 77,
+        "ever_wrong": 0,
+        "mae": [
+          2.46109,
+          3.00595,
+          0.03091
+        ]
+      },
+      "jointly_reported": 43,
+      "corrected_sign": 0,
+      "new_wrong_sign": 0,
+      "lost_report": 0,
+      "gained_report": 34
+    },
+    "group": {
+      "opposite": {
+        "spins": 96,
+        "complete": 96,
+        "segments": 48,
+        "more_than_one_handover": 0,
+        "axis_frame_changed": 0,
+        "hand_changed": 0,
+        "empty_probe": 15,
+        "blank_round": 0,
+        "transferred": 48,
+        "safe": 45,
+        "success": 44,
+        "sensor_stop": 40,
+        "early_stop": 31,
+        "prior_wrong_local": 0,
+        "prior_invalid_prefix": 2,
+        "prior_confirmed": 38,
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 0,
+        "uncompleted": 0,
+        "set_down": 14,
+        "prior_called": 40,
+        "start": {
+          "valid_values": 33,
+          "raw_wrong": 0,
+          "first_reported": 29,
+          "first_silent": 19,
+          "first_wrong": 0,
+          "both_correct": 5,
+          "ever_reported": 29,
+          "ever_wrong": 0,
+          "mae": [
+            1.54673,
+            3.83644,
+            0.04411
+          ]
+        },
+        "revision": {
+          "valid_values": 48,
+          "raw_wrong": 0,
+          "first_reported": 48,
+          "first_silent": 0,
+          "first_wrong": 0,
+          "both_correct": 24,
+          "ever_reported": 48,
+          "ever_wrong": 0,
+          "mae": [
+            2.27205,
+            3.56713,
+            0.03525
+          ]
+        },
+        "jointly_reported": 29,
+        "corrected_sign": 0,
+        "new_wrong_sign": 0,
+        "lost_report": 0,
+        "gained_report": 19
+      },
+      "mixed": {
+        "spins": 82,
+        "complete": 82,
+        "segments": 50,
+        "more_than_one_handover": 3,
+        "axis_frame_changed": 2,
+        "hand_changed": 1,
+        "empty_probe": 24,
+        "blank_round": 1,
+        "transferred": 44,
+        "safe": 41,
+        "success": 41,
+        "sensor_stop": 38,
+        "early_stop": 34,
+        "prior_wrong_local": 0,
+        "prior_invalid_prefix": 0,
+        "prior_confirmed": 38,
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 1,
+        "uncompleted": 0,
+        "set_down": 6,
+        "prior_called": 38,
+        "start": {
+          "valid_values": 26,
+          "raw_wrong": 1,
+          "first_reported": 14,
+          "first_silent": 34,
+          "first_wrong": 0,
+          "both_correct": 2,
+          "ever_reported": 14,
+          "ever_wrong": 0,
+          "mae": [
+            2.74484,
+            2.90387,
+            0.08624
+          ]
+        },
+        "revision": {
+          "valid_values": 47,
+          "raw_wrong": 0,
+          "first_reported": 29,
+          "first_silent": 19,
+          "first_wrong": 0,
+          "both_correct": 12,
+          "ever_reported": 29,
+          "ever_wrong": 0,
+          "mae": [
+            2.65415,
+            2.43282,
+            0.02648
+          ]
+        },
+        "jointly_reported": 14,
+        "corrected_sign": 0,
+        "new_wrong_sign": 0,
+        "lost_report": 0,
+        "gained_report": 15
+      }
+    }
+  },
+  "random": {
+    "protocol_sha256": "b6096454cb2495891dcf956b39174f32926c0fbd69eb618e157c639a3acf4503",
+    "results_sha256": "1f48a7e231a4197c1ca91a85d94fa7b7a2ea74731d9d0c646b123fdebe641051",
+    "raw_archives": 4,
+    "sensor_samples": 0,
+    "logged_decisions": {
+      "wrong_local": 1,
+      "prior_invalid": 1,
+      "confirmed": 79,
+      "called": 81,
+      "no_call": 15
+    },
+    "all": {
+      "spins": 175,
+      "complete": 175,
+      "segments": 97,
+      "more_than_one_handover": 2,
+      "axis_frame_changed": 1,
+      "hand_changed": 1,
+      "empty_probe": 34,
+      "blank_round": 2,
+      "transferred": 93,
+      "safe": 85,
+      "success": 84,
+      "sensor_stop": 81,
+      "early_stop": 66,
+      "prior_wrong_local": 1,
+      "prior_invalid_prefix": 1,
+      "prior_confirmed": 79,
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "uncompleted": 0,
+      "set_down": 22,
+      "prior_called": 81,
+      "start": {
+        "valid_values": 61,
+        "raw_wrong": 2,
+        "first_reported": 41,
+        "first_silent": 55,
+        "first_wrong": 0,
+        "both_correct": 6,
+        "ever_reported": 42,
+        "ever_wrong": 0,
+        "mae": [
+          1.78642,
+          4.62799,
+          0.06807
+        ]
+      },
+      "revision": {
+        "valid_values": 95,
+        "raw_wrong": 2,
+        "first_reported": 77,
+        "first_silent": 19,
+        "first_wrong": 0,
+        "both_correct": 34,
+        "ever_reported": 78,
+        "ever_wrong": 0,
+        "mae": [
+          2.04199,
+          3.23064,
+          0.02763
+        ]
+      },
+      "jointly_reported": 41,
+      "corrected_sign": 0,
+      "new_wrong_sign": 0,
+      "lost_report": 0,
+      "gained_report": 36
+    },
+    "group": {
+      "opposite": {
+        "spins": 97,
+        "complete": 97,
+        "segments": 48,
+        "more_than_one_handover": 0,
+        "axis_frame_changed": 0,
+        "hand_changed": 0,
+        "empty_probe": 14,
+        "blank_round": 0,
+        "transferred": 48,
+        "safe": 45,
+        "success": 45,
+        "sensor_stop": 44,
+        "early_stop": 34,
+        "prior_wrong_local": 0,
+        "prior_invalid_prefix": 1,
+        "prior_confirmed": 43,
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 0,
+        "uncompleted": 0,
+        "set_down": 14,
+        "prior_called": 44,
+        "start": {
+          "valid_values": 34,
+          "raw_wrong": 0,
+          "first_reported": 28,
+          "first_silent": 20,
+          "first_wrong": 0,
+          "both_correct": 5,
+          "ever_reported": 28,
+          "ever_wrong": 0,
+          "mae": [
+            1.67511,
+            4.7956,
+            0.04409
+          ]
+        },
+        "revision": {
+          "valid_values": 48,
+          "raw_wrong": 0,
+          "first_reported": 48,
+          "first_silent": 0,
+          "first_wrong": 0,
+          "both_correct": 24,
+          "ever_reported": 48,
+          "ever_wrong": 0,
+          "mae": [
+            1.95956,
+            3.75307,
+            0.0265
+          ]
+        },
+        "jointly_reported": 28,
+        "corrected_sign": 0,
+        "new_wrong_sign": 0,
+        "lost_report": 0,
+        "gained_report": 20
+      },
+      "mixed": {
+        "spins": 78,
+        "complete": 78,
+        "segments": 49,
+        "more_than_one_handover": 2,
+        "axis_frame_changed": 1,
+        "hand_changed": 1,
+        "empty_probe": 20,
+        "blank_round": 2,
+        "transferred": 45,
+        "safe": 40,
+        "success": 39,
+        "sensor_stop": 37,
+        "early_stop": 32,
+        "prior_wrong_local": 1,
+        "prior_invalid_prefix": 0,
+        "prior_confirmed": 36,
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 1,
+        "uncompleted": 0,
+        "set_down": 8,
+        "prior_called": 37,
+        "start": {
+          "valid_values": 27,
+          "raw_wrong": 2,
+          "first_reported": 13,
+          "first_silent": 35,
+          "first_wrong": 0,
+          "both_correct": 1,
+          "ever_reported": 14,
+          "ever_wrong": 0,
+          "mae": [
+            1.92659,
+            4.41694,
+            0.09827
+          ]
+        },
+        "revision": {
+          "valid_values": 47,
+          "raw_wrong": 2,
+          "first_reported": 29,
+          "first_silent": 19,
+          "first_wrong": 0,
+          "both_correct": 10,
+          "ever_reported": 30,
+          "ever_wrong": 0,
+          "mae": [
+            2.12617,
+            2.69709,
+            0.02878
+          ]
+        },
+        "jointly_reported": 13,
+        "corrected_sign": 0,
+        "new_wrong_sign": 0,
+        "lost_report": 0,
+        "gained_report": 16
+      }
+    }
+  },
+  "paired": {
+    "success_pp": [
+      -1.04167,
+      -6.25,
+      4.16667
+    ],
+    "prior_confirmed_pp": [
+      3.125,
+      -4.16667,
+      10.41667
+    ],
+    "prior_wrong_local_pp": [
+      1.04167,
+      0.0,
+      3.125
+    ],
+    "start_first_wrong_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "revision_first_wrong_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start_ever_wrong_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "revision_ever_wrong_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "both_valid": 53,
+      "both_valid_wrong_before": 0,
+      "both_valid_wrong_after": 1,
+      "raw_error_delta_pp": [
+        1.88679,
+        0.0,
+        6.0
+      ],
+      "both_reported": 33,
+      "before_only": 10,
+      "after_only": 8,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "coverage_delta_pp": [
+        -2.08333,
+        -10.41667,
+        6.25
+      ],
+      "mae_delta": [
+        [
+          -0.36085,
+          -0.75956,
+          0.04101
+        ],
+        [
+          1.08788,
+          0.12261,
+          2.06779
+        ],
+        [
+          0.00067,
+          -0.0111,
+          0.01298
+        ]
+      ]
+    },
+    "revision": {
+      "both_valid": 95,
+      "both_valid_wrong_before": 0,
+      "both_valid_wrong_after": 2,
+      "raw_error_delta_pp": [
+        2.10526,
+        0.0,
+        5.26316
+      ],
+      "both_reported": 72,
+      "before_only": 5,
+      "after_only": 5,
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "coverage_delta_pp": [
+        0.0,
+        -5.20833,
+        5.20833
+      ],
+      "mae_delta": [
+        [
+          -0.4191,
+          -0.73247,
+          -0.08698
+        ],
+        [
+          0.22469,
+          -0.14858,
+          0.60445
+        ],
+        [
+          -0.00328,
+          -0.00941,
+          0.00302
+        ]
+      ]
+    }
+  }
+}
