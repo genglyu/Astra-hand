@@ -9,13 +9,13 @@ import numpy as np
 from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
 from glove_control import Glove
-from glove_coupling import CUT, TRANSFER_MS, Probe
+from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import Spiral, nominal, table
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
-from glove_phase import EXTENDED, FIST, Sequence
+from glove_phase import DIGIT, EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
 from glove_precision import protocol, reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
@@ -310,6 +310,21 @@ class SpringTests(unittest.TestCase):
         self.assertEqual(x["test"]["control"], "balanced")
         self.assertFalse(r["tau"][c.dark : int(r["stop"])].any())
         self.assertLess(x["reopen_pp_all_deg"], 0.1)
+
+    def test_helper_motion_stays_inside_one_digit(self):
+        tab = tracking.calibration(True, True)
+        tab["law"] = nominal("memory", 1.0)
+        ctl = Local(tab, "drive", BALANCED)
+        z = np.zeros(22)
+        ctl.glove.torque(FIST, z)
+        memory = ctl.glove.bristle.copy()
+        for j in range(22):
+            help_step = tangent_step(ctl, j, EXTENDED, EXTENDED, z)
+            np.testing.assert_array_equal(help_step[DIGIT != DIGIT[j]], 0.0)
+            self.assertEqual(help_step[j], 0.0)
+            self.assertLessEqual(np.linalg.norm(help_step), 1.0 + 1e-12)
+        np.testing.assert_array_equal(ctl.glove.bristle, memory)
+        np.testing.assert_array_equal(ctl.glove.previous, FIST[ASSISTED])
 
     def test_matched_transfer_timing(self):
         spec = next(block("cylinder", 1, 6921))[1]
