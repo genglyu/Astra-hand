@@ -20,7 +20,8 @@ NSEG = 12
 KINDS = ("linear", "curve", "memory")
 
 
-def read(path):
+def read(path, *, select=False):
+    splits = ("fit", "select", "test") if select else ("fit", "test")
     raw = defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -28,15 +29,15 @@ def read(path):
             raise ValueError("Missing columns: " + ", ".join(FIELDS))
         for row in reader:
             j, part, name = int(row["axis"]), row["split"], row["sweep"]
-            if part not in ("fit", "test") or j not in range(22) or not name:
+            if part not in splits or j not in range(22) or not name:
                 raise ValueError(f"Invalid scan label on row {reader.line_num}")
             raw[j, part, name].append([float(row[k]) for k in FIELDS[3:]])
     if not raw:
         raise ValueError("At least one axis is required")
-    result = defaultdict(lambda: {"fit": [], "test": []})
+    result = defaultdict(lambda: {tag: [] for tag in splits})
     for (j, part, name), samples in raw.items():
-        if (j, "test" if part == "fit" else "fit", name) in raw:
-            raise ValueError(f"Sweep {name} occurs in both splits for axis {j}")
+        if any((j, other, name) in raw for other in splits if other != part):
+            raise ValueError(f"Sweep {name} occurs in more than one split for axis {j}")
         t, q, v, r = np.array(samples).T
         if (
             not np.isfinite(samples).all()
@@ -139,21 +140,61 @@ def pack(models):
     }
 
 
-def identify(data):
+TOLERANCE_MNM = 0.10
+
+
+def choose(fitted, comparison):
+    """Compare on a dedicated reversal, independently for a single axis."""
+    costs = {
+        name: float(
+            1000.0
+            * np.sqrt(
+                np.mean((predict(fitted[name], comparison) - comparison[:, 2]) ** 2)
+            )
+        )
+        for name in KINDS
+    }
+    if not np.isfinite(list(costs.values())).all():
+        raise ValueError("Invalid validation signal")
+    pick = next(
+        name for name in KINDS if costs[name] <= min(costs.values()) + TOLERANCE_MNM
+    )
+    return pick, costs
+
+
+def identify(data, *, select=False):
     rows, models = [], {key: {} for key in KINDS}
+    selected = {}
     for j in sorted(data):
         scans = data[j]
         fit, n0 = records(scans["fit"])
+        options = {name: estimate(fit, name) for name in KINDS}
+        if select:
+            comparison, nsel = records(scans.get("select", []))
+            picked, costs = choose(options, comparison)
+            selected[j] = options[picked]
+        # Test sweeps do not participate in fitting or model selection.
         test, n1 = records(scans["test"])
-        for name in KINDS:
-            model = estimate(fit, name)
+        for name, model in options.items():
             models[name][j] = model
             lo, hi = model["range_rad"]
             err = predict(model, test) - test[:, 2]
+            meta = {}
+            if select:
+                meta = {
+                    "select_samples": len(comparison),
+                    "excluded_select": nsel,
+                    "select_rms_mNm": costs[name],
+                    "select_outside_range": int(
+                        ((comparison[:, 0] < lo) | (comparison[:, 0] > hi)).sum()
+                    ),
+                    "chosen": picked == name,
+                }
             rows.append(
                 {
                     "axis": j,
                     "model": name,
+                    **meta,
                     "fit_samples": len(fit),
                     "test_samples": len(test),
                     "excluded_fit": n0,
@@ -166,6 +207,8 @@ def identify(data):
                     "half_band_mNm": float(model["plateau"].sum() * 1000),
                 }
             )
+    if select:
+        models["chosen"] = selected
     return {k: pack(group) for k, group in models.items()}, rows
 
 
@@ -173,8 +216,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--select",
+        action="store_true",
+        help="Use separate select sweeps to choose a model for each joint",
+    )
     opts = parser.parse_args()
-    laws, results = identify(read(opts.csv))
+    laws, results = identify(read(opts.csv, select=opts.select), select=opts.select)
     opts.out.mkdir(parents=True, exist_ok=True)
     for key, law in laws.items():
         np.savez_compressed(opts.out / f"{key}.npz", **law)
@@ -184,7 +232,7 @@ def main():
     for x in results:
         print(
             x["axis"],
-            x["model"],
+            x["model"] + (" *" if x.get("chosen") else ""),
             round(x["rms_mNm"], 3),
             "mNm RMS",
             x["outside_range"],
