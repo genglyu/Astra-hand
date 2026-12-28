@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Independent desktop manipulation experiments. Paths resolve from this checkout.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 MUJOCO_GL=egl LP_NUM_THREADS=1
+export OUT="${OUT:-outputs/v5}" JOBS="${JOBS:-1}"
+case "${PEN_GL:-mesa}" in
+    mesa)   vendor=50_mesa;   export LIBGL_ALWAYS_SOFTWARE=1 ;;
+    nvidia) vendor=10_nvidia; export LIBGL_ALWAYS_SOFTWARE=0 ;;
+    *) echo 'PEN_GL must be mesa or nvidia.' >&2; exit 2 ;;
+esac
+export __EGL_VENDOR_LIBRARY_FILENAMES="/usr/share/glvnd/egl_vendor.d/$vendor.json"
+py=.venv/bin/python
+case "${1:-help}" in
+    setup)
+        bash scripts/setup.sh
+        bash scripts/setup_t800.sh
+        ;;
+    edge)
+        "$py" deploy/hand_edge/hand_runtime.py --repeat 3
+        ;;
+    test)
+        "$py" scripts/hand_test.py --world --capture deploy/hand_edge/sensors_0.npz
+        "$py" scripts/desk_test.py
+        ;;
+    validate)
+        python3 research/pen/validate.py "${2:-reports/pen}"
+        ;;
+    smoke)
+        mkdir -p "$OUT"
+        trial=$(mktemp -d "$OUT/smoke.XXXXXXXX")
+        echo "Smoke test files will be kept in $trial"
+        "$py" scripts/desk_trial.py --jobs 1 --groups opposite=1,roll=1 --seed 26122873 \
+            --samples --record 1 --sense models/turn_sense.npz --out "$trial/desk"
+        "$py" scripts/hand_audit.py "$trial/desk"
+        "$py" scripts/turn_check.py --src "$trial/desk" --out "$trial/forecast"
+        "$py" scripts/hand_export.py --src "$trial/desk" --folder "$trial/hand_edge"
+        ;;
+    resume)
+        shift
+        "$py" scripts/desk_resume.py --root "$OUT" "$@"
+        ;;
+    desk|forget|slow|pulse|stop|score|forecast)
+        bash scripts/hand_evaluate.sh "$1"
+        ;;
+    export)
+        "$py" scripts/hand_export.py --src "$OUT/desk" --folder "$OUT/hand_edge"
+        ;;
+    response)
+        arm="${2:-all}"
+        research/pen/response.sh "$arm"
+        if [[ "$arm" == all ]]; then
+            "$py" scripts/hand_audit.py "$OUT"/response/{adaptive,calibrate,lead,relieve}
+        else
+            "$py" scripts/hand_audit.py "$OUT/response/$arm"
+        fi
+        ;;
+    grips)
+        research/pen/grips.sh "${2:-all}"
+        ;;
+    corners)
+        research/pen/corners.sh
+        ;;
+    guidance)
+        for mode in predict last long loose fixed; do
+            "$py" scripts/pick_check.py --jobs "$JOBS" --groups roll=96,jolt=96 --slide \
+                --seed 80731137 --record 1 --guidance "$mode" --out "$OUT/guidance/$mode"
+            "$py" scripts/hand_audit.py "$OUT/guidance/$mode"
+        done
+        "$py" scripts/hand_stats.py --guidance "$OUT/guidance"
+        ;;
+    pickup)
+        "$py" scripts/pick_check.py --jobs "$JOBS" --slide --record 1 --seed 29678922 \
+            --groups opposite=64,mixed=64,hardware=48,drop=32,recovery=32,boundary=32,shifted=16,area=64,rim=48 \
+            --out "$OUT/pickup"
+        "$py" scripts/hand_audit.py "$OUT/pickup"
+        ;;
+    coverage)
+        if [[ -e "$OUT/coverage/results.jsonl" ]]; then
+            echo "Choose a new OUT folder for coverage." >&2
+            exit 1
+        fi
+        "$py" scripts/pick_map.py --count 960 --seed 38150699 --jobs "$JOBS" --out "$OUT/coverage"
+        "$py" scripts/pick_envelope.py "$OUT/coverage"
+        "$py" scripts/pick_check.py --for-transfer --cases "$OUT/coverage/extensions.json" \
+            --jobs "$JOBS" --seed 38150699 --slide --record-rows 4 --out "$OUT/extensions"
+        "$py" scripts/hand_audit.py "$OUT/extensions"
+        ;;
+    reflex)
+        if [[ -e "$OUT/reflex/metrics.json" ]]; then
+            echo "Choose a new OUT folder for reflex." >&2
+            exit 1
+        fi
+        "$py" scripts/pinch_test.py --jobs "$JOBS" --calibration models/training/pinch_reference.npz --folder "$OUT/reflex"
+        ;;
+    film)
+        for group in mixed drop; do
+            "$py" scripts/desk_film.py --group "$group" --desk "$OUT/desk" --out "$OUT"
+        done
+        .venv/bin/python research/pen/media.py --root "$OUT"
+        ;;
+    media)
+        .venv/bin/python research/pen/media.py --root "$OUT"
+        ;;
+    evidence)
+        "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence"
+        python3 research/pen/validate.py "$OUT/evidence"
+        ;;
+    site)
+        python3 research/pen/site.py --root "$OUT"
+        ;;
+    full)
+        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips film evidence site; do
+            research/pen/run.sh "$study"
+        done
+        ;;
+    help|-h|--help)
+        cat <<'USAGE'
+research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia, JOBS=1]
+  validate [FOLDER]   check the published paired CSVs using standard Python
+  setup               provision the frozen models and simulation dependencies
+  edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
+  desk | forget | slow | pulse | stop | score | forecast | export
+  resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
+  pickup | coverage | guidance | reflex | response [ARM] | corners | grips [ARM]
+  film | media | evidence | site
+  full                run all studies in a fresh OUT directory
+USAGE
+        ;;
+    *) echo "Unknown command. Run research/pen/run.sh help" >&2; exit 2 ;;
+esac

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同外观，反配重 · Astra Hand 桌面转笔</title>
+<style>
+:root{--paper:#f9f9f5;--ink:#11272b;--muted:#51696d;--line:#ced9d6;--teal:#036959;--red:#a0392b;--amber:#94600a;--wash:#e0f0e9;--mono:"DejaVu Sans Mono",monospace;--sans:Inter,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;text-rendering:optimizeLegibility}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c99540;outline-offset:4px}
+header,main,footer{width:min(1390px,92%);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:26px;padding:24px 0;border-bottom:1px solid var(--line)}
+nav{display:flex;gap:clamp(12px,2.6vw,34px);align-items:center;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+.brand,.kicker{font:600 13px/1.5 var(--mono);letter-spacing:1px;display:flex;align-items:center;gap:14px}
+.brand{font-size:17px;letter-spacing:1.3px}
+.pen{width:61px;height:8px;border-radius:6px;display:inline-block;background:linear-gradient(90deg,#152830 0 5%,#fad359 5% 11%,#152830 11% 16%,#5ddac3 16% 22%,#152830 22% 27%,#44c871 27% 33%,#152830 33% 67%,#ed6055 67% 73%,#152830 73% 78%,#e775c9 78% 84%,#152830 84% 89%,#627df5 89% 95%,#152830 95%)}
+.kicker{color:var(--teal);font-weight:500;font-size:12px}
+.intro{display:grid;grid-template-columns:minmax(310px,0.93fr) minmax(480px,1.85fr);gap:clamp(30px,4vw,84px);padding:43px 0 33px;align-items:center}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,4.7vw,76px);line-height:1.18;letter-spacing:-.055em;margin:23px 0 24px;font-weight:740}
+h1 span{color:var(--teal);white-space:nowrap}
+p{color:var(--muted);text-wrap:pretty}
+strong{color:var(--ink)}
+.landing>p{font-size:clamp(15px,1.17vw,18.5px);max-width:26em}
+.hero-number{margin:28px 0 13px;display:flex;align-items:baseline;column-gap:17px;row-gap:4px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.hero-number b{font:bold clamp(54px,5vw,81px)/1 var(--mono);letter-spacing:-5px;color:var(--teal)}
+.hero-number small{font:16px var(--mono)}
+.landing .note,.note,figcaption{font-size:13px;color:var(--muted);line-height:1.72}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0c131b;object-fit:contain;border-radius:5px}
+.filmbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.filmbar>div,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{background:transparent;border:1px solid #aebfba;border-radius:5px;padding:7px 13px;min-height:38px;color:var(--ink);font:500 14px/1.4 var(--sans);cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--teal);background:#edf5f1}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+figcaption{display:flex;justify-content:space-between;gap:18px;margin-top:11px;flex-wrap:wrap}
+figcaption a{white-space:nowrap}
+.keyline{display:grid;gap:clamp(15px,3vw,46px);grid-template-columns:repeat(3,1fr);padding:26px 0 33px;border-top:1px solid var(--line)}
+.keyline article+article{border-left:1px solid var(--line);padding-left:clamp(18px,3.4vw,50px)}
+.keyline strong{font:bold clamp(25px,2.4vw,37px)/1.4 var(--mono);letter-spacing:-.05em}
+.keyline p{font-size:14px}
+.chapter{padding:52px 0;border-top:1px solid #8b9f9a}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:19px 38px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(26px,2.5vw,39px);letter-spacing:-.03em;line-height:1.35}
+.heading h2{margin-top:8px}
+.heading label,.controls label{display:flex;gap:11px;align-items:center;color:var(--muted);font-size:14px}
+.lead{max-width:64em;font-size:16px;margin-bottom:24px}
+.columns{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(26px,4vw,62px);align-items:start}
+.overflow{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:15px}
+td,th{padding:12px 13px;border-bottom:1px solid var(--line);font-weight:400}
+tr>*:first-child{text-align:left;padding-left:6px}
+tr>*:last-child{padding-right:6px}
+th[scope=row]{font-weight:550}
+td{font-family:var(--mono)}
+thead th{font-size:13px;background:#e9eee9;color:var(--muted);padding-block:9px}
+#summary tr:first-child{font-weight:bold;color:var(--teal);background:#f0f5ef}
+#summary tr:first-child td,#summary tr:first-child th{font-weight:700}
+.bar{display:block;min-width:100px;padding:0 0 6px;background:linear-gradient(90deg,#00806b var(--part),#d7e3df var(--part)) left bottom / 100% 3px no-repeat}
+#motion .bar{background-image:linear-gradient(90deg,#a86c13 var(--part),#e7e2d7 var(--part))}
+.positive{color:var(--teal)}.negative{color:var(--red)}
+details{margin-top:21px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--teal);font-weight:550}
+details p{max-width:75em;margin-top:8px}
+.side h3,.pairrow h3{font-size:19px;line-height:1.4;margin-bottom:11px}
+.side p{font-size:15px;margin:0 0 13px}
+.side .accent{margin-top:20px;padding:16px 18px;border-left:3px solid var(--teal);background:var(--wash);color:var(--ink)}
+.mapwrap{position:relative}
+#deskmap{width:100%;display:block;background:#edf1eb;border-radius:4px;touch-action:manipulation}
+#deskmap circle{cursor:pointer}
+#deskmap .hit:hover{stroke:#102832;stroke-width:2}
+#deskmap text{font:13px var(--mono);fill:#607573}
+#deskmap .noselect{pointer-events:none}
+.legend{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--mark);border-radius:50%;margin-right:7px}
+.controls{margin-bottom:16px;justify-content:flex-start}
+#pair{min-width:94px}
+.pairrow{border-top:1px solid var(--line);padding:15px 0 12px}
+.rowtitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pairrow p{font-size:14px;margin:4px 0}
+.pairrow b{font-size:14px}
+#pairinfo{font-size:14px;margin-bottom:12px}
+.tokens{display:inline-flex;gap:6px;vertical-align:middle;flex-wrap:wrap}
+.tokens span{font:13px var(--sans);padding:3px 7px;border-radius:3px}
+.yes{background:#dceee5;color:var(--teal)}
+.no{background:#f7e8e3;color:var(--red)}
+.none{background:#e4e8e6;color:var(--muted)}
+.emplace{padding-top:15px}
+#footnote{display:flex;gap:14px;flex-wrap:wrap}
+footer{padding:28px 0 56px;border-top:1px solid var(--line)}
+footer p{font-size:14px;max-width:78em;margin-bottom:20px}
+footer nav{font-size:15px;gap:12px 22px}
+footer nav a{text-decoration:underline;color:var(--teal)}
+@media(max-width:1120px){.columns{grid-template-columns:1fr}.intro{grid-template-columns:1fr 1.75fr;gap:3.2vw}.hero-number{margin-top:19px}td,th{padding:10px}.mapwrap{max-width:820px}.pairlist{display:grid;grid-template-columns:1fr 1fr;gap:24px}.landing .note{line-height:1.6}}
+@media(max-width:900px){header{align-items:start;flex-wrap:wrap;gap:13px;padding:17px 0}.intro{grid-template-columns:1fr;gap:26px;padding:32px 0}.landing>p{max-width:44em}h1{font-size:clamp(40px,7vw,61px);margin:15px 0 19px}h1 br{display:none}.hero-number b{font-size:53px}footer{padding-bottom:32px}.keyline article+article{padding-left:16px}.keyline strong{font-size:23px}}
+@media(max-width:600px){header,main,footer{width:90%}nav{gap:8px 16px;font-size:13px}.intro{padding:28px 0 24px}.chapter{padding:34px 0}.filmbar{align-items:flex-start;flex-direction:column}.filmbar .kicker{display:none}h1 br{display:block}.hero-number b{letter-spacing:-3px}.keyline{display:block;padding:2px 0 14px}.keyline article{display:grid;grid-template-columns:125px 1fr;align-items:center;padding:13px 0;gap:10px}.keyline article+article{padding-left:0;border-left:0;border-top:1px solid var(--line)}.keyline strong{font-size:22px}.keyline p,.note,figcaption{font-size:13px}.pairlist{display:block}.controls{gap:6px}button,select{font-size:13px;padding-inline:9px}.legend{gap:8px 12px}.lead{font-size:15px}.heading h2{font-size:25px}table{font-size:14px}td,th{padding:9px 10px}.heading label{display:block}.heading select{display:block;margin-top:6px}.overflow{padding-bottom:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="pen" aria-hidden="true"></span>ASTRA HAND</div>
+<nav aria-label="章节"><a href="#overview">任务结果</a><a href="#pairs">逐对查验</a><a href="#motion">短时预判</a><a href="#compare">控制对照</a><a href="#data">原始证据</a></nav>
+</header>
+<main>
+<section class="intro" aria-labelledby="headline">
+<div class="landing">
+<div class="kicker">V5 / MUJOCO &nbsp; · &nbsp; @@STATUS@@</div>
+<h1 id="headline">同样的笔，<br><span>重心在另一头</span></h1>
+<p>从桌面拿笔，双手交接，固定手腕连续转五圈后停稳。每场最多三次，掉笔只能靠机器人自己重拾。</p>
+<div class="hero-number"><b>@@RATE@@%</b><small>@@PASS@@ 场</small></div>
+<p class="note">计划重复组的整场成功率。按配重对重采样，95% 区间为 @@CI@@。</p>
+</div>
+<figure>
+<div class="filmbar"><div>@@VIDEOS@@</div><span class="kicker">1× 原速 &nbsp; / &nbsp; 1080P</span></div>
+<video id="movie" controls preload="metadata" playsinline poster="desk_mixed.jpg" src="desk_mixed.mp4" aria-label="配重相反两支笔的整机与手部同步仿真"></video>
+<figcaption><span id="filmnote">@@FILMNOTE@@</span><a id="filmlink" href="desk_mixed.mp4">打开 MP4 ↗</a></figcaption>
+</figure>
+</section>
+<div class="keyline">
+<article><strong>@@BOTH@@</strong><p>同一姿态下，反向配重的两支笔都通过</p></article>
+<article><strong>@@OPPOSITE@@</strong><p>固定 14 g、重心 ±14 mm 的子组通过数</p></article>
+<article><strong>@@CORRECT@@ / @@STARTED@@</strong><p>实际开转后，首圈结束时估对重心方向</p></article>
+</div>
+<section class="chapter" id="overview">
+<div class="heading">
+<div><div class="kicker">01 / 任务结果</div><h2>从桌面一直算到停稳</h2></div>
+<label>切换整机试验<select id="study" aria-label="整机试验"></select></label>
+</div>
+<p class="lead">下表和位置图使用同一批记录。三次内表示某一次独立完成五圈，并且从桌面开始到实际结束都满足物理限制。未拿起、未交接和未开始的场景全部计入分母。</p>
+<div class="overflow" tabindex="0" aria-label="各组结果，可横向滚动">
+<table><thead><tr><th>初始条件</th><th>总场数</th><th>一次内</th><th>两次内</th><th>三次内</th><th>成功率</th><th>成对都通过</th></tr></thead><tbody id="summary">@@CARDS@@</tbody></table></div>
+<details><summary>每一圈如何评分，哪些情况会使整场失败</summary>
+<p>每圈 480 ms。单圈和累计转角容差都是 0.125 圈，笔轴在计数平面的最小投影长度须大于 0.08，每圈均值大于 0.29，接收手支撑超过 90%。腰和接收侧七个手臂关节的最大位移须小于 10 mrad，另一只手不得提供支撑。</p>
+<p>制动 720 ms 后，净转角距五圈小于 0.06 圈，最后 500 ms 滑动范围小于 2 mm、角度跨度小于 7°，支撑超过 95%。超速、扭矩截断、碰撞穿透超限或本地否决均会使整场失败。每场最多 60 s，最多 5 次拨回、3 次取笔、3 次转动。</p></details>
+</section>
+<section class="chapter" id="pairs">
+<div class="heading"><div><div class="kicker">02 / 逐对查验</div><h2>点选桌面上的一对笔</h2></div></div>
+<p class="lead">一个点代表同一摆放和两支笔。选中的线段按实际轴向与长度显示，黄色端为正，蓝色端为负。每对只调换内部配重方向。位置、摩擦、重量和图像标记都保持一致。</p>
+<div class="columns">
+<figure class="mapwrap">
+<svg id="deskmap" viewBox="0 0 662 406" role="group" aria-label="桌面俯视位置分布图"></svg>
+<div class="legend"><span style="--mark:#057861">两支通过</span><span style="--mark:#bf771c">一支通过</span><span style="--mark:#ab4132">两支失败</span></div>
+</figure>
+<div>
+<div class="controls">
+<select id="group" aria-label="初始条件"></select>
+<select id="pair" aria-label="配对编号"></select>
+<button type="button" id="prev" aria-label="上一对">←</button>
+<button type="button" id="next" aria-label="下一对">→</button>
+</div>
+<div id="detail" aria-live="polite"></div>
+<p class="note emplace">每块表示一次转动的局部物理评分。整场还要验证之前和之后有没有越界。重心估计取自第一次开转后 80 ms 和 800 ms。</p>
+</div></div>
+<noscript>请启用浏览器脚本查看逐对轨迹，或直接打开文末 CSV。</noscript>
+</section>
+<section class="chapter" id="motion">
+<div class="heading"><div><div class="kicker">03 / 伸手与纠偏</div><h2>笔动了，提前多久改落点？</h2></div></div>
+<div class="columns">
+<div class="overflow" tabindex="0" aria-label="跟踪对照，可横向滚动"><table>
+<thead><tr><th>控制方式</th><th>跟踪误差</th><th>腕部反应</th><th>一次内</th><th>三次内</th></tr></thead><tbody>@@GUIDANCE@@</tbody></table>
+<p class="note emplace">每种策略独立运行相同的 384 个场景。误差是笔移动时规划落点和当前笔心的平均距离。反应用出现可测腕部响应的场景中位数。</p></div>
+<div class="side"><h3>只比较桌面取笔</h3><p>短前瞻和只看最近观测的最终通过率接近。提前 38 ms 时，手腕更早响应，运动中的落点误差更小。过长的前瞻会放大偏差。</p>
+<p>固定落点仍可重抓，首次抓稳更能显示两类控制的差异。</p>
+<p class="accent">独立取笔组有 <strong>@@PICK@@</strong> 场通过。单独检查 2,400 个位置和朝向后，全部需要拨回或没有候选路径的难例中有 <strong>@@EXTENDED@@</strong> 场取稳。有限抽样不能证明覆盖全部可达位置。</p></div>
+</div>
+</section>
+<section class="chapter" id="compare">
+<div class="heading"><div><div class="kicker">04 / 控制对照</div><h2>哪项改变让更多场景通过？</h2></div></div>
+<p class="lead">表内同一行按初始场景配对。前三次内的整场成功率相减，单位为百分点。区间按场景组分层、成对重采样 6,000 次。不同试验的分母与基线独立。</p>
+<div class="overflow" tabindex="0" aria-label="整场控制对照，可横向滚动"><table>
+<thead><tr><th>改变</th><th>总场数</th><th>原先通过</th><th>改变后通过</th><th>差值</th><th>95% 区间</th></tr></thead><tbody>@@COMPARE@@</tbody></table></div>
+<div class="columns emplace">
+<div class="side"><h3>模型说完成了，物理评分也同意吗？</h3>
+<p>在 @@NSTOP@@ 场真实执行提前结束的仿真里，有 @@VOTES@@ 场得到许可，@@VOTEBAD@@ 场未满足整场条件。若要求模型自己确认且从桌面起全程合规，成绩为 <strong>@@CONFIRMED@@ / @@NSTOP@@</strong>。只要求三次内完成且全程合规时有 <strong>@@ACTUAL@@ / @@NSTOP@@</strong> 场通过。</p></div>
+<div class="side"><h3>目标变化从哪里产生</h3><p>随机交接通过双臂运动改变笔进入手指时的位置和方向。执行器修正只在首次张手期间估计响应。桌角保护对照只统计取笔，保留所有无路径姿态。</p></div></div>
+</section>
+</main>
+<footer id="data">
+<p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 @@REPLAYS@@ 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>
+<nav aria-label="下载数据与说明">
+<a href="@@EVIDENCE@@episodes.csv">整机逐场 CSV</a><a href="@@EVIDENCE@@pickup.csv">取笔逐场 CSV</a><a href="@@EVIDENCE@@summary.json">汇总 JSON</a><a href="desk_mixed.json">影片时标</a>
+<a href="@@STACK@@">评分方法</a><a href="@@EDGE@@">端侧包</a><a href="@@METHOD@@">复现命令</a>
+</nav>
+</footer>
+<script id="study-data" type="application/json">@@JSON@@</script>
+<script>
+"use strict"
+const byId = id => document.getElementById(id)
+const data = JSON.parse(byId('study-data').textContent)
+const study = byId("study"), group = byId("group"), picker = byId("pair")
+const map = byId("deskmap")
+const levels = ["#ab4132","#bf771c","#057861"]
+const stages = {spin_1:"第一次转笔",spin_2:"第二次转笔",spin_3:"第三次转笔",
+    place:"自主放回",transfer:"交接",lift:"提起",seek:"定位",probe:"试提",approach:"接近",close:"合拢",nudge:"拨回",recover:"恢复",initial:"开场"}
+const reasons = {table:"笔与桌面",shaft:"笔与手指",desk_contact:"手指与桌面",other_collision:"其他碰撞",overspeed:"超速",torque_clip:"扭矩截断",veto:"保护停机"}
+const turnReason={interrupted:"运行中断", unsteady_wrist:"腕臂移动",other_hand:"另一只手接触",arc:"单圈转角",total:"累计转角",radius:"投影半径",mean:"投影均值",support:"支撑不足",catch_radius:"起步投影",brake_radius:"刹停投影",brake_angle:"刹停转角",brake_drift:"刹停角漂移",com_span:"重心移动",brake_support:"刹停支撑"}
+const fixed = n => n===null ? "未测" : (n>0?"+":"")+n.toFixed(2)
+const dictionary = a => Object.fromEntries(data.fields.map((k,i)=>[k,a[i]]))
+function setOptions(sel, items, selected) {
+    sel.replaceChildren(...items.map(([v,name])=>new Option(name,v)))
+    if(items.some(([v])=>String(v)===String(selected)))sel.value=selected
+}
+function elem(parent,tag,props={},text) {
+    const node=document.createElementNS("http://www.w3.org/2000/svg",tag)
+    Object.entries(props).forEach(([k,v])=>node.setAttribute(k,v))
+    if(text!==undefined)node.textContent=text
+    return parent.appendChild(node)
+}
+function pairInfo(a,b) {
+    const info=document.createElement("section")
+    info.className="pairrow"
+    const d=dictionary(a[b+8])
+    const score=d.success===1 ? "整场通过" : d.full_safe===0 ? "整场越界" : "未完成"
+    let html='<div class="rowtitle"><h3>'+(b===0?'A · −':'B · +')+a[7].toFixed(2)+' mm</h3>'
+    html+='<b class="'+(d.success?'positive':'negative')+'">'+score+' · '+(d.elapsed_ms/1000).toFixed(2)+' s</b></div>'
+    html+='<div class="tokens">'
+    for(let j=0;j<3;j++) {
+        const result=d.turn_pass[j]
+        const vote=d.sensor_votes[j]==="1"?"，传感许可":""
+        html+='<span class="'+(result==="1"?"yes":result==="0"?"no":"none")+'">'+(j+1)+(result==="1"?" 通过":result==="0"?" 失败":" 未转")+vote+'</span>'
+    }
+    html+='</div><p>重心估计 &nbsp; '+fixed(d.com_80ms_mm)+' → '+fixed(d.com_800ms_mm)+' mm</p>'
+    const failed=d.spin_reasons.split("|").map((v,i)=>{
+        if(!v || v==="pass")return ""
+        const name=v.split(",")[0].replace(/_[1-5]$/,"")
+        return "第 "+(i+1)+" 次 · "+(turnReason[name]||"物理评分")
+    }).filter(Boolean)
+    if(failed.length)html+='<p class="negative">'+failed.join("，")+'未达标。</p>'
+    html+='<p>取笔 '+d.pickup_attempts+' 次 · 拨回 '+d.nudges+' 次 · 放回 '+d.placements+' 次</p>'
+    if(d.first_violation_stage) {
+        html+='<p class="negative">'+(stages[d.first_violation_stage]||"动作")+'期间首次越界，发生在 '+(d.first_violation_ms/1000).toFixed(3)+' s。全场涉及'+d.violations.split('|').map(k=>reasons[k]||"限制").join("、")+'。</p>'
+    } else if(d.confirmed) html+='<p class="positive">传感许可结束，整场物理评分通过。</p>'
+    info.innerHTML=html
+    return info
+}
+function drawMap(pairs, item) {
+    map.replaceChildren()
+    const paper = elem(map,"g",{transform:"translate(38,22)"})
+    elem(paper,"rect",{x:0,y:0,width:585,height:330,fill:"#fcfdf9",stroke:"#94a8a2",rx:4})
+    for(let i=1;i<=4;i++)elem(paper,"line",{x1:117*i,y1:0,x2:117*i,y2:330,stroke:"#dae5df"})
+    for(let i=1;i<=2;i++)elem(paper,"line",{x1:0,y1:110*i,x2:585,y2:110*i,stroke:"#dae5df"})
+    elem(paper,"path",{d:"M 0,0 V -5 M 585,0 V -5 M 0,330 V 335 M 585,330 V 335",stroke:"#859e97"})
+    elem(paper,"text",{x:0,y:360},"1,170 × 660 mm")
+    elem(paper,"text",{x:293,y:360,"text-anchor":"middle"},"▲ 机器人")
+    elem(paper,"text",{x:585,y:360,"text-anchor":"end"},pairs.length+" 对")
+    const xy = p => [(585-p[3])*0.5,(817-p[2])*0.5]
+    for(const p of pairs) {
+        const [cx,cy]=xy(p)
+        const success=dictionary(p[8]).success+dictionary(p[9]).success
+        const g=elem(paper,"circle",{cx,cy,r:4.7,fill:levels[success],opacity:p[0]===item[0]?0.93:0.42,stroke:"#fcfdf9","stroke-width":0.9,class:"hit"})
+        elem(g,"title",{},data.groups[p[0]]+" #"+p[1]+" · "+success+" 支通过")
+        g.addEventListener("click",()=>selectGroup(p[0],p[1]))
+    }
+    const [x,y]=xy(item)
+    const angle= -90-item[4]*180/Math.PI
+    const pen=elem(paper,"g",{transform:"translate("+x+","+y+") rotate("+angle+")",class:"noselect"})
+    elem(pen,"circle",{r:10,fill:"none",stroke:"#101f24","stroke-width":1.7})
+    elem(pen,"rect",{x:-35.5,y:-3,width:71,height:6,rx:3,fill:"#101f24",stroke:"#fff","stroke-width":1.2})
+    const colors=["#648afa","#f674d6","#fb5045","#1ccb6b","#39ede9","#facc28"]
+    const shifts=[-60,-43,-27,27,43,60]
+    shifts.forEach((v,i)=>elem(pen,"rect",{x:v*0.5-1.5,y:-2.4,width:3,height:4.8,fill:colors[i]}))
+}
+function show() {
+    const rows=data.runs[study.value]
+    const a=rows.find(r=>r[0]===group.value&&r[1]===Number(picker.value))
+    const text=document.createElement("p")
+    text.id="pairinfo"
+    text.textContent=a[5].toFixed(2)+" g · 摩擦 "+a[6].toFixed(3)+" · 位置 ("+a[2].toFixed(1)+", "+a[3].toFixed(1)+") mm"
+    const detail=document.createElement("div")
+    detail.className="pairlist"
+    detail.append(pairInfo(a,0),pairInfo(a,1))
+    byId("detail").replaceChildren(text,detail)
+    drawMap(rows,a)
+}
+function selectGroup(key,number=0) {
+    group.value=key
+    const rows=data.runs[study.value].filter(r=>r[0]===key)
+    setOptions(picker,rows.map(p=>[p[1],"第 "+p[1]+" 对"]),number)
+    show()
+}
+function changeStudy(){
+    const keys=[...new Set(data.runs[study.value].map(p=>p[0]))]
+    byId("summary").innerHTML=data.tables[study.value]
+    setOptions(group,keys.map(k=>[k,data.groups[k]]),group.value||"mixed")
+    selectGroup(group.value,Number(picker.value))
+}
+setOptions(study,Object.entries(data.names),"desk")
+study.addEventListener("change",changeStudy)
+group.addEventListener("change",()=>selectGroup(group.value))
+picker.addEventListener("change",show)
+for(const [id,step] of [["prev",-1],["next",1]])byId(id).addEventListener("click",()=>{
+    picker.selectedIndex=(picker.selectedIndex+step+picker.length)%picker.length
+    show()
+})
+changeStudy()
+document.querySelectorAll("[data-film]").forEach(button=>button.addEventListener("click",()=>{
+    const film=data.films[Number(button.dataset.film)]
+    const video=byId("movie")
+    if(video.getAttribute("src")===film.name+".mp4"){
+        if(video.paused)video.play()
+        else video.pause()
+        return
+    }
+    video.pause()
+    video.poster=film.name+".jpg"
+    video.src=film.name+".mp4"
+    video.load()
+    byId("filmlink").href=video.src
+    byId("filmnote").textContent=film.note
+    document.querySelectorAll("[data-film]").forEach(b=>b.setAttribute("aria-pressed",String(button===b)))
+}))
+</script>
+</body>
+</html>

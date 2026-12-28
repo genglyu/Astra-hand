@@ -1,0 +1,83 @@
+# 桌面取笔、双手交接与固定腕转笔
+
+在 T800 Pro 机身和两只 Wave 01 手的 MuJoCo 模型上，从桌面拿起外观相同、内部配重相反的笔。模型看到六个色环和关节反馈，重量、摩擦、重心与接触标签由评测程序保留。每场最多三次转笔，成功要求一次连续五圈并停稳，且从开场到实际结束全程满足物理限制。
+
+[实验与限制](../../HAND_STACK.md) · [离线报告](../../reports/pen/index.html) · [同外观反配重视频](../../reports/pen/desk_mixed.mp4) · [端侧 NumPy 包](../../deploy/hand_edge/README.md)
+
+## 从仓库开始
+
+以下命令均从仓库根目录运行。独立入口不依赖其他研究的运行脚本。只查看数据需要 Python 3.10 或更新版本。端侧回放仅需 Python 与 NumPy。
+
+```bash
+research/pen/run.sh validate
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 deploy/hand_edge/hand_runtime.py --repeat 3
+```
+
+要运行完整仿真，使用具备 EGL 的 Linux 环境。Moying5090 上的验证版本为 Python 3.14.4、NumPy 2.5.5、MuJoCo 3.10.0。首次安装需要网络下载锁定版本的机体、手部资产及 [Python 依赖](../../requirements.txt)。复算已有权重无需 PyTorch。视频另外使用 FFmpeg、ffprobe、DejaVu Sans Mono 和 Noto Sans CJK 字体。
+
+```bash
+research/pen/run.sh setup
+research/pen/run.sh test
+research/pen/run.sh edge
+PEN_GL=nvidia research/pen/run.sh smoke
+```
+
+`smoke` 在随机命名的新文件夹运行 opposite 和 roll 各一对，保存电机流、相机样本和物理评分，再执行动力学重放、预测重算和端侧包导出。通过该命令表示校验链条走通，四支笔的任务成功数由评分结果给出。无 NVIDIA GPU 时用默认的 `PEN_GL=mesa` 单线程软件渲染。
+
+## 复现研究
+
+`OUT` 默认指向 `outputs/v5`。为保留原始批次，重新执行时选用新目录。主试验的 640 场按两个工作进程分片。长期任务可以设 `JOBS=1` 降低负载。数值细节可能随分片、渲染器及数值库改变。
+
+```bash
+export OUT=outputs/v5/new_run PEN_GL=nvidia JOBS=1
+JOBS=2 research/pen/run.sh desk
+for stage in forget slow pulse stop score forecast export; do
+    research/pen/run.sh "$stage"
+done
+research/pen/run.sh film
+```
+
+后续各项分别使用独立种子。使用同一个 `OUT` 生成完整汇总。
+
+```bash
+for stage in pickup coverage guidance reflex response grips; do
+    research/pen/run.sh "$stage"
+done
+PEN_GL=mesa research/pen/run.sh corners
+research/pen/run.sh evidence
+research/pen/run.sh site
+```
+
+也可以在空目录用 `OUT=outputs/v5/another_run PEN_GL=nvidia research/pen/run.sh full` 顺序运行所有阶段。此快捷命令统一使用所选渲染器和默认单进程，适合整套重跑。复核本批次时，优先使用上面按阶段选择的后端和分片。主任务及四个对照、响应与交接姿态试验均使用 NVIDIA EGL，桌角试验使用 Mesa。早期独立取笔、几何难例和跟踪对照未逐个保存 EGL 元数据。更换后端可能改变 RGB 边缘像素，在接触敏感的场景中会影响结果。
+
+| 阶段 | 固定种子 | 参数与产物 |
+|---|---:|---|
+| desk | 26122873 | 320 对，计划执行最多三次转笔。原始场景、动作事件和评分在 `desk/` |
+| forget、slow、pulse、stop | 26122873 | 每组取相同的 176 对，分别移除描述量记忆、关闭快速修正、更换动作权重、允许根据传感信息结束 |
+| score、forecast、export | 沿用桌面记录 | 物理重放与成对比较、20 ms 预判误差、离线端侧包和 ZIP |
+| pickup | 29678922 | 400 对独立取笔场景，允许自主调整位置 |
+| coverage | 38150699 | 2,400 个初始位置和朝向的几何检查，再对需要调整或无路径的姿态逐对实际取笔 |
+| guidance | 80731137 | 提前 38 ms、仅最新观测、提前 190 ms、每 160 ms 纠正、固定落点，各 192 对 |
+| reflex | 946985 | 3,072 个手指台架样本，比较五种策略。[平均动作校准](../../models/training/pinch_reference.npz)来自原训练集前 86% |
+| [response](RESPONSE.md) | 39102683 | 经由空载张手估计执行器响应，比较原始、联合修正及两项单独修正 |
+| [corners](CORNERS.md) | 39102737 | 48 对桌角笔，两种必要时拨回的策略，全部保留 |
+| [grips](GRIPS.md) | 39102853、39102854 | 48 对自然交接和随机交接目标对照。通过双手实际运动产生起转姿态 |
+| film、media | 首个 mixed 和 drop 对 | 以 1× 仿真原速渲染并逐帧校验两部中文影片。可用 `media` 单独验证 |
+| evidence、site | 沿用全部记录 | 重算 `evidence/` 下的两份逐场 CSV 和汇总，再生成可离线打开的 `index.html` |
+
+## 中断与复核
+
+遇到外部中止，先确认原进程已退出。恢复入口逐项检查协议、模型摘要、初始样本、全局编号与已完成结果，拒绝重复行。只执行缺少的场景，保留成功和失败记录、旧的分片文件以及 `recovery_*/history.json`。若最后一个场景在结果行写完前中止，整场重新开始，已完成的场景均不会重试。这个过程用于进程中断恢复，场内掉笔由控制器继续处理。
+
+```bash
+PEN_GL=nvidia research/pen/run.sh resume stop --preview
+PEN_GL=nvidia research/pen/run.sh resume stop
+research/pen/run.sh score
+```
+
+可将 `stop` 换成 `desk`、`forget`、`slow`、`pulse`、`response/calibrate`、`corners/base`、`grips/random` 等。新子试验恢复后运行 `.venv/bin/python scripts/hand_audit.py "$OUT/grips/random"`，最后一个参数对应恢复的目录。四场检查的恢复方式是把 `OUT` 指向该次 `smoke.*` 文件夹，再执行 `research/pen/run.sh resume smoke`。
+
+- 影片元数据 `desk_mixed.json` 和 `desk_drop.json` 的 `sensor_stop` 数组按次记录是否满足传感结束条件。这两场来自计划重复组，许可没有让原试验提前终止。逐场 CSV 中同名的单值字段表示当场实际依据传感许可结束。
+- 评分端 [desk_evidence.py](../../scripts/desk_evidence.py)复核完整状态机、每圈物理门槛、首个违规时刻、交接许可与配对。它同时验证已归档电机流的哈希与重放误差。原始全量轨迹仅保存在运行机 `outputs/`，仓库保留可复算的逐场指标、摘要和代表性影片。
+- [validate.py](validate.py)仅用标准库检查发布表的内容摘要、配对、分母、动作预算和累计成绩。它可以在无图形硬件、无仿真环境的机器上运行，不能替代从电机指令重新积分。
+- [hand_edge](../../deploy/hand_edge/README.md)回放手部网络、桌面跟踪、交接许可与结束判据。速度保护及制动使用仿真的无噪关节速度。身体伺服还使用理想关节状态和机器人动力学。尚未验证只有带噪角度、无速度通道的设备，也不包含真机驱动。
