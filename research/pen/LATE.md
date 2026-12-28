@@ -51,3 +51,5 @@ research/pen/run.sh late report
 表内 `probe_frames` 按 t = 80 ms 时真正收到且具有双端拟合的图像数计，`exposed_valid` 给出最终收齐时有效的图像数。局部轴分量用 `before_axis_mm`、`after_axis_mm` 表示，乘 `direction` 即为笔轴方向的 `com_80ms_mm`、`com_800ms_mm`。以上由同一固定模型产生。桌面坐标、真偏重、接触和命令后的实际位姿只用于复核。
 
 `vs_ontime_*` 与 `vs_late_*` 逐场对比原时序和原缺测策略。各字段中的 `request` 代表 22 维请求，`motor` 代表真正送入物理引擎的 22 维手指电机目标，`angle` 是推进这次电机指令后的 22 维实际关节角。均相减后取绝对值最大值，单位为度。`first` 为 t = 80 ms 的首包，`prearrival` 为 t = 80 至 110 ms 的 31 个包，`settle` 为首 240 个包，`turn` 为含五圈和制动的首轮 3,360 个包。`*_turn_ms` 和 `*_joint` 对应全段最大差最早出现的时刻和该时刻最小轴号。实际关节角的时间戳比命令晚 1 ms。两条完全相同的序列全为零，时间取第一个时间戳。
+
+`late report original` 会在 `$OUT/late` 中写入 `late_original.csv`、`late_original.json` 和 `late_original_trace.csv`。全量 `late report` 将文件名前缀改为 `late_probe`。逐毫秒轨迹表使用同一时间轴，对比历史 81 的原时序与原缺测处理。每一行给出三个信号各自在 22 个轴中的最大差及对应轴号。t = 80 ms 时关节还没响应首包，t = 3,440 ms 只有最后一包执行完的角度，两个命令字段留空。

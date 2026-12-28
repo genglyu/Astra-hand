@@ -177,6 +177,7 @@ def diagnostics(path, row, mode, actor, sense):
             "request": expected["commands"][PROBE:].copy(),
             "motor": u[origin:stop, 22 * side : 22 * (side + 1)].copy(),
             "angle": q[origin + 1 : stop + 1, MOTORS[side]].copy(),
+            "start_angles": q[origin, MOTORS[side]].copy(),
             "measurements": np.stack([e for _, e in measurements]),
         }
 
@@ -228,7 +229,21 @@ def paired_details(folder, lookup, actor, sense):
             and lookup["late"]["onset_audit"] == lookup[mode]["onset_audit"]
         ):
             assert lookup[mode]["landing_audit"] == lookup["late"]["landing_audit"]
-    return details
+    return details, traces
+
+
+def pilot_trace(a, b):
+    """Envelope at each real timestamp. Joint angles trail their requests by 1 ms."""
+    rows = [{"t_ms": t} for t in range(PROBE, PROBE + END + 1)]
+    for signal in ("request", "motor", "angle"):
+        diff = np.rad2deg(np.abs(a[signal] - b[signal]))
+        if signal == "angle":
+            first = np.rad2deg(np.abs(a["start_angles"] - b["start_angles"]))
+            diff = np.vstack((first, diff))
+        for i, row in enumerate(rows):
+            row[signal + "_deg"] = float(diff[i].max()) if i < len(diff) else None
+            row[signal + "_joint"] = int(diff[i].argmax()) if i < len(diff) else None
+    return rows
 
 
 def notes(rows):
@@ -329,7 +344,10 @@ def report(root, original_only=False):
             record = {k: collection[k][i] for k in MODES}
             if shard == "original":
                 out["historical_match"] = compare_legacy(root, record["ontime"])
-            detail = paired_details(base / shard, record, actor, sense)
+            detail, traces = paired_details(base / shard, record, actor, sense)
+            if shard == "original":
+                series = pilot_trace(traces["ontime"], traces["late"])
+
             for mode in MODES:
                 all_rows.append({"shard": shard, **detail[mode]})
             print(
@@ -356,6 +374,9 @@ def report(root, original_only=False):
             for a, b in (("late", "ontime"), ("preview", "late"), ("preview", "ontime"))
         }
     stem = "late_original" if original_only else "late_probe"
+    trace_path = base / (stem + "_trace.csv")
+    write_table(trace_path, series)
+    out["trace_sha256"] = checksum(trace_path)
     csv_path = base / (stem + ".csv")
     keys = list(dict.fromkeys(k for r in all_rows for k in r))
     write_table(csv_path, [{k: r.get(k) for k in keys} for r in all_rows])

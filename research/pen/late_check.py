@@ -67,6 +67,33 @@ def inspect(row):
                 assert spans[-1] == 0.0
 
 
+def trace_check(path, meta, late):
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == meta["trace_sha256"]
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert [int(r["t_ms"]) for r in rows] == list(range(80, 3441))
+    for key in ("request", "motor", "angle"):
+        values = rows[1:] if key == "angle" else rows[:-1]
+        for n, field in (
+            (1, "first"),
+            (31, "prearrival"),
+            (240, "settle"),
+            (3360, "turn"),
+        ):
+            peak = max(float(r[key + "_deg"]) for r in values[:n])
+            assert peak == float(late[f"vs_ontime_{key}_{field}_deg"])
+        maximum = max(values, key=lambda r: float(r[key + "_deg"]))
+        assert maximum["t_ms"] == late[f"vs_ontime_{key}_turn_ms"]
+        assert maximum[key + "_joint"] == late[f"vs_ontime_{key}_joint"]
+        assert all(
+            0 <= int(r[key + "_joint"]) < 22 and float(r[key + "_deg"]) >= 0
+            for r in values
+        )
+    if late["prefix_match"] == "1":
+        assert float(rows[0]["angle_deg"]) == 0.0
+    assert not rows[-1]["request_deg"] and not rows[-1]["motor_deg"]
+
+
 def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast):
     meta = json.loads((folder / "late_probe.json").read_text())
     path = folder / "late_probe.csv"
@@ -98,6 +125,7 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
     assert [r["run"] for r in pilot] == list(MODES) and all(
         r["id"] == "81" for r in pilot
     )
+    trace_check(folder / "late_probe_trace.csv", meta, pilot[1])
     reference = runs["response/relieve"][81]
     for row in pilot:
         same_initial(row, reference)
