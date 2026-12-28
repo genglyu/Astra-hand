@@ -115,6 +115,20 @@ def check_desk(label, rows, stats):
             sum(int(r["success"]) for r in a if int(r["sign"]) == sign)
             for sign in (-1, 1)
         ]
+        if "tip_draw_scenes" in s:
+            assert s["tip_draw_scenes"] == sum(
+                "tip_draw" in r["adjustment_actions"].split("|") for r in a
+            )
+            assert s["with_reposition"] == sum(int(r["placements"]) > 0 for r in a)
+            assert s["with_nudge"] == sum(int(r["nudges"]) > 0 for r in a)
+            for r in a:
+                steps = (
+                    r["adjustment_actions"].split("|")
+                    if r["adjustment_actions"]
+                    else []
+                )
+                assert len(steps) == int(r["nudges"])
+                assert "tip_draw" not in steps or label == "corner_spin/guard"
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
                 int(r["success"]) and not int(r["placements"]) for r in a
@@ -194,6 +208,100 @@ def check_probe(runs, scores):
                     assert abs(mae - s["mae_mm"]) < 6e-6
 
 
+def check_intervention(rows, result):
+    assert result["logged"] == sum(bool(r["max_advance_ms"]) for r in rows)
+    assert result["advance_scenes"] == sum(
+        int(r["max_advance_ms"] or 0) > 0 for r in rows
+    )
+    assert result["relief_scenes"] == sum(int(r["relief_ms"] or 0) > 0 for r in rows)
+    assert result["relief_ms"] == sum(int(r["relief_ms"] or 0) for r in rows)
+
+
+def check_response(runs, result):
+    for group, select in (
+        ("fault", lambda r: r["group"] in ("hardware", "recovery")),
+        ("nominal", lambda r: r["group"] not in ("hardware", "recovery")),
+        ("all", lambda r: True),
+    ):
+        both = [r for r in runs["response/calibrate"] if select(r)]
+        old = [r for r in runs["response/adaptive"] if select(r)]
+        stats = result[group]
+        count(both, stats["calibrate"])
+        count(old, stats["adaptive"])
+        check_intervention(both, stats["applied"])
+        if group == "all":
+            continue
+        keys = {
+            (r["group"], r["pair"], r["sign"])
+            for r in runs["response/lead"]
+            if select(r)
+        }
+        for name, arm in result["factorial_" + group].items():
+            rows = [
+                r
+                for r in runs["response/" + name]
+                if (r["group"], r["pair"], r["sign"]) in keys
+            ]
+            assert len(rows) == len(keys)
+            count(rows, arm["counts"])
+            check_intervention(rows, arm["applied"])
+
+
+def check_diagnostics(folder, meta):
+    files = [folder / "load_probe.json", folder / "load_release.json"]
+    if any(p.exists() for p in files) and "probe" in meta:
+        for p, ms in zip(files, (0, 175), strict=True):
+            diag = json.loads(p.read_text(encoding="utf-8"))
+            assert diag["probe_ms"] == 80 and diag["reversal_ms_before_probe"] == ms
+            assert diag["model_sha256"] == meta["probe"]["model_sha256"]
+            seen = set()
+            for name, g in diag["groups"].items():
+                source = meta["sources"][name]
+                assert source["seed"] == g["seed"]
+                assert g["n"] == len(g["rows"])
+                for row in g["rows"]:
+                    assert (
+                        source["motor_replays"][row["archive"]] == row["archive_sha256"]
+                    )
+                    assert row["reference_position_max_abs"] <= 1e-9
+                    seen.add(row["pose_sha256"])
+                deltas = [
+                    r["estimated_plus_mm"] - r["estimated_minus_mm"] for r in g["rows"]
+                ]
+                assert sum(d > 0 for d in deltas) == g["paired_difference"]["correct"]
+                assert (
+                    sum(
+                        r["estimated_minus_mm"] < 0 < r["estimated_plus_mm"]
+                        for r in g["rows"]
+                    )
+                    == g["both_correct"]
+                )
+            assert (
+                len(seen)
+                == diag["distinct_poses"]
+                == sum(g["n"] for g in diag["groups"].values())
+            )
+    single = folder / "custom_pair.json"
+    if single.exists():
+        doc = json.loads(single.read_text(encoding="utf-8"))
+        raw = (folder / "custom_pair.csv").read_bytes()
+        assert doc["csv_sha256"] == hashlib.sha256(raw).hexdigest()
+        assert (
+            doc["verified"]["raw_archives_checked"] == 2
+            and doc["verified"]["max_abs_error"] <= 1e-9
+        )
+        custom = list(csv.DictReader(raw.decode("utf-8").splitlines()))
+        assert len(custom) == 2
+        for case, row in zip(doc["protocol"]["cases"], custom, strict=True):
+            assert case["sign"] == int(row["sign"])
+            assert abs(case["z"][1] - float(row["com_mm"])) <= 1e-6
+            assert int(row["success"]) == int(
+                int(row["full_safe"])
+                and int(row["transfer_gate"])
+                and "1" in row["turn_pass"]
+            )
+
+
 def validate(folder, partial=False):
     if not __debug__:
         raise RuntimeError("Enable assertions for evidence checks")
@@ -222,6 +330,25 @@ def validate(folder, partial=False):
     )
     for label, rows in runs.items():
         check_desk(label, rows, meta["groups"][label])
+    check_diagnostics(folder, meta)
+    if "response" in meta:
+        check_response(runs, meta["response"])
+    if "corner_spin" in meta:
+        for a, b in zip(
+            runs["corner_spin/base"], runs["corner_spin/guard"], strict=True
+        ):
+            for k in a:
+                if k.startswith("target_") or k in (
+                    "id",
+                    "sign",
+                    "mass_g",
+                    "com_mm",
+                    "mu",
+                    "x_mm",
+                    "y_mm",
+                    "yaw_rad",
+                ):
+                    assert a[k] == b[k]
     if "probe" in meta:
         check_probe(runs, meta["probe"])
     elif not partial:
