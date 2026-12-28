@@ -31,6 +31,7 @@ from pen_policy import END
 from pick_check import cases
 from pick_corner import corner_cases
 from pick_world import OUT, ROOT
+from table_vision import DECK
 
 REPORT = ROOT / "reports/pen"
 COMPARE = ("forget", "slow", "pulse", "stop")
@@ -38,6 +39,7 @@ RESPONSE = ("adaptive", "calibrate", "lead", "relieve")
 FAULT = ("hardware", "recovery")
 CORNERS = ("corners/base", "corners/guard")
 GRIPS = ("grips/nominal", "grips/random")
+PROBES = ("probe/default", "probe/fused")
 
 
 def protocol(kind):
@@ -53,6 +55,8 @@ def protocol(kind):
             "area": 40,
             "rim": 24,
         }
+    if kind in PROBES:
+        return 39102913, {"opposite": 16, "mixed": 24, "hardware": 8}
     if kind in GRIPS:
         return 39102853, {"opposite": 24, "mixed": 24}
     if kind in COMPARE:
@@ -284,12 +288,16 @@ def check_source(root, kind):
             else "adaptive"
         )
         assert cfg["stop_on_confidence"] == (
-            kind == "stop" or kind.startswith("response/") or kind in GRIPS
+            kind == "stop" or kind.startswith("response/") or kind in (*GRIPS, *PROBES)
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
-        assert cfg.get("isolated_planner", False) == (kind in GRIPS)
-        if kind == "grips/random":
-            assert cfg["grip_seed"] == 39102854
+        assert cfg.get("isolated_planner", False) == (kind in (*GRIPS, *PROBES))
+        if kind == "probe/fused":
+            assert cfg["probe_load"] == sha(ROOT / "models/training/probe_load.npz")
+        else:
+            assert "probe_load" not in cfg
+        if kind == "grips/random" or kind in PROBES:
+            assert cfg["grip_seed"] == (39102914 if kind in PROBES else 39102854)
             assert cfg["grip_delta_mm_deg"] == perturbations(
                 cfg["grip_seed"], cfg["cases"]
             )
@@ -307,9 +315,25 @@ def check_source(root, kind):
             path.name if kind.startswith("guidance/") else "predict"
         )
         assert cfg["period"] == 32 and cfg["delay"] == 24
-        assert all(
-            r["success"] == (r["declared"] and r["held"] and r["safe"]) for r in rows
-        )
+        for r in rows:
+            holds = [e["t"] for e in r["events"] if e["state"] == "held"]
+            end = holds[-1] if holds else r["elapsed_ms"]
+            assert r["declared"] == bool(holds)
+            assert r["held"] == (
+                end >= 300
+                and r["min_rise_mm"] > 70
+                and r["holding"] > 0.9
+                and r["drift_mm"] < 4
+                and r["tilt_deg"] < 12
+            )
+            assert r["safe"] == (
+                max(r["depth_mm"]) < 1.3
+                and r["depth_mm"][3] < 0.12
+                and r["speed"] <= 1.0
+                and not r["clips"]
+                and r["result"] != "veto"
+            )
+            assert r["success"] == (r["declared"] and r["held"] and r["safe"])
     scores = read(path / "metrics.json")
     for name, a in groups(rows):
         assert scores[name]["n"] == len(a)
@@ -438,6 +462,7 @@ def compact(source, r, variations=None):
         "placements": r["regrips"],
         "nudges": r["nudges"],
         "forced_release_ms": r["drop_ms"],
+        "final_height_mm": round(r["last_mm"][2] - 1000 * DECK, 5),
         "recoveries": "|".join(e["reason"] for e in slips),
         "transfers": sum(bool(e.get("approved")) for e in transfers),
         "spin_attempts": len(a),
@@ -475,6 +500,7 @@ def compact(source, r, variations=None):
                 strict=True,
             )
         },
+        "probe_frames": spins[0].get("probe_valid") if spins else None,
         "com_80ms_mm": offset("before"),
         "com_800ms_mm": offset("after"),
         "spin_reasons": "|".join(",".join(t["reasons"]) or "pass" for t in a),
@@ -602,6 +628,7 @@ def counts(rows):
         "with_reposition": sum(r["regrips"] > 0 for r in rows),
         "with_repeat_pick": sum(r["tries"] > 1 for r in rows),
         "forced_open": sum(r["drop_ms"] is not None for r in rows),
+        "ended_below_desk": sum(r["last_mm"][2] < 1000 * DECK for r in rows),
         "max_waist_arm_mrad": max((s["wrist_mrad"] for s in turns), default=None),
         "other_hand_ms": sum(s["other_hand_ms"] for s in turns),
         "before": errors(pre),
@@ -728,6 +755,7 @@ def pickup(root, sources, out, partial, core=False):
                 sum(r["success"] and r["tries"] <= i for r in data) for i in (1, 2, 3)
             ],
             "false_accept": sum(r["declared"] and not r["held"] for r in data),
+            "ended_below_desk": sum(r["last_mm"][2] < 1000 * DECK for r in data),
             "safe": sum(r["safe"] for r in data),
             "median_ms": float(np.median([r["elapsed_ms"] for r in data])),
             "failures": dict(
@@ -773,6 +801,11 @@ def pickup(root, sources, out, partial, core=False):
                 "held": int(r["held"]),
                 "reason": r["reason"],
                 "elapsed_ms": r["elapsed_ms"],
+                "final_height_mm": round(r["last_mm"][2] - 1000 * DECK, 5),
+                "min_rise_mm": r["min_rise_mm"],
+                "holding": r["holding"],
+                "drift_mm": r["drift_mm"],
+                "tilt_deg": r["tilt_deg"],
                 "x_mm": round(c["xy"][0] * 1000, 4),
                 "y_mm": round(c["xy"][1] * 1000, 4),
             }
@@ -895,7 +928,13 @@ def report(root, out, partial=False, core=False):
     sources = evidence["sources"]
     study = {}
     all_rows = []
-    for name in ("desk", *COMPARE, *["response/" + x for x in RESPONSE], *GRIPS):
+    for name in (
+        "desk",
+        *COMPARE,
+        *["response/" + x for x in RESPONSE],
+        *GRIPS,
+        *PROBES,
+    ):
         if core and name not in ("desk", *COMPARE):
             continue
         path = root / name
@@ -940,6 +979,12 @@ def report(root, out, partial=False, core=False):
                 ]
             ),
         }
+    if all(name in study for name in PROBES):
+        from pass_load_scores import evaluate
+
+        default, fused = (study[name] for name in PROBES)
+        evidence["probe"] = evaluate(root / "probe", default, fused)
+        evidence["probe"]["contrast"] = comparison(fused, default)
     write_table(out / "episodes.csv", all_rows)
     evidence["forecast"] = forecast(root, study["desk"])
     evidence["pickup"] = pickup(root, sources, out, partial, core)

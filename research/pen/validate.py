@@ -20,6 +20,8 @@ DESK = {
     "response/relieve": 92,
     "grips/nominal": 96,
     "grips/random": 96,
+    "probe/default": 96,
+    "probe/fused": 96,
 }
 PICKUP = {
     "pickup": 800,
@@ -52,7 +54,7 @@ def table(path, meta):
             for key in a:
                 if key.startswith("target_"):
                     assert a[key] == b[key] and bool(a[key]) == (
-                        label == "grips/random"
+                        label == "grips/random" or label.startswith("probe/")
                     )
             token = a["group"], a["pair"]
             assert token not in seen
@@ -64,6 +66,10 @@ def count(rows, scores):
     assert scores["n"] == len(rows) > 0
     passed = [int(r["success"]) for r in rows]
     assert scores["success"] == sum(passed)
+    if "final_height_mm" in rows[0]:
+        assert scores["ended_below_desk"] == sum(
+            float(r["final_height_mm"]) < 0 for r in rows
+        )
     assert scores["both"] == sum(
         x * y for x, y in zip(passed[::2], passed[1::2], strict=True)
     )
@@ -91,7 +97,7 @@ def check_desk(label, rows, stats):
         assert int(r["success"]) == passed
         assert not passed or int(r["five_before_brake"])
         stop = (
-            label == "stop" or label.startswith(("response/", "grips/"))
+            label == "stop" or label.startswith(("response/", "grips/", "probe/"))
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
         if stop:
@@ -127,6 +133,48 @@ def check_desk(label, rows, stats):
             assert sum(int(r[field]) for r in a) == s[key]
 
 
+def check_probe(runs, scores):
+    baseline, candidate = (runs["probe/" + name] for name in ("default", "fused"))
+    assert len(baseline) == len(candidate) == scores["n"]
+    for a, b in zip(baseline, candidate, strict=True):
+        for key in a:
+            if key.startswith(("start_", "target_")) or key in (
+                "id",
+                "pair",
+                "group",
+                "sign",
+                "mass_g",
+                "com_mm",
+                "mu",
+                "x_mm",
+                "y_mm",
+                "yaw_rad",
+                "probe_frames",
+            ):
+                assert a[key] == b[key]
+        if a["com_80ms_mm"] and int(a["probe_frames"]) >= 2:
+            assert a["com_80ms_mm"] == b["com_80ms_mm"]
+    for name, rows in (("default", baseline), ("fused", candidate)):
+        samples = [r for r in rows if r["com_80ms_mm"]]
+        assert len(samples) == scores["paired_samples"]
+        for view in ("all", "missing"):
+            group = [r for r in samples if view == "all" or int(r["probe_frames"]) < 2]
+            for direction, key in ((0, "both_signs"), (-1, "minus"), (1, "plus")):
+                x = [r for r in group if direction == 0 or int(r["sign"]) == direction]
+                vals = [int(r["sign"]) * float(r["com_80ms_mm"]) for r in x]
+                s = scores[name][view][key]
+                assert len(vals) == s["n"]
+                assert sum(v > 0 for v in vals) == s["correct"]
+                assert sum(v < 0 for v in vals) == s["wrong"]
+                assert vals.count(0) == s["abstained"]
+                assert sum(int(r["success"]) for r in x) == s["success"]
+                if vals:
+                    mae = statistics.mean(
+                        abs(float(r["com_80ms_mm"]) - float(r["com_mm"])) for r in x
+                    )
+                    assert abs(mae - s["mae_mm"]) < 6e-6
+
+
 def validate(folder, partial=False):
     if not __debug__:
         raise RuntimeError("Enable assertions for evidence checks")
@@ -155,6 +203,10 @@ def validate(folder, partial=False):
     )
     for label, rows in runs.items():
         check_desk(label, rows, meta["groups"][label])
+    if "probe" in meta:
+        check_probe(runs, meta["probe"])
+    elif not partial:
+        assert "probe/fused" not in runs
     for label, rows in pickup.items():
         scores = meta["pickup"][label]
         count(rows, scores)

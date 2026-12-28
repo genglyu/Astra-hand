@@ -119,6 +119,10 @@ class Exchange(Motion):
             if self.calibration is None
             else CalibratedStream(net, memory, observer, *self.calibration)
         )
+        if "load_weight" in net and memory is None:
+            from pass_load import LoadController
+
+            ctrl.agent = LoadController(net)
         duration = PROBE + END
         u = support_rows(io.current, duration)
         if takeoff:

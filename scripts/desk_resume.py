@@ -14,7 +14,15 @@ from types import SimpleNamespace
 
 import desk_trial
 import pick_check
-from desk_evidence import COMPARE, CORNERS, GRIPS, RESPONSE, check_episode, protocol
+from desk_evidence import (
+    COMPARE,
+    CORNERS,
+    GRIPS,
+    PROBES,
+    RESPONSE,
+    check_episode,
+    protocol,
+)
 from hand_stats import read
 from pass_path import OFFSET
 from pass_variation import perturbations
@@ -30,6 +38,7 @@ KINDS = (
     *("response/" + name for name in RESPONSE),
     *CORNERS,
     *GRIPS,
+    *PROBES,
 )
 
 
@@ -95,15 +104,20 @@ def options(kind, folder, cfg):
         "policy": kind.split("/")[-1]
         if study or kind in ("forget", "slow")
         else "adaptive",
-        "stop_on_confidence": kind == "stop" or study or kind in GRIPS,
+        "stop_on_confidence": kind == "stop" or study or kind in (*GRIPS, *PROBES),
         "carry_prior": checksum(PRIOR),
     }
-    if kind in GRIPS:
+    probe = None
+    if kind == "probe/fused":
+        probe = ROOT / "models/training/probe_load.npz"
+        expected["probe_load"] = checksum(probe)
+    if kind in (*GRIPS, *PROBES):
         expected.update(isolated_planner=True)
-    if kind == "grips/random":
+    if kind == "grips/random" or kind in PROBES:
+        grip_seed = 39102914 if kind in PROBES else 39102854
         expected.update(
-            grip_seed=39102854,
-            grip_delta_mm_deg=perturbations(39102854, expected["cases"]),
+            grip_seed=grip_seed,
+            grip_delta_mm_deg=perturbations(grip_seed, expected["cases"]),
         )
     assert cfg == expected, "frozen protocol or model differs"
     return SimpleNamespace(
@@ -115,7 +129,8 @@ def options(kind, folder, cfg):
                 "pick": grip,
                 "actor": actor,
                 "sense": sense,
-                "samples": kind in ("desk", "smoke"),
+                "samples": kind in ("desk", "smoke", *PROBES),
+                "probe_load": probe,
                 "no_prior": False,
                 "stop": cfg["stop_on_confidence"],
             }

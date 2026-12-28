@@ -28,6 +28,15 @@ def run(args, rows, index, moving):
     io.trace_sensors = args.samples
     ik = HandoverSolver(io.model, prior=None if args.no_prior else PRIOR)
     actor = dict(np.load(args.actor))
+    if getattr(args, "probe_load", None):
+        from pass_load import KEYS
+
+        if args.policy != "adaptive":
+            raise ValueError("The probe study requires the base adaptive policy")
+        with np.load(args.probe_load, allow_pickle=False) as extra:
+            if tuple(extra.files) != KEYS or set(extra.files) & set(actor):
+                raise ValueError("Unexpected probe weights")
+            actor.update(extra)
     net = dict(np.load(args.pick))
     mission = Mission(pickups=args.pickups, attempts=args.attempts)
     observer = dict(np.load(args.sense)) if args.sense else None
@@ -141,6 +150,9 @@ def main():
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--pick", type=Path, default=WEIGHTS)
     ap.add_argument("--actor", type=Path, default=ACTOR)
+    ap.add_argument(
+        "--probe-load", type=Path, help="Optional load estimate on missing images"
+    )
     ap.add_argument("--record", type=int, default=0)
     ap.add_argument("--pickups", type=int, default=3)
     ap.add_argument("--attempts", type=int, default=3)
@@ -214,6 +226,7 @@ def main():
             "moving": moving,
             "pick": checksum(args.pick),
             "actor": checksum(args.actor),
+            **({"probe_load": checksum(args.probe_load)} if args.probe_load else {}),
             "guidance": args.guidance,
             "offset": OFFSET,
             "pickups": args.pickups,
