@@ -214,6 +214,7 @@ def check_continuation(root, name="continuation", source="return"):
 
 
 def check_progression(root):
+    import skill_closure
     import skill_continue
 
     rows = [
@@ -238,6 +239,7 @@ def check_progression(root):
         )
         assert row["score"]["passed"] == (not row["score"]["failures"])
     data = json.loads((root / "continuation.json").read_text())
+    skill_closure.check(json.loads((root / "closure.json").read_text()), rows)
     assert rows[3] == skill_continue.compact(data["report"])
     brake = json.loads((root / "continuation_brake.json").read_text())["report"]
     assert rows[4] == skill_continue.compact(brake)

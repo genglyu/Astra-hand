@@ -34,9 +34,23 @@ class Record:
         assert self.force.shape == (len(self.q) - 1, 7)
         assert sha(self.q) == self.score["state_sha256"]
         assert sha(self.rgb) == self.score["camera_sha256"]
-        self.photos = self.entry["images"] + self.policy["wrist"]
+        self.cycle = self.score.get("return", self.score)
+        self.first = self.cycle.get("handoff", self.cycle)
+        self.photos = (
+            self.entry["images"]
+            + self.policy["wrist"]
+            + self.policy.get("return", [])
+            + self.policy.get("demo", [])
+        )
         assert [p["ms"] for p in self.photos] == self.ms.tolist()
         self.center = desk(self.q[:: self.n, NQ : NQ + 3]) - [0, 0, self.sample.height]
+
+    def verify_audit(self, path):
+        audit = json.loads(path.read_text())
+        assert self.report == audit["report"]
+        digests = audit["audit"]["reconstructed"]
+        for key, values in (("qpos", self.q), ("rgb", self.rgb), ("force", self.force)):
+            assert sha(values) == digests[key]
 
     def latest(self, ms):
         return next(
@@ -72,7 +86,23 @@ def angle(rec, ms):
         return here + [0, 0, 1], 2 + 19 * a, 15 - 13 * a, 78
     if ms < t.get("restore", np.inf) + 320:
         return here + [0, 0, 26], 13, 11, 213
-    return here + [0, 0, 8], -96, -24, 116
+    if ms < t.get("ret_wait", np.inf):
+        return here + [0, 0, 8], -96, -24, 116
+    if ms < t.get("ret_aim", np.inf):
+        a = ramp(ms, t["ret_wait"], t.get("ret_aim", t["end"]))
+        return here + [0, 0, 6], -92, 6 - 22 * a, 206 - 55 * a
+    if ms < t.get("ret_away", np.inf):
+        a = ramp(ms, t["ret_aim"], t.get("ret_open", t["end"]))
+        return here + [0, 0, 2], 66 - 3 * a, 12, 110 - 34 * a
+    if ms < t.get("ret_back", np.inf):
+        return here + [0, 0, 5], -92, 12, 184
+    if ms < t.get("demo_align", np.inf):
+        return here + [0, 0, 6], -92, -20, 114
+    if ms < t.get("demo_rim", np.inf):
+        return here + [0, 0, 6], -92, 12, 193
+    if ms < t.get("demo_show", np.inf):
+        return here + [0, 0, 2], 64, 12, 86
+    return here + [0, 0, 8], -96, -24, 142
 
 
 def stage(rec, ms):
@@ -113,12 +143,42 @@ def stage(rec, ms):
         return "右手松开", "左手接稳后，右手拇指和食指分开"
     if ms < t.get("restore", np.inf):
         return "左手持币", "右手完全撤开，左腕再次识别币面"
-    if ms < t["end"] - 560:
+    if ms < t.get("ret_wait", t["end"]) - 560:
         return "回到交接点", "左臂移到原双手演示的交接位置"
-    return (
-        "左手持稳",
-        f"币心距交接点 {rec.score['error_mm']:.2f} mm，法向偏差 {rec.score['normal_deg']:.2f}°",
-    )
+    if ms < t.get("ret_wait", np.inf):
+        return (
+            "左手持稳",
+            f"币心距交接点 {rec.first['error_mm']:.2f} mm，法向偏差 {rec.first['normal_deg']:.2f}°",
+        )
+    if ms < t.get("ret_align", np.inf):
+        return "换指位", "左手保持夹边，右手张开并换到另一条直径"
+    if ms < t.get("ret_aim", np.inf):
+        return "右手接近", "用双腕同一时刻的画面估计右手夹点偏移"
+    if ms < t.get("ret_rim", np.inf):
+        shift = np.linalg.norm(log["return_shift_mm"])
+        return "双目校正", f"右臂按估计的 {shift:.2f} mm 偏移调整，再看两帧"
+    if ms < t.get("ret_open", np.inf):
+        return "右手夹边", "检查双腕图像和右手指距，左手继续承重"
+    if ms < t.get("ret_away", np.inf):
+        return "左手松开", "确认右手夹稳，左手拇指和食指分开"
+    if ms < t.get("ret_back", np.inf):
+        return "左手退回", "左手退出，回到原演示中的等候位置"
+    if ms < t.get("ready", np.inf):
+        return "恢复起姿", "右手夹着币缘回到原演示的发币位置"
+    if ms < t.get("demo_align", np.inf):
+        return "起姿复核", "保持 200 ms，核对右腕图像和关节读数"
+    if ms < t.get("demo_rim", np.inf):
+        if ms >= t.get("demo_fit", np.inf):
+            shift = np.linalg.norm(log["demo_align_mm"])
+            return "双目校正", f"按测得的 {shift:.2f} mm 偏移调整左臂，再看两帧"
+        return "再次接近", "从原演示右手起姿继续，左手再次接近"
+    if ms < t.get("demo_open", np.inf):
+        if ms >= t.get("demo_settle", np.inf):
+            return "复查指距", "保持四指夹紧，等待 150 ms 并重拍"
+        return "左手再夹", "双腕分别观察，左手沿币缘合拢"
+    if ms < t.get("demo_show", np.inf):
+        return "右手松开", "左手接稳后，再次松开右手"
+    return "左手展示", "右手撤回，左手将同一枚硬币带离交接点"
 
 
 def frame(view, ms):
@@ -126,14 +186,29 @@ def frame(view, ms):
     t = rec.times
     im = Image.new("RGB", (1600, 900), BG)
     draw, put = layout(im)
-    put(36, 54, "从桌面到币缘交接", 39, face="bold")
-    put(404, 60, "一枚自由硬币    /    连续动力学    /    实速", 24, MUTED)
+    title = "从桌面到币缘交接"
+    if "return" in rec.policy:
+        title = "从桌面取币再回传" if "demo" not in rec.policy else "取币与三次交接"
+    put(36, 54, title, 39, face="bold")
+    subject = "从桌面取币" if "demo" in rec.policy else "一枚自由硬币"
+    put(404, 60, subject + "    /    连续动力学    /    实速", 24, MUTED)
     put(1564, 58, "T800 PRO   /   2 × WAVE 01    ·    MuJoCo", 22, MUTED, "mono", "rm")
     im.paste(view.image(ms, *angle(rec, ms)), (36, 110))
     left, right = 1136, 1564
     idx = rec.latest(ms)
     wrist = idx is not None and "stage" in rec.photos[idx]
-    put(left, 126, "左腕最近一帧" if wrist else "俯视最近一帧", 23, face="bold")
+    photo = rec.photos[idx] if idx is not None else None
+    dual = wrist and (
+        photo["stage"].startswith(("ret_", "demo_")) or photo["stage"] == "ready"
+    )
+    stereo = dual and len(photo["reading"]) == 2
+    right_hand = dual and not photo["stage"].startswith("demo_")
+    label = "俯视最近一帧"
+    if wrist:
+        label = "右腕最近一帧" if right_hand else "左腕最近一帧"
+    if stereo:
+        label = "双腕同步图像"
+    put(left, 126, label, 23, face="bold")
     draw.rectangle((left, 162, right, 504), PANEL)
     if idx is None:
         put(1350, 323, "等待首组图像", 22, MUTED, anchor="mm")
@@ -148,19 +223,50 @@ def frame(view, ms):
             "rm",
         )
         rgb = rec.rgb[idx]
-        small = Image.fromarray(crop(rgb) if wrist else rgb)
-        im.paste(
-            small.resize((428, 268 if wrist else 342), Image.Resampling.LANCZOS),
-            (left, 162),
-        )
+        if dual:
+            a, b = np.split(rgb.transpose(1, 0, 2), 2, axis=0)
+        if stereo:
+            for j, (image, side, color) in enumerate(
+                ((a, "左腕", AMBER), (b, "右腕", MINT))
+            ):
+                x = left + j * 218
+                im.paste(
+                    Image.fromarray(image).resize((210, 131), Image.Resampling.LANCZOS),
+                    (x, 162),
+                )
+                put(x + 105, 320, side, 21, color, anchor="mm")
+            if "fit" in photo and photo["fit"]["accepted"]:
+                side = "right" if right_hand else "left"
+                distance = np.linalg.norm(photo["fit"]["slot_error_mm"][side])
+                put(left + 15, 384, "币心与夹点偏差", 21)
+                put(right - 15, 385, f"{distance:.2f} mm", 25, MINT, "mono", "rm")
+            elif photo["comparison"]["accepted"]:
+                put(left + 15, 384, "双腕币心估计之差", 21)
+                put(
+                    right - 15,
+                    385,
+                    f"{photo['comparison']['center_difference_mm']:.2f} mm",
+                    25,
+                    MINT,
+                    "mono",
+                    "rm",
+                )
+        else:
+            if dual:
+                rgb = b if right_hand else a
+            small = Image.fromarray(crop(rgb) if wrist else rgb)
+            im.paste(
+                small.resize((428, 268 if wrist else 342), Image.Resampling.LANCZOS),
+                (left, 162),
+            )
         if wrist:
-            put(left + 15, 466, "左手指距", 22)
+            put(left + 15, 466, "右手指距" if right_hand else "左手指距", 22)
             put(
                 right - 15,
                 467,
-                f"{rec.photos[idx]['gap_mm']:.2f} mm",
+                f"{photo['gap_mm']:.2f} mm",
                 25,
-                AMBER,
+                MINT if right_hand else AMBER,
                 "mono",
                 "rm",
             )
@@ -190,11 +296,23 @@ def frame(view, ms):
         value = f"{rec.center[ms, 2] - rec.center[0, 2]:.1f} mm"
     else:
         field = "四指连续共夹"
-        a, b = rec.score["shared_window_ms"]
+        event = rec.first
+        if ms >= t.get("demo_align", np.inf):
+            field = "第三次共夹"
+            event = rec.score
+        elif ms >= t.get("ret_wait", np.inf):
+            field = "回传共夹"
+            event = rec.cycle
+        a, b = event["shared_window_ms"]
         value = f"{max(0, min(ms, b) - a):.1f} ms"
     put(left, 815, field, 23, face="bold")
     put(right, 816, value, 32, MINT if field == "净抬升" else AMBER, "mono", "rm")
-    color = MINT if ms < t.get("align_left", np.inf) else AMBER
+    color = (
+        MINT
+        if ms < t.get("align_left", np.inf)
+        or t.get("ret_wait", np.inf) <= ms < t.get("demo_align", np.inf)
+        else AMBER
+    )
     draw.rectangle((36, 751, 1107, 755), RULE)
     draw.rectangle((36, 751, 36 + round(1071 * ms / t["end"]), 755), color)
     name, caption = stage(rec, ms)
@@ -209,11 +327,21 @@ def main():
     parser.add_argument(
         "--record", type=Path, default=OUT / "exchange/demo/nominal_servo.json"
     )
-    parser.add_argument("--out", type=Path, default=OUT / "film/handoff.mp4")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--audit",
+        type=Path,
+        help="require a matching physical replay and contact digest",
+    )
     parser.add_argument("--preview", action="store_true")
     args = parser.parse_args()
+    if args.out is None:
+        name = "handoff" if args.record.stem == "nominal_servo" else args.record.stem
+        args.out = OUT / "film" / (name + ".mp4")
     args.out.parent.mkdir(exist_ok=True, parents=True)
     rec = Record(args.record)
+    if args.audit:
+        rec.verify_audit(args.audit)
     view = Studio(rec)
     view.m.vis.map.znear = 0.013
     view.m.vis.headlight.ambient[:] = [0.40, 0.435, 0.475]
@@ -236,6 +364,17 @@ def main():
                             ("open", 250),
                             ("back", 370),
                             ("restore", 400),
+                            ("ret_wait", 450),
+                            ("ret_align", 700),
+                            ("ret_aim", 410),
+                            ("ret_rim", 640),
+                            ("ret_open", 70),
+                            ("ret_away", 560),
+                            ("ready", 50),
+                            ("demo_align", 440),
+                            ("demo_rim", 610),
+                            ("demo_open", 30),
+                            ("demo_show", 1250),
                             ("end", 0),
                         )
                         if key in rec.times

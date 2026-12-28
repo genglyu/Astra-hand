@@ -2,7 +2,11 @@
 
 目标是让手自行取得道具，给后续近景操作留下稳定、可复核的起姿。单手对照在固定骨盆的 T800 Pro 上使用右侧 Sharpa Wave 01。另有从初态就装好两只 Wave 的接币实验。起始手指悬在桌沿外，单件道具完全平放在桌上。没有甲片、托架、磁铁、外加物体力或中途重置。需要能从下方伸入食指的直桌沿。
 
-[已有裸指取币](../../MAGIC.md)从距桌沿 20 mm 处起步，[双手交接](../../DUAL.md)和[弹性牌对捻](../../FRICTION.md)从预夹持起步。本实验让同一只手先把道具移到桌边，再松手、换向、夹取、试提、持稳。单手版本的终点是两指捏住道具的两面。接币版本继续由左手夹住币缘，移动到[原演示的左手交接点](#从桌面接入双手交接)。回传版本再把同一枚币交回右手，进入[原演示的右手起姿](#接回右手持币的原始起姿)，并在标称条件下[接着完成第三次交接](#进入原演示后再做一次交接)。尚未处理整副取牌和双牌换握。
+[已有裸指取币](../../MAGIC.md)从距桌沿 20 mm 处起步，[双手交接](../../DUAL.md)和[弹性牌对捻](../../FRICTION.md)从预夹持起步。本实验让同一只手先把道具移到桌边，再松手、换向、夹取、试提、持稳。单手版本的终点是两指捏住道具的两面。接币版本继续由左手夹住币缘，移动到[原演示的左手交接点](#从桌面接入双手交接)。回传版本再把同一枚币交回右手，进入[原演示的右手起姿](#接回右手持币的原始起姿)，并[接着完成第三次交接](#进入原演示后再做一次交接)。尚未处理整副取牌和双牌换握。
+
+[![从桌面取得同一枚硬币并连续交接三次](../../reports/skills/continuation.png)](../../reports/skills/continuation.mp4)
+
+[三次交接实速回放](../../reports/skills/continuation.mp4)选用双向交接随机试验的[常规第 0 组](#随机首组的三次连续交接)，从桌面初态连续运行 28.84 秒。看 14.04 秒右手将硬币交给左手，21.42 秒左手交回，23.92 秒从原演示起姿继续。26.16 秒的特写中，四个指腹仍在受力，右手刚开始松开。这里只展示一组动作，[32 组的阶段结果](#新初态双向交接)另列。
 
 [![首组随机牌和币的实速动力学回放](../../reports/skills/entry.png)](../../reports/skills/entry.mp4)
 
@@ -134,6 +138,8 @@ scripts/skill_run.sh handoff --continue hold --audit
 scripts/skill_run.sh handoff --continue hold --check
 scripts/skill_run.sh handoff --continue brake --audit
 scripts/skill_run.sh handoff --seed 5270281 --continue hold --audit
+scripts/skill_run.sh transfer-film --record outputs/skills/exchange/demo/random_5270281_servo_return_hold.json --audit reports/skills/continuation_random.json --out outputs/skills/film/continuation.mp4
+scripts/skill_run.sh closure --check
 ```
 
 [接续控制器](../../scripts/skill_continue.py)复用原 `pass_plan` 的 4.6 秒左手接币参考与 `dual_pass` 的五组观测窗口。在独立的旧模型上核对 1 kHz 机身参考和 500 Hz 手指参考逐项一致。在线运行只生成机器人参考，不调用旧演示摆放硬币的初始化函数。回传的最后 200 ms 就是原演示第一组检查。之后继续积分，靠近、合指、松手和展示分别受腕部图像及指距检查约束。
@@ -158,11 +164,17 @@ scripts/skill_run.sh handoff --seed 5270281 --continue hold --audit
 
 [制动后复演](../../reports/skills/continuation_brake.json)核对了 230,960 步、60 个曝光时刻和 18 项故障测试。第三次交接的左手单指峰值从 1.246 N 降到 0.986 N，单独持币时的最小指腹法向力从 0.224 N 变为 0.225 N。第三次交接段的最大接触重叠低于旧演示的 0.08 mm，但全程最大值仍为 0.0984 mm。这五次只用于比较标称条件下的行为，未纳入随机组统计。
 
+![标称左手接币时的指距、预载减幅、单指力和接触重叠](../../reports/skills/closure.png)
+
+[对照图数据](../../reports/skills/closure.json)从合指起算。488 ms 时左手 22 路指令沿预载方向首次减小超过 0.0001 N。507.875 ms 时该组左拇指或食指的法向力首次超过 0.02 N，相隔 19.875 ms。两组各自的单指峰值发生在 606.125、624.25 ms。接触力与重叠量每 0.5 ms 取四个积分步的最大值。用 `scripts/skill_run.sh closure --check` 可从精简记录复画。先运行上面的 `hold` 和 `brake` 标称试验后，去掉 `--check` 可从完整动力学记录重算到 `outputs/skills/film/`。
+
 ### 随机首组的三次连续交接
 
 [常规第 0 组接续复核](../../reports/skills/continuation_random.json)用种子 5270281 和 `hold`。从桌面到原右手起姿的 23.92 秒与双交接第 0 组的轨迹、控制和图像相同。继续后，两腕测得的左手夹点偏差由 0.66 mm 降至 0.06 mm。合指后两帧指距为 27.918、27.825 mm，当次已满足原放手检查，未触发额外 150 ms 等待。
 
 三次共夹分别持续 463.125、410.125 和 233 ms。末次交接后左手将硬币带离 91.74 mm，币心距左手夹点的最大偏差为 0.669 mm，右手完全离开，左手两指最小法向力为 0.245 N。第三次交接段的最大接触重叠为 0.0793 mm，全程最大 0.0953 mm。共 28.84 秒，复演核对了 230,720 步、58 个曝光时刻和 17 项决策故障测试。这是对双交接第一组的接续，不计为新抽到的一组条件。
+
+[影片](../../reports/skills/continuation.mp4)包含从 0 到 28.84 秒的 722 帧，每帧间隔 40 ms，含首尾帧，容器时长 28.88 秒。主视角从动力学状态渲染，腕部画面来自控制器用过的同步曝光。图中指腹力取此前 5 ms 平均值，只用于离线复核。影片用 `hold`，上面的制动图比较另两次标称运行。
 
 ## 新条件下的硬币对照
 
