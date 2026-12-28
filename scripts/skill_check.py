@@ -238,6 +238,9 @@ def check_progression(root):
         assert row["score"]["passed"] == (not row["score"]["failures"])
     data = json.loads((root / "continuation.json").read_text())
     assert rows[3] == skill_continue.compact(data["report"])
+    brake = json.loads((root / "continuation_brake.json").read_text())["report"]
+    assert rows[4] == skill_continue.compact(brake)
+    assert rows[4]["score"]["peak_receiver_n"] < rows[3]["score"]["peak_receiver_n"]
     assert not rows[0]["released"] and rows[0]["outcome"] == "demo_rim_gap"
     assert rows[1]["outcome"] == rows[2]["outcome"] == "demo_show_gap"
 
@@ -246,6 +249,8 @@ def check(root):
     check_handoff(root)
     check_return(root)
     check_continuation(root)
+    check_continuation(root, "continuation_brake")
+    check_continuation(root, "continuation_random", "return_random")
     check_progression(root)
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
