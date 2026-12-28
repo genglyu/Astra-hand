@@ -1,0 +1,2980 @@
+{
+  "nominal": {
+    "results_sha256": "126f845c3050ea8cf07c5a5ce3ba9f695223de91aeff9cb6b14c13585939b084",
+    "proof": {
+      "raw_spins": 7,
+      "raw_spin_frames": 596,
+      "raw_command_ticks": 23520,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.52587890625e-05,
+      "blind_tested": 185,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "incomplete_without_samples": 0,
+      "not_saved": 0,
+      "observed": 95,
+      "observed_pairs": 47,
+      "no_views": 0,
+      "observed_early_end": 60,
+      "observed_restarts": 3,
+      "observed_probe_missing": 22,
+      "observed_spins": 185,
+      "at_least_one_confirmable": 82,
+      "sensor": {
+        "reported": 92,
+        "silent_observed": 3,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 44,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          80.0,
+          80.0
+        ],
+        "240": {
+          "reported": 85,
+          "wrong": 0,
+          "from_then_on": 90,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 39
+        },
+        "720": {
+          "reported": 82,
+          "wrong": 0,
+          "from_then_on": 89,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 39
+        }
+      },
+      "memory": {
+        "reported": 61,
+        "silent_observed": 34,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 20,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          240.0,
+          720.0
+        ],
+        "240": {
+          "reported": 48,
+          "wrong": 0,
+          "from_then_on": 61,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 11
+        },
+        "720": {
+          "reported": 60,
+          "wrong": 0,
+          "from_then_on": 60,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 20
+        }
+      },
+      "stops": {
+        "recorded": {
+          "wrong_local": 0,
+          "prior_invalid": 3,
+          "confirmed": 74,
+          "both_invalid": 0,
+          "called": 77,
+          "abstained_with_inputs": 18,
+          "known_no_call": 19,
+          "paired_confirmed": 31,
+          "missed": 8
+        },
+        "old_angles": {
+          "wrong_local": 0,
+          "prior_invalid": 3,
+          "confirmed": 74,
+          "both_invalid": 0,
+          "called": 77,
+          "abstained_with_inputs": 18,
+          "known_no_call": 19,
+          "paired_confirmed": 31,
+          "missed": 8
+        },
+        "rgb": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 14,
+          "both_invalid": 0,
+          "called": 14,
+          "abstained_with_inputs": 81,
+          "known_no_call": 82,
+          "paired_confirmed": 2,
+          "missed": 68
+        },
+        "fusion": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 28,
+          "both_invalid": 0,
+          "called": 28,
+          "abstained_with_inputs": 67,
+          "known_no_call": 68,
+          "paired_confirmed": 4,
+          "missed": 54
+        }
+      },
+      "common_mae": {
+        "240": {
+          "mass_g": {
+            "n": 95,
+            "actor": 1.924802,
+            "memory": 1.924802,
+            "delta": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "offset_mm": {
+            "n": 48,
+            "actor": 3.8474,
+            "memory": 3.600646,
+            "delta": [
+              -0.24675,
+              -0.30715,
+              -0.1908
+            ]
+          },
+          "friction": {
+            "n": 95,
+            "actor": 0.063931,
+            "memory": 0.06504,
+            "delta": [
+              0.00111,
+              -0.00153,
+              0.00381
+            ]
+          }
+        },
+        "720": {
+          "mass_g": {
+            "n": 95,
+            "actor": 2.525983,
+            "memory": 1.873908,
+            "delta": [
+              -0.65208,
+              -0.93845,
+              -0.34254
+            ]
+          },
+          "offset_mm": {
+            "n": 60,
+            "actor": 3.042538,
+            "memory": 3.108707,
+            "delta": [
+              0.06617,
+              -0.06391,
+              0.21856
+            ]
+          },
+          "friction": {
+            "n": 95,
+            "actor": 0.027599,
+            "memory": 0.026058,
+            "delta": [
+              -0.00154,
+              -0.0033,
+              0.0003
+            ]
+          }
+        }
+      }
+    },
+    "split": {
+      "opposite": {
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 48,
+        "observed_pairs": 24,
+        "no_views": 0,
+        "observed_early_end": 27,
+        "observed_restarts": 0,
+        "observed_probe_missing": 9,
+        "observed_spins": 106,
+        "at_least_one_confirmable": 41,
+        "sensor": {
+          "reported": 48,
+          "silent_observed": 0,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 24,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 48,
+            "wrong": 0,
+            "from_then_on": 48,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 24
+          },
+          "720": {
+            "reported": 48,
+            "wrong": 0,
+            "from_then_on": 48,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 24
+          }
+        },
+        "memory": {
+          "reported": 39,
+          "silent_observed": 9,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 15,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 32,
+            "wrong": 0,
+            "from_then_on": 39,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 8
+          },
+          "720": {
+            "reported": 39,
+            "wrong": 0,
+            "from_then_on": 39,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 15
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 38,
+            "both_invalid": 0,
+            "called": 41,
+            "abstained_with_inputs": 7,
+            "known_no_call": 7,
+            "paired_confirmed": 15,
+            "missed": 3
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 38,
+            "both_invalid": 0,
+            "called": 41,
+            "abstained_with_inputs": 7,
+            "known_no_call": 7,
+            "paired_confirmed": 15,
+            "missed": 3
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 3,
+            "both_invalid": 0,
+            "called": 3,
+            "abstained_with_inputs": 45,
+            "known_no_call": 45,
+            "paired_confirmed": 0,
+            "missed": 38
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 13,
+            "both_invalid": 0,
+            "called": 13,
+            "abstained_with_inputs": 35,
+            "known_no_call": 35,
+            "paired_confirmed": 1,
+            "missed": 28
+          }
+        }
+      },
+      "mixed": {
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 1,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 47,
+        "observed_pairs": 23,
+        "no_views": 0,
+        "observed_early_end": 33,
+        "observed_restarts": 3,
+        "observed_probe_missing": 13,
+        "observed_spins": 79,
+        "at_least_one_confirmable": 41,
+        "sensor": {
+          "reported": 44,
+          "silent_observed": 3,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 20,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 37,
+            "wrong": 0,
+            "from_then_on": 42,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 15
+          },
+          "720": {
+            "reported": 34,
+            "wrong": 0,
+            "from_then_on": 41,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 15
+          }
+        },
+        "memory": {
+          "reported": 22,
+          "silent_observed": 25,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 5,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 16,
+            "wrong": 0,
+            "from_then_on": 22,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 3
+          },
+          "720": {
+            "reported": 21,
+            "wrong": 0,
+            "from_then_on": 21,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 5
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 36,
+            "both_invalid": 0,
+            "called": 36,
+            "abstained_with_inputs": 11,
+            "known_no_call": 12,
+            "paired_confirmed": 16,
+            "missed": 5
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 36,
+            "both_invalid": 0,
+            "called": 36,
+            "abstained_with_inputs": 11,
+            "known_no_call": 12,
+            "paired_confirmed": 16,
+            "missed": 5
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 11,
+            "both_invalid": 0,
+            "called": 11,
+            "abstained_with_inputs": 36,
+            "known_no_call": 37,
+            "paired_confirmed": 2,
+            "missed": 30
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 15,
+            "both_invalid": 0,
+            "called": 15,
+            "abstained_with_inputs": 32,
+            "known_no_call": 33,
+            "paired_confirmed": 3,
+            "missed": 26
+          }
+        }
+      },
+      "probe_missing": {
+        "placements": 22,
+        "pairs": 1,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 22,
+        "observed_pairs": 1,
+        "no_views": 0,
+        "observed_early_end": 10,
+        "observed_restarts": 1,
+        "observed_probe_missing": 22,
+        "observed_spins": 50,
+        "at_least_one_confirmable": 18,
+        "sensor": {
+          "reported": 20,
+          "silent_observed": 2,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            60.0,
+            60.0
+          ],
+          "240": {
+            "reported": 18,
+            "wrong": 0,
+            "from_then_on": 19,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 18,
+            "wrong": 0,
+            "from_then_on": 19,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 0,
+          "silent_observed": 22,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": null,
+          "240": {
+            "reported": 0,
+            "wrong": 0,
+            "from_then_on": 0,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 0,
+            "wrong": 0,
+            "from_then_on": 0,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 17,
+            "both_invalid": 0,
+            "called": 17,
+            "abstained_with_inputs": 5,
+            "known_no_call": 5,
+            "paired_confirmed": 1,
+            "missed": 1
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 17,
+            "both_invalid": 0,
+            "called": 17,
+            "abstained_with_inputs": 5,
+            "known_no_call": 5,
+            "paired_confirmed": 1,
+            "missed": 1
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 1,
+            "both_invalid": 0,
+            "called": 1,
+            "abstained_with_inputs": 21,
+            "known_no_call": 21,
+            "paired_confirmed": 0,
+            "missed": 17
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 3,
+            "both_invalid": 0,
+            "called": 3,
+            "abstained_with_inputs": 19,
+            "known_no_call": 19,
+            "paired_confirmed": 0,
+            "missed": 15
+          }
+        }
+      },
+      "probe_seen": {
+        "placements": 73,
+        "pairs": 26,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 73,
+        "observed_pairs": 26,
+        "no_views": 0,
+        "observed_early_end": 50,
+        "observed_restarts": 2,
+        "observed_probe_missing": 0,
+        "observed_spins": 135,
+        "at_least_one_confirmable": 64,
+        "sensor": {
+          "reported": 72,
+          "silent_observed": 1,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 25,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 67,
+            "wrong": 0,
+            "from_then_on": 71,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 21
+          },
+          "720": {
+            "reported": 64,
+            "wrong": 0,
+            "from_then_on": 70,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 21
+          }
+        },
+        "memory": {
+          "reported": 61,
+          "silent_observed": 12,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 20,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 48,
+            "wrong": 0,
+            "from_then_on": 61,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 11
+          },
+          "720": {
+            "reported": 60,
+            "wrong": 0,
+            "from_then_on": 60,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 20
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 57,
+            "both_invalid": 0,
+            "called": 60,
+            "abstained_with_inputs": 13,
+            "known_no_call": 13,
+            "paired_confirmed": 17,
+            "missed": 7
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 57,
+            "both_invalid": 0,
+            "called": 60,
+            "abstained_with_inputs": 13,
+            "known_no_call": 13,
+            "paired_confirmed": 17,
+            "missed": 7
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 13,
+            "both_invalid": 0,
+            "called": 13,
+            "abstained_with_inputs": 60,
+            "known_no_call": 60,
+            "paired_confirmed": 2,
+            "missed": 51
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 25,
+            "both_invalid": 0,
+            "called": 25,
+            "abstained_with_inputs": 48,
+            "known_no_call": 48,
+            "paired_confirmed": 2,
+            "missed": 39
+          }
+        }
+      },
+      "near_balance": {
+        "placements": 14,
+        "pairs": 7,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 14,
+        "observed_pairs": 7,
+        "no_views": 0,
+        "observed_early_end": 9,
+        "observed_restarts": 2,
+        "observed_probe_missing": 3,
+        "observed_spins": 23,
+        "at_least_one_confirmable": 11,
+        "sensor": {
+          "reported": 11,
+          "silent_observed": 3,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 4,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            1600.0
+          ],
+          "240": {
+            "reported": 5,
+            "wrong": 0,
+            "from_then_on": 9,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 2,
+            "wrong": 0,
+            "from_then_on": 8,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 1,
+          "silent_observed": 13,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            240.0
+          ],
+          "240": {
+            "reported": 1,
+            "wrong": 0,
+            "from_then_on": 1,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 0,
+            "wrong": 0,
+            "from_then_on": 0,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 10,
+            "both_invalid": 0,
+            "called": 10,
+            "abstained_with_inputs": 4,
+            "known_no_call": 4,
+            "paired_confirmed": 4,
+            "missed": 1
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 10,
+            "both_invalid": 0,
+            "called": 10,
+            "abstained_with_inputs": 4,
+            "known_no_call": 4,
+            "paired_confirmed": 4,
+            "missed": 1
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 4,
+            "both_invalid": 0,
+            "called": 4,
+            "abstained_with_inputs": 10,
+            "known_no_call": 10,
+            "paired_confirmed": 1,
+            "missed": 7
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 4,
+            "both_invalid": 0,
+            "called": 4,
+            "abstained_with_inputs": 10,
+            "known_no_call": 10,
+            "paired_confirmed": 1,
+            "missed": 7
+          }
+        }
+      },
+      "negative": {
+        "placements": 48,
+        "pairs": 0,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 48,
+        "observed_pairs": 0,
+        "no_views": 0,
+        "observed_early_end": 31,
+        "observed_restarts": 2,
+        "observed_probe_missing": 12,
+        "observed_spins": 92,
+        "at_least_one_confirmable": 38,
+        "sensor": {
+          "reported": 47,
+          "silent_observed": 1,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 43,
+            "wrong": 0,
+            "from_then_on": 46,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 41,
+            "wrong": 0,
+            "from_then_on": 45,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 31,
+          "silent_observed": 17,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 23,
+            "wrong": 0,
+            "from_then_on": 31,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 30,
+            "wrong": 0,
+            "from_then_on": 30,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 36,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 0,
+            "missed": 2
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 36,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 0,
+            "missed": 2
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 7,
+            "both_invalid": 0,
+            "called": 7,
+            "abstained_with_inputs": 41,
+            "known_no_call": 41,
+            "paired_confirmed": 0,
+            "missed": 31
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 17,
+            "both_invalid": 0,
+            "called": 17,
+            "abstained_with_inputs": 31,
+            "known_no_call": 31,
+            "paired_confirmed": 0,
+            "missed": 21
+          }
+        }
+      },
+      "positive": {
+        "placements": 48,
+        "pairs": 0,
+        "no_spin": 1,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 47,
+        "observed_pairs": 0,
+        "no_views": 0,
+        "observed_early_end": 29,
+        "observed_restarts": 1,
+        "observed_probe_missing": 10,
+        "observed_spins": 93,
+        "at_least_one_confirmable": 44,
+        "sensor": {
+          "reported": 45,
+          "silent_observed": 2,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 42,
+            "wrong": 0,
+            "from_then_on": 44,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 41,
+            "wrong": 0,
+            "from_then_on": 44,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 30,
+          "silent_observed": 17,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 25,
+            "wrong": 0,
+            "from_then_on": 30,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 30,
+            "wrong": 0,
+            "from_then_on": 30,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 38,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 0,
+            "missed": 6
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 38,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 0,
+            "missed": 6
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 7,
+            "both_invalid": 0,
+            "called": 7,
+            "abstained_with_inputs": 40,
+            "known_no_call": 41,
+            "paired_confirmed": 0,
+            "missed": 37
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 11,
+            "both_invalid": 0,
+            "called": 11,
+            "abstained_with_inputs": 36,
+            "known_no_call": 37,
+            "paired_confirmed": 0,
+            "missed": 33
+          }
+        }
+      }
+    },
+    "direction_failures": [],
+    "timing": {
+      "sensor": {
+        "affected_cases": 0,
+        "wrong_ticks": 0,
+        "later_correct": 0,
+        "last_emitted_wrong": 0,
+        "longest_bad_run_ticks_within_one_round": 0,
+        "first_wrong_at_age_40_or_less": 0,
+        "phases": {
+          "initial": {
+            "issued": 90,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "first_arc": {
+            "issued": 88,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "after_update": {
+            "issued": 88,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 83,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 57,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      },
+      "memory": {
+        "affected_cases": 0,
+        "wrong_ticks": 0,
+        "later_correct": 0,
+        "last_emitted_wrong": 0,
+        "longest_bad_run_ticks_within_one_round": 0,
+        "first_wrong_at_age_40_or_less": 0,
+        "phases": {
+          "initial": {
+            "issued": 0,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "first_arc": {
+            "issued": 50,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "after_update": {
+            "issued": 60,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 59,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 36,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      }
+    },
+    "abstention": {
+      "observed": 95,
+      "memory_silent": 34,
+      "all_segments_locked": 26,
+      "locked_but_other_properties_available": 26,
+      "locked_revision_over_threshold": 14,
+      "of_which_wrong": 0,
+      "silent_with_sensor_correct_only": 31,
+      "silent_with_sensor_errors": 0,
+      "silent_with_sensor_also_silent": 3,
+      "stop_failures": {
+        "old_angles": {
+          "missed_after_abstention": 8,
+          "prior_invalid_only": [
+            6,
+            14,
+            26
+          ],
+          "false_local": []
+        },
+        "rgb": {
+          "missed_after_abstention": 68,
+          "prior_invalid_only": [],
+          "false_local": []
+        },
+        "fusion": {
+          "missed_after_abstention": 54,
+          "prior_invalid_only": [],
+          "false_local": []
+        }
+      }
+    },
+    "pose": {
+      "20": {
+        "settle": {
+          "available": 2220,
+          "reported": 1442,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            1.77921,
+            3.31598
+          ],
+          "deg_mean_p90": [
+            1.753924,
+            2.980543
+          ],
+          "within_width": [
+            0.95423,
+            0.98613
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              2.62922,
+              5.019964
+            ],
+            "deg_mean_p90": [
+              2.353675,
+              4.350498
+            ]
+          }
+        },
+        "motion": {
+          "available": 22200,
+          "reported": 20961,
+          "cases": 95,
+          "unfiltered_flips": 105,
+          "unfiltered_flip_cases": 4,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 3475,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.325018,
+            5.728588
+          ],
+          "deg_mean_p90": [
+            4.686081,
+            8.893222
+          ],
+          "within_width": [
+            0.834979,
+            0.895186
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.913891,
+              6.530971
+            ],
+            "deg_mean_p90": [
+              5.598876,
+              10.787891
+            ]
+          }
+        },
+        "brake": {
+          "available": 6660,
+          "reported": 4896,
+          "cases": 94,
+          "unfiltered_flips": 158,
+          "unfiltered_flip_cases": 6,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 474,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.170537,
+            3.832823
+          ],
+          "deg_mean_p90": [
+            1.45857,
+            2.86594
+          ],
+          "within_width": [
+            0.801471,
+            0.921977
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.077036,
+              5.161175
+            ],
+            "deg_mean_p90": [
+              2.032512,
+              3.432499
+            ]
+          }
+        }
+      },
+      "40": {
+        "settle": {
+          "available": 2035,
+          "reported": 1268,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            1.893079,
+            3.631677
+          ],
+          "deg_mean_p90": [
+            1.948345,
+            3.316676
+          ],
+          "within_width": [
+            0.937697,
+            0.976341
+          ]
+        },
+        "motion": {
+          "available": 22015,
+          "reported": 20193,
+          "cases": 95,
+          "unfiltered_flips": 109,
+          "unfiltered_flip_cases": 4,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 3036,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.249912,
+            5.61133
+          ],
+          "deg_mean_p90": [
+            5.195623,
+            10.021986
+          ],
+          "within_width": [
+            0.844946,
+            0.893825
+          ]
+        },
+        "brake": {
+          "available": 6475,
+          "reported": 4714,
+          "cases": 94,
+          "unfiltered_flips": 154,
+          "unfiltered_flip_cases": 6,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 397,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.18837,
+            3.872355
+          ],
+          "deg_mean_p90": [
+            1.446733,
+            2.707572
+          ],
+          "within_width": [
+            0.797624,
+            0.925541
+          ]
+        }
+      },
+      "80": {
+        "settle": {
+          "available": 1665,
+          "reported": 902,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.756086,
+            5.251174
+          ],
+          "deg_mean_p90": [
+            2.593409,
+            4.763547
+          ],
+          "within_width": [
+            0.933481,
+            0.965632
+          ]
+        },
+        "motion": {
+          "available": 21645,
+          "reported": 17995,
+          "cases": 95,
+          "unfiltered_flips": 117,
+          "unfiltered_flip_cases": 4,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 1908,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.406305,
+            5.830277
+          ],
+          "deg_mean_p90": [
+            6.150265,
+            11.916636
+          ],
+          "within_width": [
+            0.916255,
+            0.89875
+          ]
+        },
+        "brake": {
+          "available": 6105,
+          "reported": 4344,
+          "cases": 94,
+          "unfiltered_flips": 147,
+          "unfiltered_flip_cases": 6,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 239,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.438872,
+            4.262337
+          ],
+          "deg_mean_p90": [
+            1.961943,
+            3.401867
+          ],
+          "within_width": [
+            0.831722,
+            0.930709
+          ]
+        }
+      }
+    },
+    "reversals": [],
+    "reversal_cases": 0
+  },
+  "random": {
+    "results_sha256": "dcbe29b580c661788b5588db7bb2de825dbfa86c5cd092f82dd1d64c4d298563",
+    "proof": {
+      "raw_spins": 7,
+      "raw_spin_frames": 596,
+      "raw_command_ticks": 23520,
+      "max_command_error_rad": 0.0,
+      "max_actor_error": 0.0,
+      "max_streaming_pose_error": 1.9073486328125e-05,
+      "blind_tested": 176,
+      "blind_issued": 0,
+      "blind_signs": 0,
+      "blind_properties": 0,
+      "blind_stop": {
+        "old_angles": 0,
+        "rgb": 0,
+        "fusion": 0
+      }
+    },
+    "all": {
+      "placements": 96,
+      "pairs": 48,
+      "no_spin": 1,
+      "incomplete_without_samples": 0,
+      "not_saved": 0,
+      "observed": 95,
+      "observed_pairs": 47,
+      "no_views": 0,
+      "observed_early_end": 64,
+      "observed_restarts": 3,
+      "observed_probe_missing": 24,
+      "observed_spins": 176,
+      "at_least_one_confirmable": 79,
+      "sensor": {
+        "reported": 91,
+        "silent_observed": 4,
+        "wrong_once_or_more": 4,
+        "both_in_pair_without_error": 39,
+        "first_wrong": 4,
+        "changed_sign": 3,
+        "first_ms_p50_p90": [
+          80.0,
+          120.0
+        ],
+        "240": {
+          "reported": 75,
+          "wrong": 3,
+          "from_then_on": 90,
+          "from_then_on_wrong": 3,
+          "both_in_pair_correct": 24
+        },
+        "720": {
+          "reported": 77,
+          "wrong": 0,
+          "from_then_on": 88,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 32
+        }
+      },
+      "memory": {
+        "reported": 57,
+        "silent_observed": 38,
+        "wrong_once_or_more": 0,
+        "both_in_pair_without_error": 17,
+        "first_wrong": 0,
+        "changed_sign": 0,
+        "first_ms_p50_p90": [
+          240.0,
+          792.0
+        ],
+        "240": {
+          "reported": 41,
+          "wrong": 0,
+          "from_then_on": 57,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 7
+        },
+        "720": {
+          "reported": 51,
+          "wrong": 0,
+          "from_then_on": 57,
+          "from_then_on_wrong": 0,
+          "both_in_pair_correct": 12
+        }
+      },
+      "stops": {
+        "recorded": {
+          "wrong_local": 2,
+          "prior_invalid": 5,
+          "confirmed": 70,
+          "both_invalid": 0,
+          "called": 77,
+          "abstained_with_inputs": 18,
+          "known_no_call": 19,
+          "paired_confirmed": 27,
+          "missed": 9
+        },
+        "old_angles": {
+          "wrong_local": 2,
+          "prior_invalid": 5,
+          "confirmed": 70,
+          "both_invalid": 0,
+          "called": 77,
+          "abstained_with_inputs": 18,
+          "known_no_call": 19,
+          "paired_confirmed": 27,
+          "missed": 9
+        },
+        "rgb": {
+          "wrong_local": 0,
+          "prior_invalid": 0,
+          "confirmed": 11,
+          "both_invalid": 0,
+          "called": 11,
+          "abstained_with_inputs": 84,
+          "known_no_call": 85,
+          "paired_confirmed": 2,
+          "missed": 68
+        },
+        "fusion": {
+          "wrong_local": 0,
+          "prior_invalid": 3,
+          "confirmed": 25,
+          "both_invalid": 0,
+          "called": 28,
+          "abstained_with_inputs": 67,
+          "known_no_call": 68,
+          "paired_confirmed": 3,
+          "missed": 54
+        }
+      },
+      "common_mae": {
+        "240": {
+          "mass_g": {
+            "n": 95,
+            "actor": 1.742989,
+            "memory": 1.742989,
+            "delta": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "offset_mm": {
+            "n": 41,
+            "actor": 3.991752,
+            "memory": 3.73637,
+            "delta": [
+              -0.25538,
+              -0.35036,
+              -0.16343
+            ]
+          },
+          "friction": {
+            "n": 95,
+            "actor": 0.067835,
+            "memory": 0.065047,
+            "delta": [
+              -0.00279,
+              -0.00834,
+              0.00277
+            ]
+          }
+        },
+        "720": {
+          "mass_g": {
+            "n": 94,
+            "actor": 2.094008,
+            "memory": 1.66628,
+            "delta": [
+              -0.42773,
+              -0.67696,
+              -0.17421
+            ]
+          },
+          "offset_mm": {
+            "n": 51,
+            "actor": 3.2276,
+            "memory": 3.182081,
+            "delta": [
+              -0.04552,
+              -0.28509,
+              0.1917
+            ]
+          },
+          "friction": {
+            "n": 94,
+            "actor": 0.023682,
+            "memory": 0.022542,
+            "delta": [
+              -0.00114,
+              -0.00283,
+              0.00052
+            ]
+          }
+        }
+      }
+    },
+    "split": {
+      "opposite": {
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 48,
+        "observed_pairs": 24,
+        "no_views": 0,
+        "observed_early_end": 30,
+        "observed_restarts": 0,
+        "observed_probe_missing": 12,
+        "observed_spins": 100,
+        "at_least_one_confirmable": 38,
+        "sensor": {
+          "reported": 48,
+          "silent_observed": 0,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 24,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 39,
+            "wrong": 0,
+            "from_then_on": 48,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 15
+          },
+          "720": {
+            "reported": 47,
+            "wrong": 0,
+            "from_then_on": 48,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 23
+          }
+        },
+        "memory": {
+          "reported": 36,
+          "silent_observed": 12,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 13,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 28,
+            "wrong": 0,
+            "from_then_on": 36,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 6
+          },
+          "720": {
+            "reported": 33,
+            "wrong": 0,
+            "from_then_on": 36,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 10
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 1,
+            "prior_invalid": 5,
+            "confirmed": 33,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 11,
+            "missed": 5
+          },
+          "old_angles": {
+            "wrong_local": 1,
+            "prior_invalid": 5,
+            "confirmed": 33,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 11,
+            "missed": 5
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 1,
+            "both_invalid": 0,
+            "called": 1,
+            "abstained_with_inputs": 47,
+            "known_no_call": 47,
+            "paired_confirmed": 0,
+            "missed": 37
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 8,
+            "both_invalid": 0,
+            "called": 11,
+            "abstained_with_inputs": 37,
+            "known_no_call": 37,
+            "paired_confirmed": 0,
+            "missed": 30
+          }
+        }
+      },
+      "mixed": {
+        "placements": 48,
+        "pairs": 24,
+        "no_spin": 1,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 47,
+        "observed_pairs": 23,
+        "no_views": 0,
+        "observed_early_end": 34,
+        "observed_restarts": 3,
+        "observed_probe_missing": 12,
+        "observed_spins": 76,
+        "at_least_one_confirmable": 41,
+        "sensor": {
+          "reported": 43,
+          "silent_observed": 4,
+          "wrong_once_or_more": 4,
+          "both_in_pair_without_error": 15,
+          "first_wrong": 4,
+          "changed_sign": 3,
+          "first_ms_p50_p90": [
+            80.0,
+            228.0
+          ],
+          "240": {
+            "reported": 36,
+            "wrong": 3,
+            "from_then_on": 42,
+            "from_then_on_wrong": 3,
+            "both_in_pair_correct": 9
+          },
+          "720": {
+            "reported": 30,
+            "wrong": 0,
+            "from_then_on": 40,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 9
+          }
+        },
+        "memory": {
+          "reported": 21,
+          "silent_observed": 26,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 4,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            3600.0
+          ],
+          "240": {
+            "reported": 13,
+            "wrong": 0,
+            "from_then_on": 21,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 1
+          },
+          "720": {
+            "reported": 18,
+            "wrong": 0,
+            "from_then_on": 21,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 2
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 37,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 16,
+            "missed": 4
+          },
+          "old_angles": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 37,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 16,
+            "missed": 4
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 10,
+            "both_invalid": 0,
+            "called": 10,
+            "abstained_with_inputs": 37,
+            "known_no_call": 38,
+            "paired_confirmed": 2,
+            "missed": 31
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 17,
+            "both_invalid": 0,
+            "called": 17,
+            "abstained_with_inputs": 30,
+            "known_no_call": 31,
+            "paired_confirmed": 3,
+            "missed": 24
+          }
+        }
+      },
+      "probe_missing": {
+        "placements": 24,
+        "pairs": 2,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 24,
+        "observed_pairs": 2,
+        "no_views": 0,
+        "observed_early_end": 12,
+        "observed_restarts": 1,
+        "observed_probe_missing": 24,
+        "observed_spins": 49,
+        "at_least_one_confirmable": 17,
+        "sensor": {
+          "reported": 23,
+          "silent_observed": 1,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 2,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            60.0,
+            296.0
+          ],
+          "240": {
+            "reported": 19,
+            "wrong": 0,
+            "from_then_on": 23,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 22,
+            "wrong": 0,
+            "from_then_on": 23,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 1
+          }
+        },
+        "memory": {
+          "reported": 0,
+          "silent_observed": 24,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": null,
+          "240": {
+            "reported": 0,
+            "wrong": 0,
+            "from_then_on": 0,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 0,
+            "wrong": 0,
+            "from_then_on": 0,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 16,
+            "both_invalid": 0,
+            "called": 16,
+            "abstained_with_inputs": 8,
+            "known_no_call": 8,
+            "paired_confirmed": 0,
+            "missed": 1
+          },
+          "old_angles": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 16,
+            "both_invalid": 0,
+            "called": 16,
+            "abstained_with_inputs": 8,
+            "known_no_call": 8,
+            "paired_confirmed": 0,
+            "missed": 1
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 2,
+            "both_invalid": 0,
+            "called": 2,
+            "abstained_with_inputs": 22,
+            "known_no_call": 22,
+            "paired_confirmed": 0,
+            "missed": 15
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 2,
+            "both_invalid": 0,
+            "called": 2,
+            "abstained_with_inputs": 22,
+            "known_no_call": 22,
+            "paired_confirmed": 0,
+            "missed": 15
+          }
+        }
+      },
+      "probe_seen": {
+        "placements": 71,
+        "pairs": 25,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 71,
+        "observed_pairs": 25,
+        "no_views": 0,
+        "observed_early_end": 52,
+        "observed_restarts": 2,
+        "observed_probe_missing": 0,
+        "observed_spins": 127,
+        "at_least_one_confirmable": 62,
+        "sensor": {
+          "reported": 68,
+          "silent_observed": 3,
+          "wrong_once_or_more": 4,
+          "both_in_pair_without_error": 19,
+          "first_wrong": 4,
+          "changed_sign": 3,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 56,
+            "wrong": 3,
+            "from_then_on": 67,
+            "from_then_on_wrong": 3,
+            "both_in_pair_correct": 8
+          },
+          "720": {
+            "reported": 55,
+            "wrong": 0,
+            "from_then_on": 65,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 13
+          }
+        },
+        "memory": {
+          "reported": 57,
+          "silent_observed": 14,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 17,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            792.0
+          ],
+          "240": {
+            "reported": 41,
+            "wrong": 0,
+            "from_then_on": 57,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 7
+          },
+          "720": {
+            "reported": 51,
+            "wrong": 0,
+            "from_then_on": 57,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 12
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 2,
+            "prior_invalid": 5,
+            "confirmed": 54,
+            "both_invalid": 0,
+            "called": 61,
+            "abstained_with_inputs": 10,
+            "known_no_call": 10,
+            "paired_confirmed": 15,
+            "missed": 8
+          },
+          "old_angles": {
+            "wrong_local": 2,
+            "prior_invalid": 5,
+            "confirmed": 54,
+            "both_invalid": 0,
+            "called": 61,
+            "abstained_with_inputs": 10,
+            "known_no_call": 10,
+            "paired_confirmed": 15,
+            "missed": 8
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 9,
+            "both_invalid": 0,
+            "called": 9,
+            "abstained_with_inputs": 62,
+            "known_no_call": 62,
+            "paired_confirmed": 1,
+            "missed": 53
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 23,
+            "both_invalid": 0,
+            "called": 26,
+            "abstained_with_inputs": 45,
+            "known_no_call": 45,
+            "paired_confirmed": 2,
+            "missed": 39
+          }
+        }
+      },
+      "near_balance": {
+        "placements": 14,
+        "pairs": 7,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 14,
+        "observed_pairs": 7,
+        "no_views": 0,
+        "observed_early_end": 11,
+        "observed_restarts": 1,
+        "observed_probe_missing": 1,
+        "observed_spins": 22,
+        "at_least_one_confirmable": 12,
+        "sensor": {
+          "reported": 11,
+          "silent_observed": 3,
+          "wrong_once_or_more": 1,
+          "both_in_pair_without_error": 3,
+          "first_wrong": 1,
+          "changed_sign": 1,
+          "first_ms_p50_p90": [
+            80.0,
+            1020.0
+          ],
+          "240": {
+            "reported": 8,
+            "wrong": 1,
+            "from_then_on": 10,
+            "from_then_on_wrong": 1,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 4,
+            "wrong": 0,
+            "from_then_on": 9,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 3,
+          "silent_observed": 11,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 1,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            13103.2
+          ],
+          "240": {
+            "reported": 2,
+            "wrong": 0,
+            "from_then_on": 3,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 2,
+            "wrong": 0,
+            "from_then_on": 3,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 11,
+            "both_invalid": 0,
+            "called": 12,
+            "abstained_with_inputs": 2,
+            "known_no_call": 2,
+            "paired_confirmed": 4,
+            "missed": 1
+          },
+          "old_angles": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 11,
+            "both_invalid": 0,
+            "called": 12,
+            "abstained_with_inputs": 2,
+            "known_no_call": 2,
+            "paired_confirmed": 4,
+            "missed": 1
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 5,
+            "both_invalid": 0,
+            "called": 5,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 1,
+            "missed": 7
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 5,
+            "both_invalid": 0,
+            "called": 5,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 1,
+            "missed": 7
+          }
+        }
+      },
+      "negative": {
+        "placements": 48,
+        "pairs": 0,
+        "no_spin": 0,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 48,
+        "observed_pairs": 0,
+        "no_views": 0,
+        "observed_early_end": 33,
+        "observed_restarts": 1,
+        "observed_probe_missing": 12,
+        "observed_spins": 89,
+        "at_least_one_confirmable": 38,
+        "sensor": {
+          "reported": 46,
+          "silent_observed": 2,
+          "wrong_once_or_more": 2,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 2,
+          "changed_sign": 1,
+          "first_ms_p50_p90": [
+            80.0,
+            80.0
+          ],
+          "240": {
+            "reported": 39,
+            "wrong": 2,
+            "from_then_on": 46,
+            "from_then_on_wrong": 2,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 42,
+            "wrong": 0,
+            "from_then_on": 45,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 31,
+          "silent_observed": 17,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            720.0
+          ],
+          "240": {
+            "reported": 22,
+            "wrong": 0,
+            "from_then_on": 31,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 28,
+            "wrong": 0,
+            "from_then_on": 31,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 1,
+            "prior_invalid": 5,
+            "confirmed": 33,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 0,
+            "missed": 5
+          },
+          "old_angles": {
+            "wrong_local": 1,
+            "prior_invalid": 5,
+            "confirmed": 33,
+            "both_invalid": 0,
+            "called": 39,
+            "abstained_with_inputs": 9,
+            "known_no_call": 9,
+            "paired_confirmed": 0,
+            "missed": 5
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 5,
+            "both_invalid": 0,
+            "called": 5,
+            "abstained_with_inputs": 43,
+            "known_no_call": 43,
+            "paired_confirmed": 0,
+            "missed": 33
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 3,
+            "confirmed": 12,
+            "both_invalid": 0,
+            "called": 15,
+            "abstained_with_inputs": 33,
+            "known_no_call": 33,
+            "paired_confirmed": 0,
+            "missed": 26
+          }
+        }
+      },
+      "positive": {
+        "placements": 48,
+        "pairs": 0,
+        "no_spin": 1,
+        "incomplete_without_samples": 0,
+        "not_saved": 0,
+        "observed": 47,
+        "observed_pairs": 0,
+        "no_views": 0,
+        "observed_early_end": 31,
+        "observed_restarts": 2,
+        "observed_probe_missing": 12,
+        "observed_spins": 87,
+        "at_least_one_confirmable": 41,
+        "sensor": {
+          "reported": 45,
+          "silent_observed": 2,
+          "wrong_once_or_more": 2,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 2,
+          "changed_sign": 2,
+          "first_ms_p50_p90": [
+            80.0,
+            192.0
+          ],
+          "240": {
+            "reported": 36,
+            "wrong": 1,
+            "from_then_on": 44,
+            "from_then_on_wrong": 1,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 35,
+            "wrong": 0,
+            "from_then_on": 43,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "memory": {
+          "reported": 26,
+          "silent_observed": 21,
+          "wrong_once_or_more": 0,
+          "both_in_pair_without_error": 0,
+          "first_wrong": 0,
+          "changed_sign": 0,
+          "first_ms_p50_p90": [
+            240.0,
+            810.0
+          ],
+          "240": {
+            "reported": 19,
+            "wrong": 0,
+            "from_then_on": 26,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          },
+          "720": {
+            "reported": 23,
+            "wrong": 0,
+            "from_then_on": 26,
+            "from_then_on_wrong": 0,
+            "both_in_pair_correct": 0
+          }
+        },
+        "stops": {
+          "recorded": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 37,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 0,
+            "missed": 4
+          },
+          "old_angles": {
+            "wrong_local": 1,
+            "prior_invalid": 0,
+            "confirmed": 37,
+            "both_invalid": 0,
+            "called": 38,
+            "abstained_with_inputs": 9,
+            "known_no_call": 10,
+            "paired_confirmed": 0,
+            "missed": 4
+          },
+          "rgb": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 6,
+            "both_invalid": 0,
+            "called": 6,
+            "abstained_with_inputs": 41,
+            "known_no_call": 42,
+            "paired_confirmed": 0,
+            "missed": 35
+          },
+          "fusion": {
+            "wrong_local": 0,
+            "prior_invalid": 0,
+            "confirmed": 13,
+            "both_invalid": 0,
+            "called": 13,
+            "abstained_with_inputs": 34,
+            "known_no_call": 35,
+            "paired_confirmed": 0,
+            "missed": 28
+          }
+        }
+      }
+    },
+    "direction_failures": [
+      {
+        "head": "sensor",
+        "id": 49,
+        "segment": 1,
+        "round": 1,
+        "within_segment": 1,
+        "order": -1,
+        "true_mm": 4.288,
+        "first_mm": -9.298719,
+        "first_age_ms": 40,
+        "wrong_ticks": 17,
+        "intervals_ms_inclusive": [
+          [
+            60,
+            100
+          ],
+          [
+            160,
+            420
+          ]
+        ]
+      },
+      {
+        "head": "sensor",
+        "id": 58,
+        "segment": 1,
+        "round": 1,
+        "within_segment": 1,
+        "order": -1,
+        "true_mm": -8.352736,
+        "first_mm": 6.356152,
+        "first_age_ms": 40,
+        "wrong_ticks": 5,
+        "intervals_ms_inclusive": [
+          [
+            180,
+            260
+          ]
+        ]
+      },
+      {
+        "head": "sensor",
+        "id": 68,
+        "segment": 1,
+        "round": 1,
+        "within_segment": 1,
+        "order": -1,
+        "true_mm": -9.19054,
+        "first_mm": 7.417676,
+        "first_age_ms": 20,
+        "wrong_ticks": 21,
+        "intervals_ms_inclusive": [
+          [
+            120,
+            520
+          ]
+        ]
+      },
+      {
+        "head": "sensor",
+        "id": 83,
+        "segment": 1,
+        "round": 1,
+        "within_segment": 1,
+        "order": -1,
+        "true_mm": 9.141972,
+        "first_mm": -8.923701,
+        "first_age_ms": 40,
+        "wrong_ticks": 8,
+        "intervals_ms_inclusive": [
+          [
+            60,
+            200
+          ]
+        ]
+      }
+    ],
+    "timing": {
+      "sensor": {
+        "affected_cases": 4,
+        "wrong_ticks": 51,
+        "later_correct": 3,
+        "last_emitted_wrong": 1,
+        "longest_bad_run_ticks_within_one_round": 21,
+        "first_wrong_at_age_40_or_less": 4,
+        "phases": {
+          "initial": {
+            "issued": 85,
+            "wrong": 4,
+            "wrong_ticks": 24
+          },
+          "first_arc": {
+            "issued": 86,
+            "wrong": 3,
+            "wrong_ticks": 27
+          },
+          "after_update": {
+            "issued": 85,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 83,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 50,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      },
+      "memory": {
+        "affected_cases": 0,
+        "wrong_ticks": 0,
+        "later_correct": 0,
+        "last_emitted_wrong": 0,
+        "longest_bad_run_ticks_within_one_round": 0,
+        "first_wrong_at_age_40_or_less": 0,
+        "phases": {
+          "initial": {
+            "issued": 0,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "first_arc": {
+            "issued": 44,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "after_update": {
+            "issued": 54,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 53,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 29,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      }
+    },
+    "abstention": {
+      "observed": 95,
+      "memory_silent": 38,
+      "all_segments_locked": 28,
+      "locked_but_other_properties_available": 28,
+      "locked_revision_over_threshold": 20,
+      "of_which_wrong": 0,
+      "silent_with_sensor_correct_only": 31,
+      "silent_with_sensor_errors": 3,
+      "silent_with_sensor_also_silent": 4,
+      "stop_failures": {
+        "old_angles": {
+          "missed_after_abstention": 7,
+          "prior_invalid_only": [
+            2,
+            12,
+            16,
+            32,
+            40
+          ],
+          "false_local": [
+            {
+              "id": 24,
+              "round": 2,
+              "also_invalid_prefix": false,
+              "reasons": [
+                "radius_1"
+              ]
+            },
+            {
+              "id": 51,
+              "round": 1,
+              "also_invalid_prefix": false,
+              "reasons": [
+                "radius_5"
+              ]
+            }
+          ]
+        },
+        "rgb": {
+          "missed_after_abstention": 68,
+          "prior_invalid_only": [],
+          "false_local": []
+        },
+        "fusion": {
+          "missed_after_abstention": 54,
+          "prior_invalid_only": [
+            2,
+            12,
+            40
+          ],
+          "false_local": []
+        }
+      }
+    },
+    "pose": {
+      "20": {
+        "settle": {
+          "available": 2112,
+          "reported": 1419,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 1,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.143014,
+            3.650011
+          ],
+          "deg_mean_p90": [
+            2.134563,
+            4.034375
+          ],
+          "within_width": [
+            0.897111,
+            0.919662
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              2.975877,
+              5.153483
+            ],
+            "deg_mean_p90": [
+              2.682323,
+              5.026163
+            ]
+          }
+        },
+        "motion": {
+          "available": 21120,
+          "reported": 20030,
+          "cases": 95,
+          "unfiltered_flips": 32,
+          "unfiltered_flip_cases": 2,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 3393,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.282766,
+            5.636261
+          ],
+          "deg_mean_p90": [
+            4.823135,
+            9.344274
+          ],
+          "within_width": [
+            0.847379,
+            0.894358
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.905614,
+              6.673025
+            ],
+            "deg_mean_p90": [
+              5.685126,
+              10.955284
+            ]
+          }
+        },
+        "brake": {
+          "available": 6336,
+          "reported": 4796,
+          "cases": 95,
+          "unfiltered_flips": 123,
+          "unfiltered_flip_cases": 5,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 408,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.141663,
+            3.695112
+          ],
+          "deg_mean_p90": [
+            1.315955,
+            2.582022
+          ],
+          "within_width": [
+            0.815471,
+            0.928691
+          ],
+          "old_same_ticks": {
+            "flips": 0,
+            "flip_cases": 0,
+            "mm_mean_p90": [
+              3.165003,
+              5.157221
+            ],
+            "deg_mean_p90": [
+              1.809671,
+              3.323551
+            ]
+          }
+        }
+      },
+      "40": {
+        "settle": {
+          "available": 1936,
+          "reported": 1244,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.17831,
+            3.687949
+          ],
+          "deg_mean_p90": [
+            2.234813,
+            4.31908
+          ],
+          "within_width": [
+            0.909164,
+            0.905145
+          ]
+        },
+        "motion": {
+          "available": 20944,
+          "reported": 19107,
+          "cases": 95,
+          "unfiltered_flips": 31,
+          "unfiltered_flip_cases": 2,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 2934,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.209733,
+            5.524685
+          ],
+          "deg_mean_p90": [
+            5.340878,
+            10.407764
+          ],
+          "within_width": [
+            0.859633,
+            0.891872
+          ]
+        },
+        "brake": {
+          "available": 6160,
+          "reported": 4625,
+          "cases": 95,
+          "unfiltered_flips": 118,
+          "unfiltered_flip_cases": 5,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 343,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.153242,
+            3.703022
+          ],
+          "deg_mean_p90": [
+            1.340767,
+            2.569937
+          ],
+          "within_width": [
+            0.819892,
+            0.922595
+          ]
+        }
+      },
+      "80": {
+        "settle": {
+          "available": 1584,
+          "reported": 900,
+          "cases": 95,
+          "unfiltered_flips": 0,
+          "unfiltered_flip_cases": 0,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 0,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.978076,
+            5.479321
+          ],
+          "deg_mean_p90": [
+            2.939155,
+            5.986217
+          ],
+          "within_width": [
+            0.926667,
+            0.933333
+          ]
+        },
+        "motion": {
+          "available": 20592,
+          "reported": 16807,
+          "cases": 95,
+          "unfiltered_flips": 30,
+          "unfiltered_flip_cases": 2,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 1785,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            3.368731,
+            5.766002
+          ],
+          "deg_mean_p90": [
+            6.289832,
+            12.253156
+          ],
+          "within_width": [
+            0.92521,
+            0.896174
+          ]
+        },
+        "brake": {
+          "available": 5808,
+          "reported": 4278,
+          "cases": 95,
+          "unfiltered_flips": 115,
+          "unfiltered_flip_cases": 5,
+          "flips": 0,
+          "flip_cases": 0,
+          "away": 0,
+          "away_flips": 0,
+          "age_140_plus": 210,
+          "age_140_plus_flips": 0,
+          "mm_mean_p90": [
+            2.399342,
+            4.103952
+          ],
+          "deg_mean_p90": [
+            1.789888,
+            3.271022
+          ],
+          "within_width": [
+            0.838476,
+            0.942263
+          ]
+        }
+      }
+    },
+    "reversals": [],
+    "reversal_cases": 0
+  },
+  "paired": {
+    "joint_known": 96,
+    "joint_active": 95,
+    "sensor_ever_pp": [
+      -1.04167,
+      -3.125,
+      0.0
+    ],
+    "sensor_ever_changes": [
+      2,
+      1
+    ],
+    "sensor_wrong_pp": [
+      4.16667,
+      1.04167,
+      8.33333
+    ],
+    "sensor_wrong_changes": [
+      0,
+      4
+    ],
+    "memory_ever_pp": [
+      -4.16667,
+      -13.54167,
+      5.20833
+    ],
+    "memory_ever_changes": [
+      10,
+      6
+    ],
+    "memory_wrong_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "memory_wrong_changes": [
+      0,
+      0
+    ],
+    "240_mass_g_ae": {
+      "paired": 95,
+      "delta": [
+        -0.18181,
+        -0.43856,
+        0.05999
+      ]
+    },
+    "240_offset_mm_ae": {
+      "paired": 35,
+      "delta": [
+        0.06092,
+        -0.89622,
+        0.99158
+      ]
+    },
+    "240_friction_ae": {
+      "paired": 95,
+      "delta": [
+        1e-05,
+        -0.00326,
+        0.00328
+      ]
+    },
+    "720_mass_g_ae": {
+      "paired": 94,
+      "delta": [
+        -0.20388,
+        -0.4448,
+        0.02395
+      ]
+    },
+    "720_offset_mm_ae": {
+      "paired": 46,
+      "delta": [
+        0.32029,
+        -0.39311,
+        1.01616
+      ]
+    },
+    "720_friction_ae": {
+      "paired": 94,
+      "delta": [
+        -0.00338,
+        -0.00746,
+        0.00077
+      ]
+    },
+    "recorded_wrong_local_pp": [
+      2.08333,
+      0.0,
+      5.20833
+    ],
+    "recorded_prior_invalid_pp": [
+      2.08333,
+      -3.125,
+      8.33333
+    ],
+    "recorded_confirmed_pp": [
+      -4.16667,
+      -14.58333,
+      6.25
+    ],
+    "old_angles_wrong_local_pp": [
+      2.08333,
+      0.0,
+      5.20833
+    ],
+    "old_angles_prior_invalid_pp": [
+      2.08333,
+      -3.125,
+      8.33333
+    ],
+    "old_angles_confirmed_pp": [
+      -4.16667,
+      -14.58333,
+      6.25
+    ],
+    "rgb_wrong_local_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rgb_prior_invalid_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rgb_confirmed_pp": [
+      -3.125,
+      -10.41667,
+      4.16667
+    ],
+    "fusion_wrong_local_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fusion_prior_invalid_pp": [
+      3.125,
+      0.0,
+      6.25
+    ],
+    "fusion_confirmed_pp": [
+      -3.125,
+      -13.54167,
+      7.29167
+    ]
+  }
+}

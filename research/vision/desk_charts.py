@@ -91,6 +91,93 @@ def initial():
     chart.save("handover/initial")
 
 
+def paired():
+    source = read("handover/mesa_grips_readout")
+    d = source["random"]
+    failures = [v for v in d["direction_failures"] if v["head"] == "sensor"]
+    c = Chart(
+        "随机交接时，单视觉在首圈更新前报错",
+        "Mesa 同起姿握姿对照 · 48 对起姿，每种握姿 96 场。误判按一场中任意一拍报告了错误偏心方向计。",
+        860,
+    )
+    c.key(661, 43, AFTER, "曾报且全程正确")
+    c.key(876, 43, RED, "曾经错向")
+    c.key(1034, 43, GRAY, "未报")
+    c.text(44, 182, "握姿与判断方法", 17, DIM)
+    c.text(291, 182, "每场只计一次，未报数含 1 场未转笔", 17, DIM)
+    c.text(907, 182, "全对   /   曾错   /   未报", 16, DIM)
+    for i, (condition, key, label) in enumerate(
+        (
+            ("nominal", "sensor", "标准 · 单视觉"),
+            ("random", "sensor", "随机 · 单视觉"),
+            ("nominal", "memory", "标准 · 组合记忆"),
+            ("random", "memory", "随机 · 组合记忆"),
+        )
+    ):
+        y = 222 + 47 * i
+        info = source[condition]["all"]
+        n = info["placements"]
+        a = info[key]
+        wrong = a["wrong_once_or_more"]
+        counts = [a["reported"] - wrong, wrong, n - a["reported"]]
+        c.text(44, y, label, 19, INK)
+        x = 291
+        for j, (count, color) in enumerate(
+            zip(counts, (AFTER, RED, GRAY), strict=True)
+        ):
+            width = 565 * count / n
+            if count:
+                c.rect(x, y - 16, width, 20, color)
+                x += width
+            c.text(
+                928 + 72 * j, y, count, 19, RED if j == 1 and count else INK, "middle"
+            )
+    c.rect(44, 397, 1112, 1, GRAY)
+    c.text(
+        44,
+        439,
+        f"下图单列随机组曾错的 {len(failures)} 场。每个红点代表一次 20 ms 采样，空白也可能表示没有读数。",
+        18,
+        INK,
+    )
+
+    def x(t):
+        return 265 + t * 850 / 720
+
+    assert len(failures) == 4
+    for t in range(0, 721, 120):
+        c.rect(x(t), 502, 1, 187, BEFORE if t in (240, 720) else LINE)
+        c.text(x(t), 490, t, 15, DIM, "middle")
+    c.text(1143, 490, "ms", 15, DIM)
+    for j, item in enumerate(failures):
+        y = 525 + 47 * j
+        name = f"编号 {item['id']}   {item['true_mm']:+.2f} mm"
+        c.text(44, y + 5, name, 17, DIM)
+        c.rect(x(0), y, 850, 1, LINE)
+        for a, b in item["intervals_ms_inclusive"]:
+            assert b < 720
+            for t in range(a, b + 1, 20):
+                c.lines.append(
+                    f'<circle cx="{x(t):.2f}" cy="{y}" r="5.8" fill="{RED}"><title>{t} ms</title></circle>'
+                )
+    c.rect(44, 729, 1112, 91, LINE, 8)
+    c.text(
+        65,
+        765,
+        "4 场都在 240 ms 前首次报错。第 68 场从 120 到 520 ms 连错 21 拍，重抓换手后才有正确的组合方向。",
+        17,
+        INK,
+    )
+    c.text(
+        65,
+        797,
+        "另 3 场组合记忆始终拒报。这批错向未在 720 ms 后继续出现，其他场景仍可能出现后段错误。",
+        17,
+        DIM,
+    )
+    c.save("handover/paired")
+
+
 def recovery():
     source = read("recovery/holdout")["frozen"]
     with (BASE / "recovery/holdout_placements.csv").open() as f:
@@ -173,10 +260,15 @@ def recovery():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "what", choices=("initial", "recovery", "all"), default="all", nargs="?"
+        "what",
+        choices=("initial", "paired", "recovery", "all"),
+        default="all",
+        nargs="?",
     )
     option = ap.parse_args().what
-    if option != "recovery":
+    if option in ("initial", "all"):
         initial()
-    if option != "initial":
+    if option in ("paired", "all"):
+        paired()
+    if option in ("recovery", "all"):
         recovery()

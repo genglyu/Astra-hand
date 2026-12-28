@@ -13,6 +13,50 @@ def checksum(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def checkpoints(folder, rows, files):
+    """Check every preserved writer shard against the final placement once."""
+    parts = sorted(folder.glob("part*.jsonl"))
+    if not parts:
+        return []
+    seen = set()
+    members = {}
+    for part in parts:
+        files[part] = checksum(part)
+        members[part.name] = []
+        lines = part.read_bytes().splitlines(keepends=True)
+        for j, line in enumerate(lines):
+            try:
+                row = json.loads(line)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                if j == len(lines) - 1 and not line.endswith(b"\n"):
+                    continue
+                raise
+            i = row["id"]
+            assert i not in seen and row == rows[i]
+            seen.add(i)
+            members[part.name].append(i)
+    assert seen == set(range(len(rows)))
+    records = []
+    for file in sorted(folder.glob("resume_*/history.json")):
+        note = json.loads(file.read_text())
+        files[file] = checksum(file)
+        assert files[folder / "protocol.json"] == note["protocol"]
+        retained = []
+        for k, v in note["parts"].items():
+            assert files[folder / k] == v
+            retained.extend(members[k])
+        assert sorted(retained) == note["retained"]
+        assert sorted(retained + note["submission_order"]) == list(range(len(rows)))
+        records.append(
+            {
+                "name": file.parent.name,
+                "retained": len(retained),
+                "submitted": len(note["submission_order"]),
+            }
+        )
+    return records
+
+
 def source(folder, scope):
     p, rows = validate(folder, scope)
     audit = json.loads((folder / "audit.json").read_text())
@@ -29,6 +73,7 @@ def source(folder, scope):
         file = folder.parent / "cases.json"
         files[file] = checksum(file)
         assert files[file] == p["case_file"]
+    continuation = checkpoints(folder, rows, files)
     maximum = 0.0
     for item in audit["cases"]:
         row = rows[item["id"]]
@@ -57,6 +102,7 @@ def source(folder, scope):
     facts = {
         "placements": len(rows),
         "raw_replayed": len(names),
+        "resumes": continuation,
         "samples": len(samples),
         "physical_replay_ms": audit["total_ms"],
         "max_absolute_error": maximum,
