@@ -1,0 +1,1651 @@
+{
+  "decision_sha256": "179138b54ae2d9370e9d7ada9bae3757acc9ad0c2636369c39a41353f66acbfe",
+  "px_summary": [
+    "median",
+    "p90",
+    "p99",
+    "max"
+  ],
+  "error_stats": [
+    "mean",
+    "p90"
+  ],
+  "protocol_sha256": "4ef9c936d288786ad92e3c6f3585cf27007ea5955c57ed68ed5fd8ab77d4c4c8",
+  "strict": {
+    "placements": 240,
+    "pairs": 120,
+    "rounds": 720,
+    "no_complete_round": 0,
+    "successful_local_rounds": 379,
+    "any_local": 194,
+    "any_full": 194,
+    "within_full": [
+      113,
+      177,
+      194
+    ],
+    "both_full": 88,
+    "never_slip": 201,
+    "qualified_and_no_slip": 189,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 80922,
+          "errors": 24,
+          "cases_with_error": 5,
+          "mm": [
+            3.04997,
+            5.42678
+          ],
+          "deg": [
+            5.09646,
+            10.2725
+          ]
+        },
+        "basic_near": {
+          "windows": 70241,
+          "errors": 11,
+          "cases_with_error": 3,
+          "mm": [
+            2.63503,
+            4.74766
+          ],
+          "deg": [
+            4.3578,
+            8.83358
+          ]
+        },
+        "current_near": {
+          "windows": 66965,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.56289,
+            4.60043
+          ],
+          "deg": [
+            4.24172,
+            8.62734
+          ]
+        },
+        "away": {
+          "windows": 5478,
+          "errors": 2730,
+          "cases_with_error": 35,
+          "mm": [
+            67467.10156,
+            203360.6875
+          ],
+          "deg": [
+            90.10091,
+            153.71548
+          ]
+        },
+        "basic_away": {
+          "windows": 5,
+          "errors": 3,
+          "cases_with_error": 2,
+          "mm": [
+            174.20825,
+            234.26991
+          ],
+          "deg": [
+            82.86481,
+            133.96379
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 80234,
+          "errors": 23,
+          "cases_with_error": 5,
+          "mm": [
+            3.13874,
+            5.58433
+          ],
+          "deg": [
+            5.68807,
+            11.47107
+          ]
+        },
+        "basic_near": {
+          "windows": 68273,
+          "errors": 12,
+          "cases_with_error": 3,
+          "mm": [
+            2.69896,
+            4.88654
+          ],
+          "deg": [
+            4.87684,
+            9.77091
+          ]
+        },
+        "current_near": {
+          "windows": 62771,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.61764,
+            4.73907
+          ],
+          "deg": [
+            4.7133,
+            9.44773
+          ]
+        },
+        "away": {
+          "windows": 5446,
+          "errors": 2711,
+          "cases_with_error": 35,
+          "mm": [
+            67556.07031,
+            203777.35938
+          ],
+          "deg": [
+            89.94344,
+            153.85037
+          ]
+        },
+        "basic_away": {
+          "windows": 16,
+          "errors": 10,
+          "cases_with_error": 4,
+          "mm": [
+            223.14891,
+            338.34775
+          ],
+          "deg": [
+            81.9969,
+            126.19557
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 78858,
+          "errors": 23,
+          "cases_with_error": 5,
+          "mm": [
+            3.82182,
+            6.78595
+          ],
+          "deg": [
+            6.90277,
+            13.98612
+          ]
+        },
+        "basic_near": {
+          "windows": 63394,
+          "errors": 11,
+          "cases_with_error": 2,
+          "mm": [
+            3.34865,
+            5.9946
+          ],
+          "deg": [
+            5.95099,
+            11.94313
+          ]
+        },
+        "current_near": {
+          "windows": 53733,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.27444,
+            5.91593
+          ],
+          "deg": [
+            5.62819,
+            11.13996
+          ]
+        },
+        "away": {
+          "windows": 5382,
+          "errors": 2650,
+          "cases_with_error": 35,
+          "mm": [
+            67723.89062,
+            204533.40625
+          ],
+          "deg": [
+            89.72289,
+            154.06303
+          ]
+        },
+        "basic_away": {
+          "windows": 19,
+          "errors": 13,
+          "cases_with_error": 4,
+          "mm": [
+            258.91516,
+            442.33969
+          ],
+          "deg": [
+            98.83685,
+            127.08855
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 240,
+          "reported": 175,
+          "wrong": 3,
+          "both": 55
+        },
+        "720": {
+          "available": 240,
+          "reported": 172,
+          "wrong": 1,
+          "both": 61
+        },
+        "3340": {
+          "available": 240,
+          "reported": 146,
+          "wrong": 0,
+          "both": 41
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 96,
+          "reported": 73,
+          "wrong": 0,
+          "both": 25
+        },
+        "720": {
+          "available": 96,
+          "reported": 78,
+          "wrong": 0,
+          "both": 30
+        },
+        "3340": {
+          "available": 96,
+          "reported": 59,
+          "wrong": 0,
+          "both": 13
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 96,
+          "reported": 62,
+          "wrong": 2,
+          "both": 15
+        },
+        "720": {
+          "available": 96,
+          "reported": 61,
+          "wrong": 0,
+          "both": 22
+        },
+        "3340": {
+          "available": 96,
+          "reported": 61,
+          "wrong": 0,
+          "both": 21
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 48,
+          "reported": 40,
+          "wrong": 1,
+          "both": 15
+        },
+        "720": {
+          "available": 48,
+          "reported": 33,
+          "wrong": 1,
+          "both": 9
+        },
+        "3340": {
+          "available": 48,
+          "reported": 26,
+          "wrong": 0,
+          "both": 7
+        }
+      }
+    },
+    "cues": {
+      "opportunities": 21600,
+      "two_patches": 3588,
+      "proposals": 1515,
+      "proposed_placements": 231,
+      "applied": 0,
+      "reversed": 0,
+      "reversed_placements": 0,
+      "over_3_px": 468,
+      "over_10_px": 21,
+      "prior_max_endpoint_px": [
+        7.4844,
+        14.10865,
+        20.27477,
+        23.62236
+      ],
+      "cue_max_endpoint_px": [
+        1.98213,
+        5.88265,
+        10.42857,
+        14.81686
+      ],
+      "accepted_after_label_reversal": 0,
+      "accepted_after_triplet_swap": 0,
+      "accepted_after_local_reversal": 0
+    },
+    "stop": {
+      "frozen": {
+        "called": 176,
+        "no_call": 64,
+        "correct_local": 176,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 176,
+        "false_full": 0,
+        "missed_local": 18,
+        "missed_full": 18,
+        "both_full": 78,
+        "stopped_round": [
+          73,
+          88,
+          15
+        ],
+        "rounds_executed": 486,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.02466
+      },
+      "horizons": {
+        "called": 106,
+        "no_call": 134,
+        "correct_local": 105,
+        "false_local": 1,
+        "failed_prefix_only": 0,
+        "correct_full": 105,
+        "false_full": 1,
+        "missed_local": 89,
+        "missed_full": 89,
+        "both_full": 14,
+        "stopped_round": [
+          64,
+          30,
+          12
+        ],
+        "rounds_executed": 562,
+        "precision_local": 0.99057,
+        "precision_full": 0.99057,
+        "delta_full_pp": [
+          -29.58333,
+          -34.16667,
+          -25.0
+        ],
+        "false_local_pairs": 1,
+        "false_local_delta_pp": [
+          0.41667,
+          0.0,
+          1.25
+        ],
+        "precision_full_interval": [
+          0.97,
+          1.0
+        ]
+      },
+      "rgb": {
+        "called": 72,
+        "no_call": 168,
+        "correct_local": 72,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 72,
+        "false_full": 0,
+        "missed_local": 122,
+        "missed_full": 122,
+        "both_full": 5,
+        "stopped_round": [
+          34,
+          26,
+          12
+        ],
+        "rounds_executed": 626,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -43.33333,
+          -49.16667,
+          -37.91667
+        ],
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.02466
+      },
+      "fusion": {
+        "called": 90,
+        "no_call": 150,
+        "correct_local": 90,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 90,
+        "false_full": 0,
+        "missed_local": 104,
+        "missed_full": 104,
+        "both_full": 8,
+        "stopped_round": [
+          41,
+          32,
+          17
+        ],
+        "rounds_executed": 606,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -35.83333,
+          -40.41667,
+          -31.25
+        ],
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.02466
+      }
+    },
+    "cumulative_delta_pp": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "qualified_no_slip_delta_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "delta_pp": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rescued": 0,
+    "lost": 0,
+    "by_group": {
+      "mixed": {
+        "n": 96,
+        "within": [
+          52,
+          72,
+          77
+        ]
+      },
+      "opposite": {
+        "n": 96,
+        "within": [
+          47,
+          86,
+          93
+        ]
+      },
+      "stress": {
+        "n": 48,
+        "within": [
+          14,
+          19,
+          24
+        ]
+      }
+    }
+  },
+  "half": {
+    "placements": 240,
+    "pairs": 120,
+    "rounds": 720,
+    "no_complete_round": 0,
+    "successful_local_rounds": 421,
+    "any_local": 191,
+    "any_full": 191,
+    "within_full": [
+      120,
+      177,
+      191
+    ],
+    "both_full": 86,
+    "never_slip": 204,
+    "qualified_and_no_slip": 186,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 81857,
+          "errors": 11,
+          "cases_with_error": 2,
+          "mm": [
+            2.90629,
+            5.07804
+          ],
+          "deg": [
+            4.85542,
+            9.89214
+          ]
+        },
+        "basic_near": {
+          "windows": 71712,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            2.57385,
+            4.6155
+          ],
+          "deg": [
+            4.31685,
+            8.74192
+          ]
+        },
+        "current_near": {
+          "windows": 68470,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.52003,
+            4.51247
+          ],
+          "deg": [
+            4.23266,
+            8.56066
+          ]
+        },
+        "away": {
+          "windows": 4543,
+          "errors": 2380,
+          "cases_with_error": 32,
+          "mm": [
+            61683.43359,
+            187872.29688
+          ],
+          "deg": [
+            92.07806,
+            150.15005
+          ]
+        },
+        "basic_away": {
+          "windows": 1,
+          "errors": 1,
+          "cases_with_error": 1,
+          "mm": [
+            107.75613,
+            107.75613
+          ],
+          "deg": [
+            118.88833,
+            118.88833
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 81164,
+          "errors": 11,
+          "cases_with_error": 2,
+          "mm": [
+            3.00181,
+            5.25773
+          ],
+          "deg": [
+            5.43336,
+            11.03442
+          ]
+        },
+        "basic_near": {
+          "windows": 69744,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            2.63522,
+            4.74239
+          ],
+          "deg": [
+            4.82781,
+            9.6892
+          ]
+        },
+        "current_near": {
+          "windows": 64178,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.57294,
+            4.63505
+          ],
+          "deg": [
+            4.69878,
+            9.38359
+          ]
+        },
+        "away": {
+          "windows": 4516,
+          "errors": 2353,
+          "cases_with_error": 32,
+          "mm": [
+            61780.85938,
+            188444.5625
+          ],
+          "deg": [
+            91.81131,
+            150.63429
+          ]
+        },
+        "basic_away": {
+          "windows": 6,
+          "errors": 6,
+          "cases_with_error": 2,
+          "mm": [
+            217.35431,
+            308.31503
+          ],
+          "deg": [
+            110.73215,
+            121.74043
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 79778,
+          "errors": 12,
+          "cases_with_error": 2,
+          "mm": [
+            3.71151,
+            6.57663
+          ],
+          "deg": [
+            6.62986,
+            13.49918
+          ]
+        },
+        "basic_near": {
+          "windows": 64584,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            3.29631,
+            5.92569
+          ],
+          "deg": [
+            5.89403,
+            11.89409
+          ]
+        },
+        "current_near": {
+          "windows": 54828,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.23463,
+            5.83229
+          ],
+          "deg": [
+            5.64814,
+            11.29796
+          ]
+        },
+        "away": {
+          "windows": 4462,
+          "errors": 2338,
+          "cases_with_error": 32,
+          "mm": [
+            61966.57422,
+            189092.71875
+          ],
+          "deg": [
+            91.78574,
+            150.87445
+          ]
+        },
+        "basic_away": {
+          "windows": 9,
+          "errors": 9,
+          "cases_with_error": 3,
+          "mm": [
+            271.95471,
+            407.99451
+          ],
+          "deg": [
+            122.37911,
+            135.27255
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 240,
+          "reported": 180,
+          "wrong": 3,
+          "both": 60
+        },
+        "720": {
+          "available": 240,
+          "reported": 184,
+          "wrong": 1,
+          "both": 70
+        },
+        "3340": {
+          "available": 240,
+          "reported": 150,
+          "wrong": 0,
+          "both": 44
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 96,
+          "reported": 77,
+          "wrong": 0,
+          "both": 29
+        },
+        "720": {
+          "available": 96,
+          "reported": 84,
+          "wrong": 0,
+          "both": 36
+        },
+        "3340": {
+          "available": 96,
+          "reported": 60,
+          "wrong": 0,
+          "both": 12
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 96,
+          "reported": 63,
+          "wrong": 2,
+          "both": 16
+        },
+        "720": {
+          "available": 96,
+          "reported": 65,
+          "wrong": 0,
+          "both": 24
+        },
+        "3340": {
+          "available": 96,
+          "reported": 61,
+          "wrong": 0,
+          "both": 22
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 48,
+          "reported": 40,
+          "wrong": 1,
+          "both": 15
+        },
+        "720": {
+          "available": 48,
+          "reported": 35,
+          "wrong": 1,
+          "both": 10
+        },
+        "3340": {
+          "available": 48,
+          "reported": 29,
+          "wrong": 0,
+          "both": 10
+        }
+      }
+    },
+    "cues": {
+      "opportunities": 21600,
+      "two_patches": 3443,
+      "proposals": 1540,
+      "proposed_placements": 231,
+      "applied": 1540,
+      "reversed": 0,
+      "reversed_placements": 0,
+      "over_3_px": 462,
+      "over_10_px": 15,
+      "prior_max_endpoint_px": [
+        6.93311,
+        12.99739,
+        19.80336,
+        23.194
+      ],
+      "cue_max_endpoint_px": [
+        1.97228,
+        5.74238,
+        9.95045,
+        14.81686
+      ],
+      "accepted_after_label_reversal": 0,
+      "accepted_after_triplet_swap": 0,
+      "accepted_after_local_reversal": 0
+    },
+    "stop": {
+      "frozen": {
+        "called": 178,
+        "no_call": 62,
+        "correct_local": 172,
+        "false_local": 6,
+        "failed_prefix_only": 0,
+        "correct_full": 172,
+        "false_full": 6,
+        "missed_local": 19,
+        "missed_full": 19,
+        "both_full": 72,
+        "stopped_round": [
+          86,
+          78,
+          14
+        ],
+        "rounds_executed": 470,
+        "precision_local": 0.96629,
+        "precision_full": 0.96629,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 6,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.93819,
+          0.98901
+        ]
+      },
+      "horizons": {
+        "called": 110,
+        "no_call": 130,
+        "correct_local": 108,
+        "false_local": 2,
+        "failed_prefix_only": 0,
+        "correct_full": 108,
+        "false_full": 2,
+        "missed_local": 83,
+        "missed_full": 83,
+        "both_full": 19,
+        "stopped_round": [
+          72,
+          26,
+          12
+        ],
+        "rounds_executed": 550,
+        "precision_local": 0.98182,
+        "precision_full": 0.98182,
+        "delta_full_pp": [
+          -26.66667,
+          -30.83333,
+          -22.5
+        ],
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          -1.66667,
+          -3.33333,
+          -0.41667
+        ],
+        "precision_full_interval": [
+          0.95283,
+          1.0
+        ]
+      },
+      "rgb": {
+        "called": 79,
+        "no_call": 161,
+        "correct_local": 79,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 79,
+        "false_full": 0,
+        "missed_local": 112,
+        "missed_full": 112,
+        "both_full": 9,
+        "stopped_round": [
+          41,
+          26,
+          12
+        ],
+        "rounds_executed": 612,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -38.75,
+          -44.58333,
+          -33.33333
+        ],
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -2.5,
+          -4.58333,
+          -0.83333
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.02466
+      },
+      "fusion": {
+        "called": 95,
+        "no_call": 145,
+        "correct_local": 93,
+        "false_local": 2,
+        "failed_prefix_only": 0,
+        "correct_full": 93,
+        "false_full": 2,
+        "missed_local": 98,
+        "missed_full": 98,
+        "both_full": 10,
+        "stopped_round": [
+          48,
+          30,
+          17
+        ],
+        "rounds_executed": 594,
+        "precision_local": 0.97895,
+        "precision_full": 0.97895,
+        "delta_full_pp": [
+          -32.91667,
+          -37.91667,
+          -28.33333
+        ],
+        "false_local_pairs": 2,
+        "false_local_delta_pp": [
+          -1.66667,
+          -3.33333,
+          -0.41667
+        ],
+        "precision_full_interval": [
+          0.94565,
+          1.0
+        ]
+      }
+    },
+    "cumulative_delta_pp": [
+      [
+        2.91667,
+        0.0,
+        5.83333
+      ],
+      [
+        0.0,
+        -3.33333,
+        3.33333
+      ],
+      [
+        -1.25,
+        -4.58333,
+        1.66667
+      ]
+    ],
+    "qualified_no_slip_delta_pp": [
+      -1.25,
+      -4.16667,
+      1.66667
+    ],
+    "delta_pp": [
+      -1.25,
+      -4.58333,
+      1.66667
+    ],
+    "rescued": 7,
+    "lost": 10,
+    "by_group": {
+      "mixed": {
+        "n": 96,
+        "within": [
+          54,
+          72,
+          77
+        ]
+      },
+      "opposite": {
+        "n": 96,
+        "within": [
+          52,
+          82,
+          91
+        ]
+      },
+      "stress": {
+        "n": 48,
+        "within": [
+          14,
+          23,
+          23
+        ]
+      }
+    }
+  },
+  "triplet": {
+    "placements": 240,
+    "pairs": 120,
+    "rounds": 720,
+    "no_complete_round": 0,
+    "successful_local_rounds": 464,
+    "any_local": 200,
+    "any_full": 200,
+    "within_full": [
+      139,
+      195,
+      200
+    ],
+    "both_full": 93,
+    "never_slip": 195,
+    "qualified_and_no_slip": 190,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 80585,
+          "errors": 8,
+          "cases_with_error": 2,
+          "mm": [
+            2.86078,
+            4.96909
+          ],
+          "deg": [
+            4.44635,
+            9.03109
+          ]
+        },
+        "basic_near": {
+          "windows": 70105,
+          "errors": 5,
+          "cases_with_error": 1,
+          "mm": [
+            2.52959,
+            4.48082
+          ],
+          "deg": [
+            4.00587,
+            8.03813
+          ]
+        },
+        "current_near": {
+          "windows": 66487,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.46948,
+            4.3707
+          ],
+          "deg": [
+            3.93688,
+            7.89711
+          ]
+        },
+        "away": {
+          "windows": 5815,
+          "errors": 2914,
+          "cases_with_error": 39,
+          "mm": [
+            52676.18359,
+            151928.10938
+          ],
+          "deg": [
+            90.79131,
+            149.29987
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 79898,
+          "errors": 3,
+          "cases_with_error": 2,
+          "mm": [
+            2.98925,
+            5.23406
+          ],
+          "deg": [
+            4.98485,
+            10.09774
+          ]
+        },
+        "basic_near": {
+          "windows": 68408,
+          "errors": 1,
+          "cases_with_error": 1,
+          "mm": [
+            2.62546,
+            4.67243
+          ],
+          "deg": [
+            4.49897,
+            8.96118
+          ]
+        },
+        "current_near": {
+          "windows": 62310,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.54849,
+            4.5387
+          ],
+          "deg": [
+            4.38906,
+            8.76547
+          ]
+        },
+        "away": {
+          "windows": 5782,
+          "errors": 2881,
+          "cases_with_error": 39,
+          "mm": [
+            52760.9375,
+            152370.39062
+          ],
+          "deg": [
+            90.56177,
+            148.75298
+          ]
+        },
+        "basic_away": {
+          "windows": 4,
+          "errors": 2,
+          "cases_with_error": 1,
+          "mm": [
+            242.57091,
+            274.86481
+          ],
+          "deg": [
+            88.88098,
+            96.44389
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 78524,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.81301,
+            6.76409
+          ],
+          "deg": [
+            6.16276,
+            12.59675
+          ]
+        },
+        "basic_near": {
+          "windows": 63372,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.39988,
+            6.06633
+          ],
+          "deg": [
+            5.5077,
+            11.11041
+          ]
+        },
+        "current_near": {
+          "windows": 52992,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.29262,
+            5.88077
+          ],
+          "deg": [
+            5.32017,
+            10.79586
+          ]
+        },
+        "away": {
+          "windows": 5716,
+          "errors": 2871,
+          "cases_with_error": 39,
+          "mm": [
+            52921.77344,
+            153028.75
+          ],
+          "deg": [
+            90.43263,
+            149.96188
+          ]
+        },
+        "basic_away": {
+          "windows": 7,
+          "errors": 3,
+          "cases_with_error": 2,
+          "mm": [
+            215.57178,
+            308.44983
+          ],
+          "deg": [
+            89.47859,
+            102.55508
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 240,
+          "reported": 176,
+          "wrong": 3,
+          "both": 56
+        },
+        "720": {
+          "available": 240,
+          "reported": 188,
+          "wrong": 1,
+          "both": 73
+        },
+        "3340": {
+          "available": 240,
+          "reported": 144,
+          "wrong": 0,
+          "both": 35
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 96,
+          "reported": 75,
+          "wrong": 0,
+          "both": 27
+        },
+        "720": {
+          "available": 96,
+          "reported": 90,
+          "wrong": 0,
+          "both": 42
+        },
+        "3340": {
+          "available": 96,
+          "reported": 59,
+          "wrong": 0,
+          "both": 12
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 96,
+          "reported": 61,
+          "wrong": 2,
+          "both": 14
+        },
+        "720": {
+          "available": 96,
+          "reported": 67,
+          "wrong": 0,
+          "both": 24
+        },
+        "3340": {
+          "available": 96,
+          "reported": 54,
+          "wrong": 0,
+          "both": 13
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 48,
+          "reported": 40,
+          "wrong": 1,
+          "both": 15
+        },
+        "720": {
+          "available": 48,
+          "reported": 31,
+          "wrong": 1,
+          "both": 7
+        },
+        "3340": {
+          "available": 48,
+          "reported": 31,
+          "wrong": 0,
+          "both": 10
+        }
+      }
+    },
+    "cues": {
+      "opportunities": 21600,
+      "two_patches": 19934,
+      "proposals": 14837,
+      "proposed_placements": 240,
+      "applied": 14837,
+      "reversed": 0,
+      "reversed_placements": 0,
+      "over_3_px": 1703,
+      "over_10_px": 11,
+      "prior_max_endpoint_px": [
+        6.21933,
+        13.12875,
+        20.61232,
+        25.92926
+      ],
+      "cue_max_endpoint_px": [
+        1.1673,
+        3.16905,
+        6.33148,
+        13.68293
+      ],
+      "accepted_after_label_reversal": 0,
+      "accepted_after_triplet_swap": 0,
+      "accepted_after_local_reversal": 0
+    },
+    "stop": {
+      "frozen": {
+        "called": 184,
+        "no_call": 56,
+        "correct_local": 178,
+        "false_local": 6,
+        "failed_prefix_only": 0,
+        "correct_full": 178,
+        "false_full": 6,
+        "missed_local": 22,
+        "missed_full": 22,
+        "both_full": 79,
+        "stopped_round": [
+          104,
+          73,
+          7
+        ],
+        "rounds_executed": 439,
+        "precision_local": 0.96739,
+        "precision_full": 0.96739,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 6,
+        "false_local_delta_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.94179,
+          0.98936
+        ]
+      },
+      "horizons": {
+        "called": 112,
+        "no_call": 128,
+        "correct_local": 111,
+        "false_local": 1,
+        "failed_prefix_only": 0,
+        "correct_full": 111,
+        "false_full": 1,
+        "missed_local": 89,
+        "missed_full": 89,
+        "both_full": 18,
+        "stopped_round": [
+          79,
+          27,
+          6
+        ],
+        "rounds_executed": 535,
+        "precision_local": 0.99107,
+        "precision_full": 0.99107,
+        "delta_full_pp": [
+          -27.91667,
+          -32.5,
+          -23.33333
+        ],
+        "false_local_pairs": 1,
+        "false_local_delta_pp": [
+          -2.08333,
+          -3.75,
+          -0.41667
+        ],
+        "precision_full_interval": [
+          0.97196,
+          1.0
+        ]
+      },
+      "rgb": {
+        "called": 82,
+        "no_call": 158,
+        "correct_local": 82,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 82,
+        "false_full": 0,
+        "missed_local": 118,
+        "missed_full": 118,
+        "both_full": 8,
+        "stopped_round": [
+          45,
+          32,
+          5
+        ],
+        "rounds_executed": 598,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -40.0,
+          -45.41667,
+          -35.0
+        ],
+        "false_local_pairs": 0,
+        "false_local_delta_pp": [
+          -2.5,
+          -4.58333,
+          -0.83333
+        ],
+        "precision_full_interval": [
+          1.0,
+          1.0
+        ],
+        "zero_false_pair_upper95": 0.02466
+      },
+      "fusion": {
+        "called": 99,
+        "no_call": 141,
+        "correct_local": 98,
+        "false_local": 1,
+        "failed_prefix_only": 0,
+        "correct_full": 98,
+        "false_full": 1,
+        "missed_local": 102,
+        "missed_full": 102,
+        "both_full": 9,
+        "stopped_round": [
+          56,
+          35,
+          8
+        ],
+        "rounds_executed": 573,
+        "precision_local": 0.9899,
+        "precision_full": 0.9899,
+        "delta_full_pp": [
+          -33.33333,
+          -37.91667,
+          -28.75
+        ],
+        "false_local_pairs": 1,
+        "false_local_delta_pp": [
+          -2.08333,
+          -4.16667,
+          0.0
+        ],
+        "precision_full_interval": [
+          0.96842,
+          1.0
+        ]
+      }
+    },
+    "cumulative_delta_pp": [
+      [
+        10.83333,
+        6.25,
+        15.41667
+      ],
+      [
+        7.5,
+        2.5,
+        12.5
+      ],
+      [
+        2.5,
+        -1.66667,
+        6.66667
+      ]
+    ],
+    "qualified_no_slip_delta_pp": [
+      0.41667,
+      -3.33333,
+      4.16667
+    ],
+    "delta_pp": [
+      2.5,
+      -1.66667,
+      6.66667
+    ],
+    "rescued": 16,
+    "lost": 10,
+    "by_group": {
+      "mixed": {
+        "n": 96,
+        "within": [
+          64,
+          79,
+          81
+        ]
+      },
+      "opposite": {
+        "n": 96,
+        "within": [
+          58,
+          92,
+          95
+        ]
+      },
+      "stress": {
+        "n": 48,
+        "within": [
+          17,
+          24,
+          24
+        ]
+      }
+    }
+  }
+}

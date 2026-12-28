@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Independent fixed-wrist research. Does not update shared policy weights.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+export PYTHONPATH=scripts:.cache/adapt/cpu
+jobs=${JOBS:-2}
+case "$jobs" in
+  1|2|3|4) ;;
+  *) echo "JOBS must be 1 to 4" >&2; exit 2 ;;
+esac
+py=${PYTHON_BIN:-.venv/bin/python}
+vision_step() {
+    local script=$1
+    shift
+    "$py" -B "research/vision/$script.py" "$@"
+}
+vision_stage() {
+    case "$1" in
+        smoke) vision_step smoke ;;
+        check) vision_step smoke; vision_step verify ;;
+        bank)
+            mkdir -p .cache/vision
+            "$py" -B scripts/turn_bank.py --jobs "$jobs" --size 64 --batches 32 \
+                --repeat 3 --seed 14291228 --out .cache/vision/wrist.npz ;;
+        train) vision_step train ;;
+        calibrate)
+            vision_step rgb_development --jobs "$jobs"
+            vision_step calibrate_rgb
+            vision_step fit_confidence ;;
+        closed)
+            vision_step closed_loop --jobs "$jobs"
+            vision_step evaluate closed ;;
+        desk)
+            vision_step evaluate desk
+            vision_step rgb_audit
+            vision_step timing ;;
+        bands)
+            vision_step bands_development --jobs "$jobs"
+            vision_step check_partial bands ;;
+        pilot|partial)
+            vision_step partial_loop "$1" --jobs "$jobs"
+            vision_step check_partial "$1" ;;
+        guard) vision_step check_partial guard ;;
+        partitions) vision_step partition ;;
+        figures) vision_step figures ;;
+        trace) vision_step trace_chart ;;
+        timing) vision_step timing ;;
+        v4) vision_step check_v4 ;;
+        all)
+            for phase in bank train calibrate closed desk bands pilot partial guard partitions figures trace check; do
+                vision_stage "$phase"
+            done ;;
+        -h|--help|help)
+            echo "research/vision/run.sh smoke|check|closed|desk|partial|guard|partitions|figures|trace|timing|v4"
+            echo "Development and full rerun: bank|train|calibrate|bands|pilot|all" ;;
+        *) echo "Unknown stage $1" >&2; exit 2 ;;
+    esac
+}
+vision_stage "${1:-smoke}"

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="698" viewBox="0 0 1200 698" role="img">
+<title>遮挡时，单端色环能为控制提供多少信息？</title><desc>另取 120 对同起姿反配重笔。每种条件均执行 240 次连续三轮，遮挡时段禁用直接双端定位。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="698.00" rx="12" fill="#0a1017"/>
+<text x="42.00" y="43.00" fill="#5de3c5" font-size="15" text-anchor="start" font-weight="600">ASTRA HAND    /    RGB + 关节角    /    MUJOCO</text>
+<text x="42.00" y="96.00" fill="#f2f6f9" font-size="32" text-anchor="start" font-weight="650">遮挡时，单端色环能为控制提供多少信息？</text>
+<text x="42.00" y="133.00" fill="#abc1d0" font-size="18" text-anchor="start" font-weight="400">另取 120 对同起姿反配重笔。每种条件均执行 240 次连续三轮，遮挡时段禁用直接双端定位。</text>
+<text x="42.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">遮挡时的策略输入</text>
+<text x="432.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="end" font-weight="400">首轮</text>
+<text x="579.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="end" font-weight="400">两轮内</text>
+<text x="726.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="end" font-weight="400">三轮内</text>
+<text x="901.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="end" font-weight="400">回升 / 下降</text>
+<text x="1135.00" y="197.00" fill="#abc1d0" font-size="17" text-anchor="end" font-weight="400">累计差值 · 百分点</text>
+<text x="42.00" y="250.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">缺帧处理</text>
+<text x="432.00" y="250.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">113</text>
+<rect x="328.00" y="265.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="328.00" y="265.00" width="48.97" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="579.00" y="250.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">177</text>
+<rect x="475.00" y="265.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="475.00" y="265.00" width="76.70" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="726.00" y="250.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">194</text>
+<rect x="622.00" y="265.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="622.00" y="265.00" width="84.07" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="901.00" y="250.00" fill="#f2f6f9" font-size="18" text-anchor="end" font-weight="400">—</text>
+<text x="1135.00" y="250.00" fill="#f2f6f9" font-size="19" text-anchor="end" font-weight="400">对照</text>
+<text x="42.00" y="333.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">遮左半幅，允许推算</text>
+<text x="432.00" y="333.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">120</text>
+<rect x="328.00" y="348.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="328.00" y="348.00" width="52.00" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="579.00" y="333.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">177</text>
+<rect x="475.00" y="348.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="475.00" y="348.00" width="76.70" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="726.00" y="333.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">191</text>
+<rect x="622.00" y="348.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="622.00" y="348.00" width="82.77" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="901.00" y="333.00" fill="#f2f6f9" font-size="18" text-anchor="end" font-weight="400">7 / 10</text>
+<text x="1135.00" y="333.00" fill="#f2f6f9" font-size="19" text-anchor="end" font-weight="400">-1.25</text>
+<text x="1135.00" y="356.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">[-4.58, +1.67]</text>
+<text x="42.00" y="416.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">仅保留一端色号，允许推算</text>
+<text x="432.00" y="416.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">139</text>
+<rect x="328.00" y="431.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="328.00" y="431.00" width="60.23" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="579.00" y="416.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">195</text>
+<rect x="475.00" y="431.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="475.00" y="431.00" width="84.50" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="726.00" y="416.00" fill="#5de3c5" font-size="22" text-anchor="end" font-weight="600">200</text>
+<rect x="622.00" y="431.00" width="104.00" height="6.00" rx="2" fill="#304250"/>
+<rect x="622.00" y="431.00" width="86.67" height="6.00" rx="2" fill="#5de3c5"/>
+<text x="901.00" y="416.00" fill="#f2f6f9" font-size="18" text-anchor="end" font-weight="400">16 / 10</text>
+<text x="1135.00" y="416.00" fill="#f2f6f9" font-size="19" text-anchor="end" font-weight="400">+2.50</text>
+<text x="1135.00" y="439.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">[-1.67, +6.67]</text>
+<rect x="42.00" y="473.00" width="1116.00" height="1.00" rx="0" fill="#263d50"/>
+<text x="42.00" y="513.00" fill="#f2f6f9" font-size="20" text-anchor="start" font-weight="600">推算只提供动作参考，无法独自确认停机</text>
+<text x="42.00" y="552.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">遮左半幅，允许推算　采用 1,540 / 21,600 帧，方向反转 0 帧，较差一端误差超过 10 px 的有 15 帧。</text>
+<text x="42.00" y="589.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">仅保留一端色号，允许推算　采用 14,837 / 21,600 帧，方向反转 0 帧，较差一端误差超过 10 px 的有 11 帧。</text>
+<rect x="42.00" y="616.00" width="1116.00" height="1.00" rx="0" fill="#263d50"/>
+<text x="42.00" y="654.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">回升和下降按同一次放笔与缺帧对照比较。区间按配对起始场景分层重采样 4,000 次。</text>
+</svg>
