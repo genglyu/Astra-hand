@@ -177,6 +177,101 @@ def check_characteristics(report, tag, lead):
     return arms
 
 
+def check_mixed(report):
+    from glove_mixed_report import AXES as FITTED
+    from glove_mixed_report import KINDS, LABELS, SEED
+    from glove_mixed_report import METHODS as TYPES
+
+    info = report["mixed"]
+    calibration = info["calibration"]
+    scans = data("selection", 864)
+    groups = grouped(scans, "unit", "axis")
+    assert len(groups) == 288
+    selected = []
+    for (unit, axis), seq in groups.items():
+        assert int(unit) in range(18) and int(axis) in FITTED
+        assert [v["model"] for v in seq] == list(KINDS)
+        assert (
+            len({v["plant"] for v in seq})
+            == len({v["truth_half_mNm"] for v in seq})
+            == 1
+        )
+        assert all(
+            0 <= float(v["half_band_mNm"])
+            and 0 <= float(v["damping_Nms"])
+            and 0 <= float(v["rms_mNm"])
+            for v in seq
+        )
+        minimum = min(float(v["select_rms_mNm"]) for v in seq)
+        accepted = next(v for v in seq if float(v["select_rms_mNm"]) <= minimum + 0.10)
+        assert [v for v in seq if v["chosen"] == "True"] == [accepted]
+        selected.append(accepted)
+    assert (
+        sum(int(v["outside_range"]) for v in selected) == calibration["outside_range"]
+    )
+    assert sum(int(v["test_samples"]) for v in selected) == calibration["n_test"]
+    for k in ("rms_mNm", "half_band_mNm", "truth_half_mNm"):
+        check_stats(selected, k, calibration["selected"])
+    for label in LABELS:
+        stats = calibration["types"][label]
+        subset = [v for v in selected if v["plant"] == label]
+        assert stats["n"] == len(subset) == 48
+        assert all(len(batch) == 3 for batch in grouped(subset, "axis").values())
+        for model in (*KINDS, "chosen"):
+            rows = (
+                subset
+                if model == "chosen"
+                else [v for v in scans if v["model"] == model and v["plant"] == label]
+            )
+            if model != "chosen":
+                assert (
+                    sum(v["model"] == model for v in subset) == stats["counts"][model]
+                )
+            assert len(rows) == 48
+            check_stats(rows, "rms_mNm", {"rms_mNm": stats["error_mNm"][model]})
+    control = data("selected_control", 1080)
+    packages = grouped(control, "unit", "method")
+    assert len(packages) == 90
+    assert all(
+        len({v["controller_sha256"] for v in group}) == 1 for group in packages.values()
+    )
+    for (idx,), group in grouped(control, "index").items():
+        assert [v["method"] for v in group] == list(TYPES)
+        assert all(
+            int(v["seed"]) == SEED + 982851 + 101 * int(idx)
+            and int(v["unit"]) == int(idx) % 18
+            and int(v["estimate_ms"]) == 6
+            for v in group
+        )
+        for key in ("encoder_ms", "transmit_ms", "duration", "wrist", *CROSS_HASH):
+            assert len({v[key] for v in group}) == 1
+    assert len({v["unit_sha256"] for v in control}) == 18
+    for group in grouped(control, "unit").values():
+        assert len({v["unit_sha256"] for v in group}) == 1
+    summary = grouped(data("selected_units", 90), "method")
+    for (method,), seq in grouped(control, "method").items():
+        arm = info["arms"][method]
+        assert (
+            arm["n"] == len(seq) == 216 and len({int(v["index"]) for v in seq}) == 216
+        )
+        for k in CROSS_TRACK:
+            check_stats(seq, k, arm)
+        check_tracking_scores([{**v, "case": int(v["index"])} for v in seq], arm)
+        for row in summary[method,]:
+            part = packages[row["unit"], method]
+            assert len(part) == int(row["n"]) == 12 and int(row["passed"]) == sum(
+                v["pass"] == "True" for v in part
+            )
+            for col in CROSS_TRACK:
+                assert np.median([float(v[col]) for v in part]) == float(row[col])
+        if method != "chosen":
+            pair = [
+                [{**v, "seed": v["unit"]} for v in summary[z,]]
+                for z in (method, "chosen")
+            ]
+            check_pair(*pair, RMS, info["effects"][method])
+
+
 def check_tracking(report):
     batches = grouped(data("tracking", 12 * 512), "run")
     assert len(batches) == 12
@@ -1016,6 +1111,7 @@ def main():
     for fn in (
         check_tracking,
         check_cross,
+        check_mixed,
         check_digits,
         check_bench,
         check_cycles,

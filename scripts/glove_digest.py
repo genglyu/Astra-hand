@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from glove_mixed_report import mixed
 from glove_results import compare, describe, load, pick, save, summarize
 from glove_settle_report import neighbors, terminal
 from glove_sizing_report import (
@@ -1148,6 +1149,7 @@ def main():
         "cross": crossed(src, dst),
         "cross6": crossed(src, dst, "cross6"),
         "advance": advance_effect(src),
+        "mixed": mixed(src, dst, CROSS_TRACK, FLAGS),
         "comparisons": comparisons,
         "exercises": exercises(src, dst),
         "cycles": cycles(opt.source / "cycles", dst),
