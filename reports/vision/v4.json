@@ -1,0 +1,607 @@
+{
+  "source_checks": {
+    "spin": [
+      "opposite",
+      0,
+      [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    ],
+    "grip": [
+      "in_grip",
+      19,
+      [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    ],
+    "hop": [
+      "in_grip",
+      19,
+      [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    ],
+    "endurance": {
+      "count": 64,
+      "success": 50,
+      "slips": 0,
+      "both": 18,
+      "prefix": [
+        56,
+        54,
+        54,
+        54,
+        54,
+        54,
+        53,
+        53,
+        53,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        51,
+        51,
+        50,
+        50
+      ]
+    },
+    "retry": {
+      "carry": {
+        "all": {
+          "count": 240,
+          "by_attempt": [
+            190,
+            187,
+            159
+          ],
+          "within": [
+            190,
+            216,
+            222
+          ],
+          "paired": [
+            78,
+            102,
+            106
+          ],
+          "all_three": 123,
+          "slips": [
+            6,
+            15,
+            17
+          ],
+          "no_drop_within": [
+            190,
+            213,
+            217
+          ]
+        },
+        "opposite": {
+          "count": 96,
+          "by_attempt": [
+            83,
+            90,
+            78
+          ],
+          "within": [
+            83,
+            95,
+            95
+          ],
+          "paired": [
+            36,
+            47,
+            47
+          ],
+          "all_three": 65,
+          "slips": [
+            0,
+            0,
+            0
+          ],
+          "no_drop_within": [
+            83,
+            95,
+            95
+          ]
+        },
+        "mixed": {
+          "count": 96,
+          "by_attempt": [
+            83,
+            73,
+            57
+          ],
+          "within": [
+            83,
+            89,
+            91
+          ],
+          "paired": [
+            35,
+            41,
+            43
+          ],
+          "all_three": 46,
+          "slips": [
+            0,
+            7,
+            8
+          ],
+          "no_drop_within": [
+            83,
+            86,
+            87
+          ]
+        },
+        "stress": {
+          "count": 48,
+          "by_attempt": [
+            24,
+            24,
+            24
+          ],
+          "within": [
+            24,
+            32,
+            36
+          ],
+          "paired": [
+            7,
+            14,
+            16
+          ],
+          "all_three": 12,
+          "slips": [
+            6,
+            8,
+            9
+          ],
+          "no_drop_within": [
+            24,
+            32,
+            35
+          ]
+        },
+        "verified_attempts": 720,
+        "full_sessions": 6
+      },
+      "forget": {
+        "all": {
+          "count": 240,
+          "by_attempt": [
+            190,
+            102,
+            104
+          ],
+          "within": [
+            190,
+            205,
+            215
+          ],
+          "paired": [
+            78,
+            91,
+            100
+          ],
+          "all_three": 44,
+          "slips": [
+            6,
+            15,
+            25
+          ],
+          "no_drop_within": [
+            190,
+            202,
+            204
+          ]
+        },
+        "opposite": {
+          "count": 96,
+          "by_attempt": [
+            83,
+            22,
+            42
+          ],
+          "within": [
+            83,
+            86,
+            92
+          ],
+          "paired": [
+            36,
+            39,
+            44
+          ],
+          "all_three": 7,
+          "slips": [
+            0,
+            0,
+            0
+          ],
+          "no_drop_within": [
+            83,
+            86,
+            92
+          ]
+        },
+        "mixed": {
+          "count": 96,
+          "by_attempt": [
+            83,
+            60,
+            45
+          ],
+          "within": [
+            83,
+            88,
+            91
+          ],
+          "paired": [
+            35,
+            40,
+            43
+          ],
+          "all_three": 29,
+          "slips": [
+            0,
+            7,
+            12
+          ],
+          "no_drop_within": [
+            83,
+            85,
+            83
+          ]
+        },
+        "stress": {
+          "count": 48,
+          "by_attempt": [
+            24,
+            20,
+            17
+          ],
+          "within": [
+            24,
+            31,
+            32
+          ],
+          "paired": [
+            7,
+            12,
+            13
+          ],
+          "all_three": 8,
+          "slips": [
+            6,
+            8,
+            13
+          ],
+          "no_drop_within": [
+            24,
+            31,
+            29
+          ]
+        },
+        "verified_attempts": 720,
+        "full_sessions": 6
+      }
+    },
+    "repeat": [
+      "series/adaptive/opposite_0_-1.npz",
+      "anchor/adaptive/opposite_0_-1.npz",
+      "series/adaptive/opposite_0_+1.npz",
+      "anchor/adaptive/opposite_0_+1.npz"
+    ],
+    "landing": [
+      [
+        "combined_base",
+        5,
+        -1,
+        false
+      ],
+      [
+        "combined_feedback",
+        5,
+        -1,
+        true
+      ],
+      [
+        "combined_base",
+        5,
+        1,
+        false
+      ],
+      [
+        "combined_feedback",
+        5,
+        1,
+        true
+      ]
+    ],
+    "occlusion": [
+      20,
+      true
+    ],
+    "toss": {
+      "recovery": [
+        480,
+        477
+      ],
+      "recovery_high": [
+        480,
+        438
+      ]
+    },
+    "spring": {
+      "original_off": [
+        false,
+        0.138,
+        9569.01828507627
+      ],
+      "assisted_off": [
+        false,
+        26.731,
+        10.35439511370319
+      ],
+      "stronger_off": [
+        true,
+        null,
+        7.87729395358364
+      ]
+    }
+  },
+  "return_totals": {
+    "field": {
+      "base": {
+        "home_consecutive": 180,
+        "home_both": 86,
+        "retrieved_consecutive": 181,
+        "toss_consecutive": 185
+      },
+      "feedback": {
+        "home_consecutive": 225,
+        "home_both": 106,
+        "retrieved_consecutive": 227,
+        "toss_consecutive": 228
+      },
+      "partial": {
+        "home_consecutive": 225,
+        "home_both": 105,
+        "retrieved_consecutive": 225,
+        "toss_consecutive": 234
+      },
+      "missing": {
+        "home_consecutive": 225,
+        "home_both": 107,
+        "retrieved_consecutive": 225,
+        "toss_consecutive": 231
+      }
+    },
+    "field_sweep": {
+      "feedback": {
+        "home_consecutive": 219,
+        "home_both": 101,
+        "retrieved_consecutive": 220,
+        "toss_consecutive": 228
+      },
+      "partial": {
+        "home_consecutive": 216,
+        "home_both": 97,
+        "retrieved_consecutive": 216,
+        "toss_consecutive": 221
+      },
+      "missing": {
+        "home_consecutive": 214,
+        "home_both": 94,
+        "retrieved_consecutive": 214,
+        "toss_consecutive": 218
+      }
+    },
+    "channels": {
+      "vision": {
+        "home_consecutive": 201,
+        "home_both": 88,
+        "retrieved_consecutive": 201,
+        "toss_consecutive": 222
+      },
+      "joints": {
+        "home_consecutive": 55,
+        "home_both": 19,
+        "retrieved_consecutive": 165,
+        "toss_consecutive": 212
+      },
+      "none": {
+        "home_consecutive": 20,
+        "home_both": 8,
+        "retrieved_consecutive": 132,
+        "toss_consecutive": 176
+      },
+      "before": {
+        "home_consecutive": 203,
+        "home_both": 92,
+        "retrieved_consecutive": 205,
+        "toss_consecutive": 209
+      },
+      "initial": {
+        "home_consecutive": 49,
+        "home_both": 14,
+        "retrieved_consecutive": 161,
+        "toss_consecutive": 206
+      },
+      "early": {
+        "home_consecutive": 214,
+        "home_both": 97,
+        "retrieved_consecutive": 217,
+        "toss_consecutive": 222
+      },
+      "late": {
+        "home_consecutive": 226,
+        "home_both": 108,
+        "retrieved_consecutive": 226,
+        "toss_consecutive": 231
+      }
+    },
+    "toss_endurance": {
+      "feedback": {
+        "home_consecutive": 219,
+        "home_both": 102,
+        "retrieved_consecutive": 220,
+        "toss_consecutive": 225
+      },
+      "partial": {
+        "home_consecutive": 222,
+        "home_both": 103,
+        "retrieved_consecutive": 222,
+        "toss_consecutive": 230
+      }
+    }
+  },
+  "decoded": {
+    "spin": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "18.780000",
+      "nb_frames": "939",
+      "sha256": "7fa91f0864f7b49a1f421e82bcfb83d2691e4b9b97209e368e57b3f593c88204",
+      "file": "pen/spin.mp4",
+      "source_sha256": "5c17241d5326b96b9e2f2cb9bcf6ca4f13c143b3afa7bb39099559af92aa08ac"
+    },
+    "grip": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "21.900000",
+      "nb_frames": "1095",
+      "sha256": "cd506b29d4030af8c3d3ddf3a971d1ed7ba2edc71d385d34a725ff3450336662",
+      "file": "pen/grip.mp4",
+      "source_sha256": "a1c0949eae1f6dcf99fb78c153e2b0f8e3b01b2699e0ca24fa7202b035d00529"
+    },
+    "hop": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "23.300000",
+      "nb_frames": "1165",
+      "sha256": "c8bda5b3a8a6f8886c399a35962841f41179d628b0f9dbaa909be641d6002c1b",
+      "file": "pen/hop.mp4",
+      "source_sha256": "af406825e7579a9f5f62bf1061bde6c6482c62311fcfbd3d925582ff946afe19"
+    },
+    "endurance": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "19.560000",
+      "nb_frames": "978",
+      "sha256": "e8bb3424cdc9c8994f190f1868faa0ebd2dc75426163b4e345553d463002d21d",
+      "file": "pen/endurance.mp4",
+      "source_sha256": "4ad432aad01416d35593d7a5dd225e1d870b4287b07a2c8db37c43753d0c58e2"
+    },
+    "retry": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "14.360000",
+      "nb_frames": "718",
+      "sha256": "7c82113320f5a1530487ece0f7ae3a2f2d71c5b8458f827f11bb95fbfa76cea2",
+      "file": "pen/retry.mp4",
+      "source_sha256": "947fe1f04e0b9151d9e92c77c907674a6de7c8d8bb51e225fbf56c68c7a05459"
+    },
+    "repeat": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "22.800000",
+      "nb_frames": "1140",
+      "sha256": "892e2a2308121f733b1f917c0ca3b695e5aa4d7d159e79d0b80c3fa778b86c88",
+      "file": "pen/repeat.mp4",
+      "source_sha256": "afaf9e76010a8cdd730f19b03ebc0bbc59a4975f832fe9c14af4e1f2e8cf744c"
+    },
+    "landing": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "24.800000",
+      "nb_frames": "1240",
+      "sha256": "15c258b1e767756bf24113ec42b4f87bad8407f98d2dcd5af539cc2535dda09b",
+      "file": "pen/landing.mp4",
+      "source_sha256": "ea1bc6813138a3b3e76d7a055ad9864aec5cbbd88e2bb66a3a73bc8eae4eed30"
+    },
+    "occlusion": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "26.200000",
+      "nb_frames": "1310",
+      "sha256": "e0fac9ab1fcc6740ece38c02633ae1b0ab1e6d2017af7e7cc12b513d5d3ae4d8",
+      "file": "pen/occlusion.mp4",
+      "source_sha256": "0da277ed6e59a69e37f5dbcb9bb58ed166611ac732c95c56d69e5b88651988ec"
+    },
+    "toss": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "16.480000",
+      "nb_frames": "824",
+      "sha256": "8e2e462474c97d3e400bfbf2a98695799960cc36d36f4f5dd458115c171a40ad",
+      "file": "pen/toss.mp4"
+    },
+    "spring": {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "50/1",
+      "duration": "18.440000",
+      "nb_frames": "922",
+      "sha256": "6893016b2293ced47dd31589e6c69d4e2a2ad6925cfcb244921ac7d4bfa0c40c",
+      "file": "spring/spring.mp4"
+    }
+  }
+}
