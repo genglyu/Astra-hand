@@ -40,9 +40,10 @@ research/pen/run.sh film
 后续各项分别使用独立种子。使用同一个 `OUT` 生成完整汇总。
 
 ```bash
-for stage in pickup coverage guidance reflex; do
+for stage in pickup guidance reflex; do
     research/pen/run.sh "$stage"
 done
+PEN_GL=mesa research/pen/run.sh coverage
 research/pen/run.sh core
 research/pen/run.sh response
 research/pen/run.sh grips
@@ -53,7 +54,15 @@ research/pen/run.sh evidence
 research/pen/run.sh site
 ```
 
-也可以在空目录用 `OUT=outputs/v5/another_run PEN_GL=nvidia research/pen/run.sh full` 顺序运行各物理试验和报告阶段。此快捷命令统一使用所选渲染器和默认单进程，双后端的像素核验需单独运行，适合整套重跑。复核本批次时，优先使用上面按阶段选择的后端和分片。主任务及四个对照、响应、缺帧回退与交接姿态试验均使用 NVIDIA EGL，桌角试验使用 Mesa。早期独立取笔、几何难例和跟踪对照未逐个保存 EGL 元数据。更换后端可能改变 RGB 边缘像素，在接触敏感的场景中会影响结果。
+也可以在空目录用 `OUT=outputs/v5/another_run PEN_GL=nvidia research/pen/run.sh full` 顺序运行各物理试验和报告阶段。此快捷命令统一使用所选渲染器和默认单进程，双后端的像素核验需单独运行，适合整套重跑。复核本批次时，优先使用上面按阶段选择的后端和分片。主任务及四个对照、响应、缺帧回退与交接姿态试验均使用 NVIDIA EGL，桌角试验使用 Mesa。早期独立取笔、几何难例和跟踪对照未逐个保存 EGL 元数据。按归档首帧的[双后端逐像素对照](../../reports/pen/pixels.json)，独立取笔、跟踪与 NVIDIA 一致，覆盖难例与 Mesa 一致。上面的复现步骤据此选择后端。切换后端会改变 RGB 像素，在接触敏感的场景中可能影响结果。
+
+若机器同时支持两种后端，可在 `core` 之后额外执行以下检查。固定归档姿态，仅交换隐藏配重，逐帧确认相机没有直接暴露配重方向。
+
+```bash
+PEN_GL=mesa research/pen/run.sh pixels
+PEN_GL=nvidia research/pen/run.sh pixels
+research/pen/run.sh pixels-check
+```
 
 | 阶段 | 固定种子 | 参数与产物 |
 |---|---:|---|
