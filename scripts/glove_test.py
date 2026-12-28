@@ -9,13 +9,14 @@ import glove_accuracy as tracking
 import mujoco as mj
 import numpy as np
 from glove_bus import arrivals
+from glove_compact import checked_profile
 from glove_contact import Test, cases, prepare, simulate
 from glove_control import Glove
 from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import Spiral, nominal, table, thumb_variant
-from glove_identify import FIELDS, history, identify, read
+from glove_identify import FIELDS, history, identify, pack, read
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
 from glove_phase import DIGIT, EXTENDED, FIST, Sequence
@@ -375,6 +376,43 @@ class SpringTests(unittest.TestCase):
             tau.append(device.torque(q, np.zeros_like(q))[0])
         self.assertEqual(tau[3], tau[4])
         self.assertGreater(tau[3], tau[-1])
+
+    def test_full_identified_controller_requires_consistent_tables(self):
+        # Use an artificial but physically signed table with four separate
+        # sliders. Every coordinate must cover the full command interval.
+        ref = nominal("memory", 1.0)
+        models = {
+            j: {
+                "Nm": ref["Nm"][i],
+                "Ns": ref["Ns"][i],
+                "plateau": np.repeat(ref["plateau"][:, i] / 2, 2),
+                "range_rad": [LOW[j], HIGH[j]],
+            }
+            for i, j in enumerate(ASSISTED)
+        }
+        with TemporaryDirectory() as dest:
+            path = Path(dest) / "memory.npz"
+            np.savez(path, **pack(models))
+            verified = checked_profile(path)
+            self.assertEqual(verified["width"].shape, (4, 16))
+            np.savez(path, **pack({9: models[9]}))
+            with self.assertRaises(ValueError):
+                checked_profile(path)
+            for k, i, v in (
+                ("joints", 1, 9),
+                ("width", (0, 1), 0.0),
+                ("Nm", (0, 2), np.nan),
+                ("J", (0, 2), 12.0),
+                ("range_rad", (0, 0), 0.0),
+                ("Ns", 0, -0.01),
+                ("plateau", (3, 2), -0.1),
+            ):
+                with self.subTest(field=k):
+                    bad = pack(models)
+                    bad[k][i] = v
+                    np.savez(path, **bad)
+                    with self.assertRaises(ValueError):
+                        checked_profile(path)
 
     def test_unknown_history_and_incomplete_csv(self):
         _, ok = history(np.deg2rad([0.0, 2.0, 2.0, 4.0, 12.0, 11.0, 10.0]))

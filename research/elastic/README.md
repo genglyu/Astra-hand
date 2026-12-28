@@ -149,6 +149,22 @@ $$
 
 生成 `linear.npz`、`curve.npz`、`memory.npz` 与 `residuals.json`。示例只有第 9 轴。随仓库提供的端侧包用原始名义 16 轴标定。替换前需核对轴序、符号和单位，在仿真中重新校验，并保留训练区间。该脚本不连接硬件。
 
+### 标定后的端侧回放
+
+完整 16 轴数据可以用下面的命令生成一份独立的回放包。例子从第一只虚拟手的全程往返扫描开始，样件 CSV 可直接换入 `glove_identify.py`。提供样件时去掉 `--unit-seed`，用独立的随机虚拟手做数值一致性测试。测得的补偿表只给控制器，始终与仿真中产生力矩的元件分开。
+
+```bash
+base=outputs/glove/replay_demo
+.venv/bin/python -B scripts/glove_bench.py --units 1 --n 0 --seed 20174401 --dest "$base"
+.venv/bin/python -B scripts/glove_identify.py "$base/unit_00/sweeps.csv" --out "$base/fit"
+./run.sh glove-compact --identified "$base/fit/memory.npz" --unit-seed 20174401 --dest "$base/controller"
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -B "$base/controller/glove_runtime.py" --repeat 1
+```
+
+导出时检查 16 轴顺序、角度范围、四个滑移宽度、阻尼与滞回幅值、单调性和弹性能积分。范围不足、轴不齐、数据非有限或符号不一致会拒绝导出。未测量的手指不会自动套用邻指参数。请为每套数据指定专用的输出目录。`controller.zip` 包含标定、控制器和回放对照，模型身份记录在 `manifest.json`。
+
+[六个独立标定包](../../reports/elastic/replays.csv)分别含 264,576 至 266,692 字节标定。每只手两种增益，各一次伸直和一次小反转，各重放三次。共 161,064 次调用。NumPy 重算的位置指令逐项相同，前馈力矩最大差约 $1.1\times10^{-15}$ N·m。本轮没有超过 2 ms 的调用。用不同负载重测时间会变化，时间行只保留作诊断。此试验验证控制器的数值一致性，实际控制性能见独立的 192 组闭环验证。
+
 ## 复核
 
 从项目根目录执行。纯数据检查、端侧回放只需 NumPy。仿真和标定需先按[项目说明](../../README.md)准备模型和依赖。端侧回放含 350,106 字节名义标定和两种闭环增益。指令重算最大力矩差约 $1.1\times10^{-15}$ N·m。故障注入中的抖动和含连续 100 ms 丢帧两组分别为 96/96 通过。Moying5090 高负载时出现过超过 2 ms 的调用，不能由离线回放推断实时保证。
@@ -165,7 +181,7 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty release release-pairs fingers all-axes seated tangent pad pad-local responses generalize bench portable report; do
+    thumb duty release release-pairs fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
 done
 bash research/elastic/run.sh film

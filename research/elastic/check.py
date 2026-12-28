@@ -311,6 +311,28 @@ def check_bench(report):
             assert len(batch) == 32 and np.isclose(np.median(batch), m)
 
 
+def check_replays(report):
+    rows = data("replays", 24)
+    summary = report["replays"]
+    assert len({v["sha256"] for v in rows}) == summary["units"] == 6
+    assert len({v["unit"] for v in rows}) == 6
+    for unit in grouped(rows, "unit").values():
+        assert len({v["sha256"] for v in unit}) == 1
+        assert {v["test"] for v in unit} == {
+            "extend",
+            "reverse",
+            "extend_balanced",
+            "reverse_balanced",
+        }
+    assert sum(int(v["samples"]) for v in rows) == summary["total_samples"]
+    assert sum(int(v["over_2ms"]) for v in rows) == summary["over_2ms"]
+    for v in rows:
+        assert int(v["samples"]) == int(v["ticks"]) * int(v["repeats"])
+        assert max(float(v["max_abs_rad"]), float(v["max_abs_Nm"])) <= 1e-9
+    for k in ("max_abs_rad", "max_abs_Nm", "max_us", "bytes"):
+        check_stats(rows, k, summary)
+
+
 def main():
     if not __debug__:
         raise SystemExit("Disable Python optimization for these checks")
@@ -322,6 +344,7 @@ def main():
         check_cycles,
         check_holds,
         check_release,
+        check_replays,
     ):
         fn(report)
         print(fn.__name__, "ok")

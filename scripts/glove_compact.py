@@ -1,6 +1,7 @@
 """Export a portable projection controller for the nonlinear spiral study."""
 
 import argparse
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -15,7 +16,90 @@ from glove_servo import BALANCED, CAPPED
 DEST = REPO / "deploy/spiral_edge"
 
 
-def export(dest):
+def checked_profile(path):
+    """Check the Wave axis, angle and passivity conventions before packaging a fit."""
+    from glove_identify import GRID, WIDTHS
+    from glove_torsion import ASSISTED
+    from spin import HIGH, LOW
+
+    with np.load(path, allow_pickle=False) as arrays:
+        law = dict(arrays)
+    n, r = len(ASSISTED), len(WIDTHS)
+    shapes = {
+        "joints": (n,),
+        "q0": (),
+        "dq": (),
+        "Nm": (n, len(GRID)),
+        "J": (n, len(GRID)),
+        "Ns": (n,),
+        "drag": (n, len(GRID)),
+        "width": (r, n),
+        "plateau": (r, n),
+        "initial": (n,),
+        "range_rad": (n, 2),
+    }
+    if law.keys() != shapes.keys() or any(
+        law[k].shape != shape
+        or law[k].dtype.kind not in ("iu" if k == "joints" else "f")
+        or not np.isfinite(law[k]).all()
+        for k, shape in shapes.items()
+    ):
+        raise ValueError("Expected all 16 fitted axes from glove_identify")
+    if not np.array_equal(law["joints"], ASSISTED):
+        raise ValueError("Wrong joint order for the Wave spiral calibration")
+    lo, hi = law["range_rad"].T
+    if not (
+        np.allclose(
+            law["q0"] + np.arange(len(GRID)) * law["dq"], GRID, rtol=0, atol=1e-12
+        )
+        and (lo >= GRID[0]).all()
+        and (hi <= GRID[-1]).all()
+        and (lo <= LOW[ASSISTED]).all()
+        and (hi >= HIGH[ASSISTED]).all()
+    ):
+        raise ValueError(
+            "Bench motion must cover the entire software travel in radians"
+        )
+    t = law["Nm"]
+    if (
+        np.any(np.diff(t, axis=1) > 1e-12)
+        or np.any(law["Ns"] < 0)
+        or np.any(law["plateau"] < 0)
+        or not np.array_equal(law["width"], np.tile(WIDTHS[:, None], (1, n)))
+        or np.any(law["initial"])
+        or np.any(law["drag"])
+        or np.any(law["J"] < 0)
+        or not np.allclose(
+            np.diff(law["J"], axis=1),
+            -0.5 * (t[:, :-1] + t[:, 1:]) * law["dq"],
+            atol=1e-12,
+            rtol=0,
+        )
+    ):
+        raise ValueError("Inconsistent spring energy, damping or slip data")
+    return law
+
+
+def export(dest, *, identified=None, unit_seed=None):
+    custom = identified is not None
+    if unit_seed is not None and not custom:
+        raise ValueError("A virtual bench unit needs a separately identified profile")
+    if custom and dest.resolve() == DEST.resolve():
+        raise ValueError("Choose a separate --dest for an identified unit")
+    if custom and dest.is_dir():
+        allowed = {
+            "calibration.npz",
+            "inputs.npz",
+            "reference.npz",
+            "manifest.json",
+            "glove_inverse.py",
+            "glove_runtime.py",
+            "glove_servo.py",
+            "glove_control.py",
+        }
+        if any(f.name not in allowed or f.is_symlink() for f in dest.iterdir()):
+            raise ValueError("Use a dedicated directory for each replay package")
+    law = checked_profile(identified) if custom else nominal("memory", 1.0)
     dest.mkdir(parents=True, exist_ok=True)
     m, _ = reference_model(True)
     tables = pack_tree(m)
@@ -24,7 +108,7 @@ def export(dest):
     del tab["law"]
     tables.update(tab)
     tables["profile"] = "spiral"
-    tables.update({"law_" + k: v for k, v in nominal("memory", 1.0).items()})
+    tables.update({"law_" + k: v for k, v in law.items()})
     np.savez_compressed(dest / "calibration.npz", **tables)
     for name in ("inverse", "runtime", "control", "servo"):
         path = Path(__file__).with_name("glove_" + name + ".py")
@@ -39,6 +123,15 @@ def export(dest):
         "joints": [m.joint(i).name for i in range(22)],
         "tests": {},
     }
+    if custom:
+        manifest["fit"] = {
+            "sha256": hashlib.sha256(identified.read_bytes()).hexdigest(),
+            "virtual_bench_seed": unit_seed,
+            "plant": "asymmetric_bench" if unit_seed is not None else "random_spiral",
+            "joints": law["joints"].tolist(),
+            "sliders": law["width"].shape[0],
+            "range_rad": law["range_rad"].tolist(),
+        }
     inputs, refs = {}, {}
     trials = (
         (
@@ -77,8 +170,21 @@ def export(dest):
     ]:
         if balanced:
             name += "_balanced"
+        # Never use the fitted controller table as its own test plant.
+        options = {"spiral": Spiral()}
+        if custom:
+            from glove_hysteresis import plant
+
+            if unit_seed is None:
+                model = plant(spec, Spiral(), 1.0)
+            else:
+                from glove_bench import unknown
+                from glove_control import Glove
+
+                model = Glove(unknown(unit_seed), viscous=1.0)
+            options = {"reference_law": law, "test_spring": model}
         _, z = simulate(
-            spec, "drive", BALANCED if balanced else CAPPED, damper=1.0, spiral=Spiral()
+            spec, "drive", BALANCED if balanced else CAPPED, damper=1.0, **options
         )
         q, v, a, _ = program(spec)
         np.testing.assert_array_equal(z["reference"], q)
@@ -106,10 +212,20 @@ def export(dest):
             "n": len(i),
             "age_s": 0.001 * (spec.encoder_ms + spec.estimate_ms),
         }
-    save_package(dest, manifest, inputs, refs, OUT / "portable/runtime.json")
+    out = dest.with_suffix(".runtime.json") if custom else OUT / "portable/runtime.json"
+    save_package(dest, manifest, inputs, refs, out)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--dest", type=Path, default=DEST)
-    export(p.parse_args().dest)
+    p.add_argument(
+        "--identified", type=Path, help="Full 16-axis fit from glove_identify.py"
+    )
+    p.add_argument(
+        "--unit-seed",
+        type=int,
+        help="Synthetic bench plant seed, for reproducing tests only",
+    )
+    args = p.parse_args()
+    export(args.dest, identified=args.identified, unit_seed=args.unit_seed)
