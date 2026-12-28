@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Hand · 固定腕实验记录</title>
+<style>
+:root{color-scheme:dark;--paper:#0a1017;--panel:#101c27;--line:#293c4c;--ink:#f2f6f9;--dim:#adbecc;--mint:#5de3c5;--amber:#f5c07c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1472px;margin:auto;padding:28px clamp(18px,4vw,64px) 44px}a{color:var(--mint);text-underline-offset:4px}
+header,footer,.caption{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.07em;color:var(--mint);border-bottom:1px solid var(--line);padding-bottom:15px}
+header span+span{color:var(--dim);font-weight:400}h1{font-size:clamp(28px,3.2vw,46px);line-height:1.2;margin:28px 0 12px}p{margin:0;color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(256px,24%);gap:24px;margin-top:28px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#050a10;border:1px solid var(--line);border-radius:9px}
+h2{font-size:23px;line-height:1.4;margin:0}h3{font-size:14px;color:var(--dim);font-weight:500;letter-spacing:.1em;margin:20px 0 7px}
+nav h3:first-child{margin-top:0}.clip{text-decoration:none;color:var(--ink);display:grid;grid-template-columns:28px 1fr max-content;gap:8px;align-items:center;padding:10px;border-radius:5px;font-size:15px}
+.clip:hover,.clip:focus-visible{background:#192c3a}.clip[aria-current=true]{color:var(--mint);background:#133131}
+.clip i,.clip small{font:13px/1.5 ui-monospace,monospace;color:var(--dim)}.clip[aria-current=true] i{color:inherit}.clip small{font-size:12px}
+.caption{margin:20px 0 9px}.caption a{font-size:14px}.result{margin:0 0 7px;color:var(--mint);font-size:18px;font-weight:600}
+#missing{margin-top:10px;color:var(--amber)}.principles{border-top:1px solid var(--line);margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.principles h3{font-size:17px;color:var(--ink);letter-spacing:0}.principles p,footer{font-size:14px}footer{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;justify-content:flex-start}
+code{color:#d1dfeb;font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:900px){.grid,.principles{grid-template-columns:1fr}.principles{gap:0}.clip{min-height:45px}.caption{gap:8px}header{gap:4px}nav{border-top:1px solid var(--line);padding-top:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ASTRA HAND　/　V4</span><span>SHARPA WAVE 01　·　MUJOCO　·　固定右腕</span></header>
+<h1>同样的笔，换个配重还能转吗？</h1>
+<p>单目相机和关节角提供反馈。十段仿真回放展示连续转笔、抛接与断电保持，包括失败样本。</p>
+<div class="grid">
+<section aria-label="影片与实验结果">
+<video id="movie" controls playsinline preload="metadata" poster="pen/retry.png" src="pen/retry.mp4" aria-label="只放一次，连续三轮"></video>
+<p id="missing" hidden>当前目录缺少可播放的影片。<a href="../../PEN_RUN.md">复现说明</a>列出生成本地录像的步骤。</p>
+<div id="readout" aria-live="polite">
+<div class="caption"><h2 id="name">只放一次，连续三轮</h2><a id="direct" href="pen/retry.mp4">打开 MP4 ↗</a></div>
+<p class="result" id="result">累计合格 190 → 216 → 222 / 240</p>
+<p id="detail">120 对镜像起姿，每次连续三轮。片中是 ±14 mm 组的第 2 对。该组 48 对共 96 次放笔，95 次三轮内合格，65 次三轮都合格。</p>
+</div>
+</section>
+<nav aria-label="影片选择">
+<h3>手内转笔</h3>
+<a class="clip" aria-current="true" href="pen/retry.mp4" data-result="累计合格 190 → 216 → 222 / 240" data-detail="120 对镜像起姿，每次连续三轮。片中是 ±14 mm 组的第 2 对。该组 48 对共 96 次放笔，95 次三轮内合格，65 次三轮都合格。"><i>01</i><span>只放一次，连续三轮</span><small>14.36 s</small></a>
+<a class="clip" href="pen/endurance.mp4" data-result="反配重组 50 / 64 连续转完二十圈并停稳" data-detail="32 对镜像起姿，18 对两端配重都合格。画面选取两侧都通过的第一对，中途没有重新放笔。"><i>02</i><span>连续二十圈</span><small>19.56 s</small></a>
+<a class="clip" href="pen/spin.mp4" data-result="反配重组累计合格 21 → 192 → 199 / 200" data-detail="与连续三轮实验不同，每次外部重新放笔。各轮保留同一支笔的历史。100 对中有 99 对两侧都能在三轮内合格。"><i>03</i><span>反配重与历史</span><small>18.78 s</small></a>
+<a class="clip" href="pen/grip.mp4" data-result="预夹起步累计合格 77 → 117 → 124 / 128" data-detail="每轮都重新放到随机预夹状态。即使此前成功，后续仍可能因投影半径不足而失败。"><i>04</i><span>从预夹状态起转</span><small>21.90 s</small></a>
+<a class="clip" href="pen/hop.mp4" data-result="384 轮中 377 轮满足严格小抛条件" data-detail="128 次放笔各三轮。完全无接触至少 24 ms，且质心升降各至少 0.8 mm 才计小抛。另需完成五圈并停稳才算整轮合格。"><i>05</i><span>指间微抛与重握</span><small>23.30 s</small></a>
+<h3>掌心抛接</h3>
+<a class="clip" href="pen/toss.mp4" data-result="每种 480 次单抛，分别接稳 477 和 438 次" data-detail="能在手里停稳仍可能离起抛位置很远。片中两种早期策略均无一次达到严格回位要求。"><i>06</i><span>低抛与加大转角</span><small>16.48 s</small></a>
+<a class="clip" href="pen/repeat.mp4" data-result="第五抛的中位偏移 4.08 → 1.13 mm" data-detail="两种策略分别有 286 / 288 与 283 / 288 次连续五次回位。动作权重不同，均与最初位置比较。"><i>07</i><span>记住第一次起点</span><small>22.80 s</small></a>
+<a class="clip" href="pen/landing.mp4" data-result="组合扰动下连续五抛回位 180 → 225 / 240" data-detail="影片选自另一组配对测试，只展示第一抛，双方前 160 ms 相同。组合扰动统计来自 96 个独立起始场景。"><i>08</i><span>落手后再纠偏</span><small>24.80 s</small></a>
+<a class="clip" href="pen/occlusion.mp4" data-result="二十抛全部回位，正常 219 / 240，遮挡 222 / 240" data-detail="每抛在 60、100、140 ms 曝光中加入 36 像素宽的移动灰条。两组差值的置信区间包含零。慢放复用首次动作。"><i>09</i><span>遮挡下连续二十抛</span><small>26.20 s</small></a>
+<h3>简化关节弹簧</h3>
+<a class="clip" href="spring/spring.mp4" data-poster="spring/cut.png" data-result="默认弹簧最大位移 10.35 mm，加强档 7.88 mm" data-detail="180 g 圆柱，30 秒断电，距初始位置始终小于 10 mm 才算保持。默认档在 26.731 秒越界。仅为这组确定性仿真。"><i>10</i><span>断电后还能握住吗</span><small>18.44 s</small></a>
+</nav>
+</div>
+<section class="principles" aria-label="判读条件">
+<div><h3>观测边界</h3><p>反配重两侧外观一致。色环给出有向笔轴，重心符号来自运动响应。接触和物性真值只用于仿真与评分。</p></div>
+<div><h3>怎样计数</h3><p>同一对笔共享起姿和扰动。片中的放笔次数按两种配重分别计数，统计区间以独立起始场景为单位。</p></div>
+<div><h3>本地播放</h3><p>仓库保留目录和统计。已有完整仿真记录时用 <code>./run.sh pen-evaluate movies</code> 生成片源，再刷新本页。</p></div>
+</section>
+<footer><a href="../../PEN_ADAPT.md">手内转笔</a><a href="../../PEN_SENSING.md">视觉与重心</a><a href="../../PEN_THROW.md">抛接结果</a><a href="../../SPRING.md">弹簧数据</a><a href="../../PEN_RUN.md">复现步骤</a><a href="../../reports/vision/v4.json">核验摘要</a></footer>
+</main>
+<script>
+const player=document.querySelector('#movie');
+const clips=Array.from(document.querySelectorAll('.clip'));
+const missing=document.querySelector('#missing');
+player.addEventListener('error',()=>{missing.hidden=false});
+if(player.error)missing.hidden=false;
+function selectClip(clip){
+  const src=clip.getAttribute('href');
+  if(src===player.getAttribute('src'))return;
+  for(const item of clips)item.removeAttribute('aria-current');
+  clip.setAttribute('aria-current','true');
+  const title=clip.querySelector('span').textContent;
+  player.pause();
+  missing.hidden=true;
+  player.poster=clip.dataset.poster||src.replace('.mp4','.png');
+  player.src=src;
+  player.setAttribute('aria-label',title);
+  document.querySelector('#name').textContent=title;
+  document.querySelector('#direct').href=src;
+  document.querySelector('#result').textContent=clip.dataset.result;
+  document.querySelector('#detail').textContent=clip.dataset.detail;
+}
+for(const clip of clips)clip.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  selectClip(clip);
+  if(window.matchMedia('(max-width:900px)').matches)player.scrollIntoView({block:'start'});
+});
+</script>
+</body>
+</html>
