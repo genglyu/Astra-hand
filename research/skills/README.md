@@ -146,12 +146,32 @@ scripts/skill_run.sh cycles --refine --check --report reports/skills
 | [单目重试](../../reports/skills/cycles_refined.json) | 5 / 5 / 4 | 13 / 12 / 10 | 0 | 0 |
 | [切换左手持币预载](../../reports/skills/cycles_balanced.json) | 10 / 5 / 5 | 12 / 10 / 9 | 3 | 3 |
 | [双腕联合重试](../../reports/skills/cycles_fusion.json) | 5 / 5 / 4 | 13 / 12 / 10 | 0 | 0 |
+| [联合重试与转腕](../../reports/skills/cycles_fusion_oriented.json) | 8 / 7 / 5 | 15 / 14 / 14 | 5 | 0 |
 
 每列条件有 16 组。松手指实际发出左手松开命令。通过要求从桌面开始的整段物理轨迹都符合要求。最后两列在同一批 32 组上与原方法逐组比较。
 
 [改预载的 32 条记录](../../reports/skills/cycles_balanced.jsonl)中，`random_coin_01` 的末段法向偏差从 15.19° 降到 1.48°。`random_coin_05` 和 `slippery_coin_12` 也恢复通过。但原本通过的三组在切换后失败，`random_coin_07` 回位时指距不足，`slippery_coin_04` 和 `slippery_coin_14` 在合指后被腕部图像检查拒绝。整程通过数仍为 14/32，松开左手后未通过的记录从 4 组增至 8 组。没有检出双方同时失去成对接触的积分步。后续角度校正保留原左手握力时序。可用 `scripts/skill_run.sh cycles --balance --jobs 3` 复现此对照。
 
 [双腕联合重试的 32 条完整运行摘要](../../reports/skills/cycles_fusion.jsonl)由 `scripts/skill_run.sh cycles --fusion --jobs 3` 生成。原来停在双腕检查的 13 组里，确有 6 组继续执行，与逐组离线预测一致。4 组在接着合指后因指距不足停止，1 组在合指后图像检查停止，1 组在回传后的右手持币检查停止，均未增加全程通过数。其余 19 组的轨迹、控制与图像摘要全部保持不变。`random_coin_03` 在合指后的两帧中，右手指距仅 27.114 和 27.090 mm，已经接近空夹响应，不能仅凭图像允许松手。
+
+[加上右腕夹角校正](../../reports/skills/cycles_fusion_oriented.jsonl)后，32 次里有 11 次实际转腕，余下 21 次的评分和轨迹摘要与只做联合重试时相同。通过数从 14 增至 19。原先因指距不足停止的 `random_coin_05`、`slippery_coin_00`、`slippery_coin_03` 恢复通过。`slippery_coin_06` 和 `slippery_coin_12` 的末段法向偏差分别从 8.03°、10.76° 减至 0.83°、4.59°，均回到 8° 以内。所有通过组的右手独持最小指腹法向力至少 0.186 N，四指共夹 401.875–420 ms。
+
+23 次发出左手松开指令，其中 4 次仍失败。`random_coin_06` 和 `slippery_coin_01` 没有通过后续图像复核。`random_coin_01` 和 `random_coin_09` 获得在线确认，但末段法向偏差仍有 15.19° 和 10.43°。32 组自试提起未出现同时失去两手成对接触的积分步，未检出非计划接触。单指峰值最大 1.666 N，指腹接触重叠最大 0.105 mm。这批条件用于比较和选择控制器，另用独立初态检验接续动作。
+
+### 夹角如何改变右手指距
+
+![低抓力第 0 组，同机位比较只校正币心与再校正角度](../../reports/skills/alignment.png)
+
+[低抓力第 0 组](../../reports/skills/orient_first.json)用种子 5270281。两次运行的起点相同，19.52 秒前逐步状态、接触力、控制和图像一致。两腕估出的夹角为 5.87° 和 5.90°，折算到半径 14 mm 的币缘是 1.435 mm 偏差。控制器用两次倾角的均值 5.88° 旋转右手夹持方向。两次运行都使用相同的币心偏移量，直至 20.84 秒的 44 路手指指令也完全相同。
+
+[曲线与轨迹摘要](../../reports/skills/alignment.json)记录的两次指距为 27.595、27.592 mm 和 27.846、27.846 mm。两次运行在这段时间四个指腹都保持受力。只校正币心时，指距小于 27.70 mm，左手保持握持。增加角度校正后，四指共夹 419.75 ms，左手撤开，右手独持时最小指腹法向力为 0.257 N。回到原起姿后币心最大偏差 0.540 mm，法向最大偏差 1.70°。重建核对了 186,720 个积分步、42 个曝光时刻和 11 项决策故障。此例属于配对组，单例不计为新增样本。
+
+```bash
+scripts/skill_run.sh cycles --fusion --jobs 3
+scripts/skill_run.sh cycles --fusion --orient --jobs 3
+scripts/skill_run.sh alignment
+scripts/skill_run.sh handoff --record outputs/skills/cycles_fusion_oriented/slippery_coin_00.json --audit
+```
 
 ## 进入原演示后再做一次交接
 

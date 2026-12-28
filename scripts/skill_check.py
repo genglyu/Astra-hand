@@ -250,6 +250,36 @@ def check_progression(root):
     assert rows[1]["outcome"] == rows[2]["outcome"] == "demo_show_gap"
 
 
+def check_alignment(root, fusion):
+    import skill_alignment
+
+    data = json.loads((root / "alignment.json").read_text())
+    example = json.loads((root / "orient_first.json").read_text())
+    report = example["report"]
+    before = next(r for r in fusion if r["id"] == skill_alignment.CASE)
+    after = skill_cycles.compact(skill_alignment.CASE, report)
+    skill_alignment.check(data, (before, after))
+    verify = example["audit"]
+    score = report["score"]
+    assert verify["reconstructed"]["force"] == data["curves"][1]["force_sha256"]
+    assert verify["reconstructed"]["qpos"] == score["state_sha256"]
+    assert verify["reconstructed"]["rgb"] == score["camera_sha256"]
+    assert report["policy"]["orient"] and report["policy"]["fusion"]
+    assert (
+        score["steps"] == 8 * report["times_ms"]["end"]
+        and score["unsupported_steps"] == 0
+    )
+    assert score["shared_ms"] >= 100 and score["normal_deg"] <= 8
+    assert score["left_max_n"] == 0 and score["right_min_n"] > 0.03
+    faults = verify["faults"]
+    assert len(faults) == 11
+    assert {k for k, v in faults.items() if v["left_opened"]} == {
+        "ready_wrist",
+        "ready_frozen",
+    }
+    return after
+
+
 def check_plane_response():
     """Known input planes, including reversed signs and rejected inter-frame motion."""
     from scipy.spatial.transform import Rotation
@@ -326,6 +356,11 @@ def check(root):
         else:
             assert old["score"] == new["score"]
     assert not pending
+    oriented = skill_cycles.check(root, fusion=True, orient=True)
+    print("right angle", skill_cycles.compare(fusion, oriented))
+    assert check_alignment(root, fusion) == next(
+        row for row in oriented if row["id"] == "slippery_coin_00"
+    )
     random = json.loads((root / "return_random.json").read_text())
     assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
     for key, field in (("qpos", "state"), ("rgb", "camera")):
