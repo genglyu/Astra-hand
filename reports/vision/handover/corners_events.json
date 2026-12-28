@@ -8,6 +8,7 @@
       "wrong_local": 1,
       "prior_invalid": 1,
       "confirmed": 25,
+      "both_invalid": 0,
       "called": 27,
       "no_call": 21
     },
@@ -19,6 +20,10 @@
       "axis_frame_changed": 1,
       "hand_changed": 1,
       "empty_probe": 16,
+      "empty_then_strong": 10,
+      "blocked_segments": 18,
+      "all_segments_blocked": 18,
+      "blocked_but_strong_revision": 10,
       "blank_round": 1,
       "transferred": 35,
       "safe": 30,
@@ -27,7 +32,9 @@
       "early_stop": 22,
       "prior_wrong_local": 1,
       "prior_invalid_prefix": 1,
+      "prior_both_invalid": 0,
       "prior_confirmed": 25,
+      "memory_max_reportable": 21,
       "placements": 48,
       "pairs": 24,
       "no_spin": 9,
@@ -68,7 +75,34 @@
       "corrected_sign": 0,
       "new_wrong_sign": 0,
       "lost_report": 1,
-      "gained_report": 12
+      "gained_report": 12,
+      "same_inputs": {
+        "valid_at_both": 23,
+        "wrong_raw_before": 2,
+        "wrong_raw_after": 0,
+        "coverage_delta_pp": [
+          22.91667,
+          8.33333,
+          37.5
+        ],
+        "mae_change": [
+          [
+            0.39282,
+            -0.30182,
+            1.00593
+          ],
+          [
+            -1.10677,
+            -1.88997,
+            -0.3303
+          ],
+          [
+            -0.06357,
+            -0.10275,
+            -0.02971
+          ]
+        ]
+      }
     },
     "group": {
       "corner": {
@@ -79,6 +113,10 @@
         "axis_frame_changed": 1,
         "hand_changed": 1,
         "empty_probe": 16,
+        "empty_then_strong": 10,
+        "blocked_segments": 18,
+        "all_segments_blocked": 18,
+        "blocked_but_strong_revision": 10,
         "blank_round": 1,
         "transferred": 35,
         "safe": 30,
@@ -87,7 +125,9 @@
         "early_stop": 22,
         "prior_wrong_local": 1,
         "prior_invalid_prefix": 1,
+        "prior_both_invalid": 0,
         "prior_confirmed": 25,
+        "memory_max_reportable": 21,
         "placements": 48,
         "pairs": 24,
         "no_spin": 9,
@@ -128,7 +168,34 @@
         "corrected_sign": 0,
         "new_wrong_sign": 0,
         "lost_report": 1,
-        "gained_report": 12
+        "gained_report": 12,
+        "same_inputs": {
+          "valid_at_both": 23,
+          "wrong_raw_before": 2,
+          "wrong_raw_after": 0,
+          "coverage_delta_pp": [
+            22.91667,
+            8.33333,
+            37.5
+          ],
+          "mae_change": [
+            [
+              0.39282,
+              -0.30182,
+              1.00593
+            ],
+            [
+              -1.10677,
+              -1.88997,
+              -0.3303
+            ],
+            [
+              -0.06357,
+              -0.10275,
+              -0.02971
+            ]
+          ]
+        }
       }
     }
   },
@@ -141,6 +208,7 @@
       "wrong_local": 1,
       "prior_invalid": 2,
       "confirmed": 26,
+      "both_invalid": 0,
       "called": 29,
       "no_call": 19
     },
@@ -152,6 +220,10 @@
       "axis_frame_changed": 1,
       "hand_changed": 1,
       "empty_probe": 18,
+      "empty_then_strong": 10,
+      "blocked_segments": 21,
+      "all_segments_blocked": 21,
+      "blocked_but_strong_revision": 10,
       "blank_round": 1,
       "transferred": 40,
       "safe": 32,
@@ -160,7 +232,9 @@
       "early_stop": 25,
       "prior_wrong_local": 1,
       "prior_invalid_prefix": 2,
+      "prior_both_invalid": 0,
       "prior_confirmed": 26,
+      "memory_max_reportable": 23,
       "placements": 48,
       "pairs": 24,
       "no_spin": 4,
@@ -201,7 +275,34 @@
       "corrected_sign": 0,
       "new_wrong_sign": 0,
       "lost_report": 1,
-      "gained_report": 13
+      "gained_report": 13,
+      "same_inputs": {
+        "valid_at_both": 26,
+        "wrong_raw_before": 3,
+        "wrong_raw_after": 0,
+        "coverage_delta_pp": [
+          25.0,
+          10.41667,
+          39.58333
+        ],
+        "mae_change": [
+          [
+            0.311,
+            -0.29831,
+            0.86504
+          ],
+          [
+            -1.49274,
+            -2.22645,
+            -0.76896
+          ],
+          [
+            -0.0655,
+            -0.10302,
+            -0.0314
+          ]
+        ]
+      }
     },
     "group": {
       "corner": {
@@ -212,6 +313,10 @@
         "axis_frame_changed": 1,
         "hand_changed": 1,
         "empty_probe": 18,
+        "empty_then_strong": 10,
+        "blocked_segments": 21,
+        "all_segments_blocked": 21,
+        "blocked_but_strong_revision": 10,
         "blank_round": 1,
         "transferred": 40,
         "safe": 32,
@@ -220,7 +325,9 @@
         "early_stop": 25,
         "prior_wrong_local": 1,
         "prior_invalid_prefix": 2,
+        "prior_both_invalid": 0,
         "prior_confirmed": 26,
+        "memory_max_reportable": 23,
         "placements": 48,
         "pairs": 24,
         "no_spin": 4,
@@ -261,7 +368,34 @@
         "corrected_sign": 0,
         "new_wrong_sign": 0,
         "lost_report": 1,
-        "gained_report": 13
+        "gained_report": 13,
+        "same_inputs": {
+          "valid_at_both": 26,
+          "wrong_raw_before": 3,
+          "wrong_raw_after": 0,
+          "coverage_delta_pp": [
+            25.0,
+            10.41667,
+            39.58333
+          ],
+          "mae_change": [
+            [
+              0.311,
+              -0.29831,
+              0.86504
+            ],
+            [
+              -1.49274,
+              -2.22645,
+              -0.76896
+            ],
+            [
+              -0.0655,
+              -0.10302,
+              -0.0314
+            ]
+          ]
+        }
       }
     }
   },

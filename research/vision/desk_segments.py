@@ -206,12 +206,22 @@ def grade(row, section):
 
 def decision(row, spins, index):
     if index is None:
-        return {k: 0 for k in ("round", "wrong_local", "prior_invalid", "confirmed")}
+        return {
+            k: 0
+            for k in (
+                "round",
+                "wrong_local",
+                "prior_invalid",
+                "confirmed",
+                "both_invalid",
+            )
+        }
     local, prefix = grade(row, spins[index])
     return {
         "round": index + 1,
         "wrong_local": int(not local),
         "prior_invalid": int(local and not prefix),
+        "both_invalid": int(not local and not prefix),
         "confirmed": int(local and prefix),
     }
 
@@ -222,6 +232,7 @@ def count_decisions(records):
         field: sum(r[field] for r in records)
         for field in ("wrong_local", "prior_invalid", "confirmed")
     }
+    result["both_invalid"] = sum(r["both_invalid"] for r in records)
     result.update(called=int(call.sum()), no_call=int((~call).sum()))
     assert (
         sum(result[k] for k in ("wrong_local", "prior_invalid", "confirmed"))

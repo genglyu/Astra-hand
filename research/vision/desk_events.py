@@ -49,6 +49,11 @@ def signature(row, proto, mode):
         ),
         None,
     )
+    # The unchanged property rule requires all three offset sources >=2 mm
+    # with one sign. A missing or very small initial estimate blocks that
+    # grip even on later turns. This gives a bound, not a predicted readout.
+    blocked = [abs(s.event["before"][1]) < 2 for s in fresh]
+    late = [abs(s.event["after"][1]) >= 6 for s in fresh]
     z = row["case"]["z"]
     direction = int(np.sign(z[1]))
     i = row["id"]
@@ -105,6 +110,13 @@ def signature(row, proto, mode):
             )
         ),
         "empty_probe": sum(s.event["probe_valid"] < 2 for s in fresh),
+        "empty_then_strong": sum(
+            s.event["probe_valid"] < 2 and use
+            for s, use in zip(fresh, late, strict=True)
+        ),
+        "blocked_segments": sum(blocked),
+        "all_segments_blocked": int(bool(fresh) and all(blocked)),
+        "blocked_but_strong_revision": int(bool(fresh) and all(blocked) and any(late)),
         "blank_round": sum(s.event["forecast"]["readable"] == 0 for s in recorded),
         "held": int(row["held"]),
         "transferred": int(row["transferred"]),
@@ -115,6 +127,7 @@ def signature(row, proto, mode):
         "prior_call_round": old_grade["round"],
         "prior_wrong_local": old_grade["wrong_local"],
         "prior_invalid_prefix": old_grade["prior_invalid"],
+        "prior_both_invalid": old_grade["both_invalid"],
         "prior_confirmed": old_grade["confirmed"],
         "first_claim_end_ms": 0 if old is None else spins[old].end,
         "drops": len(dropped) if audit is not None else None,
@@ -189,6 +202,10 @@ def summary(pairs, fields, mask):
             "axis_frame_changed",
             "hand_changed",
             "empty_probe",
+            "empty_then_strong",
+            "blocked_segments",
+            "all_segments_blocked",
+            "blocked_but_strong_revision",
             "blank_round",
             "transferred",
             "safe",
@@ -197,9 +214,13 @@ def summary(pairs, fields, mask):
             "early_stop",
             "prior_wrong_local",
             "prior_invalid_prefix",
+            "prior_both_invalid",
             "prior_confirmed",
         )
     }
+    totals["memory_max_reportable"] = int(
+        ((col("segments") > 0) & (col("all_segments_blocked") == 0) & select).sum()
+    )
     if fields[0]["drops"] is not None:
         totals["dropped"] = int(((col("drops") > 0) & select).sum())
         totals["recovered"] = count("recovered")
@@ -243,6 +264,18 @@ def summary(pairs, fields, mask):
     totals["new_wrong_sign"] = int((both & (a == truth) & (b != truth)).sum())
     totals["lost_report"] = int((select & (a != 0) & (b == 0)).sum())
     totals["gained_report"] = int((select & (a == 0) & (b != 0)).sum())
+    if select.all():
+        common = (col("start_valid") > 0) & (col("revision_valid") > 0)
+        totals["same_inputs"] = {
+            "valid_at_both": int(common.sum()),
+            "wrong_raw_before": int(col("start_raw_wrong")[common].sum()),
+            "wrong_raw_after": int(col("revision_raw_wrong")[common].sum()),
+            "coverage_delta_pp": pairs.delta(a != 0, b != 0),
+            "mae_change": [
+                pairs.delta(col(f"start_{k}_ae"), col(f"revision_{k}_ae"), common, 1)
+                for k in ("mass", "offset", "friction")
+            ],
+        }
     return totals
 
 
