@@ -411,6 +411,7 @@ def simulate(c, *, sequence=None, record=None):
     setup = c.readings
     if physical:
         mj.set_mjcb_passive(physical.passive)
+    settling = None
     external = 0.0
     try:
         for i in range(n):
@@ -445,6 +446,17 @@ def simulate(c, *, sequence=None, record=None):
                         ).clip(max=len(goal) - 1)
                     )
                     nominal.compensate(goal, lead, ctl.kp, ticks)
+                if getattr(c, "stop_settle", None):
+                    from glove_hysteresis import EndStops
+                    from glove_trim import Settle
+
+                    if not c.end_stops or c.stop_compensation:
+                        raise ValueError("Use one release controller with local stops")
+                    settling = Settle(
+                        EndStops(ctl.glove, reference_model(True)[0]),
+                        goal[-1],
+                        c.stop_settle,
+                    )
                 ctl.reset()
             if not off and i % STEP == 0:
                 t = max(0, i - c.encoder_ms)
@@ -482,6 +494,8 @@ def simulate(c, *, sequence=None, record=None):
                         u, ff = sequence.on_release(
                             ctl, y, j, commands[i - 1], extra[i - 1], u, ff
                         )
+                    if settling is not None:
+                        ff = settling.apply(j, y, ff, ctl.limit)
                     ref[i : i + STEP] = goal[j : j + STEP]
                 # Hold the first command through bus delay at power-up.
                 sl = slice(

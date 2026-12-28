@@ -47,8 +47,7 @@ def metrics(c, x, r):
     return u
 
 
-def run(task):
-    i, c, mode, pct, compensate = task
+def conditions(c, mode, pct, compensate):
     item = Reopen(
         **asdict(c),
         thumb=0.5,
@@ -71,7 +70,15 @@ def run(task):
         fade_ms=520 if mode == "fade" else 0,
         control="capped",
     )
-    r = collect(item, "fitted", 0, clearance=None if off else True, diagnose=metrics)
+    return item
+
+
+def run(task):
+    i, c, mode, pct, compensate = task
+    item = conditions(c, mode, pct, compensate)
+    r = collect(
+        item, "fitted", 0, clearance=None if item.off else True, diagnose=metrics
+    )
     return f"{i:03}_{mode}_{pct}_{int(compensate)}", r
 
 

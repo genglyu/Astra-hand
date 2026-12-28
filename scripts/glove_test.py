@@ -278,6 +278,43 @@ class SpringTests(unittest.TestCase):
             )
             np.testing.assert_array_equal(ref.bristle, pad.base.bristle)
 
+    def test_trim_has_no_cross_joint_action(self):
+        from glove_trim import START, Settle
+
+        m, _ = tracking.reference_model(True)
+        stops = EndStops(Glove(nominal("memory", 1)), m)
+        cap = m.actuator_forcerange[:22, 1]
+        servo = Settle(stops, EXTENDED, "local")
+        np.testing.assert_array_equal(servo.axes[servo.enabled], [4, 11, 15, 20])
+        ff = np.zeros(22)
+        y = EXTENDED.copy()
+        y[11] += np.deg2rad(0.25)
+        y[15] -= np.deg2rad(0.50)
+        y[6] += np.deg2rad(0.22)
+        y[20] += np.deg2rad(0.009)
+        np.testing.assert_array_equal(servo.apply(START - 2, y, ff, cap), ff)
+        prev = ff
+        for j in range(START, START + 1200, 2):
+            out = servo.apply(j, y, ff, cap)
+            np.testing.assert_array_equal(np.flatnonzero(out), [11])
+            self.assertLessEqual(abs(out[11] - prev[11]), 0.000960001)
+            prev = out
+        self.assertAlmostEqual(out[11], -0.13)
+        np.testing.assert_array_equal(ff, np.zeros(22))
+        y[11] += np.deg2rad(0.45)
+        for j in range(START + 1200, START + 1600, 2):
+            out = servo.apply(j, y, ff, cap)
+        np.testing.assert_array_equal(out, ff)
+        nominal_controller = Settle(stops, EXTENDED, "late")
+        out = nominal_controller.apply(START, EXTENDED, ff, cap)
+        np.testing.assert_array_equal(out, ff)
+        for j in range(START + 2, START + 300, 2):
+            out = nominal_controller.apply(j, EXTENDED, ff, cap)
+        np.testing.assert_array_equal(np.flatnonzero(out), [4, 11, 15, 20])
+        np.testing.assert_allclose(
+            out[stops.axes], -stops.torque(EXTENDED[stops.axes]), atol=1e-12
+        )
+
     def test_end_stops_are_local_potential_gradients(self):
         m, _ = tracking.reference_model(True)
         hand = Glove(nominal("memory", 1))
