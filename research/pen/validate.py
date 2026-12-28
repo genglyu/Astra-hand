@@ -684,6 +684,14 @@ def validate(folder, partial=False):
             same_initial(a, b)
     if "relief" in meta:
         check_relief(runs, meta["relief"])
+        if (folder / "relief_first.json").exists() or (
+            folder / "relief_first.csv"
+        ).exists():
+            from relief_diagnostic import analysis as first_analysis
+
+            assert first_analysis(folder) == json.loads(
+                (folder / "relief_first.json").read_text(encoding="utf-8")
+            )
     elif not partial:
         assert "relief/relieve" not in runs
     if "sweep" in meta:

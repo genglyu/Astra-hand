@@ -16,3 +16,9 @@
 验证两组在第一次转笔前 80 ms 探测结束时的同长度电机流和广义位置摘要。该点为首次允许减夹介入的时间。未开始转笔时核验至实际结束。任何不一致均逐项列出，不删除样本。每个版本重放 4 条原始电机流，独立复核全部事件与五圈判据。
 
 在仓库根目录运行 `PEN_GL=nvidia research/pen/run.sh relief`。也可按 `relief adaptive` 与 `relief relieve` 分开执行。若发生外部中断，用 `PEN_GL=nvidia research/pen/run.sh resume relief/adaptive` 或 `relief/relieve`，随后对恢复目录执行 `scripts/hand_audit.py`。全量评分用 `research/pen/run.sh evidence`。
+
+## 同位首次判断的附加核验
+
+先行登记的指标包括首次通过和实际许可。运行过程中另增加描述性核对，保持模型、阈值、动作和所有场景不变。取两个版本在同一场的第一次转笔。各自读取至首次制动结束的评判，保留未开始的场景，并确认修正前的电机和姿态摘要。对于修正前一致、两版首次都完成五圈、停稳且截至该次始终合规的子集，比较两版是否在这一刻都发出许可、仅一版发出或两版都未发出。逐项检查冻结的视觉门槛和关节保持判据。
+
+该子集与版本执行结果有关，仅用来描述同一批已达标动作上的结束判断。后续重试不加入统计，全部 160 场的主要指标也不会因此改变。用 `research/pen/run.sh relief-first` 从已完成的 `relief` 两组和整机表重算。`research/pen/run.sh evidence` 会同时完成该核对。

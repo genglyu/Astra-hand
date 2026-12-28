@@ -248,6 +248,13 @@ function pairInfo(a,b) {
     }).filter(Boolean)
     if(failed.length)html+='<p class="negative">'+failed.join("，")+'未达标。</p>'
     html+='<p>取笔 '+d.pickup_attempts+' 次 · 拨回 '+d.nudges+' 次 · 放回 '+d.placements+' 次</p>'
+    if(d.response_ms!==null){
+        html+='<p>张手响应 '+d.response_ms.toFixed(2)+' ms'
+        if(d.max_advance_ms>0)html+=' · 提前 '+d.max_advance_ms+' ms'
+        if(d.relief_ms>0)html+=' · 减夹 '+d.relief_ms+' ms，峰值 '+d.peak_relief_mrad.toFixed(1)+' mrad'
+        if(d.max_advance_ms===0&&d.relief_ms===0)html+=' · 未修正'
+        html+='</p>'
+    }
     if(d.adjustment_actions){
         const names={pinch_draw:"轴向夹拉",rake:"拨回",roll_in:"横滚",tip_draw:"近端夹拉"}
         html+='<p>调整顺序 '+d.adjustment_actions.split("|").map(k=>names[k]||"移动").join(" → ")+'</p>'

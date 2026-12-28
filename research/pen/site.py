@@ -99,6 +99,10 @@ NUMBERS = (
     "target_yaw_deg",
     "recovered_drop",
     "last_drop_unrecovered",
+    "response_ms",
+    "max_advance_ms",
+    "relief_ms",
+    "peak_relief_mrad",
 )
 FIELDS = STRINGS + NUMBERS
 
@@ -245,7 +249,7 @@ def conditions(meta, key):
     return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场，未开转 {failed} 场。{stop}{extra}"
 
 
-def followup(meta, paired=None):
+def followup(meta, paired=None, first=None):
     if "grips" not in meta:
         return ""
     rows = []
@@ -305,6 +309,14 @@ def followup(meta, paired=None):
         <p class="lead">单独取 {a["n"] // 2} 对新起点验证减夹，原始策略通过 {a["success"]} 场，减夹通过 {b["success"]} 场。两种策略得到传感许可并整场通过的场数分别为 {a["confirmed"]} 和 {b["confirmed"]}。从开场到首次允许修正时，{verified} / {a["n"]} 场的电机流与位姿逐字节一致。</p>
         <p class="note">这里使用标准交接，包含执行器扰动和一组强制松指。过度合拢时只修正两个关节的指令。算法读取带噪角度和自身指令，未使用仿真接触力。</p>
         """
+        if first:
+            votes = first["groups"]["all"]["permit_if_both_valid"]
+            block += (
+                f'<p class="note">首次转动均满足当时全部物理判据的同位场景有 {votes["n"]} 场。'
+                f"两版均发出许可 {votes['both']} 场，仅原版许可 {votes['adaptive_only']} 场，"
+                f"仅减夹版许可 {votes['relieve_only']} 场，两版均未许可 {votes['neither']} 场。"
+                "该子集用于比较结束判据，整场通过率仍用全部起点计算。</p>"
+            )
     return block + "</section>"
 
 
@@ -410,6 +422,12 @@ def build(root, publish=None, partial=False):
         funnel = read(base / "opposite_funnel.json")
         if publish:
             for name in ("opposite_attempts.csv", "opposite_funnel.json"):
+                shutil.copyfile(base / name, folder / name)
+    first = None
+    if "relief" in meta and (base / "relief_first.json").exists():
+        first = read(base / "relief_first.json")
+        if publish:
+            for name in ("relief_first.csv", "relief_first.json"):
                 shutil.copyfile(base / name, folder / name)
     files = []
     for key in ("random", "mixed", "drop"):
@@ -547,7 +565,7 @@ def build(root, publish=None, partial=False):
         "WRISTLINK": wrist_link,
         "EXTRA": extra,
         "CONDITION": conditions(meta, "desk"),
-        "FOLLOWUP": followup(meta, paired),
+        "FOLLOWUP": followup(meta, paired, first),
         "PAIRLINK": f'<a href="{data_prefix}paired_load.csv">重心判断逐对 CSV</a>'
         if paired
         else "",
