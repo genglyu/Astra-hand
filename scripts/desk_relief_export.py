@@ -36,7 +36,9 @@ def extract(row, z):
     transfer = [
         e for e in row["events"] if e["state"] == "transfer" and e["t"] < turn["t"]
     ][-1]
-    assert transfer["approved"] and turn["probe_ms"] == PROBE
+    hold = turn.get("probe_timing", {}).get("mode") == "hold"
+    probe = PROBE + FRAME if hold else PROBE
+    assert transfer["approved"] and turn["probe_ms"] == probe
     assert (
         transfer["side"] == turn["side"] and turn["direction"] == transfer["direction"]
     )
@@ -46,12 +48,12 @@ def extract(row, z):
     grip = transfer["let_go"] - transfer["tighten_ms"]
     start = transfer["t"] + ramp(request[transfer["t"] : grip])
     begin = turn["t"]
-    end = begin + PROBE + END
+    end = begin + probe + END
     exposure = z["close_t"] - begin
     capture = (exposure >= -LAG) & (exposure + LAG < end - begin)
     assert start + 360 <= grip < begin and end <= len(angle)
     np.testing.assert_array_equal(
-        exposure[capture], np.arange(0, PROBE + END, FRAME) - LAG
+        exposure[capture], np.arange(0, probe + END, FRAME) - LAG
     )
     inputs = {
         "direction": turn["direction"],
