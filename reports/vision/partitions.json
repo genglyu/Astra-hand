@@ -1,0 +1,80 @@
+{
+  "seeds": {
+    "desk": 26122873,
+    "rgb_development": 73081245,
+    "closed": 38122647,
+    "partial": 83745291
+  },
+  "development_scene_id": {
+    "unique": {
+      "train": 126,
+      "selection": 46,
+      "calibration": 33
+    },
+    "intersections": {
+      "train_vs_selection": 0,
+      "train_vs_calibration": 0,
+      "selection_vs_calibration": 0
+    }
+  },
+  "scene_noise_seed": {
+    "unique": {
+      "desk": 320,
+      "rgb_development": 108,
+      "closed": 60,
+      "partial": 120
+    },
+    "intersections": {
+      "desk_vs_rgb_development": 0,
+      "desk_vs_closed": 0,
+      "desk_vs_partial": 0,
+      "rgb_development_vs_closed": 0,
+      "rgb_development_vs_partial": 0,
+      "closed_vs_partial": 0
+    }
+  },
+  "initial_pose_float32": {
+    "unique": {
+      "starts": 396,
+      "rgb_development": 108,
+      "closed": 60,
+      "partial": 120
+    },
+    "intersections": {
+      "starts_vs_rgb_development": 0,
+      "starts_vs_closed": 0,
+      "starts_vs_partial": 0,
+      "rgb_development_vs_closed": 0,
+      "rgb_development_vs_partial": 0,
+      "closed_vs_partial": 0
+    }
+  },
+  "angle_stream_168x9_float32": {
+    "unique": {
+      "train": 3762,
+      "selection": 1416,
+      "calibration": 966,
+      "desk": 1859
+    },
+    "intersections": {
+      "train_vs_selection": 0,
+      "train_vs_calibration": 0,
+      "train_vs_desk": 0,
+      "selection_vs_calibration": 0,
+      "selection_vs_desk": 0,
+      "calibration_vs_desk": 0
+    }
+  },
+  "shared_physical_parameters_g_mm_mu": [
+    [
+      14.0,
+      -14.0,
+      0.7
+    ],
+    [
+      14.0,
+      14.0,
+      0.7
+    ]
+  ]
+}

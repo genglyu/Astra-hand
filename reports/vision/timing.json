@@ -1,0 +1,41 @@
+{
+  "processor": "x86_64",
+  "clock": "20 ms updates, exposures -20..3300 ms, 20 ms transport",
+  "numpy": "2.5.5",
+  "placements": 18,
+  "rounds": 53,
+  "accepted_frames": 3010,
+  "round_level_fusion_calls": 16,
+  "includes": "NumPy RGB fit, pose, direction, actor belief observer. Final summary timed separately.",
+  "excludes": "Loading, rendering, motor policy and hardware transport.",
+  "rgb_tick": {
+    "samples": 4452,
+    "ms_p50_p90_p99_max": [
+      1.29228,
+      4.54204,
+      7.08055,
+      9.64143
+    ],
+    "over_20ms": 0
+  },
+  "encoder_tick": {
+    "samples": 4452,
+    "ms_p50_p90_p99_max": [
+      0.27408,
+      0.3826,
+      3.49229,
+      6.60097
+    ],
+    "over_20ms": 0
+  },
+  "finish": {
+    "samples": 53,
+    "ms_p50_p90_p99_max": [
+      1.5809,
+      4.84273,
+      4.92583,
+      4.9489
+    ],
+    "over_20ms": 0
+  }
+}
