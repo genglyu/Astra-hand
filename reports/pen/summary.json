@@ -1,0 +1,5664 @@
+{
+  "scope": "core",
+  "pair_bootstrap": {
+    "draws": 6000,
+    "seed": 5219031
+  },
+  "sources": {
+    "desk": {
+      "seed": 26122873,
+      "protocol_sha256": "89c23d1a3fe9065d4b4a13e7c7496b7ad451f4c9d6bab509e4fe71d05e2ef070",
+      "results_sha256": "49f6f0dda9dab9b93f2f437dd7efa60770650ea0b005d585652fc57e45c5ff1d",
+      "raw_archives_checked": 18,
+      "audit_ms": 397543,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "f3f25d7a194678b862a34c511823c853e63de1d79f03a86222a06bcb4bdee72d",
+        "opposite_0_+1.npz": "d368162582c9d7cca31db8b7e6a574305e77f9b4e9b7710f50e4ee6901a7e03a",
+        "mixed_0_-1.npz": "467745165ddeb8126b98dbe15b944befdd89416ae3645dfb6c60481f8eb951d8",
+        "mixed_0_+1.npz": "5a9acffa610328cb24fb05f135f82545ba0b9894c0cbde96cc0c7cb6ed6df4b3",
+        "hardware_0_-1.npz": "cdf649dfc88d78a335363a545fd696ce4302cdf80c1529ad7bb5ef2ef60814e3",
+        "hardware_0_+1.npz": "875e318be167b78c7059f16301e17ca9b37b58a6cfb56215b38d9cbab5e0d32b",
+        "boundary_0_-1.npz": "c63c80858a85f0f07e17774c3f8419c87fb2fb9b182c5697857f88c5e7bd56a8",
+        "boundary_0_+1.npz": "df4cbbf9ad2786d20e06e26d499e66ff70c3be4e2dacaaa19fe9560ccaf5073f",
+        "roll_0_-1.npz": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+        "roll_0_+1.npz": "77c8272ca1227178cb6473b9c24459fa8fe5dfb22736e45992d028c3ee0c06c1",
+        "drop_0_-1.npz": "052ca92a4adb7712801073f732c269ce367ede62712e5994569e75fdfbb3b601",
+        "drop_0_+1.npz": "13415e02d91dd49adb1e340e726d1eac2c1f2be0b70e9bdc6be773ca7b599b8d",
+        "recovery_0_-1.npz": "94ffe0f061a659478caa57d4a450c1d1c71c02c538072d6797e11d4d9537f893",
+        "recovery_0_+1.npz": "29043b5ce2fe2654ce27f2fbec18392504280f71bfce1853c1a57a449fc9d6fb",
+        "area_0_-1.npz": "af981343e8149c357926b7ed8b58e0688ce5745d035654fcd1ac1fc7b7b5685a",
+        "area_0_+1.npz": "feae37d919313f53f9086d8d286cadc6b8b9e9569c942fe156afd92471e9f9ed",
+        "rim_0_-1.npz": "1609b25c4b90da5f7aa8869f0eff839a34aedbd1ed1aead270690a3eb51cbada",
+        "rim_0_+1.npz": "9a32fc1ea58adec888e75fff87371973aa1938d32a2f0f3dfac3f15908fe147b"
+      }
+    },
+    "forget": {
+      "seed": 26122873,
+      "protocol_sha256": "9d8087db67b6080f1667615c3e8a97caf3e15f697f1294095b010a8062d9e957",
+      "results_sha256": "c107aeca2d81b8fd9e55f97991520039a0cb4b458fef04caa89251d2ba211f15",
+      "raw_archives_checked": 8,
+      "audit_ms": 158353,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "88b0a036ec6366882968590d083a9b722940d27fae1d6006b0e5897c746c0798",
+        "opposite_0_+1.npz": "d68a573987d2db6160a440a2f59e5f04ee94262e2dee49f32d54002e3a8ef3a4",
+        "mixed_0_-1.npz": "1297aa54abe94effaad69b06beb7e00de4f47a704660049c9a1b69f53939ec6d",
+        "mixed_0_+1.npz": "9c91811a1ee2b1560b79dff14cbf6cfc7cf4150fb0f79db140fc8fdef6a60aba",
+        "hardware_0_-1.npz": "22cdff547ab291a77add74611c97d8d0844b58580f4249cd89211c890cd0ee3f",
+        "hardware_0_+1.npz": "4f3e5b26901f6fbcad92b0447e3636eb85390eb3b14037499b64ab9a28674992",
+        "roll_0_-1.npz": "4ef93b804055edca06e786e0b9ea4603a62871bf8ec73c58ccbd3b30aed90023",
+        "roll_0_+1.npz": "8ff6464fd85ae2480fdbec0a3205378d81464c65809402205cd528df232d1275"
+      }
+    },
+    "slow": {
+      "seed": 26122873,
+      "protocol_sha256": "3c49b4dd3782396fe4bc35f0b0dc5f8b6d92980be4300a7225b98b6f08261b0d",
+      "results_sha256": "f30fff49e923abfd7902586533e03e1461459d6b7791c912e4c3d11727c18559",
+      "raw_archives_checked": 8,
+      "audit_ms": 158353,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "274f694cddcc4d450fd2ba37b06019905a103f7f0357a527d0c992e5c249d979",
+        "opposite_0_+1.npz": "0c88e0075a082444466b32828f8b0258dafbeb4bffe518deb22b018bc7da3ef1",
+        "mixed_0_-1.npz": "2bf6d1eb200e7e8920cd935e48aa9eef3b5b623ab07a7529b5c70d6b5fe1fea3",
+        "mixed_0_+1.npz": "21a805231792fdfd1985aa07605018901b8991e83f388138c48b25d3c0e2f297",
+        "hardware_0_-1.npz": "ad4f1923ec7703edb1d36a3f6b09527148cc0b6fe413645874764f8d3933006d",
+        "hardware_0_+1.npz": "afc7fa7bce8d1744af27b61216c422837672f0d526eb85844c95a724969d3310",
+        "roll_0_-1.npz": "811e34dca39c26dc84bf9c8f1015af7c437c017383299b10c1624f080bdd7397",
+        "roll_0_+1.npz": "155ce25e453e4db36b2e88b2445f271f649a20cbbeb833b3937a9ba43294a988"
+      }
+    },
+    "pulse": {
+      "seed": 26122873,
+      "protocol_sha256": "7825778fc538d0a09a97c0a7cd08ecfa1255a5978d6f8d74c2385bab09731349",
+      "results_sha256": "ec9f777fb88031039c6f7dd97ad514016d35b3b89267de397da358253095ee9e",
+      "raw_archives_checked": 8,
+      "audit_ms": 158353,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "efee477e8b77ae167ce31e3bbfa5f5b1738116ec4e1d29571eabd5a564c8096f",
+        "opposite_0_+1.npz": "c6b40cdae80b400a69dade1fb967e8f196ce3feb2d6f0f17f4df2863b7251916",
+        "mixed_0_-1.npz": "147db19128030952e8467b3f3d7da3893fccef28ec92da67f9d79e44964a40ac",
+        "mixed_0_+1.npz": "b836dd18393a59f0fa232cc64572a448ace9af511fe8b02bf8caf166aa2d089f",
+        "hardware_0_-1.npz": "f2f6d2ab45292357953d9cd3dd89e1a99f151f9797c3923a62fb64f3ccea1f50",
+        "hardware_0_+1.npz": "04425868d7b0cff31d2872b5fbaf25cfb4653ff54111ad45b5ee2263000c04dc",
+        "roll_0_-1.npz": "0d90d8f2311b07f67cf976a059e7d664f99ace612bfc4c85697cfaed7a57c698",
+        "roll_0_+1.npz": "ba7acadeb06b7f6dad47d1c57c06aaa4e57e9742a23e9396f3a5b857d9768b01"
+      }
+    },
+    "stop": {
+      "seed": 26122873,
+      "protocol_sha256": "cd5e447caaa3e33b18ba72e59b4f6abed2127afca21a9bcbe7022ae3b9da3ad4",
+      "results_sha256": "c72f4f578aa816c20a72be137948ddfd48da079d763bb38871b7fec2f5fd54c2",
+      "raw_archives_checked": 8,
+      "audit_ms": 128113,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "ba48bb6d5a253796d3cfe323ef1b0b33b4fca4b00a9b642c78b31fd75f27b258",
+        "opposite_0_+1.npz": "f9a11601a9914ad986ceb6b24d2298ec15113192a97d2ad15f11de7ad72ab2b0",
+        "mixed_0_-1.npz": "5c2786322981bb1ba33e003a0b6e55d1d980f9ec294dad3ae9289c8ce197d1d4",
+        "mixed_0_+1.npz": "52c81addb4e0a35f2abc551a25be4da10a5e867aca1855d28165d2f6e35ac81c",
+        "hardware_0_-1.npz": "0db1f48eaa1b5c0a535d73168283267bd860e7e311e40b17ae10f2849dedbd7b",
+        "hardware_0_+1.npz": "cf848e5be31e442232d880c866c33b2d907d5df88c57030c31f197ddc236bc6c",
+        "roll_0_-1.npz": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+        "roll_0_+1.npz": "608e37bc190d685a61efce0c93870e0881bff65377272b5343e21e8f16c5e49b"
+      }
+    },
+    "pickup": {
+      "seed": 29678922,
+      "protocol_sha256": "5cb1f5154d546eb846dc65c101936151901658f0f1994b2ef3c0861c7e61bd87",
+      "results_sha256": "72baacb9a5e544b12513c487338051d7c2f5feaaa32120792031e34fb2ecdf72",
+      "raw_archives_checked": 18,
+      "audit_ms": 77354,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "opposite_0_-1.npz": "59016edf13e3f885b4af91d7546a0b7cf8d958397bb6d0da91297418abd2e474",
+        "opposite_0_+1.npz": "e53d63d6fe038dbfe2058d50de241db488c45295a42d8a7e76cd9033bcae9390",
+        "mixed_0_-1.npz": "8b9fa7597039cc2a815e515139b07eabfaa383f19280f4916ae83a36c9021f53",
+        "mixed_0_+1.npz": "ebf4aee1da82731e4df0edf61c83d3d334c35e8747d881a9c6947bf7aae0d4cb",
+        "hardware_0_-1.npz": "d9c328a1e7b0ccd98fe31dfbcccdaba6214a74130fe5aad0e4f47b7beb088b21",
+        "hardware_0_+1.npz": "54367b71303b4225222c989fd07852df0225c8b3b6469a233d2bb5638a913ba2",
+        "drop_0_-1.npz": "233f437c01c7069fcd3570a443239c3286b682db9c75b42b8418cea45974bbe3",
+        "drop_0_+1.npz": "4d80065a421241c9a36d0f7efb8e4698171551cefe9ea9b0d51922725c98b90a",
+        "recovery_0_-1.npz": "376c63411764f88965ca477dbdf006a1755d64dff3c3e0269e4c863a7197aa02",
+        "recovery_0_+1.npz": "f09dec40e6056b21a8bb801cc98a287b663bdc56f2d1c8e49c0571c587bd0516",
+        "boundary_0_-1.npz": "f9be12ff8ae0254fd009f01b621b3c2eaaf1e140e9f2f1b74c84a99ec82c5607",
+        "boundary_0_+1.npz": "001cf042b346634477a4cc8209403acc9c2639045f7bd46e67818ee079ff6290",
+        "shifted_0_-1.npz": "2583184d8d54bedcf1a63c42e6f6fbb38fdb590d499a7db40eb4b8df389d0dde",
+        "shifted_0_+1.npz": "0c7214fe755ee7584a8465fcca7a447a471b4d8c4f936af2d8a71121f875ee54",
+        "area_0_-1.npz": "7ca8bc89af4b5d517f66250b72d941416a3378e9bf075f70e501e98c7e58f342",
+        "area_0_+1.npz": "b43347ae1dc7dfa8fd5583a259c2f216db0476e3df4241f555bd4583d7c486e6",
+        "rim_0_-1.npz": "7f2f33a00e8beb4626dacd84c2876055676071ab7e1ad6cce81e77e08f5bc6bc",
+        "rim_0_+1.npz": "e7d975bd8c7cbc698972109dedfef1558071e40b85c8110f54893cf8688096ea"
+      }
+    },
+    "extensions": {
+      "seed": 38150699,
+      "protocol_sha256": "134960afef20edfec52330450d4c73fed6a08394aa14b7771699fea460e73570",
+      "results_sha256": "9adbc6d4a226a4d25839188a027e0b52e75c2ce12bb938d2681123df4f93f55b",
+      "raw_archives_checked": 4,
+      "audit_ms": 67177,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "area_936_-1.npz": "b1eba6e8e0d6ac6385d6b16cc7c7c60aab12a00023c322f8865849464a06f039",
+        "area_936_+1.npz": "7da6c717b8f0b52be6023f31bfcce35e1aefaa49fcc111350c4e899519b6eaf2",
+        "rim_28_-1.npz": "b4c2fd137abf45860ef6a5ae53a339fe127e407b0aa77b20e58f1c72591eeb14",
+        "rim_28_+1.npz": "d4c441974df3a10ff9d5b99b1a7900a7d259f736be2bfea83b2c9f333d1bd810"
+      }
+    },
+    "guidance/predict": {
+      "seed": 80731137,
+      "protocol_sha256": "29a0b8a8f399ac75de02c3d21f3ff278e54660a1631c96dc637b7a12fe49f9b4",
+      "results_sha256": "0909791d8832a6512c20f792a85ebf7583273c1b7da13ec27bbd6bc6521a0e88",
+      "raw_archives_checked": 4,
+      "audit_ms": 12964,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "roll_0_-1.npz": "655e689b02fba7838f7de6e1e4692e91f1708dc6e0b51a25c2372c388b6f712f",
+        "roll_0_+1.npz": "72fb48347dd80a2d6e9dfb4e27bd9af6650816ffffa6fc0649963e7701d7d5b1",
+        "jolt_0_-1.npz": "2e59a4723978d9579798cbbb28af33e0f5d7778c2b1dcbfff1acb2cac3982b59",
+        "jolt_0_+1.npz": "52d6660d6ed9ef85c971209018d0418b326d5ca6ab0d76c05e06114a5b45518d"
+      }
+    },
+    "guidance/last": {
+      "seed": 80731137,
+      "protocol_sha256": "c07ceabf8962a854289c1b0ba385084b93d7f76f0e749b6b4c1059a53a7c08ed",
+      "results_sha256": "0e59ac4a77399e627ef5c151f78f85c6214b4cd531b0c16ec4a286769fb40fc2",
+      "raw_archives_checked": 4,
+      "audit_ms": 13044,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "roll_0_-1.npz": "ecabd22c4c38ceda9e7a6c0fd551401e5dd8078bfc7a11e7468f7d579f74c82d",
+        "roll_0_+1.npz": "49310f6d5e89c065d7fcc09da078da1daf5b937bc7668be0d56323c559ae7c8d",
+        "jolt_0_-1.npz": "2d7b8d51bd6896941df3624bce16d12df5dbac22069888c8e545bba395b0d3dc",
+        "jolt_0_+1.npz": "30015b9df06b35e917b78a88a04ef5827bad84052b3c59871ebc212e1db54dd0"
+      }
+    },
+    "guidance/long": {
+      "seed": 80731137,
+      "protocol_sha256": "812275126903e766e52a2d983c96744cc6ac96dce10302910b178a0d60710eeb",
+      "results_sha256": "2225d11aae0ab7581b1ca266d0f4ffdeac6f10b06d37c24bfc260eb0d563ac36",
+      "raw_archives_checked": 4,
+      "audit_ms": 13164,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "roll_0_-1.npz": "3d8d7b5f337b6c5ad0d563901dbc3554851a83929b73fde52b6eeb659ab984a1",
+        "roll_0_+1.npz": "1285c471ba72adafb6ff7233bd7cc4060353a7a4aef76c9ac3202abc1f78b9e6",
+        "jolt_0_-1.npz": "c1e554041757800c41438fa49c76fca3f32104634fb6b9f027a5f1e002a332e2",
+        "jolt_0_+1.npz": "a1a9eaa3f3b412381cef3cf464a8f93e1f6aa6a3f57da3bb217a8e8259aacaf7"
+      }
+    },
+    "guidance/loose": {
+      "seed": 80731137,
+      "protocol_sha256": "b355bad5df4668ca6d62ca11286adfd16460a830e19ee546390fc972e72a4261",
+      "results_sha256": "09f4779dc26cb13cc387bc105afd91f36e9401dc4ec0251c0da1d1a4218e32ee",
+      "raw_archives_checked": 4,
+      "audit_ms": 13148,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "roll_0_-1.npz": "812272f55dcbee59f4f68eca48002c09a4dd1522f59cad7a115735a3fdde6d54",
+        "roll_0_+1.npz": "5fe3dfec1ef842018cfe9860f1215d0816bceebce8fbe415ceafc92603c04984",
+        "jolt_0_-1.npz": "55672bc48febc1c55b73f40df4b7e73b38c0f91f429c1f2c12cf26cd06efe29e",
+        "jolt_0_+1.npz": "172fca98990821687e97e475847695cc1bfc102da266c3009ef3bf40e7492bc3"
+      }
+    },
+    "guidance/fixed": {
+      "seed": 80731137,
+      "protocol_sha256": "9cf3257b773277a01605f403bdbfb29a9b53e0f5ac59ed9f55e28a4090b70940",
+      "results_sha256": "0f6a0dca6e79e6c4a07ce7a57fab5aafb4ba254baa0244187d302929b9106664",
+      "raw_archives_checked": 4,
+      "audit_ms": 28500,
+      "max_abs_error": 0.0,
+      "mujoco": "3.10.0",
+      "motor_replays": {
+        "roll_0_-1.npz": "78adc4006143a5c6e969f85d2f144753bb2cab96ef2250afa39f14e6aff5a76c",
+        "roll_0_+1.npz": "6a3aab88a816eadd244aaa2057a61047530f089770526a083e63c5e3fa656c63",
+        "jolt_0_-1.npz": "7a629a7c64193ab04e080294ab70d4949a78ac01ce5cd13dfc8d125b438f8441",
+        "jolt_0_+1.npz": "e118b2e9090fdca6b83fa2a35b1e9d280c5854a8bcc4e081760dd4cc65ca1203"
+      }
+    }
+  },
+  "groups": {
+    "desk": {
+      "all": {
+        "n": 640,
+        "attempts_started": [
+          632,
+          629,
+          598
+        ],
+        "within_full_safe": [
+          337,
+          449,
+          484
+        ],
+        "within_prefix_safe": [
+          381,
+          500,
+          535
+        ],
+        "all_three": 223,
+        "last_hold_valid": 640,
+        "last_hold_before_violation": 597,
+        "transfer_gate": 593,
+        "five_before_brake": 485,
+        "success": 484,
+        "by_sign": [
+          237,
+          247
+        ],
+        "safety_ok": 502,
+        "violations": {
+          "other_collision": 93,
+          "table": 81,
+          "shaft": 45,
+          "overspeed": 1,
+          "veto": 1
+        },
+        "first_violation_stage": {
+          "spin_2": 34,
+          "spin_1": 38,
+          "spin_3": 42,
+          "transfer": 17,
+          "place": 4,
+          "lift": 3
+        },
+        "clean_but_no_transfer": 2,
+        "clean_but_no_pass": 16,
+        "any_local_pass_but_unsafe": 101,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 53,
+        "with_reposition": 180,
+        "with_repeat_pick": 254,
+        "forced_open": 64,
+        "max_waist_arm_mrad": 0.9032570568449083,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 632,
+          "right_direction": 383,
+          "abstained": 223,
+          "mae_mm": 5.88472358995443
+        },
+        "after": {
+          "n": 632,
+          "right_direction": 616,
+          "abstained": 0,
+          "mae_mm": 2.945453499839653
+        },
+        "mass_mae_g": 2.3337240384011704,
+        "mu_mae": 0.031030293129549014,
+        "initial_grip": {
+          "n": 632,
+          "center_mm": [
+            11.176343981535812,
+            -24.900867433423386,
+            142.80658200288377
+          ],
+          "mean_axis": [
+            0.9921283958354477,
+            -0.01097377739587619,
+            -0.12474302540281344
+          ],
+          "distance_mm_p50_p95": [
+            0.7709684233987489,
+            2.0707928957391224
+          ],
+          "direction_deg_p50_p95": [
+            4.549334407614753,
+            10.481204277463807
+          ]
+        },
+        "median_s": 17.7605,
+        "fraction": 0.75625,
+        "ci95": [
+          0.71875,
+          0.790625
+        ],
+        "both": 208,
+        "both_ci95": [
+          0.6,
+          0.696875
+        ]
+      },
+      "opposite": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          128,
+          128
+        ],
+        "within_full_safe": [
+          75,
+          108,
+          115
+        ],
+        "within_prefix_safe": [
+          75,
+          109,
+          116
+        ],
+        "all_three": 49,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 127,
+        "transfer_gate": 127,
+        "five_before_brake": 115,
+        "success": 115,
+        "by_sign": [
+          55,
+          60
+        ],
+        "safety_ok": 120,
+        "violations": {
+          "other_collision": 8,
+          "table": 2
+        },
+        "first_violation_stage": {
+          "spin_2": 2,
+          "spin_1": 4,
+          "spin_3": 1,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 5,
+        "any_local_pass_but_unsafe": 7,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 4,
+        "with_reposition": 26,
+        "with_repeat_pick": 27,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882342604901172,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 82,
+          "abstained": 46,
+          "mae_mm": 7.9397331370425785
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 128,
+          "abstained": 0,
+          "mae_mm": 3.6348771670935527
+        },
+        "mass_mae_g": 2.103145133140713,
+        "mu_mae": 0.03891287608827971,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.204424017871592,
+            -24.8999986341388,
+            143.20830360345116
+          ],
+          "mean_axis": [
+            0.9947074733422866,
+            -0.015282722995177595,
+            -0.10160453166496439
+          ],
+          "distance_mm_p50_p95": [
+            0.9261999691517011,
+            1.893253635145204
+          ],
+          "direction_deg_p50_p95": [
+            6.59190823144232,
+            9.587175594750505
+          ]
+        },
+        "median_s": 17.3995,
+        "fraction": 0.8984375,
+        "ci95": [
+          0.84375,
+          0.9453125
+        ],
+        "both": 51,
+        "both_ci95": [
+          0.6875,
+          0.890625
+        ]
+      },
+      "mixed": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          127,
+          120
+        ],
+        "within_full_safe": [
+          82,
+          99,
+          100
+        ],
+        "within_prefix_safe": [
+          93,
+          112,
+          113
+        ],
+        "all_three": 53,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 122,
+        "transfer_gate": 122,
+        "five_before_brake": 100,
+        "success": 100,
+        "by_sign": [
+          50,
+          50
+        ],
+        "safety_ok": 104,
+        "violations": {
+          "table": 17,
+          "other_collision": 22
+        },
+        "first_violation_stage": {
+          "spin_3": 14,
+          "spin_2": 7,
+          "transfer": 2,
+          "spin_1": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 4,
+        "any_local_pass_but_unsafe": 15,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 6,
+        "with_reposition": 43,
+        "with_repeat_pick": 49,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 74,
+          "abstained": 49,
+          "mae_mm": 4.868373727089842
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 125,
+          "abstained": 0,
+          "mae_mm": 2.385471634028961
+        },
+        "mass_mae_g": 2.3675503194407126,
+        "mu_mae": 0.02852707015902136,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.167574240973721,
+            -24.902809526174778,
+            143.02179666536665
+          ],
+          "mean_axis": [
+            0.99047595949799,
+            -0.009830261585839613,
+            -0.13733440797444024
+          ],
+          "distance_mm_p50_p95": [
+            0.6731292536925073,
+            1.6081387725569196
+          ],
+          "direction_deg_p50_p95": [
+            3.4188174018374093,
+            8.993463815212124
+          ]
+        },
+        "median_s": 17.436,
+        "fraction": 0.78125,
+        "ci95": [
+          0.6875,
+          0.8671875
+        ],
+        "both": 44,
+        "both_ci95": [
+          0.578125,
+          0.796875
+        ]
+      },
+      "hardware": {
+        "n": 96,
+        "attempts_started": [
+          92,
+          90,
+          82
+        ],
+        "within_full_safe": [
+          34,
+          37,
+          44
+        ],
+        "within_prefix_safe": [
+          46,
+          51,
+          58
+        ],
+        "all_three": 21,
+        "last_hold_valid": 96,
+        "last_hold_before_violation": 80,
+        "transfer_gate": 78,
+        "five_before_brake": 44,
+        "success": 44,
+        "by_sign": [
+          18,
+          26
+        ],
+        "safety_ok": 45,
+        "violations": {
+          "shaft": 35,
+          "table": 26,
+          "other_collision": 21
+        },
+        "first_violation_stage": {
+          "spin_3": 10,
+          "transfer": 10,
+          "spin_1": 22,
+          "spin_2": 9
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 35,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 2,
+        "with_reposition": 21,
+        "with_repeat_pick": 32,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8686857678830151,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 92,
+          "right_direction": 50,
+          "abstained": 32,
+          "mae_mm": 5.354977277756937
+        },
+        "after": {
+          "n": 92,
+          "right_direction": 90,
+          "abstained": 0,
+          "mae_mm": 2.705138033060217
+        },
+        "mass_mae_g": 2.052488524071249,
+        "mu_mae": 0.029757675732592852,
+        "initial_grip": {
+          "n": 92,
+          "center_mm": [
+            11.168921906840858,
+            -24.919136240996203,
+            142.3308941677414
+          ],
+          "mean_axis": [
+            0.9912394819474761,
+            -0.007290381616370575,
+            -0.13187547066982133
+          ],
+          "distance_mm_p50_p95": [
+            0.7498462999187903,
+            2.0402176609321936
+          ],
+          "direction_deg_p50_p95": [
+            2.998858376690385,
+            8.112145909301026
+          ]
+        },
+        "median_s": 17.363,
+        "fraction": 0.4583333333333333,
+        "ci95": [
+          0.34375,
+          0.5729166666666666
+        ],
+        "both": 14,
+        "both_ci95": [
+          0.16666666666666666,
+          0.4166666666666667
+        ]
+      },
+      "boundary": {
+        "n": 48,
+        "attempts_started": [
+          48,
+          48,
+          48
+        ],
+        "within_full_safe": [
+          17,
+          35,
+          43
+        ],
+        "within_prefix_safe": [
+          17,
+          35,
+          43
+        ],
+        "all_three": 12,
+        "last_hold_valid": 48,
+        "last_hold_before_violation": 46,
+        "transfer_gate": 46,
+        "five_before_brake": 43,
+        "success": 43,
+        "by_sign": [
+          22,
+          21
+        ],
+        "safety_ok": 44,
+        "violations": {
+          "table": 2,
+          "other_collision": 2
+        },
+        "first_violation_stage": {
+          "place": 2,
+          "spin_1": 2
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 4,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 20,
+        "with_reposition": 25,
+        "with_repeat_pick": 25,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8827535925348684,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 48,
+          "right_direction": 41,
+          "abstained": 7,
+          "mae_mm": 6.022191894625029
+        },
+        "after": {
+          "n": 48,
+          "right_direction": 48,
+          "abstained": 0,
+          "mae_mm": 4.2205859316364185
+        },
+        "mass_mae_g": 2.496934367132019,
+        "mu_mae": 0.026547489696972414,
+        "initial_grip": {
+          "n": 48,
+          "center_mm": [
+            11.212720928169414,
+            -24.897416797624203,
+            142.8895810521704
+          ],
+          "mean_axis": [
+            0.9943416051188134,
+            -0.014417790218661162,
+            -0.10524685104530418
+          ],
+          "distance_mm_p50_p95": [
+            0.8675841050938471,
+            1.7007434968464878
+          ],
+          "direction_deg_p50_p95": [
+            6.579217183941312,
+            9.815476329444484
+          ]
+        },
+        "median_s": 25.302,
+        "fraction": 0.8958333333333334,
+        "ci95": [
+          0.7916666666666666,
+          0.9791666666666666
+        ],
+        "both": 20,
+        "both_ci95": [
+          0.6666666666666666,
+          0.9583333333333334
+        ]
+      },
+      "roll": {
+        "n": 48,
+        "attempts_started": [
+          47,
+          47,
+          41
+        ],
+        "within_full_safe": [
+          24,
+          30,
+          30
+        ],
+        "within_prefix_safe": [
+          30,
+          38,
+          38
+        ],
+        "all_three": 13,
+        "last_hold_valid": 48,
+        "last_hold_before_violation": 42,
+        "transfer_gate": 41,
+        "five_before_brake": 30,
+        "success": 30,
+        "by_sign": [
+          16,
+          14
+        ],
+        "safety_ok": 33,
+        "violations": {
+          "other_collision": 13,
+          "table": 9
+        },
+        "first_violation_stage": {
+          "spin_1": 1,
+          "spin_3": 5,
+          "spin_2": 7,
+          "transfer": 2
+        },
+        "clean_but_no_transfer": 1,
+        "clean_but_no_pass": 2,
+        "any_local_pass_but_unsafe": 14,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 0,
+        "with_reposition": 15,
+        "with_repeat_pick": 21,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8832441786851275,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 47,
+          "right_direction": 28,
+          "abstained": 17,
+          "mae_mm": 4.215045696498238
+        },
+        "after": {
+          "n": 47,
+          "right_direction": 45,
+          "abstained": 0,
+          "mae_mm": 2.323744773143274
+        },
+        "mass_mae_g": 2.931760947961051,
+        "mu_mae": 0.031508054620307396,
+        "initial_grip": {
+          "n": 47,
+          "center_mm": [
+            11.204403699553698,
+            -24.90079736256873,
+            143.065450454614
+          ],
+          "mean_axis": [
+            0.9914125833422661,
+            -0.010442249753760225,
+            -0.13035355388593836
+          ],
+          "distance_mm_p50_p95": [
+            0.6901399027168224,
+            2.092534805329064
+          ],
+          "direction_deg_p50_p95": [
+            3.6476578581713297,
+            10.821468626653868
+          ]
+        },
+        "median_s": 17.66,
+        "fraction": 0.625,
+        "ci95": [
+          0.4583333333333333,
+          0.7916666666666666
+        ],
+        "both": 12,
+        "both_ci95": [
+          0.2916666666666667,
+          0.7083333333333334
+        ]
+      },
+      "drop": {
+        "n": 32,
+        "attempts_started": [
+          32,
+          32,
+          32
+        ],
+        "within_full_safe": [
+          18,
+          27,
+          31
+        ],
+        "within_prefix_safe": [
+          18,
+          27,
+          31
+        ],
+        "all_three": 13,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 32,
+        "transfer_gate": 32,
+        "five_before_brake": 31,
+        "success": 31,
+        "by_sign": [
+          15,
+          16
+        ],
+        "safety_ok": 32,
+        "violations": {},
+        "first_violation_stage": {},
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 0,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 0,
+        "with_reposition": 8,
+        "with_repeat_pick": 32,
+        "forced_open": 32,
+        "max_waist_arm_mrad": 0.8677279381713587,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 32,
+          "right_direction": 19,
+          "abstained": 13,
+          "mae_mm": 7.973946178153932
+        },
+        "after": {
+          "n": 32,
+          "right_direction": 32,
+          "abstained": 0,
+          "mae_mm": 3.6225880562094703
+        },
+        "mass_mae_g": 1.9159007087768472,
+        "mu_mae": 0.034846200797457004,
+        "initial_grip": {
+          "n": 32,
+          "center_mm": [
+            11.05894655846356,
+            -24.904881753482144,
+            143.22187306688681
+          ],
+          "mean_axis": [
+            0.9950148184730424,
+            -0.01517021000849437,
+            -0.09856660563982465
+          ],
+          "distance_mm_p50_p95": [
+            0.9062609115168918,
+            1.935614992300783
+          ],
+          "direction_deg_p50_p95": [
+            6.881163590778254,
+            10.491731023941965
+          ]
+        },
+        "median_s": 21.9135,
+        "fraction": 0.96875,
+        "ci95": [
+          0.90625,
+          1.0
+        ],
+        "both": 15,
+        "both_ci95": [
+          0.8125,
+          1.0
+        ]
+      },
+      "recovery": {
+        "n": 32,
+        "attempts_started": [
+          31,
+          31,
+          26
+        ],
+        "within_full_safe": [
+          11,
+          16,
+          19
+        ],
+        "within_prefix_safe": [
+          12,
+          17,
+          20
+        ],
+        "all_three": 7,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 27,
+        "transfer_gate": 27,
+        "five_before_brake": 19,
+        "success": 19,
+        "by_sign": [
+          8,
+          11
+        ],
+        "safety_ok": 19,
+        "violations": {
+          "table": 9,
+          "other_collision": 8,
+          "shaft": 9
+        },
+        "first_violation_stage": {
+          "spin_2": 3,
+          "lift": 3,
+          "transfer": 1,
+          "spin_1": 6
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 0,
+        "any_local_pass_but_unsafe": 7,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 1,
+        "with_reposition": 10,
+        "with_repeat_pick": 32,
+        "forced_open": 32,
+        "max_waist_arm_mrad": 0.8213516138548815,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 31,
+          "right_direction": 15,
+          "abstained": 16,
+          "mae_mm": 5.537674723201199
+        },
+        "after": {
+          "n": 31,
+          "right_direction": 30,
+          "abstained": 0,
+          "mae_mm": 2.5389566028018473
+        },
+        "mass_mae_g": 2.094639080555283,
+        "mu_mae": 0.0296141348186922,
+        "initial_grip": {
+          "n": 31,
+          "center_mm": [
+            10.607308664481401,
+            -24.887036193860222,
+            142.4005677108943
+          ],
+          "mean_axis": [
+            0.9908493513266633,
+            -0.0070133329251128584,
+            -0.13479011883966885
+          ],
+          "distance_mm_p50_p95": [
+            0.5999367436448092,
+            1.5944307623577716
+          ],
+          "direction_deg_p50_p95": [
+            2.7768698654595396,
+            9.279742527734305
+          ]
+        },
+        "median_s": 22.604,
+        "fraction": 0.59375,
+        "ci95": [
+          0.40625,
+          0.78125
+        ],
+        "both": 7,
+        "both_ci95": [
+          0.1875,
+          0.6875
+        ]
+      },
+      "area": {
+        "n": 80,
+        "attempts_started": [
+          79,
+          79,
+          76
+        ],
+        "within_full_safe": [
+          50,
+          61,
+          64
+        ],
+        "within_prefix_safe": [
+          58,
+          69,
+          72
+        ],
+        "all_three": 41,
+        "last_hold_valid": 80,
+        "last_hold_before_violation": 76,
+        "transfer_gate": 75,
+        "five_before_brake": 65,
+        "success": 64,
+        "by_sign": [
+          32,
+          32
+        ],
+        "safety_ok": 66,
+        "violations": {
+          "other_collision": 12,
+          "table": 9,
+          "shaft": 1,
+          "overspeed": 1,
+          "veto": 1
+        },
+        "first_violation_stage": {
+          "spin_3": 7,
+          "place": 1,
+          "spin_2": 4,
+          "spin_1": 2
+        },
+        "clean_but_no_transfer": 1,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 11,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 8,
+        "with_reposition": 18,
+        "with_repeat_pick": 21,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.9032570568449083,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 79,
+          "right_direction": 44,
+          "abstained": 28,
+          "mae_mm": 5.2488948339262675
+        },
+        "after": {
+          "n": 79,
+          "right_direction": 72,
+          "abstained": 0,
+          "mae_mm": 2.6682725767428264
+        },
+        "mass_mae_g": 2.6297118768012138,
+        "mu_mae": 0.02829949668712817,
+        "initial_grip": {
+          "n": 79,
+          "center_mm": [
+            11.21739987288899,
+            -24.889933577225282,
+            142.79123222743038
+          ],
+          "mean_axis": [
+            0.9896922482685079,
+            -0.00886687255809195,
+            -0.1429357628036613
+          ],
+          "distance_mm_p50_p95": [
+            0.7041362498656772,
+            1.8799444500560527
+          ],
+          "direction_deg_p50_p95": [
+            3.4094851538338364,
+            8.489852506343025
+          ]
+        },
+        "median_s": 17.475,
+        "fraction": 0.8,
+        "ci95": [
+          0.7,
+          0.9
+        ],
+        "both": 28,
+        "both_ci95": [
+          0.55,
+          0.825
+        ]
+      },
+      "rim": {
+        "n": 48,
+        "attempts_started": [
+          47,
+          47,
+          45
+        ],
+        "within_full_safe": [
+          26,
+          36,
+          38
+        ],
+        "within_prefix_safe": [
+          32,
+          42,
+          44
+        ],
+        "all_three": 14,
+        "last_hold_valid": 48,
+        "last_hold_before_violation": 45,
+        "transfer_gate": 45,
+        "five_before_brake": 38,
+        "success": 38,
+        "by_sign": [
+          21,
+          17
+        ],
+        "safety_ok": 39,
+        "violations": {
+          "table": 7,
+          "other_collision": 7
+        },
+        "first_violation_stage": {
+          "transfer": 1,
+          "spin_3": 5,
+          "place": 1,
+          "spin_2": 2
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 8,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 14,
+        "with_repeat_pick": 15,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8677823078643288,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 47,
+          "right_direction": 30,
+          "abstained": 15,
+          "mae_mm": 5.497456936401173
+        },
+        "after": {
+          "n": 47,
+          "right_direction": 46,
+          "abstained": 0,
+          "mae_mm": 2.6557687491258135
+        },
+        "mass_mae_g": 2.6000030532486673,
+        "mu_mae": 0.025897682021948247,
+        "initial_grip": {
+          "n": 47,
+          "center_mm": [
+            11.1529055264602,
+            -24.8990456537703,
+            142.71116642254745
+          ],
+          "mean_axis": [
+            0.9909621487299938,
+            -0.009928568897495238,
+            -0.1337738513465222
+          ],
+          "distance_mm_p50_p95": [
+            0.49595995741717885,
+            1.7540708530292493
+          ],
+          "direction_deg_p50_p95": [
+            3.5438852441124187,
+            9.499951358007381
+          ]
+        },
+        "median_s": 17.553,
+        "fraction": 0.7916666666666666,
+        "ci95": [
+          0.6458333333333334,
+          0.9166666666666666
+        ],
+        "both": 17,
+        "both_ci95": [
+          0.5,
+          0.875
+        ]
+      }
+    },
+    "forget": {
+      "all": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          328
+        ],
+        "within_full_safe": [
+          190,
+          223,
+          247
+        ],
+        "within_prefix_safe": [
+          221,
+          259,
+          283
+        ],
+        "all_three": 93,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 333,
+        "transfer_gate": 331,
+        "five_before_brake": 247,
+        "success": 247,
+        "by_sign": [
+          115,
+          132
+        ],
+        "safety_ok": 271,
+        "violations": {
+          "other_collision": 60,
+          "table": 39,
+          "shaft": 24
+        },
+        "first_violation_stage": {
+          "spin_1": 16,
+          "spin_3": 35,
+          "transfer": 11,
+          "spin_2": 19
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 24,
+        "any_local_pass_but_unsafe": 51,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 110,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.983026329899603
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 342,
+          "abstained": 0,
+          "mae_mm": 2.855436707194204
+        },
+        "mass_mae_g": 2.288142352779894,
+        "mu_mae": 0.032790760675015115,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.90000697343933
+          ],
+          "mean_axis": [
+            0.9922353212038775,
+            -0.011368075767816966,
+            -0.12385408434434136
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945381863876,
+            2.1154920980643213
+          ],
+          "direction_deg_p50_p95": [
+            4.622990332568037,
+            10.504242655963004
+          ]
+        },
+        "median_s": 17.406,
+        "fraction": 0.7017045454545454,
+        "ci95": [
+          0.6505681818181818,
+          0.7500710227272717
+        ],
+        "both": 98,
+        "both_ci95": [
+          0.48863636363636365,
+          0.625
+        ]
+      },
+      "opposite": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          128,
+          128
+        ],
+        "within_full_safe": [
+          74,
+          93,
+          107
+        ],
+        "within_prefix_safe": [
+          75,
+          94,
+          108
+        ],
+        "all_three": 29,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 127,
+        "transfer_gate": 127,
+        "five_before_brake": 107,
+        "success": 107,
+        "by_sign": [
+          50,
+          57
+        ],
+        "safety_ok": 122,
+        "violations": {
+          "other_collision": 5,
+          "table": 2
+        },
+        "first_violation_stage": {
+          "spin_1": 4,
+          "spin_3": 1,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 15,
+        "any_local_pass_but_unsafe": 4,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 4,
+        "with_reposition": 26,
+        "with_repeat_pick": 27,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882342604901172,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 82,
+          "abstained": 46,
+          "mae_mm": 7.939733300686287
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 128,
+          "abstained": 0,
+          "mae_mm": 3.6376247246460194
+        },
+        "mass_mae_g": 2.102681841488314,
+        "mu_mae": 0.038893591400837126,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.204424017876448,
+            -24.89999863405135,
+            143.20830360515515
+          ],
+          "mean_axis": [
+            0.994707471728532,
+            -0.015282729076685531,
+            -0.10160454654886401
+          ],
+          "distance_mm_p50_p95": [
+            0.9261999707977904,
+            1.8932536334553849
+          ],
+          "direction_deg_p50_p95": [
+            6.591908230258113,
+            9.587176401797054
+          ]
+        },
+        "median_s": 17.3995,
+        "fraction": 0.8359375,
+        "ci95": [
+          0.78125,
+          0.890625
+        ],
+        "both": 43,
+        "both_ci95": [
+          0.5625,
+          0.78125
+        ]
+      },
+      "mixed": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          127,
+          123
+        ],
+        "within_full_safe": [
+          81,
+          90,
+          93
+        ],
+        "within_prefix_safe": [
+          93,
+          105,
+          108
+        ],
+        "all_three": 49,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 121,
+        "transfer_gate": 121,
+        "five_before_brake": 93,
+        "success": 93,
+        "by_sign": [
+          45,
+          48
+        ],
+        "safety_ok": 101,
+        "violations": {
+          "table": 19,
+          "other_collision": 26,
+          "shaft": 1
+        },
+        "first_violation_stage": {
+          "spin_3": 16,
+          "spin_2": 8,
+          "transfer": 2,
+          "spin_1": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 8,
+        "any_local_pass_but_unsafe": 18,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 6,
+        "with_reposition": 43,
+        "with_repeat_pick": 50,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 74,
+          "abstained": 49,
+          "mae_mm": 4.868373647996745
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 125,
+          "abstained": 0,
+          "mae_mm": 2.385417396048507
+        },
+        "mass_mae_g": 2.367546592458771,
+        "mu_mae": 0.028528782407553133,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.16757424097413,
+            -24.9028095261747,
+            143.02179666537535
+          ],
+          "mean_axis": [
+            0.9904759586814449,
+            -0.009830262303775303,
+            -0.13733441381209496
+          ],
+          "distance_mm_p50_p95": [
+            0.673129253646048,
+            1.6081387725502205
+          ],
+          "direction_deg_p50_p95": [
+            3.4188177256550603,
+            8.993464143683267
+          ]
+        },
+        "median_s": 17.467,
+        "fraction": 0.7265625,
+        "ci95": [
+          0.625,
+          0.8203125
+        ],
+        "both": 41,
+        "both_ci95": [
+          0.53125,
+          0.75
+        ]
+      },
+      "hardware": {
+        "n": 64,
+        "attempts_started": [
+          60,
+          59,
+          51
+        ],
+        "within_full_safe": [
+          21,
+          23,
+          28
+        ],
+        "within_prefix_safe": [
+          33,
+          36,
+          41
+        ],
+        "all_three": 7,
+        "last_hold_valid": 64,
+        "last_hold_before_violation": 55,
+        "transfer_gate": 53,
+        "five_before_brake": 28,
+        "success": 28,
+        "by_sign": [
+          10,
+          18
+        ],
+        "safety_ok": 28,
+        "violations": {
+          "shaft": 23,
+          "table": 13,
+          "other_collision": 17
+        },
+        "first_violation_stage": {
+          "spin_3": 13,
+          "transfer": 7,
+          "spin_1": 10,
+          "spin_2": 6
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 0,
+        "any_local_pass_but_unsafe": 21,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 2,
+        "with_reposition": 15,
+        "with_repeat_pick": 20,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8628043658501783,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 60,
+          "right_direction": 29,
+          "abstained": 23,
+          "mae_mm": 5.285382988776948
+        },
+        "after": {
+          "n": 60,
+          "right_direction": 58,
+          "abstained": 0,
+          "mae_mm": 2.471200767722039
+        },
+        "mass_mae_g": 2.1436215826876026,
+        "mu_mae": 0.03107105536161312,
+        "initial_grip": {
+          "n": 60,
+          "center_mm": [
+            11.157079772516285,
+            -24.913939846036293,
+            142.37097466459096
+          ],
+          "mean_axis": [
+            0.9905390378405343,
+            -0.0070485390675531535,
+            -0.1370501098538846
+          ],
+          "distance_mm_p50_p95": [
+            0.7503446089169374,
+            2.170185876434497
+          ],
+          "direction_deg_p50_p95": [
+            2.9522921756781226,
+            6.096827546797278
+          ]
+        },
+        "median_s": 17.363,
+        "fraction": 0.4375,
+        "ci95": [
+          0.3125,
+          0.5625
+        ],
+        "both": 7,
+        "both_ci95": [
+          0.09375,
+          0.375
+        ]
+      },
+      "roll": {
+        "n": 32,
+        "attempts_started": [
+          32,
+          32,
+          26
+        ],
+        "within_full_safe": [
+          14,
+          17,
+          19
+        ],
+        "within_prefix_safe": [
+          20,
+          24,
+          26
+        ],
+        "all_three": 8,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 30,
+        "transfer_gate": 30,
+        "five_before_brake": 19,
+        "success": 19,
+        "by_sign": [
+          10,
+          9
+        ],
+        "safety_ok": 20,
+        "violations": {
+          "other_collision": 12,
+          "table": 5
+        },
+        "first_violation_stage": {
+          "spin_1": 1,
+          "spin_3": 5,
+          "spin_2": 5,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 8,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 0,
+        "with_reposition": 10,
+        "with_repeat_pick": 13,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8544792365784426,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 32,
+          "right_direction": 19,
+          "abstained": 11,
+          "mae_mm": 3.9228904389692927
+        },
+        "after": {
+          "n": 32,
+          "right_direction": 31,
+          "abstained": 0,
+          "mae_mm": 2.32720426848004
+        },
+        "mass_mae_g": 2.9833438831537515,
+        "mu_mae": 0.02865179830420373,
+        "initial_grip": {
+          "n": 32,
+          "center_mm": [
+            11.212905387212981,
+            -24.8977890685736,
+            143.05731779979237
+          ],
+          "mean_axis": [
+            0.9909792577576498,
+            -0.010004474945155942,
+            -0.1336413902021721
+          ],
+          "distance_mm_p50_p95": [
+            0.7261412220901351,
+            2.0197640828393535
+          ],
+          "direction_deg_p50_p95": [
+            3.4191774371318857,
+            10.998111558541682
+          ]
+        },
+        "median_s": 17.4085,
+        "fraction": 0.59375,
+        "ci95": [
+          0.375,
+          0.78125
+        ],
+        "both": 7,
+        "both_ci95": [
+          0.1875,
+          0.6875
+        ]
+      }
+    },
+    "slow": {
+      "all": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          333
+        ],
+        "within_full_safe": [
+          183,
+          235,
+          264
+        ],
+        "within_prefix_safe": [
+          208,
+          267,
+          296
+        ],
+        "all_three": 117,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 333,
+        "transfer_gate": 331,
+        "five_before_brake": 264,
+        "success": 264,
+        "by_sign": [
+          129,
+          135
+        ],
+        "safety_ok": 274,
+        "violations": {
+          "other_collision": 51,
+          "table": 40,
+          "shaft": 23
+        },
+        "first_violation_stage": {
+          "spin_1": 19,
+          "spin_3": 36,
+          "transfer": 11,
+          "spin_2": 12
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 54,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 13,
+        "with_reposition": 94,
+        "with_repeat_pick": 108,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.897392240775674,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.9830263297615955
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 333,
+          "abstained": 0,
+          "mae_mm": 2.9716981098040125
+        },
+        "mass_mae_g": 2.663621901256852,
+        "mu_mae": 0.040878152015143436,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.90000697365303
+          ],
+          "mean_axis": [
+            0.9922353212088154,
+            -0.011368075769564485,
+            -0.12385408430462233
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945383870577,
+            2.115492097853129
+          ],
+          "direction_deg_p50_p95": [
+            4.6229903325752595,
+            10.504242653677514
+          ]
+        },
+        "median_s": 17.4035,
+        "fraction": 0.75,
+        "ci95": [
+          0.7017045454545454,
+          0.7982954545454546
+        ],
+        "both": 114,
+        "both_ci95": [
+          0.5852272727272727,
+          0.7102272727272727
+        ]
+      },
+      "opposite": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          126,
+          126
+        ],
+        "within_full_safe": [
+          72,
+          100,
+          117
+        ],
+        "within_prefix_safe": [
+          73,
+          101,
+          118
+        ],
+        "all_three": 36,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 127,
+        "transfer_gate": 127,
+        "five_before_brake": 117,
+        "success": 117,
+        "by_sign": [
+          57,
+          60
+        ],
+        "safety_ok": 121,
+        "violations": {
+          "other_collision": 7,
+          "table": 1
+        },
+        "first_violation_stage": {
+          "spin_1": 5,
+          "spin_3": 1,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 4,
+        "any_local_pass_but_unsafe": 6,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 4,
+        "with_reposition": 26,
+        "with_repeat_pick": 27,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.897392240775674,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 82,
+          "abstained": 46,
+          "mae_mm": 7.939733300690456
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 128,
+          "abstained": 0,
+          "mae_mm": 3.7504752196708595
+        },
+        "mass_mae_g": 2.50152212944155,
+        "mu_mae": 0.03118422371099193,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.204424017876448,
+            -24.89999863405135,
+            143.20830360515515
+          ],
+          "mean_axis": [
+            0.9947074717285739,
+            -0.015282729076567508,
+            -0.10160454654847252
+          ],
+          "distance_mm_p50_p95": [
+            0.9261999707977904,
+            1.8932536334553849
+          ],
+          "direction_deg_p50_p95": [
+            6.591908230258101,
+            9.587176401775501
+          ]
+        },
+        "median_s": 17.3995,
+        "fraction": 0.9140625,
+        "ci95": [
+          0.8671875,
+          0.9609375
+        ],
+        "both": 53,
+        "both_ci95": [
+          0.734375,
+          0.921875
+        ]
+      },
+      "mixed": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          128,
+          125
+        ],
+        "within_full_safe": [
+          72,
+          90,
+          98
+        ],
+        "within_prefix_safe": [
+          81,
+          102,
+          110
+        ],
+        "all_three": 54,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 121,
+        "transfer_gate": 121,
+        "five_before_brake": 98,
+        "success": 98,
+        "by_sign": [
+          48,
+          50
+        ],
+        "safety_ok": 101,
+        "violations": {
+          "table": 24,
+          "other_collision": 21
+        },
+        "first_violation_stage": {
+          "spin_3": 18,
+          "spin_2": 5,
+          "transfer": 2,
+          "spin_1": 2
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 15,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 6,
+        "with_reposition": 43,
+        "with_repeat_pick": 50,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8910201634163561,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 74,
+          "abstained": 49,
+          "mae_mm": 4.868373647985087
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 119,
+          "abstained": 0,
+          "mae_mm": 2.478305636785076
+        },
+        "mass_mae_g": 2.9881995253282714,
+        "mu_mae": 0.04443021786566617,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.16757424097413,
+            -24.902809526175037,
+            143.02179666537535
+          ],
+          "mean_axis": [
+            0.990475958680779,
+            -0.009830262303402695,
+            -0.1373344138169239
+          ],
+          "distance_mm_p50_p95": [
+            0.6731292536460702,
+            1.6081387725567151
+          ],
+          "direction_deg_p50_p95": [
+            3.4188177260413277,
+            8.99346414396275
+          ]
+        },
+        "median_s": 17.4405,
+        "fraction": 0.765625,
+        "ci95": [
+          0.671875,
+          0.8515625
+        ],
+        "both": 43,
+        "both_ci95": [
+          0.5625,
+          0.78125
+        ]
+      },
+      "hardware": {
+        "n": 64,
+        "attempts_started": [
+          60,
+          60,
+          54
+        ],
+        "within_full_safe": [
+          18,
+          22,
+          25
+        ],
+        "within_prefix_safe": [
+          29,
+          36,
+          39
+        ],
+        "all_three": 12,
+        "last_hold_valid": 64,
+        "last_hold_before_violation": 56,
+        "transfer_gate": 54,
+        "five_before_brake": 25,
+        "success": 25,
+        "by_sign": [
+          12,
+          13
+        ],
+        "safety_ok": 28,
+        "violations": {
+          "shaft": 23,
+          "table": 11,
+          "other_collision": 16
+        },
+        "first_violation_stage": {
+          "spin_3": 12,
+          "transfer": 7,
+          "spin_1": 12,
+          "spin_2": 5
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 26,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 2,
+        "with_reposition": 15,
+        "with_repeat_pick": 19,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8512871956477541,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 60,
+          "right_direction": 29,
+          "abstained": 23,
+          "mae_mm": 5.285382988775967
+        },
+        "after": {
+          "n": 60,
+          "right_direction": 57,
+          "abstained": 0,
+          "mae_mm": 2.6576977418612984
+        },
+        "mass_mae_g": 2.174905720732312,
+        "mu_mae": 0.05161584634130204,
+        "initial_grip": {
+          "n": 60,
+          "center_mm": [
+            11.157079772516285,
+            -24.91393984604042,
+            142.37097466458096
+          ],
+          "mean_axis": [
+            0.9905390378419768,
+            -0.0070485390301141815,
+            -0.1370501098453833
+          ],
+          "distance_mm_p50_p95": [
+            0.7503446089143355,
+            2.1701858764443913
+          ],
+          "direction_deg_p50_p95": [
+            2.952292175838104,
+            6.096827546469772
+          ]
+        },
+        "median_s": 17.353,
+        "fraction": 0.390625,
+        "ci95": [
+          0.25,
+          0.53125
+        ],
+        "both": 8,
+        "both_ci95": [
+          0.09375,
+          0.40625
+        ]
+      },
+      "roll": {
+        "n": 32,
+        "attempts_started": [
+          32,
+          32,
+          28
+        ],
+        "within_full_safe": [
+          21,
+          23,
+          24
+        ],
+        "within_prefix_safe": [
+          25,
+          28,
+          29
+        ],
+        "all_three": 15,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 29,
+        "transfer_gate": 29,
+        "five_before_brake": 24,
+        "success": 24,
+        "by_sign": [
+          12,
+          12
+        ],
+        "safety_ok": 24,
+        "violations": {
+          "other_collision": 7,
+          "table": 4
+        },
+        "first_violation_stage": {
+          "spin_3": 5,
+          "spin_2": 2,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 0,
+        "any_local_pass_but_unsafe": 7,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 1,
+        "with_reposition": 10,
+        "with_repeat_pick": 12,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8603556079718189,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 32,
+          "right_direction": 19,
+          "abstained": 11,
+          "mae_mm": 3.9228904375002482
+        },
+        "after": {
+          "n": 32,
+          "right_direction": 29,
+          "abstained": 0,
+          "mae_mm": 2.4189102523049577
+        },
+        "mass_mae_g": 2.9300533307158947,
+        "mu_mae": 0.045312424968111095,
+        "initial_grip": {
+          "n": 32,
+          "center_mm": [
+            11.212905387212981,
+            -24.897789068573648,
+            143.05731779979237
+          ],
+          "mean_axis": [
+            0.9909792578151075,
+            -0.010004475036461558,
+            -0.13364138976927564
+          ],
+          "distance_mm_p50_p95": [
+            0.726141222090133,
+            2.019764082859369
+          ],
+          "direction_deg_p50_p95": [
+            3.419177462646987,
+            10.998111533055695
+          ]
+        },
+        "median_s": 17.4085,
+        "fraction": 0.75,
+        "ci95": [
+          0.5625,
+          0.90625
+        ],
+        "both": 10,
+        "both_ci95": [
+          0.375,
+          0.875
+        ]
+      }
+    },
+    "pulse": {
+      "all": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          331
+        ],
+        "within_full_safe": [
+          202,
+          260,
+          270
+        ],
+        "within_prefix_safe": [
+          228,
+          287,
+          297
+        ],
+        "all_three": 141,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 326,
+        "transfer_gate": 324,
+        "five_before_brake": 274,
+        "success": 270,
+        "by_sign": [
+          132,
+          138
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 70,
+          "table": 36,
+          "overspeed": 1,
+          "torque_clip": 1,
+          "veto": 1,
+          "shaft": 8
+        },
+        "first_violation_stage": {
+          "spin_1": 25,
+          "spin_3": 17,
+          "transfer": 11,
+          "spin_2": 21
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 8,
+        "any_local_pass_but_unsafe": 57,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 14,
+        "with_reposition": 96,
+        "with_repeat_pick": 114,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639971214142
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 341,
+          "abstained": 0,
+          "mae_mm": 3.4228834143504914
+        },
+        "mass_mae_g": 3.556982983013267,
+        "mu_mae": 0.030719886592587647,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348427381,
+            -24.90331674919601,
+            142.90000697365303
+          ],
+          "mean_axis": [
+            0.9922367905705685,
+            -0.011368528032393282,
+            -0.12384227068571797
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144622832142,
+            2.115740763224943
+          ],
+          "direction_deg_p50_p95": [
+            4.6229925929457245,
+            10.50356341742364
+          ]
+        },
+        "median_s": 17.41,
+        "fraction": 0.7670454545454546,
+        "ci95": [
+          0.7159090909090909,
+          0.8153409090909091
+        ],
+        "both": 114,
+        "both_ci95": [
+          0.5795454545454546,
+          0.7159090909090909
+        ]
+      },
+      "opposite": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          128,
+          128
+        ],
+        "within_full_safe": [
+          70,
+          108,
+          111
+        ],
+        "within_prefix_safe": [
+          71,
+          109,
+          112
+        ],
+        "all_three": 44,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 127,
+        "transfer_gate": 127,
+        "five_before_brake": 113,
+        "success": 111,
+        "by_sign": [
+          55,
+          56
+        ],
+        "safety_ok": 114,
+        "violations": {
+          "other_collision": 14,
+          "table": 1
+        },
+        "first_violation_stage": {
+          "spin_1": 12,
+          "spin_3": 1,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 3,
+        "any_local_pass_but_unsafe": 14,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 4,
+        "with_reposition": 26,
+        "with_repeat_pick": 27,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882342604901172,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 82,
+          "abstained": 46,
+          "mae_mm": 7.939733300686287
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 128,
+          "abstained": 0,
+          "mae_mm": 4.437170243104278
+        },
+        "mass_mae_g": 3.347359863690907,
+        "mu_mae": 0.03093070936009743,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.204424017876448,
+            -24.89999863405135,
+            143.20830360515515
+          ],
+          "mean_axis": [
+            0.994707471728532,
+            -0.015282729076685531,
+            -0.10160454654886401
+          ],
+          "distance_mm_p50_p95": [
+            0.9261999707977904,
+            1.8932536334553849
+          ],
+          "direction_deg_p50_p95": [
+            6.591908230258113,
+            9.587176401797054
+          ]
+        },
+        "median_s": 17.3995,
+        "fraction": 0.8671875,
+        "ci95": [
+          0.8125,
+          0.921875
+        ],
+        "both": 47,
+        "both_ci95": [
+          0.625,
+          0.84375
+        ]
+      },
+      "mixed": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          127,
+          123
+        ],
+        "within_full_safe": [
+          82,
+          95,
+          101
+        ],
+        "within_prefix_safe": [
+          93,
+          107,
+          113
+        ],
+        "all_three": 62,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 118,
+        "transfer_gate": 118,
+        "five_before_brake": 101,
+        "success": 101,
+        "by_sign": [
+          50,
+          51
+        ],
+        "safety_ok": 102,
+        "violations": {
+          "other_collision": 26,
+          "table": 15,
+          "overspeed": 1,
+          "torque_clip": 1,
+          "veto": 1
+        },
+        "first_violation_stage": {
+          "spin_2": 11,
+          "spin_1": 5,
+          "spin_3": 8,
+          "transfer": 2
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 19,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 6,
+        "with_reposition": 43,
+        "with_repeat_pick": 52,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 74,
+          "abstained": 49,
+          "mae_mm": 4.868373652373819
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 124,
+          "abstained": 0,
+          "mae_mm": 2.9254064825405828
+        },
+        "mass_mae_g": 3.842443110452094,
+        "mu_mae": 0.026414805944087114,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.16757424097413,
+            -24.902809526169964,
+            143.02179666537535
+          ],
+          "mean_axis": [
+            0.9904759586969478,
+            -0.009830262273280245,
+            -0.1373344137024677
+          ],
+          "distance_mm_p50_p95": [
+            0.6731292534798028,
+            1.608138772551464
+          ],
+          "direction_deg_p50_p95": [
+            3.4188177198436813,
+            8.99346413777413
+          ]
+        },
+        "median_s": 17.4765,
+        "fraction": 0.7890625,
+        "ci95": [
+          0.703125,
+          0.8671875
+        ],
+        "both": 44,
+        "both_ci95": [
+          0.578125,
+          0.796875
+        ]
+      },
+      "hardware": {
+        "n": 64,
+        "attempts_started": [
+          60,
+          60,
+          54
+        ],
+        "within_full_safe": [
+          32,
+          37,
+          38
+        ],
+        "within_prefix_safe": [
+          41,
+          46,
+          47
+        ],
+        "all_three": 24,
+        "last_hold_valid": 64,
+        "last_hold_before_violation": 51,
+        "transfer_gate": 49,
+        "five_before_brake": 39,
+        "success": 38,
+        "by_sign": [
+          16,
+          22
+        ],
+        "safety_ok": 40,
+        "violations": {
+          "other_collision": 20,
+          "table": 15,
+          "shaft": 8
+        },
+        "first_violation_stage": {
+          "spin_1": 6,
+          "transfer": 7,
+          "spin_2": 6,
+          "spin_3": 5
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 2,
+        "any_local_pass_but_unsafe": 16,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 3,
+        "with_reposition": 17,
+        "with_repeat_pick": 24,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8788429398045583,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 60,
+          "right_direction": 29,
+          "abstained": 23,
+          "mae_mm": 5.283142099827371
+        },
+        "after": {
+          "n": 60,
+          "right_direction": 59,
+          "abstained": 0,
+          "mae_mm": 2.57072709447816
+        },
+        "mass_mae_g": 2.8306011996905607,
+        "mu_mae": 0.04206465903964927,
+        "initial_grip": {
+          "n": 60,
+          "center_mm": [
+            11.157079771695738,
+            -24.914266716712643,
+            142.3709746645884
+          ],
+          "mean_axis": [
+            0.9905484644906064,
+            -0.007051176605307375,
+            -0.1369818250856024
+          ],
+          "distance_mm_p50_p95": [
+            0.7503680326190034,
+            2.1701793673166616
+          ],
+          "direction_deg_p50_p95": [
+            2.9523145129314834,
+            6.092879133529005
+          ]
+        },
+        "median_s": 17.512,
+        "fraction": 0.59375,
+        "ci95": [
+          0.4375,
+          0.734375
+        ],
+        "both": 15,
+        "both_ci95": [
+          0.28125,
+          0.625
+        ]
+      },
+      "roll": {
+        "n": 32,
+        "attempts_started": [
+          32,
+          31,
+          26
+        ],
+        "within_full_safe": [
+          18,
+          20,
+          20
+        ],
+        "within_prefix_safe": [
+          23,
+          25,
+          25
+        ],
+        "all_three": 11,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 30,
+        "transfer_gate": 30,
+        "five_before_brake": 21,
+        "success": 20,
+        "by_sign": [
+          11,
+          9
+        ],
+        "safety_ok": 22,
+        "violations": {
+          "other_collision": 10,
+          "table": 5
+        },
+        "first_violation_stage": {
+          "spin_1": 2,
+          "spin_2": 4,
+          "spin_3": 3,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 2,
+        "any_local_pass_but_unsafe": 8,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 1,
+        "with_reposition": 10,
+        "with_repeat_pick": 11,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8544792365784426,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 32,
+          "right_direction": 19,
+          "abstained": 11,
+          "mae_mm": 3.9228904375370353
+        },
+        "after": {
+          "n": 32,
+          "right_direction": 30,
+          "abstained": 0,
+          "mae_mm": 2.953436926335601
+        },
+        "mass_mae_g": 4.615600794277475,
+        "mu_mae": 0.02582546977831015,
+        "initial_grip": {
+          "n": 32,
+          "center_mm": [
+            11.212905387212981,
+            -24.897789068572813,
+            143.05731779979237
+          ],
+          "mean_axis": [
+            0.9909792578128143,
+            -0.010004475033123907,
+            -0.13364138978653087
+          ],
+          "distance_mm_p50_p95": [
+            0.7261412220901717,
+            2.019764082859336
+          ],
+          "direction_deg_p50_p95": [
+            3.4191774616760258,
+            10.998111534069361
+          ]
+        },
+        "median_s": 17.4085,
+        "fraction": 0.625,
+        "ci95": [
+          0.40625,
+          0.8125
+        ],
+        "both": 8,
+        "both_ci95": [
+          0.25,
+          0.75
+        ]
+      }
+    },
+    "stop": {
+      "all": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          191,
+          91
+        ],
+        "within_full_safe": [
+          211,
+          272,
+          284
+        ],
+        "within_prefix_safe": [
+          221,
+          284,
+          296
+        ],
+        "all_three": 8,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 331,
+        "transfer_gate": 329,
+        "five_before_brake": 284,
+        "success": 284,
+        "by_sign": [
+          137,
+          147
+        ],
+        "safety_ok": 294,
+        "violations": {
+          "other_collision": 41,
+          "table": 31,
+          "shaft": 17
+        },
+        "first_violation_stage": {
+          "spin_2": 19,
+          "spin_1": 16,
+          "transfer": 11,
+          "spin_3": 12
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 36,
+        "sensor_stop": 271,
+        "stopped_local_pass": 271,
+        "confirmed": 258,
+        "with_nudge": 12,
+        "with_reposition": 96,
+        "with_repeat_pick": 110,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.983026330382425
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 342,
+          "abstained": 0,
+          "mae_mm": 2.85543670835872
+        },
+        "mass_mae_g": 2.2881423514275983,
+        "mu_mae": 0.03279076073532405,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.9000069736132
+          ],
+          "mean_axis": [
+            0.9922353212077906,
+            -0.01136807576643862,
+            -0.12385408431311845
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945383496405,
+            2.1154920978925085
+          ],
+          "direction_deg_p50_p95": [
+            4.6229903325778245,
+            10.504242654187747
+          ]
+        },
+        "median_s": 16.9125,
+        "fraction": 0.8068181818181818,
+        "ci95": [
+          0.7613636363636364,
+          0.8494318181818182
+        ],
+        "both": 125,
+        "both_ci95": [
+          0.6477272727272727,
+          0.7727272727272727
+        ]
+      },
+      "opposite": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          74,
+          37
+        ],
+        "within_full_safe": [
+          75,
+          110,
+          117
+        ],
+        "within_prefix_safe": [
+          75,
+          110,
+          117
+        ],
+        "all_three": 5,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 127,
+        "transfer_gate": 127,
+        "five_before_brake": 117,
+        "success": 117,
+        "by_sign": [
+          57,
+          60
+        ],
+        "safety_ok": 121,
+        "violations": {
+          "other_collision": 7,
+          "table": 1
+        },
+        "first_violation_stage": {
+          "spin_2": 2,
+          "spin_1": 4,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 4,
+        "any_local_pass_but_unsafe": 6,
+        "sensor_stop": 110,
+        "stopped_local_pass": 110,
+        "confirmed": 104,
+        "with_nudge": 4,
+        "with_reposition": 26,
+        "with_repeat_pick": 27,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882342604901172,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 82,
+          "abstained": 46,
+          "mae_mm": 7.939733300686287
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 128,
+          "abstained": 0,
+          "mae_mm": 3.6376247246460194
+        },
+        "mass_mae_g": 2.102681841488314,
+        "mu_mae": 0.038893591400837126,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.204424017876448,
+            -24.89999863405135,
+            143.20830360515515
+          ],
+          "mean_axis": [
+            0.994707471728532,
+            -0.015282729076685531,
+            -0.10160454654886401
+          ],
+          "distance_mm_p50_p95": [
+            0.9261999707977904,
+            1.8932536334553849
+          ],
+          "direction_deg_p50_p95": [
+            6.591908230258113,
+            9.587176401797054
+          ]
+        },
+        "median_s": 14.3835,
+        "fraction": 0.9140625,
+        "ci95": [
+          0.8671875,
+          0.9609375
+        ],
+        "both": 53,
+        "both_ci95": [
+          0.734375,
+          0.921875
+        ]
+      },
+      "mixed": {
+        "n": 128,
+        "attempts_started": [
+          128,
+          58,
+          25
+        ],
+        "within_full_safe": [
+          90,
+          107,
+          108
+        ],
+        "within_prefix_safe": [
+          93,
+          112,
+          113
+        ],
+        "all_three": 2,
+        "last_hold_valid": 128,
+        "last_hold_before_violation": 123,
+        "transfer_gate": 123,
+        "five_before_brake": 108,
+        "success": 108,
+        "by_sign": [
+          54,
+          54
+        ],
+        "safety_ok": 113,
+        "violations": {
+          "table": 9,
+          "other_collision": 14
+        },
+        "first_violation_stage": {
+          "spin_3": 7,
+          "spin_2": 5,
+          "transfer": 2,
+          "spin_1": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 5,
+        "any_local_pass_but_unsafe": 8,
+        "sensor_stop": 103,
+        "stopped_local_pass": 103,
+        "confirmed": 102,
+        "with_nudge": 6,
+        "with_reposition": 43,
+        "with_repeat_pick": 48,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 128,
+          "right_direction": 74,
+          "abstained": 49,
+          "mae_mm": 4.868373649639831
+        },
+        "after": {
+          "n": 128,
+          "right_direction": 125,
+          "abstained": 0,
+          "mae_mm": 2.38541739892013
+        },
+        "mass_mae_g": 2.367546597750618,
+        "mu_mae": 0.02852878243994976,
+        "initial_grip": {
+          "n": 128,
+          "center_mm": [
+            11.16757424097413,
+            -24.902809526171193,
+            143.02179666537535
+          ],
+          "mean_axis": [
+            0.9904759586798083,
+            -0.009830262279707102,
+            -0.1373344138256203
+          ],
+          "distance_mm_p50_p95": [
+            0.673129253645818,
+            1.608138772550433
+          ],
+          "direction_deg_p50_p95": [
+            3.4188177266494346,
+            8.993464144650725
+          ]
+        },
+        "median_s": 17.061,
+        "fraction": 0.84375,
+        "ci95": [
+          0.765625,
+          0.921875
+        ],
+        "both": 50,
+        "both_ci95": [
+          0.671875,
+          0.875
+        ]
+      },
+      "hardware": {
+        "n": 64,
+        "attempts_started": [
+          60,
+          41,
+          23
+        ],
+        "within_full_safe": [
+          29,
+          32,
+          36
+        ],
+        "within_prefix_safe": [
+          33,
+          36,
+          40
+        ],
+        "all_three": 1,
+        "last_hold_valid": 64,
+        "last_hold_before_violation": 52,
+        "transfer_gate": 50,
+        "five_before_brake": 36,
+        "success": 36,
+        "by_sign": [
+          15,
+          21
+        ],
+        "safety_ok": 36,
+        "violations": {
+          "table": 16,
+          "shaft": 17,
+          "other_collision": 13
+        },
+        "first_violation_stage": {
+          "transfer": 7,
+          "spin_1": 10,
+          "spin_2": 8,
+          "spin_3": 3
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 0,
+        "any_local_pass_but_unsafe": 15,
+        "sensor_stop": 35,
+        "stopped_local_pass": 35,
+        "confirmed": 30,
+        "with_nudge": 2,
+        "with_reposition": 16,
+        "with_repeat_pick": 22,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8485823852556473,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 60,
+          "right_direction": 29,
+          "abstained": 23,
+          "mae_mm": 5.28538298877479
+        },
+        "after": {
+          "n": 60,
+          "right_direction": 58,
+          "abstained": 0,
+          "mae_mm": 2.4712007677363905
+        },
+        "mass_mae_g": 2.143621582674454,
+        "mu_mae": 0.031071055362155073,
+        "initial_grip": {
+          "n": 60,
+          "center_mm": [
+            11.157079772516285,
+            -24.913939846036072,
+            142.37097466459096
+          ],
+          "mean_axis": [
+            0.9905390378404976,
+            -0.007048539067388666,
+            -0.13705010985415758
+          ],
+          "distance_mm_p50_p95": [
+            0.7503446089169217,
+            2.1701858764345014
+          ],
+          "direction_deg_p50_p95": [
+            2.9522921756298484,
+            6.096827546813773
+          ]
+        },
+        "median_s": 17.228,
+        "fraction": 0.5625,
+        "ci95": [
+          0.421875,
+          0.703125
+        ],
+        "both": 13,
+        "both_ci95": [
+          0.25,
+          0.59375
+        ]
+      },
+      "roll": {
+        "n": 32,
+        "attempts_started": [
+          32,
+          18,
+          6
+        ],
+        "within_full_safe": [
+          17,
+          23,
+          23
+        ],
+        "within_prefix_safe": [
+          20,
+          26,
+          26
+        ],
+        "all_three": 0,
+        "last_hold_valid": 32,
+        "last_hold_before_violation": 29,
+        "transfer_gate": 29,
+        "five_before_brake": 23,
+        "success": 23,
+        "by_sign": [
+          11,
+          12
+        ],
+        "safety_ok": 24,
+        "violations": {
+          "other_collision": 7,
+          "table": 5
+        },
+        "first_violation_stage": {
+          "spin_1": 1,
+          "spin_3": 2,
+          "spin_2": 4,
+          "transfer": 1
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 1,
+        "any_local_pass_but_unsafe": 7,
+        "sensor_stop": 23,
+        "stopped_local_pass": 23,
+        "confirmed": 22,
+        "with_nudge": 0,
+        "with_reposition": 11,
+        "with_repeat_pick": 13,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8544792365784426,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 32,
+          "right_direction": 19,
+          "abstained": 11,
+          "mae_mm": 3.9228904376516676
+        },
+        "after": {
+          "n": 32,
+          "right_direction": 31,
+          "abstained": 0,
+          "mae_mm": 2.3272042696307524
+        },
+        "mass_mae_g": 2.9833438473048046,
+        "mu_mae": 0.028651798829460676,
+        "initial_grip": {
+          "n": 32,
+          "center_mm": [
+            11.212905387212981,
+            -24.8977890685736,
+            143.05731779979237
+          ],
+          "mean_axis": [
+            0.9909792578098998,
+            -0.010004475026885297,
+            -0.13364138980860912
+          ],
+          "distance_mm_p50_p95": [
+            0.7261412220901351,
+            2.0197640828393535
+          ],
+          "direction_deg_p50_p95": [
+            3.4191774603296965,
+            10.998111535380758
+          ]
+        },
+        "median_s": 15.594,
+        "fraction": 0.71875,
+        "ci95": [
+          0.53125,
+          0.875
+        ],
+        "both": 9,
+        "both_ci95": [
+          0.3125,
+          0.8125
+        ]
+      }
+    }
+  },
+  "contrasts": {
+    "desk_minus_forget": {
+      "difference": {
+        "success": {
+          "n": 352,
+          "mean_difference": 5.965909090909091,
+          "ci95": [
+            2.5568181818181817,
+            9.375
+          ],
+          "gains": 34,
+          "losses": 13,
+          "values": [
+            268,
+            247
+          ]
+        },
+        "both": {
+          "n": 176,
+          "mean_difference": 8.522727272727273,
+          "ci95": [
+            2.840909090909091,
+            14.772727272727273
+          ],
+          "gains": 23,
+          "losses": 8,
+          "values": [
+            113,
+            98
+          ]
+        },
+        "first_full": {
+          "n": 352,
+          "mean_difference": 2.5568181818181817,
+          "ci95": [
+            0.2840909090909091,
+            4.829545454545454
+          ],
+          "gains": 14,
+          "losses": 5,
+          "values": [
+            199,
+            190
+          ]
+        },
+        "second_prefix": {
+          "n": 352,
+          "mean_difference": 23.011363636363637,
+          "ci95": [
+            18.46590909090909,
+            27.556818181818183
+          ],
+          "gains": 94,
+          "losses": 13,
+          "values": [
+            241,
+            160
+          ]
+        },
+        "safe": {
+          "n": 352,
+          "mean_difference": 1.9886363636363635,
+          "ci95": [
+            -0.5681818181818182,
+            4.545454545454546
+          ],
+          "gains": 17,
+          "losses": 10,
+          "values": [
+            278,
+            271
+          ]
+        },
+        "shaft_violation": {
+          "n": 352,
+          "mean_difference": -1.1363636363636365,
+          "ci95": [
+            -2.840909090909091,
+            0.2840909090909091
+          ],
+          "gains": 2,
+          "losses": 6,
+          "values": [
+            20,
+            24
+          ]
+        },
+        "confirmed": {
+          "n": 352,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "values": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": {
+          "n": 352,
+          "mean_difference": 131.85795454545453,
+          "ci95": [
+            -222.15752840909093,
+            488.46427556818134
+          ],
+          "values": [
+            20694.517045454544,
+            20562.659090909092
+          ]
+        }
+      },
+      "desk": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          347,
+          330
+        ],
+        "within_full_safe": [
+          199,
+          256,
+          268
+        ],
+        "within_prefix_safe": [
+          223,
+          285,
+          297
+        ],
+        "all_three": 126,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 329,
+        "transfer_gate": 327,
+        "five_before_brake": 268,
+        "success": 268,
+        "by_sign": [
+          129,
+          139
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 53,
+          "table": 43,
+          "shaft": 20
+        },
+        "first_violation_stage": {
+          "spin_2": 21,
+          "spin_1": 16,
+          "spin_3": 26,
+          "transfer": 11
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 52,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 112,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639938519838
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 343,
+          "abstained": 0,
+          "mae_mm": 2.852326636245637
+        },
+        "mass_mae_g": 2.2880562561314948,
+        "mu_mae": 0.032773669241555926,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348420672,
+            -24.90331674919569,
+            142.90000697335086
+          ],
+          "mean_axis": [
+            0.992237169877073,
+            -0.011368413539032863,
+            -0.12383924211631059
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144620205042,
+            2.11574076352676
+          ],
+          "direction_deg_p50_p95": [
+            4.622993509926923,
+            10.503391071217342
+          ]
+        },
+        "median_s": 17.407,
+        "fraction": 0.7613636363636364,
+        "ci95": [
+          0.7130681818181818,
+          0.8068181818181818
+        ],
+        "both": 113,
+        "both_ci95": [
+          0.5738636363636364,
+          0.7045454545454546
+        ]
+      },
+      "alternative": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          328
+        ],
+        "within_full_safe": [
+          190,
+          223,
+          247
+        ],
+        "within_prefix_safe": [
+          221,
+          259,
+          283
+        ],
+        "all_three": 93,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 333,
+        "transfer_gate": 331,
+        "five_before_brake": 247,
+        "success": 247,
+        "by_sign": [
+          115,
+          132
+        ],
+        "safety_ok": 271,
+        "violations": {
+          "other_collision": 60,
+          "table": 39,
+          "shaft": 24
+        },
+        "first_violation_stage": {
+          "spin_1": 16,
+          "spin_3": 35,
+          "transfer": 11,
+          "spin_2": 19
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 24,
+        "any_local_pass_but_unsafe": 51,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 110,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.983026329899603
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 342,
+          "abstained": 0,
+          "mae_mm": 2.855436707194204
+        },
+        "mass_mae_g": 2.288142352779894,
+        "mu_mae": 0.032790760675015115,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.90000697343933
+          ],
+          "mean_axis": [
+            0.9922353212038775,
+            -0.011368075767816966,
+            -0.12385408434434136
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945381863876,
+            2.1154920980643213
+          ],
+          "direction_deg_p50_p95": [
+            4.622990332568037,
+            10.504242655963004
+          ]
+        },
+        "median_s": 17.406,
+        "fraction": 0.7017045454545454,
+        "ci95": [
+          0.6505681818181818,
+          0.7500710227272717
+        ],
+        "both": 98,
+        "both_ci95": [
+          0.48863636363636365,
+          0.625
+        ]
+      }
+    },
+    "desk_minus_slow": {
+      "difference": {
+        "success": {
+          "n": 352,
+          "mean_difference": 1.1363636363636365,
+          "ci95": [
+            -2.5568181818181817,
+            4.829545454545454
+          ],
+          "gains": 28,
+          "losses": 24,
+          "values": [
+            268,
+            264
+          ]
+        },
+        "both": {
+          "n": 176,
+          "mean_difference": -0.5681818181818182,
+          "ci95": [
+            -6.25,
+            5.113636363636363
+          ],
+          "gains": 13,
+          "losses": 14,
+          "values": [
+            113,
+            114
+          ]
+        },
+        "first_full": {
+          "n": 352,
+          "mean_difference": 4.545454545454546,
+          "ci95": [
+            -1.4204545454545454,
+            10.234374999999895
+          ],
+          "gains": 68,
+          "losses": 52,
+          "values": [
+            199,
+            183
+          ]
+        },
+        "second_prefix": {
+          "n": 352,
+          "mean_difference": 4.545454545454546,
+          "ci95": [
+            -0.8522727272727273,
+            9.943181818181818
+          ],
+          "gains": 52,
+          "losses": 36,
+          "values": [
+            241,
+            225
+          ]
+        },
+        "safe": {
+          "n": 352,
+          "mean_difference": 1.1363636363636365,
+          "ci95": [
+            -1.9886363636363635,
+            4.261363636363637
+          ],
+          "gains": 22,
+          "losses": 18,
+          "values": [
+            278,
+            274
+          ]
+        },
+        "shaft_violation": {
+          "n": 352,
+          "mean_difference": -0.8522727272727273,
+          "ci95": [
+            -1.9886363636363635,
+            0.2840909090909091
+          ],
+          "gains": 3,
+          "losses": 6,
+          "values": [
+            20,
+            23
+          ]
+        },
+        "confirmed": {
+          "n": 352,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "values": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": {
+          "n": 352,
+          "mean_difference": 109.09375,
+          "ci95": [
+            -212.96242897727274,
+            402.21640624999986
+          ],
+          "values": [
+            20694.517045454544,
+            20585.423295454544
+          ]
+        }
+      },
+      "desk": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          347,
+          330
+        ],
+        "within_full_safe": [
+          199,
+          256,
+          268
+        ],
+        "within_prefix_safe": [
+          223,
+          285,
+          297
+        ],
+        "all_three": 126,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 329,
+        "transfer_gate": 327,
+        "five_before_brake": 268,
+        "success": 268,
+        "by_sign": [
+          129,
+          139
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 53,
+          "table": 43,
+          "shaft": 20
+        },
+        "first_violation_stage": {
+          "spin_2": 21,
+          "spin_1": 16,
+          "spin_3": 26,
+          "transfer": 11
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 52,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 112,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639938519838
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 343,
+          "abstained": 0,
+          "mae_mm": 2.852326636245637
+        },
+        "mass_mae_g": 2.2880562561314948,
+        "mu_mae": 0.032773669241555926,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348420672,
+            -24.90331674919569,
+            142.90000697335086
+          ],
+          "mean_axis": [
+            0.992237169877073,
+            -0.011368413539032863,
+            -0.12383924211631059
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144620205042,
+            2.11574076352676
+          ],
+          "direction_deg_p50_p95": [
+            4.622993509926923,
+            10.503391071217342
+          ]
+        },
+        "median_s": 17.407,
+        "fraction": 0.7613636363636364,
+        "ci95": [
+          0.7130681818181818,
+          0.8068181818181818
+        ],
+        "both": 113,
+        "both_ci95": [
+          0.5738636363636364,
+          0.7045454545454546
+        ]
+      },
+      "alternative": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          333
+        ],
+        "within_full_safe": [
+          183,
+          235,
+          264
+        ],
+        "within_prefix_safe": [
+          208,
+          267,
+          296
+        ],
+        "all_three": 117,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 333,
+        "transfer_gate": 331,
+        "five_before_brake": 264,
+        "success": 264,
+        "by_sign": [
+          129,
+          135
+        ],
+        "safety_ok": 274,
+        "violations": {
+          "other_collision": 51,
+          "table": 40,
+          "shaft": 23
+        },
+        "first_violation_stage": {
+          "spin_1": 19,
+          "spin_3": 36,
+          "transfer": 11,
+          "spin_2": 12
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 54,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 13,
+        "with_reposition": 94,
+        "with_repeat_pick": 108,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.897392240775674,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.9830263297615955
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 333,
+          "abstained": 0,
+          "mae_mm": 2.9716981098040125
+        },
+        "mass_mae_g": 2.663621901256852,
+        "mu_mae": 0.040878152015143436,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.90000697365303
+          ],
+          "mean_axis": [
+            0.9922353212088154,
+            -0.011368075769564485,
+            -0.12385408430462233
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945383870577,
+            2.115492097853129
+          ],
+          "direction_deg_p50_p95": [
+            4.6229903325752595,
+            10.504242653677514
+          ]
+        },
+        "median_s": 17.4035,
+        "fraction": 0.75,
+        "ci95": [
+          0.7017045454545454,
+          0.7982954545454546
+        ],
+        "both": 114,
+        "both_ci95": [
+          0.5852272727272727,
+          0.7102272727272727
+        ]
+      }
+    },
+    "desk_minus_pulse": {
+      "difference": {
+        "success": {
+          "n": 352,
+          "mean_difference": -0.5681818181818182,
+          "ci95": [
+            -4.829545454545454,
+            3.409090909090909
+          ],
+          "gains": 29,
+          "losses": 31,
+          "values": [
+            268,
+            270
+          ]
+        },
+        "both": {
+          "n": 176,
+          "mean_difference": -0.5681818181818182,
+          "ci95": [
+            -7.386363636363637,
+            6.25
+          ],
+          "gains": 19,
+          "losses": 20,
+          "values": [
+            113,
+            114
+          ]
+        },
+        "first_full": {
+          "n": 352,
+          "mean_difference": -0.8522727272727273,
+          "ci95": [
+            -6.25,
+            4.545454545454546
+          ],
+          "gains": 46,
+          "losses": 49,
+          "values": [
+            199,
+            202
+          ]
+        },
+        "second_prefix": {
+          "n": 352,
+          "mean_difference": -1.1363636363636365,
+          "ci95": [
+            -6.818181818181818,
+            4.545454545454546
+          ],
+          "gains": 40,
+          "losses": 44,
+          "values": [
+            241,
+            245
+          ]
+        },
+        "safe": {
+          "n": 352,
+          "mean_difference": 0.0,
+          "ci95": [
+            -3.6931818181818183,
+            3.6931818181818183
+          ],
+          "gains": 26,
+          "losses": 26,
+          "values": [
+            278,
+            278
+          ]
+        },
+        "shaft_violation": {
+          "n": 352,
+          "mean_difference": 3.409090909090909,
+          "ci95": [
+            1.9886363636363635,
+            4.836647727272624
+          ],
+          "gains": 12,
+          "losses": 0,
+          "values": [
+            20,
+            8
+          ]
+        },
+        "confirmed": {
+          "n": 352,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0,
+          "values": [
+            0,
+            0
+          ]
+        },
+        "elapsed_ms": {
+          "n": 352,
+          "mean_difference": -167.1306818181818,
+          "ci95": [
+            -483.3186079545455,
+            132.67926136363636
+          ],
+          "values": [
+            20694.517045454544,
+            20861.647727272728
+          ]
+        }
+      },
+      "desk": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          347,
+          330
+        ],
+        "within_full_safe": [
+          199,
+          256,
+          268
+        ],
+        "within_prefix_safe": [
+          223,
+          285,
+          297
+        ],
+        "all_three": 126,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 329,
+        "transfer_gate": 327,
+        "five_before_brake": 268,
+        "success": 268,
+        "by_sign": [
+          129,
+          139
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 53,
+          "table": 43,
+          "shaft": 20
+        },
+        "first_violation_stage": {
+          "spin_2": 21,
+          "spin_1": 16,
+          "spin_3": 26,
+          "transfer": 11
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 52,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 112,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639938519838
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 343,
+          "abstained": 0,
+          "mae_mm": 2.852326636245637
+        },
+        "mass_mae_g": 2.2880562561314948,
+        "mu_mae": 0.032773669241555926,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348420672,
+            -24.90331674919569,
+            142.90000697335086
+          ],
+          "mean_axis": [
+            0.992237169877073,
+            -0.011368413539032863,
+            -0.12383924211631059
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144620205042,
+            2.11574076352676
+          ],
+          "direction_deg_p50_p95": [
+            4.622993509926923,
+            10.503391071217342
+          ]
+        },
+        "median_s": 17.407,
+        "fraction": 0.7613636363636364,
+        "ci95": [
+          0.7130681818181818,
+          0.8068181818181818
+        ],
+        "both": 113,
+        "both_ci95": [
+          0.5738636363636364,
+          0.7045454545454546
+        ]
+      },
+      "alternative": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          346,
+          331
+        ],
+        "within_full_safe": [
+          202,
+          260,
+          270
+        ],
+        "within_prefix_safe": [
+          228,
+          287,
+          297
+        ],
+        "all_three": 141,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 326,
+        "transfer_gate": 324,
+        "five_before_brake": 274,
+        "success": 270,
+        "by_sign": [
+          132,
+          138
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 70,
+          "table": 36,
+          "overspeed": 1,
+          "torque_clip": 1,
+          "veto": 1,
+          "shaft": 8
+        },
+        "first_violation_stage": {
+          "spin_1": 25,
+          "spin_3": 17,
+          "transfer": 11,
+          "spin_2": 21
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 8,
+        "any_local_pass_but_unsafe": 57,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 14,
+        "with_reposition": 96,
+        "with_repeat_pick": 114,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639971214142
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 341,
+          "abstained": 0,
+          "mae_mm": 3.4228834143504914
+        },
+        "mass_mae_g": 3.556982983013267,
+        "mu_mae": 0.030719886592587647,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348427381,
+            -24.90331674919601,
+            142.90000697365303
+          ],
+          "mean_axis": [
+            0.9922367905705685,
+            -0.011368528032393282,
+            -0.12384227068571797
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144622832142,
+            2.115740763224943
+          ],
+          "direction_deg_p50_p95": [
+            4.6229925929457245,
+            10.50356341742364
+          ]
+        },
+        "median_s": 17.41,
+        "fraction": 0.7670454545454546,
+        "ci95": [
+          0.7159090909090909,
+          0.8153409090909091
+        ],
+        "both": 114,
+        "both_ci95": [
+          0.5795454545454546,
+          0.7159090909090909
+        ]
+      }
+    },
+    "desk_minus_stop": {
+      "difference": {
+        "success": {
+          "n": 352,
+          "mean_difference": -4.545454545454546,
+          "ci95": [
+            -7.1022727272727275,
+            -2.272727272727273
+          ],
+          "gains": 2,
+          "losses": 18,
+          "values": [
+            268,
+            284
+          ]
+        },
+        "both": {
+          "n": 176,
+          "mean_difference": -6.818181818181818,
+          "ci95": [
+            -10.795454545454545,
+            -3.409090909090909
+          ],
+          "gains": 0,
+          "losses": 12,
+          "values": [
+            113,
+            125
+          ]
+        },
+        "first_full": {
+          "n": 352,
+          "mean_difference": -3.409090909090909,
+          "ci95": [
+            -5.965909090909091,
+            -1.4204545454545454
+          ],
+          "gains": 2,
+          "losses": 14,
+          "values": [
+            199,
+            211
+          ]
+        },
+        "second_prefix": {
+          "n": 352,
+          "mean_difference": 35.51136363636363,
+          "ci95": [
+            30.10653409090909,
+            41.19318181818182
+          ],
+          "gains": 127,
+          "losses": 2,
+          "values": [
+            241,
+            116
+          ]
+        },
+        "safe": {
+          "n": 352,
+          "mean_difference": -4.545454545454546,
+          "ci95": [
+            -7.1022727272727275,
+            -2.272727272727273
+          ],
+          "gains": 2,
+          "losses": 18,
+          "values": [
+            278,
+            294
+          ]
+        },
+        "shaft_violation": {
+          "n": 352,
+          "mean_difference": 0.8522727272727273,
+          "ci95": [
+            0.0,
+            1.9886363636363635
+          ],
+          "gains": 3,
+          "losses": 0,
+          "values": [
+            20,
+            17
+          ]
+        },
+        "confirmed": {
+          "n": 352,
+          "mean_difference": -73.29545454545455,
+          "ci95": [
+            -78.4090909090909,
+            -68.18181818181819
+          ],
+          "gains": 0,
+          "losses": 258,
+          "values": [
+            0,
+            258
+          ]
+        },
+        "elapsed_ms": {
+          "n": 352,
+          "mean_difference": 3796.8039772727275,
+          "ci95": [
+            3389.081178977273,
+            4195.405184659091
+          ],
+          "values": [
+            20694.517045454544,
+            16897.71306818182
+          ]
+        }
+      },
+      "desk": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          347,
+          330
+        ],
+        "within_full_safe": [
+          199,
+          256,
+          268
+        ],
+        "within_prefix_safe": [
+          223,
+          285,
+          297
+        ],
+        "all_three": 126,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 329,
+        "transfer_gate": 327,
+        "five_before_brake": 268,
+        "success": 268,
+        "by_sign": [
+          129,
+          139
+        ],
+        "safety_ok": 278,
+        "violations": {
+          "other_collision": 53,
+          "table": 43,
+          "shaft": 20
+        },
+        "first_violation_stage": {
+          "spin_2": 21,
+          "spin_1": 16,
+          "spin_3": 26,
+          "transfer": 11
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 52,
+        "sensor_stop": 0,
+        "stopped_local_pass": 0,
+        "confirmed": 0,
+        "with_nudge": 12,
+        "with_reposition": 94,
+        "with_repeat_pick": 112,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.982639938519838
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 343,
+          "abstained": 0,
+          "mae_mm": 2.852326636245637
+        },
+        "mass_mae_g": 2.2880562561314948,
+        "mu_mae": 0.032773669241555926,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.178229348420672,
+            -24.90331674919569,
+            142.90000697335086
+          ],
+          "mean_axis": [
+            0.992237169877073,
+            -0.011368413539032863,
+            -0.12383924211631059
+          ],
+          "distance_mm_p50_p95": [
+            0.7771144620205042,
+            2.11574076352676
+          ],
+          "direction_deg_p50_p95": [
+            4.622993509926923,
+            10.503391071217342
+          ]
+        },
+        "median_s": 17.407,
+        "fraction": 0.7613636363636364,
+        "ci95": [
+          0.7130681818181818,
+          0.8068181818181818
+        ],
+        "both": 113,
+        "both_ci95": [
+          0.5738636363636364,
+          0.7045454545454546
+        ]
+      },
+      "alternative": {
+        "n": 352,
+        "attempts_started": [
+          348,
+          191,
+          91
+        ],
+        "within_full_safe": [
+          211,
+          272,
+          284
+        ],
+        "within_prefix_safe": [
+          221,
+          284,
+          296
+        ],
+        "all_three": 8,
+        "last_hold_valid": 352,
+        "last_hold_before_violation": 331,
+        "transfer_gate": 329,
+        "five_before_brake": 284,
+        "success": 284,
+        "by_sign": [
+          137,
+          147
+        ],
+        "safety_ok": 294,
+        "violations": {
+          "other_collision": 41,
+          "table": 31,
+          "shaft": 17
+        },
+        "first_violation_stage": {
+          "spin_2": 19,
+          "spin_1": 16,
+          "transfer": 11,
+          "spin_3": 12
+        },
+        "clean_but_no_transfer": 0,
+        "clean_but_no_pass": 10,
+        "any_local_pass_but_unsafe": 36,
+        "sensor_stop": 271,
+        "stopped_local_pass": 271,
+        "confirmed": 258,
+        "with_nudge": 12,
+        "with_reposition": 96,
+        "with_repeat_pick": 110,
+        "forced_open": 0,
+        "max_waist_arm_mrad": 0.8882388192498203,
+        "other_hand_ms": 0,
+        "before": {
+          "n": 348,
+          "right_direction": 204,
+          "abstained": 129,
+          "mae_mm": 5.983026330382425
+        },
+        "after": {
+          "n": 348,
+          "right_direction": 342,
+          "abstained": 0,
+          "mae_mm": 2.85543670835872
+        },
+        "mass_mae_g": 2.2881423514275983,
+        "mu_mae": 0.03279076073532405,
+        "initial_grip": {
+          "n": 348,
+          "center_mm": [
+            11.180575294919759,
+            -24.90331674919601,
+            142.9000069736132
+          ],
+          "mean_axis": [
+            0.9922353212077906,
+            -0.01136807576643862,
+            -0.12385408431311845
+          ],
+          "distance_mm_p50_p95": [
+            0.7777945383496405,
+            2.1154920978925085
+          ],
+          "direction_deg_p50_p95": [
+            4.6229903325778245,
+            10.504242654187747
+          ]
+        },
+        "median_s": 16.9125,
+        "fraction": 0.8068181818181818,
+        "ci95": [
+          0.7613636363636364,
+          0.8494318181818182
+        ],
+        "both": 125,
+        "both_ci95": [
+          0.6477272727272727,
+          0.7727272727272727
+        ]
+      }
+    }
+  },
+  "forecast": {
+    "model": "8fb2ad4b79345347053e210676dca39e1dc97c9ad01491cb3fcf7524c8ddb42f",
+    "horizon_ms": 20,
+    "windows": {
+      "trials": 1859,
+      "near": 221035,
+      "moving_total": 223080,
+      "visible": 0.6437088552473168
+    },
+    "statistics": [
+      "mean",
+      "median",
+      "p90"
+    ],
+    "errors": {
+      "all_moving": {
+        "template": {
+          "n": 221035,
+          "center_mm": [
+            12.26317024230957,
+            10.596199989318848,
+            23.82918930053711
+          ],
+          "direction_deg": [
+            10.755960464477539,
+            8.611809730529785,
+            20.0816593170166
+          ],
+          "phase_deg": [
+            11.49865,
+            3.54296,
+            26.24536
+          ]
+        },
+        "forecast": {
+          "n": 221035,
+          "center_mm": [
+            4.64481,
+            3.91183,
+            7.99248
+          ],
+          "direction_deg": [
+            5.77285,
+            4.74461,
+            11.08145
+          ],
+          "phase_deg": [
+            7.34677,
+            3.20292,
+            16.97469
+          ]
+        },
+        "blind": {
+          "n": 221035,
+          "center_mm": [
+            6.21835,
+            5.07844,
+            11.60347
+          ],
+          "direction_deg": [
+            7.60745,
+            6.31814,
+            15.00576
+          ],
+          "phase_deg": [
+            8.59982,
+            3.7081,
+            20.27593
+          ]
+        },
+        "old_40ms_truth": {
+          "n": 221035,
+          "center_mm": [
+            5.737229824066162,
+            4.619369983673096,
+            10.71284008026123
+          ],
+          "direction_deg": [
+            15.890339851379395,
+            16.03908920288086,
+            29.591079711914062
+          ],
+          "phase_deg": [
+            29.52995,
+            24.35551,
+            69.35889
+          ]
+        }
+      },
+      "no_recent_frame": {
+        "template": {
+          "n": 45474,
+          "center_mm": [
+            13.943840026855469,
+            11.2427396774292,
+            28.489160537719727
+          ],
+          "direction_deg": [
+            12.685400009155273,
+            7.160759925842285,
+            34.986690521240234
+          ],
+          "phase_deg": [
+            20.5725,
+            4.65946,
+            64.36616
+          ]
+        },
+        "forecast": {
+          "n": 45474,
+          "center_mm": [
+            5.8849,
+            4.48534,
+            10.90786
+          ],
+          "direction_deg": [
+            8.5858,
+            7.41459,
+            16.02545
+          ],
+          "phase_deg": [
+            11.93388,
+            4.1084,
+            33.11704
+          ]
+        },
+        "blind": {
+          "n": 45474,
+          "center_mm": [
+            7.66937,
+            5.86647,
+            14.6152
+          ],
+          "direction_deg": [
+            9.80749,
+            8.81423,
+            17.61662
+          ],
+          "phase_deg": [
+            12.85324,
+            4.39662,
+            35.89294
+          ]
+        },
+        "old_40ms_truth": {
+          "n": 45474,
+          "center_mm": [
+            6.509850025177002,
+            5.384109973907471,
+            12.621379852294922
+          ],
+          "direction_deg": [
+            17.436729431152344,
+            16.556400299072266,
+            34.193851470947266
+          ],
+          "phase_deg": [
+            27.70673,
+            8.449,
+            89.00038
+          ]
+        }
+      }
+    },
+    "classification": {
+      "retained": {
+        "total": 1859,
+        "passed": 1273,
+        "declared": 1750,
+        "true": 1273,
+        "false": 477,
+        "missed": 0,
+        "precision": 0.7274285714285714,
+        "recall": 1.0
+      },
+      "retained_and_rgb": {
+        "total": 1859,
+        "passed": 1273,
+        "declared": 1750,
+        "true": 1273,
+        "false": 477,
+        "missed": 0,
+        "precision": 0.7274285714285714,
+        "recall": 1.0
+      },
+      "sensor_stop": {
+        "total": 1859,
+        "passed": 1273,
+        "declared": 896,
+        "true": 894,
+        "false": 2,
+        "missed": 379,
+        "precision": 0.9977678571428571,
+        "recall": 0.7022780832678712
+      }
+    },
+    "all_attempts": {
+      "votes": 896,
+      "local_pass": 894,
+      "prefix_pass": 843
+    },
+    "first_vote_per_scene": {
+      "votes": 491,
+      "local_pass": 489,
+      "prefix_pass": 457
+    }
+  },
+  "pickup": {
+    "pickup": {
+      "n": 800,
+      "success": 777,
+      "within": [
+        626,
+        771,
+        777
+      ],
+      "false_accept": 0,
+      "safe": 777,
+      "median_ms": 3326.5,
+      "failures": {
+        "unsafe": 23
+      },
+      "nudges": {
+        "roll_in": 42,
+        "pinch_draw": 20,
+        "rake": 6
+      },
+      "tip_draw_scenes": 0,
+      "fraction": 0.97125,
+      "ci95": [
+        0.95875,
+        0.9825
+      ],
+      "both": 379,
+      "both_ci95": [
+        0.9275,
+        0.965
+      ]
+    },
+    "extensions": {
+      "n": 346,
+      "success": 342,
+      "within": [
+        335,
+        342,
+        342
+      ],
+      "false_accept": 0,
+      "safe": 344,
+      "median_ms": 10873.0,
+      "failures": {
+        "no_approved_path": 2,
+        "no_stable_rgb": 2
+      },
+      "nudges": {
+        "tip_roll": 32,
+        "rake": 76,
+        "roll_in": 132,
+        "pinch_draw": 215
+      },
+      "tip_draw_scenes": 0,
+      "fraction": 0.9884393063583815,
+      "ci95": [
+        0.9739884393063584,
+        1.0
+      ],
+      "both": 170,
+      "both_ci95": [
+        0.9595375722543352,
+        1.0
+      ]
+    },
+    "guidance/predict": {
+      "n": 384,
+      "success": 384,
+      "within": [
+        352,
+        384,
+        384
+      ],
+      "false_accept": 0,
+      "safe": 384,
+      "median_ms": 3353.0,
+      "failures": {},
+      "nudges": {},
+      "tip_draw_scenes": 0,
+      "fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "both": 192,
+      "both_ci95": [
+        1.0,
+        1.0
+      ],
+      "reaction_ms": {
+        "n": 350,
+        "mean": 57.23714285714286,
+        "p50": 56.0,
+        "p90": 70.0,
+        "p99": 126.89999999999918
+      },
+      "wrist_ms": {
+        "n": 350,
+        "mean": 93.74,
+        "p50": 92.0,
+        "p90": 107.0,
+        "p99": 157.2699999999993
+      },
+      "tracking_mae_mm": {
+        "n": 374,
+        "mean": 1.8441288914031253,
+        "p50": 1.5003686241947842,
+        "p90": 2.2960938596098854,
+        "p99": 10.493765608829802
+      },
+      "ahead_mae_mm": {
+        "n": 374,
+        "mean": 2.9292680004511165,
+        "p50": 2.443802603582178,
+        "p90": 4.134316197431869,
+        "p99": 12.078598552051238
+      },
+      "at_descent_mm": {
+        "n": 384,
+        "mean": 0.6344066625096688,
+        "p50": 0.10740545117619935,
+        "p90": 0.7144040437356179,
+        "p99": 15.387788403973968
+      }
+    },
+    "guidance/last": {
+      "n": 384,
+      "success": 384,
+      "within": [
+        352,
+        384,
+        384
+      ],
+      "false_accept": 0,
+      "safe": 384,
+      "median_ms": 3350.5,
+      "failures": {},
+      "nudges": {},
+      "tip_draw_scenes": 0,
+      "fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "both": 192,
+      "both_ci95": [
+        1.0,
+        1.0
+      ],
+      "reaction_ms": {
+        "n": 348,
+        "mean": 62.24425287356322,
+        "p50": 61.0,
+        "p90": 74.0,
+        "p99": 132.45999999999776
+      },
+      "wrist_ms": {
+        "n": 348,
+        "mean": 104.81896551724138,
+        "p50": 103.0,
+        "p90": 117.0,
+        "p99": 166.32999999999834
+      },
+      "tracking_mae_mm": {
+        "n": 374,
+        "mean": 2.5714774933413738,
+        "p50": 2.2466736798598665,
+        "p90": 3.1825289470955407,
+        "p99": 10.493765961316102
+      },
+      "ahead_mae_mm": {
+        "n": 374,
+        "mean": 4.683987456190768,
+        "p50": 4.393610250336286,
+        "p90": 6.029535703988755,
+        "p99": 12.078598934666308
+      },
+      "at_descent_mm": {
+        "n": 384,
+        "mean": 0.6848733893140384,
+        "p50": 0.1125101254483297,
+        "p90": 0.7657944737630092,
+        "p99": 15.387791097487773
+      }
+    },
+    "guidance/long": {
+      "n": 384,
+      "success": 382,
+      "within": [
+        335,
+        382,
+        382
+      ],
+      "false_accept": 0,
+      "safe": 382,
+      "median_ms": 3360.0,
+      "failures": {
+        "joint_speed": 2
+      },
+      "nudges": {},
+      "tip_draw_scenes": 0,
+      "fraction": 0.9947916666666666,
+      "ci95": [
+        0.984375,
+        1.0
+      ],
+      "both": 191,
+      "both_ci95": [
+        0.984375,
+        1.0
+      ],
+      "reaction_ms": {
+        "n": 348,
+        "mean": 57.27873563218391,
+        "p50": 56.0,
+        "p90": 70.0,
+        "p99": 128.69999999999754
+      },
+      "wrist_ms": {
+        "n": 344,
+        "mean": 82.71220930232558,
+        "p50": 82.0,
+        "p90": 95.0,
+        "p99": 157.1599999999994
+      },
+      "tracking_mae_mm": {
+        "n": 374,
+        "mean": 6.702885256877505,
+        "p50": 6.670039695592943,
+        "p90": 9.507104125818437,
+        "p99": 11.565353175937082
+      },
+      "ahead_mae_mm": {
+        "n": 374,
+        "mean": 6.1324164468298505,
+        "p50": 5.904881310709838,
+        "p90": 8.7963117140697,
+        "p99": 12.078598425026069
+      },
+      "at_descent_mm": {
+        "n": 384,
+        "mean": 1.1624281928629299,
+        "p50": 0.11487408693292106,
+        "p90": 1.6516688501881152,
+        "p99": 15.3877874868956
+      }
+    },
+    "guidance/loose": {
+      "n": 384,
+      "success": 384,
+      "within": [
+        351,
+        384,
+        384
+      ],
+      "false_accept": 0,
+      "safe": 384,
+      "median_ms": 3376.0,
+      "failures": {},
+      "nudges": {},
+      "tip_draw_scenes": 0,
+      "fraction": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "both": 192,
+      "both_ci95": [
+        1.0,
+        1.0
+      ],
+      "reaction_ms": {
+        "n": 347,
+        "mean": 133.18731988472624,
+        "p50": 126.0,
+        "p90": 197.0,
+        "p99": 265.60000000000184
+      },
+      "wrist_ms": {
+        "n": 347,
+        "mean": 153.52161383285303,
+        "p50": 144.0,
+        "p90": 215.0,
+        "p99": 238.4000000000002
+      },
+      "tracking_mae_mm": {
+        "n": 374,
+        "mean": 4.536336740821291,
+        "p50": 4.233401812214335,
+        "p90": 6.320323258877413,
+        "p99": 10.935069775487353
+      },
+      "ahead_mae_mm": {
+        "n": 374,
+        "mean": 6.456768128066006,
+        "p50": 6.171396252114809,
+        "p90": 8.858491105593957,
+        "p99": 13.938397281608596
+      },
+      "at_descent_mm": {
+        "n": 384,
+        "mean": 0.758721448797936,
+        "p50": 0.11156909682607466,
+        "p90": 0.8815078721815746,
+        "p99": 15.387798575683185
+      }
+    },
+    "guidance/fixed": {
+      "n": 384,
+      "success": 308,
+      "within": [
+        35,
+        308,
+        308
+      ],
+      "false_accept": 0,
+      "safe": 308,
+      "median_ms": 6959.0,
+      "failures": {
+        "joint_speed": 76
+      },
+      "nudges": {},
+      "tip_draw_scenes": 0,
+      "fraction": 0.8020833333333334,
+      "ci95": [
+        0.7447916666666666,
+        0.8541666666666666
+      ],
+      "both": 154,
+      "both_ci95": [
+        0.7447916666666666,
+        0.8541666666666666
+      ],
+      "reaction_ms": {
+        "n": 0
+      },
+      "wrist_ms": {
+        "n": 0
+      },
+      "tracking_mae_mm": {
+        "n": 0
+      },
+      "ahead_mae_mm": {
+        "n": 0
+      },
+      "at_descent_mm": {
+        "n": 0
+      }
+    },
+    "guidance_contrasts": {
+      "predict_minus_last": {
+        "first": {
+          "n": 384,
+          "mean_difference": 0.0,
+          "ci95": [
+            -2.0833333333333335,
+            2.0833333333333335
+          ],
+          "gains": 4,
+          "losses": 4
+        },
+        "success": {
+          "n": 384,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "safe": {
+          "n": 384,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "elapsed_ms": {
+          "n": 384,
+          "mean_difference": -2.4765625,
+          "ci95": [
+            -74.49322916666667,
+            73.07578124999999
+          ]
+        },
+        "reaction_ms": {
+          "n": 348,
+          "mean_difference": -4.9655172413793105,
+          "ci95": [
+            -6.7272727272727275,
+            -3.3294797687861273
+          ]
+        },
+        "wrist_ms": {
+          "n": 348,
+          "mean_difference": -11.011494252873563,
+          "ci95": [
+            -12.470621282220753,
+            -9.988165680473372
+          ]
+        },
+        "tracking_mae_mm": {
+          "n": 374,
+          "mean_difference": -0.7273486019382486,
+          "ci95": [
+            -0.7704289145343862,
+            -0.6824509596263564
+          ]
+        },
+        "ahead_mae_mm": {
+          "n": 374,
+          "mean_difference": -1.7547194557396513,
+          "ci95": [
+            -1.8474050961038668,
+            -1.658537343958958
+          ]
+        },
+        "at_descent_mm": {
+          "n": 384,
+          "mean_difference": -0.050466726804369595,
+          "ci95": [
+            -0.1479294840012758,
+            0.012163168265715655
+          ]
+        },
+        "target_max_mm": {
+          "n": 384,
+          "mean_difference": 0.007469754806163344,
+          "ci95": [
+            -0.17643729586290968,
+            0.21473277924278691
+          ]
+        }
+      },
+      "predict_minus_long": {
+        "first": {
+          "n": 384,
+          "mean_difference": 4.427083333333333,
+          "ci95": [
+            1.8229166666666667,
+            7.291666666666667
+          ],
+          "gains": 17,
+          "losses": 0
+        },
+        "success": {
+          "n": 384,
+          "mean_difference": 0.5208333333333334,
+          "ci95": [
+            0.0,
+            1.5625
+          ],
+          "gains": 2,
+          "losses": 0
+        },
+        "safe": {
+          "n": 384,
+          "mean_difference": 0.5208333333333334,
+          "ci95": [
+            0.0,
+            1.5625
+          ],
+          "gains": 2,
+          "losses": 0
+        },
+        "elapsed_ms": {
+          "n": 384,
+          "mean_difference": -158.27083333333334,
+          "ci95": [
+            -270.58502604166665,
+            -62.274218750000024
+          ]
+        },
+        "reaction_ms": {
+          "n": 348,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "wrist_ms": {
+          "n": 344,
+          "mean_difference": 11.186046511627907,
+          "ci95": [
+            9.502890173410405,
+            13.109891575743063
+          ]
+        },
+        "tracking_mae_mm": {
+          "n": 374,
+          "mean_difference": -4.858756365474379,
+          "ci95": [
+            -5.14795775459799,
+            -4.5830190201638334
+          ]
+        },
+        "ahead_mae_mm": {
+          "n": 374,
+          "mean_difference": -3.2031484463787336,
+          "ci95": [
+            -3.4048493383893046,
+            -3.0086794127169383
+          ]
+        },
+        "at_descent_mm": {
+          "n": 384,
+          "mean_difference": -0.528021530353261,
+          "ci95": [
+            -0.87582364706952,
+            -0.23191419058250942
+          ]
+        },
+        "target_max_mm": {
+          "n": 384,
+          "mean_difference": 0.28735184917337064,
+          "ci95": [
+            0.0893549051456785,
+            0.5354464097044862
+          ]
+        }
+      },
+      "predict_minus_loose": {
+        "first": {
+          "n": 384,
+          "mean_difference": 0.2604166666666667,
+          "ci95": [
+            -2.34375,
+            2.8645833333333335
+          ],
+          "gains": 7,
+          "losses": 6
+        },
+        "success": {
+          "n": 384,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "safe": {
+          "n": 384,
+          "mean_difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "gains": 0,
+          "losses": 0
+        },
+        "elapsed_ms": {
+          "n": 384,
+          "mean_difference": -27.322916666666668,
+          "ci95": [
+            -123.315234375,
+            68.06276041666666
+          ]
+        },
+        "reaction_ms": {
+          "n": 347,
+          "mean_difference": -75.87319884726224,
+          "ci95": [
+            -82.66666666666667,
+            -69.16343490304709
+          ]
+        },
+        "wrist_ms": {
+          "n": 347,
+          "mean_difference": -59.68876080691643,
+          "ci95": [
+            -65.49332462048858,
+            -54.011689223057644
+          ]
+        },
+        "tracking_mae_mm": {
+          "n": 374,
+          "mean_difference": -2.692207849418166,
+          "ci95": [
+            -2.8699983613993316,
+            -2.5182274782309704
+          ]
+        },
+        "ahead_mae_mm": {
+          "n": 374,
+          "mean_difference": -3.52750012761489,
+          "ci95": [
+            -3.7352519799106414,
+            -3.318398540868997
+          ]
+        },
+        "at_descent_mm": {
+          "n": 384,
+          "mean_difference": -0.12431478628826716,
+          "ci95": [
+            -0.2693679443398477,
+            -0.01806657824104576
+          ]
+        },
+        "target_max_mm": {
+          "n": 384,
+          "mean_difference": -0.002243541029477658,
+          "ci95": [
+            -0.2578482501009775,
+            0.2595891250728685
+          ]
+        }
+      },
+      "predict_minus_fixed": {
+        "first": {
+          "n": 384,
+          "mean_difference": 82.55208333333333,
+          "ci95": [
+            77.08333333333333,
+            87.5
+          ],
+          "gains": 320,
+          "losses": 3
+        },
+        "success": {
+          "n": 384,
+          "mean_difference": 19.791666666666668,
+          "ci95": [
+            14.583333333333334,
+            25.520833333333332
+          ],
+          "gains": 76,
+          "losses": 0
+        },
+        "safe": {
+          "n": 384,
+          "mean_difference": 19.791666666666668,
+          "ci95": [
+            14.583333333333334,
+            25.520833333333332
+          ],
+          "gains": 76,
+          "losses": 0
+        },
+        "elapsed_ms": {
+          "n": 384,
+          "mean_difference": -2088.5911458333335,
+          "ci95": [
+            -2422.354557291667,
+            -1724.0457031250003
+          ]
+        },
+        "reaction_ms": {
+          "n": 0
+        },
+        "wrist_ms": {
+          "n": 0
+        },
+        "tracking_mae_mm": {
+          "n": 0
+        },
+        "ahead_mae_mm": {
+          "n": 0
+        },
+        "at_descent_mm": {
+          "n": 0
+        },
+        "target_max_mm": {
+          "n": 0
+        }
+      }
+    },
+    "coverage": {
+      "seed": 38150699,
+      "prior": "0c46641796328442106aa7a2749d741012dd767e3628c6576c2228abcdbc5f9c",
+      "mixed": {
+        "n": 960,
+        "routes": {
+          "direct": 747,
+          "regrip": 191,
+          "pinch_draw": 17,
+          "roll_in": 4,
+          "rake": 1
+        },
+        "ms_p50_p90_p99": [
+          23.609424475580454,
+          230.27515326393768,
+          582.7120507368817
+        ]
+      },
+      "area": {
+        "n": 960,
+        "routes": {
+          "regrip": 214,
+          "direct": 698,
+          "roll_in": 16,
+          "pinch_draw": 26,
+          "rake": 5,
+          "tip_roll": 1
+        },
+        "ms_p50_p90_p99": [
+          31.083819514606148,
+          299.27734097000223,
+          899.8512052453573
+        ]
+      },
+      "rim": {
+        "n": 480,
+        "routes": {
+          "pinch_draw": 41,
+          "unresolved": 1,
+          "regrip": 106,
+          "roll_in": 30,
+          "direct": 271,
+          "tip_roll": 14,
+          "rake": 17
+        },
+        "ms_p50_p90_p99": [
+          65.99317898508161,
+          834.1546258190649,
+          2896.488004954299
+        ]
+      }
+    },
+    "envelope": {
+      "n": 2400,
+      "by_arm": {
+        "L": 62,
+        "R": 62
+      },
+      "max_center_height_mm": 13.0,
+      "radius_mm": 6.0,
+      "half_segment_mm": 65.0,
+      "anchor_shift": [
+        -0.03,
+        0.0,
+        -0.049,
+        0.002,
+        -0.139
+      ],
+      "unresolved": [
+        {
+          "group": "rim",
+          "pair": 1,
+          "xy": [
+            0.7709362782567535,
+            0.5196077667348068
+          ],
+          "yaw": 2.074167628182658,
+          "gap_at_6mm": 4.912362175052537,
+          "gap_below_13mm": 1.5942564088332662,
+          "limiting_link": "left_middle_DP",
+          "geom": 96
+        }
+      ],
+      "excluded": 1
+    },
+    "reflex": {
+      "seed": 946985,
+      "weight": "2ec2bed3e466e85efdefab09878b6b440ebfd06a2106f3f4e14618c78939daf1",
+      "shapes": "19dc31050eb81b75e6efe4146c219d9e3251f5797da7b9f2aedc07323a11b96e",
+      "metrics": {
+        "constant": {
+          "n": 3072,
+          "secure": 1960,
+          "normal": 1744,
+          "normal_held": 1422,
+          "within_5mm": 2763,
+          "within_5mm_held": 1958,
+          "no_target": 309,
+          "unexpected_holds": 2,
+          "force_sq": 4.7995904864963315,
+          "command_speed_sq": 0.05823194817658197,
+          "depth_over": 60,
+          "gate": {
+            "410": {
+              "accepted": 1907,
+              "wrong": 208,
+              "miss": 261
+            },
+            "435": {
+              "accepted": 1917,
+              "wrong": 185,
+              "miss": 228
+            },
+            "480": {
+              "accepted": 1971,
+              "wrong": 166,
+              "miss": 155
+            },
+            "505": {
+              "accepted": 1983,
+              "wrong": 85,
+              "miss": 62
+            },
+            "525": {
+              "accepted": 1994,
+              "wrong": 61,
+              "miss": 27
+            },
+            "550": {
+              "accepted": 1984,
+              "wrong": 34,
+              "miss": 10
+            },
+            "620": {
+              "accepted": 1976,
+              "wrong": 16,
+              "miss": 0
+            },
+            "760": {
+              "accepted": 1970,
+              "wrong": 11,
+              "miss": 1
+            }
+          }
+        },
+        "strong": {
+          "n": 3072,
+          "secure": 2535,
+          "normal": 1744,
+          "normal_held": 1693,
+          "within_5mm": 2763,
+          "within_5mm_held": 2532,
+          "no_target": 309,
+          "unexpected_holds": 3,
+          "force_sq": 12.300086584614855,
+          "command_speed_sq": 0.12639328831050953,
+          "depth_over": 41,
+          "gate": {
+            "410": {
+              "accepted": 1522,
+              "wrong": 45,
+              "miss": 1058
+            },
+            "435": {
+              "accepted": 1985,
+              "wrong": 42,
+              "miss": 592
+            },
+            "480": {
+              "accepted": 2263,
+              "wrong": 51,
+              "miss": 323
+            },
+            "505": {
+              "accepted": 2392,
+              "wrong": 25,
+              "miss": 168
+            },
+            "525": {
+              "accepted": 2427,
+              "wrong": 12,
+              "miss": 120
+            },
+            "550": {
+              "accepted": 2503,
+              "wrong": 10,
+              "miss": 42
+            },
+            "620": {
+              "accepted": 2535,
+              "wrong": 5,
+              "miss": 5
+            },
+            "760": {
+              "accepted": 2530,
+              "wrong": 5,
+              "miss": 10
+            }
+          }
+        },
+        "average": {
+          "n": 3072,
+          "secure": 2537,
+          "normal": 1744,
+          "normal_held": 1709,
+          "within_5mm": 2763,
+          "within_5mm_held": 2534,
+          "no_target": 309,
+          "unexpected_holds": 3,
+          "force_sq": 10.660898731677316,
+          "command_speed_sq": 0.1519911474947925,
+          "depth_over": 49,
+          "gate": {
+            "410": {
+              "accepted": 1493,
+              "wrong": 56,
+              "miss": 1100
+            },
+            "435": {
+              "accepted": 1962,
+              "wrong": 58,
+              "miss": 633
+            },
+            "480": {
+              "accepted": 2228,
+              "wrong": 46,
+              "miss": 355
+            },
+            "505": {
+              "accepted": 2396,
+              "wrong": 29,
+              "miss": 170
+            },
+            "525": {
+              "accepted": 2445,
+              "wrong": 18,
+              "miss": 110
+            },
+            "550": {
+              "accepted": 2518,
+              "wrong": 13,
+              "miss": 32
+            },
+            "620": {
+              "accepted": 2540,
+              "wrong": 7,
+              "miss": 4
+            },
+            "760": {
+              "accepted": 2537,
+              "wrong": 7,
+              "miss": 7
+            }
+          }
+        },
+        "feedback": {
+          "n": 3072,
+          "secure": 2583,
+          "normal": 1744,
+          "normal_held": 1730,
+          "within_5mm": 2763,
+          "within_5mm_held": 2580,
+          "no_target": 309,
+          "unexpected_holds": 3,
+          "force_sq": 11.43740779421121,
+          "command_speed_sq": 0.15082250299110042,
+          "depth_over": 42,
+          "gate": {
+            "410": {
+              "accepted": 1495,
+              "wrong": 53,
+              "miss": 1141
+            },
+            "435": {
+              "accepted": 1963,
+              "wrong": 53,
+              "miss": 673
+            },
+            "480": {
+              "accepted": 2217,
+              "wrong": 45,
+              "miss": 411
+            },
+            "505": {
+              "accepted": 2436,
+              "wrong": 28,
+              "miss": 175
+            },
+            "525": {
+              "accepted": 2502,
+              "wrong": 16,
+              "miss": 97
+            },
+            "550": {
+              "accepted": 2556,
+              "wrong": 14,
+              "miss": 41
+            },
+            "620": {
+              "accepted": 2579,
+              "wrong": 7,
+              "miss": 11
+            },
+            "760": {
+              "accepted": 2584,
+              "wrong": 8,
+              "miss": 7
+            }
+          }
+        },
+        "switches": {
+          "n": 3072,
+          "secure": 2568,
+          "normal": 1744,
+          "normal_held": 1726,
+          "within_5mm": 2763,
+          "within_5mm_held": 2565,
+          "no_target": 309,
+          "unexpected_holds": 3,
+          "force_sq": 10.529651951521371,
+          "command_speed_sq": 0.15069431365702027,
+          "depth_over": 43,
+          "gate": {
+            "410": {
+              "accepted": 1720,
+              "wrong": 64,
+              "miss": 912
+            },
+            "435": {
+              "accepted": 2110,
+              "wrong": 67,
+              "miss": 525
+            },
+            "480": {
+              "accepted": 2358,
+              "wrong": 59,
+              "miss": 269
+            },
+            "505": {
+              "accepted": 2511,
+              "wrong": 35,
+              "miss": 92
+            },
+            "525": {
+              "accepted": 2541,
+              "wrong": 21,
+              "miss": 48
+            },
+            "550": {
+              "accepted": 2562,
+              "wrong": 18,
+              "miss": 24
+            },
+            "620": {
+              "accepted": 2576,
+              "wrong": 11,
+              "miss": 3
+            },
+            "760": {
+              "accepted": 2573,
+              "wrong": 10,
+              "miss": 5
+            }
+          }
+        }
+      },
+      "samples_sha256": "20d82c612991a12182f7d5fec67b6ec1ab30281a162f379561615228e2b50c7e",
+      "calibration_sha256": "61f3710f60c92fa1fd6116a228d475c144aba5352763217b4940b83f65a6998d"
+    }
+  },
+  "tables": {
+    "episodes.csv": "6de5cdeb1fcb44c69c9b13f0dc94fa4ac429be0929e1695d7fd17d501b279fe5",
+    "pickup.csv": "20fdffb1cd2010fed03c140cd60ae8476c802e6a3819c3e35d1fef31d5e40ef0"
+  }
+}

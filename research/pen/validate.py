@@ -136,8 +136,17 @@ def validate(folder, partial=False):
     assert set(meta["sources"]) == set(runs) | set(pickup)
     assert set(meta["groups"]) == set(runs)
     if not partial:
-        assert {k: len(v) for k, v in runs.items()} == DESK
-        assert {k: len(v) for k, v in pickup.items() if k != "extensions"} == PICKUP
+        assert meta["scope"] in ("core", "extended")
+        desk_expected, pickup_expected = DESK, PICKUP
+        if meta["scope"] == "core":
+            desk_expected = {k: v for k, v in DESK.items() if "/" not in k}
+            pickup_expected = {
+                k: v for k, v in PICKUP.items() if not k.startswith("corners/")
+            }
+        assert {k: len(v) for k, v in runs.items()} == desk_expected
+        assert {
+            k: len(v) for k, v in pickup.items() if k != "extensions"
+        } == pickup_expected
     assert len(pickup["extensions"]) == 2 * sum(
         n
         for group in ("area", "rim", "mixed")

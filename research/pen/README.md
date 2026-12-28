@@ -40,9 +40,12 @@ research/pen/run.sh film
 后续各项分别使用独立种子。使用同一个 `OUT` 生成完整汇总。
 
 ```bash
-for stage in pickup coverage guidance reflex response grips; do
+for stage in pickup coverage guidance reflex; do
     research/pen/run.sh "$stage"
 done
+research/pen/run.sh core
+research/pen/run.sh response
+research/pen/run.sh grips
 PEN_GL=mesa research/pen/run.sh corners
 research/pen/run.sh evidence
 research/pen/run.sh site
@@ -53,7 +56,7 @@ research/pen/run.sh site
 | 阶段 | 固定种子 | 参数与产物 |
 |---|---:|---|
 | desk | 26122873 | 320 对，计划执行最多三次转笔。原始场景、动作事件和评分在 `desk/` |
-| forget、slow、pulse、stop | 26122873 | 每组取相同的 176 对，分别移除描述量记忆、关闭快速修正、更换动作权重、允许根据传感信息结束 |
+| forget、slow、pulse、stop | 26122873 | 每组取相同的 176 对，分别移除描述量记忆、关闭快速修正、增加 20 ms 关节修正、允许根据传感信息结束 |
 | score、forecast、export | 沿用桌面记录 | 物理重放与成对比较、20 ms 预判误差、离线端侧包和 ZIP |
 | pickup | 29678922 | 400 对独立取笔场景，允许自主调整位置 |
 | coverage | 38150699 | 2,400 个初始位置和朝向的几何检查，再对需要调整或无路径的姿态逐对实际取笔 |
@@ -63,6 +66,7 @@ research/pen/run.sh site
 | [corners](CORNERS.md) | 39102737 | 48 对桌角笔，两种必要时拨回的策略，全部保留 |
 | [grips](GRIPS.md) | 39102853、39102854 | 48 对自然交接和随机交接目标对照。通过双手实际运动产生起转姿态 |
 | film、media | 首个 mixed 和 drop 对 | 以 1× 仿真原速渲染并逐帧校验两部中文影片。可用 `media` 单独验证 |
+| core | 沿用主试验 | 校验五组整机试验及独立取笔、跟踪和台架对照，生成不含三个扩展试验的汇总 |
 | evidence、site | 沿用全部记录 | 重算 `evidence/` 下的两份逐场 CSV 和汇总，再生成可离线打开的 `index.html` |
 
 ## 中断与复核

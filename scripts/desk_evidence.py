@@ -709,12 +709,14 @@ def coverage(root):
     return stats, envelope
 
 
-def pickup(root, sources, out, partial):
+def pickup(root, sources, out, partial, core=False):
     result = {}
     compact_rows = []
     corner_data = []
     for name in ("pickup", "extensions", *["guidance/" + m for m in MODES], *CORNERS):
-        if partial and name in CORNERS and not (root / name / "audit.json").is_file():
+        if name in CORNERS and (
+            core or (partial and not (root / name / "audit.json").is_file())
+        ):
             continue
         data, sources[name] = check_source(root, name)
         if name in CORNERS:
@@ -879,11 +881,12 @@ def response(study):
     return result
 
 
-def report(root, out, partial=False):
+def report(root, out, partial=False, core=False):
     if not __debug__:
         raise RuntimeError("Do not disable evidence assertions")
     out.mkdir(exist_ok=True, parents=True)
     evidence = {
+        "scope": "partial" if partial else "core" if core else "extended",
         "pair_bootstrap": {"draws": DRAWS, "seed": SEED},
         "sources": {},
         "groups": {},
@@ -893,6 +896,8 @@ def report(root, out, partial=False):
     study = {}
     all_rows = []
     for name in ("desk", *COMPARE, *["response/" + x for x in RESPONSE], *GRIPS):
+        if core and name not in ("desk", *COMPARE):
+            continue
         path = root / name
         if partial and (
             not (path / "results.jsonl").exists() or not (path / "audit.json").exists()
@@ -937,7 +942,7 @@ def report(root, out, partial=False):
         }
     write_table(out / "episodes.csv", all_rows)
     evidence["forecast"] = forecast(root, study["desk"])
-    evidence["pickup"] = pickup(root, sources, out, partial)
+    evidence["pickup"] = pickup(root, sources, out, partial, core)
     evidence["tables"] = {k: sha(out / k) for k in ("episodes.csv", "pickup.csv")}
     save(out / "summary.json", evidence)
     print(
@@ -953,10 +958,16 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=OUT)
     ap.add_argument("--out", type=Path, default=REPORT)
-    ap.add_argument(
+    scope = ap.add_mutually_exclusive_group()
+    scope.add_argument(
+        "--core",
+        action="store_true",
+        help="Require all five desk studies, pickup, coverage, guidance and reflex",
+    )
+    scope.add_argument(
         "--partial",
         action="store_true",
         help="Permit unfinished comparison arms during a long run",
     )
     opts = ap.parse_args()
-    report(opts.root, opts.out, opts.partial)
+    report(opts.root, opts.out, opts.partial, opts.core)
