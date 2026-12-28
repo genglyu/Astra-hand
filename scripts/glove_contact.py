@@ -222,7 +222,14 @@ def prepare(c):
     tab = calibration(case.bare, case.loaded)
     # Construct the nominal RNE tree before installing a process-wide callback.
     reference_model(case.bare)
-    m = scene(c.scene, empty=c.empty, shell=getattr(c, "shell", 0))
+    if getattr(c, "split_reference", False):
+        reference_model(case.bare, True)
+    m = scene(
+        c.scene,
+        empty=c.empty,
+        shell=getattr(c, "shell", 0),
+        split_palm=getattr(c, "split_palm", False),
+    )
     ref, noslip, _ratio = STIFF[c.solver]
     if ref:
         m.geom_solref[:, 0] = np.minimum(ref, m.geom_solref[:, 0])
@@ -402,7 +409,14 @@ def simulate(c, *, sequence=None, record=None):
             raise ValueError("Ordered cycles use the torque feedforward interface")
         measured = measure(q[0, :22], noise[0], c.quantum_deg)
         close, vc, ac = sequence.closing(measured)
-        close_lead = precompute(c.readings, ctl, close, vc, ac)
+        close_lead = precompute(
+            c.readings,
+            ctl,
+            close,
+            vc,
+            ac,
+            split_palm=getattr(c, "split_reference", False),
+        )
     lag = c.transmit_ms
     assert lag % STEP == 0
     limit = m.actuator_forcerange[:, 1].copy()

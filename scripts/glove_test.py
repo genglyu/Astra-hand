@@ -202,6 +202,99 @@ class SpringTests(unittest.TestCase):
         g.torque(y, v)
         self.assertGreater(g.bristle[1, j], 0.0)
 
+    def test_split_fixed_palm_keeps_geometry_and_dynamics(self):
+        from glove_paths import Mount
+        from glove_rig import assembly, fixed_branches
+
+        c = Mount(system="spiral", shape="cylinder", init="ready")
+        xml = assembly(c.scene)
+        xml.find("worldbody/body").set("pos", "1 0 0")
+        with self.assertRaises(ValueError):
+            fixed_branches(xml)
+        _, m, d, _ = prepare(c)
+        _, alt, other, _ = prepare(replace(c, split_palm=True))
+        self.assertEqual(len(set(m.body_rootid[m.jnt_bodyid[:22]])), 1)
+        self.assertEqual(len(set(alt.body_rootid[alt.jnt_bodyid[:22]])), 5)
+        for key in (
+            "body_mass",
+            "body_inertia",
+            "geom_contype",
+            "geom_conaffinity",
+            "exclude_signature",
+            "jnt_range",
+            "jnt_axis",
+            "dof_frictionloss",
+            "actuator_gainprm",
+            "actuator_biasprm",
+            "geom_size",
+            "geom_bodyid",
+        ):
+            np.testing.assert_array_equal(getattr(m, key), getattr(alt, key))
+        rng = np.random.default_rng(3201)
+        for _ in range(15):
+            other.qpos[:22] = d.qpos[:22] = rng.uniform(LOW, HIGH)
+            other.qvel[:22] = d.qvel[:22] = rng.uniform(-5, 5, 22)
+            mj.mj_forward(m, d)
+            mj.mj_forward(alt, other)
+            for key in (
+                "geom_xpos",
+                "geom_xmat",
+                "xanchor",
+                "xaxis",
+                "qM",
+                "qfrc_bias",
+                "qfrc_passive",
+                "qfrc_actuator",
+            ):
+                np.testing.assert_allclose(
+                    getattr(d, key),
+                    getattr(other, key),
+                    rtol=0.0,
+                    atol=1e-13,
+                    err_msg=key,
+                )
+            np.testing.assert_array_equal(d.contact.geom, other.contact.geom)
+            np.testing.assert_allclose(
+                d.contact.dist, other.contact.dist, rtol=0.0, atol=1e-13
+            )
+
+    def test_all_22_axes_leave_every_other_passive_torque_unchanged(self):
+        # Replay paired encoder histories directly into the passive laws.
+        # The source alone crosses both compressed stops, reverses near
+        # the midpoint, and changes velocity at a fixed angle.
+        from glove_mixed import mixed_hand
+
+        m, _ = tracking.reference_model(True)
+        limits = m.jnt_range[:22].T
+        frac = np.array([0.5, 0.001, 0.999, 0.45, 0.51, 0.5, 0.5])
+        position = limits[0] + frac[:, None] * (limits[1] - limits[0])
+        speed = np.array([0.0, -1.0, 1.0, -1.0, 0.1, -0.1, 1.0])
+        quiet = position[0].copy()
+        # Use a private data object. This diagnostic never steps the plant.
+        d = mj.MjData(m)
+        for law in (nominal("memory", 1.0), mixed_hand(5)):
+            for j in range(22):
+                plain, moved = (EndStops(Glove(law, viscous=1.0), m) for _ in range(2))
+                observed = []
+                for k, v in enumerate(speed):
+                    for device in (plain, moved):
+                        d.qfrc_passive[:] = 0.0
+                        d.qpos[:] = quiet
+                        d.qvel[:] = 0.0
+                        if device is moved:
+                            d.qpos[j] = position[k, j]
+                            d.qvel[j] = v
+                        device.passive(m, d)
+                        np.testing.assert_array_equal(d.qfrc_passive, device.last)
+                    observed.append(moved.last - plain.last)
+                    unaffected = moved.base.indices != j
+                    np.testing.assert_array_equal(
+                        moved.base.bristle[:, unaffected],
+                        plain.base.bristle[:, unaffected],
+                    )
+                changed = np.flatnonzero(np.any(observed, axis=0))
+                self.assertEqual(changed.tolist(), [j] if j in moved.axes else [])
+
     def test_separate_thumb_preload_keeps_the_same_damping(self):
         full = nominal("memory", 1.0)
         thumb = full["joints"] < 5

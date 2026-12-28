@@ -211,12 +211,36 @@ def native_kv():
     return m.actuator_biasprm[:, 2].copy()
 
 
-def scene(c, *, empty=False, shell=0):
+def fixed_branches(xml):
+    """Keep the palm fixed and give each digit its own world-fixed root.
+
+    This is a numerical control condition. It is equivalent only when
+    the mounting body has the identity transform and no free motion.
+    """
+    world = xml.find("worldbody")
+    base = world.find("body[@name='right_hand_C_MC']")
+    if (
+        base is None
+        or base.attrib != {"name": "right_hand_C_MC", "pos": "0 0 0"}
+        or base.find("joint") is not None
+        or base.find("freejoint") is not None
+        or len(base.findall("body")) != 5
+    ):
+        raise ValueError("Only valid on the fixed identity palm")
+    after = list(world).index(base) + 1
+    for i, child in enumerate(base.findall("body")):
+        base.remove(child)
+        world.insert(after + i, child)
+
+
+def scene(c, *, empty=False, shell=0, split_palm=False):
     xml = assembly(c, empty=empty)
     if shell:
         from glove_shell import mount
 
         mount(xml, shell)
+    if split_palm:
+        fixed_branches(xml)
     m = mj.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
     assert not (m.neq or m.nsensor) and m.nu == 22 and m.nq == 22 + (0 if empty else 7)
     m.actuator_biasprm[:, 2] = native_kv()
