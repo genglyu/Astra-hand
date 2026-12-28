@@ -29,6 +29,8 @@ NAMES = {
     "response/calibrate": "执行器测试 · 两项修正",
     "response/lead": "执行器测试 · 仅提前",
     "response/relieve": "执行器测试 · 仅减夹",
+    "relief/adaptive": "独立验证 · 原始",
+    "relief/relieve": "独立验证 · 减夹",
     "forget": "清除重试记忆",
     "slow": "关闭快速修正",
     "pulse": "附加 20 ms 关节修正",
@@ -38,6 +40,8 @@ MATCHES = {
     "stop": ("desk",),
     "sweep/sensor": ("sweep/planned",),
     "sweep/planned": ("sweep/sensor",),
+    "relief/adaptive": ("relief/relieve",),
+    "relief/relieve": ("relief/adaptive",),
     "forget": ("desk",),
     "slow": ("desk",),
     "pulse": ("desk",),
@@ -184,6 +188,10 @@ def comparisons(summary):
             ("relieve", "探索 · 仅减小夹持"),
         ):
             rows.append(contrast(title, parts[name]["contrast_vs_original"]["success"]))
+    if "relief" in summary:
+        rows.append(
+            contrast("独立验证 · 仅减小夹持", summary["relief"]["contrast"]["success"])
+        )
     if "corner_spin" in summary:
         rows.append(
             contrast(
@@ -289,6 +297,14 @@ def followup(meta):
         )
     if "sweep" in meta:
         block += sweep(meta)
+    if "relief" in meta:
+        a, b = [meta["groups"]["relief/" + k]["all"] for k in ("adaptive", "relieve")]
+        verified = meta["relief"]["onset"]["identical_prefix"]
+        block += f"""
+        <h3 class="emplace">夹得过紧时放松一点，有帮助吗？</h3>
+        <p class="lead">单独取 {a["n"] // 2} 对新起点验证减夹，原始策略通过 {a["success"]} 场，减夹通过 {b["success"]} 场。两种策略得到传感许可并整场通过的场数分别为 {a["confirmed"]} 和 {b["confirmed"]}。从开场到首次允许修正时，{verified} / {a["n"]} 场的电机流与位姿逐字节一致。</p>
+        <p class="note">这里使用标准交接，包含执行器扰动和一组强制松指。过度合拢时只修正两个关节的指令。算法读取带噪角度和自身指令，未使用仿真接触力。</p>
+        """
     return block + "</section>"
 
 

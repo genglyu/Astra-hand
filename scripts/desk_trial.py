@@ -94,6 +94,10 @@ def run(args, rows, index, moving):
                 from desk_landing import logged_score
 
                 r["landing_audit"] = logged_score(r, io.audit)
+            if getattr(args, "onset_audit", False):
+                from desk_relief import onset
+
+                r["onset_audit"] = onset(r, io.audit.q, io.audit.u)
             r["id"] = k
             if args.samples:
                 from pass_samples import export
@@ -210,6 +214,11 @@ def main():
         action="store_true",
         help="Record drops, fresh holds and matched decision prefixes after the episode",
     )
+    ap.add_argument(
+        "--onset-audit",
+        action="store_true",
+        help="Record first action prefix after the episode",
+    )
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT / "desk")
     args = ap.parse_args()
@@ -245,6 +254,7 @@ def main():
             **({"case_file": checksum(args.cases)} if args.cases else {}),
             **({"edge_guard": True} if args.edge_guard else {}),
             **({"landing_audit": True} if args.landing_audit else {}),
+            **({"onset_audit": True} if args.onset_audit else {}),
             "seed": args.seed,
             "moving": moving,
             "pick": checksum(args.pick),

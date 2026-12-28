@@ -9,6 +9,7 @@ import numpy as np
 from desk_evidence import check_turn, probability
 from desk_landing import returns, verified_holds
 from desk_pair import placement
+from desk_relief import compare_onset, onset
 from desk_resume import existing
 from desk_sweep import GRIP, SIZES, sweep_cases
 from hand import ROOT
@@ -182,6 +183,28 @@ class Recovery(unittest.TestCase):
         part.read_bytes.return_value = raw + b'{"id":\n'
         with self.assertRaises(json.JSONDecodeError):
             existing([part], cfg, opt)
+
+
+class InterventionOnset(unittest.TestCase):
+    def test_action_boundary_and_no_spin(self):
+        q = np.arange(121, dtype=float)[:, None]
+        u = q[1:].copy()
+        r = {
+            "id": 1,
+            "elapsed_ms": 120,
+            "events": [{"t": 15, "state": "spin", "probe_ms": 80}],
+            "case": {"sign": 1},
+        }
+        stamp = onset(r, q, u)
+        self.assertEqual(stamp["ms"], 95)
+        u[95] = 0
+        self.assertEqual(stamp, onset(r, q, u))
+        u[94] = 0
+        other = onset(r, q, u)
+        self.assertNotEqual(stamp, other)
+        a, b = (r | {"onset_audit": s} for s in (stamp, other))
+        self.assertEqual(compare_onset([a], [b])["mismatched_ids"], [1])
+        self.assertEqual(onset(r | {"events": []}, q, u)["ms"], 120)
 
 
 class DeskSweep(unittest.TestCase):
