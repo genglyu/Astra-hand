@@ -29,6 +29,10 @@ class Relax(Support):
         q, v, a = super().opening(measured)
         if self.method not in ("advance", "early", "short"):
             return q, v, a
+        return self.advance_from_limits(measured, q, v, a)
+
+    def advance_from_limits(self, measured, q, v, a):
+        self.advance.fill(0.0)
         # Restore motion away from an end stop early, during unloading, using
         # only the measured position and the same joint's requested travel.
         # The remainder of its original curve stays synchronized.
@@ -57,7 +61,9 @@ class Relax(Support):
             self.offset = bias.copy()
         # Blend the old equilibrium and new reference independently.
         # Avoid sudden loss of load-induced motor torque on the first tick.
-        blend = {"advance": 140, "ramp": 140, "short": 40}.get(self.method, 320)
+        blend = {"advance": 140, "ramp": 140, "short": 40, "quick": 40}.get(
+            self.method, 320
+        )
         if j < blend:
             t = minimum_jerk(j, blend)[0]
             target = self.before * (1 - t) + target * t
@@ -244,7 +250,16 @@ if __name__ == "__main__":
     p.add_argument("--thumb", type=int, nargs="+", default=(50,))
     p.add_argument(
         "--methods",
-        choices=("step", "smooth", "margin", "advance", "early", "ramp", "short"),
+        choices=(
+            "step",
+            "smooth",
+            "margin",
+            "advance",
+            "early",
+            "ramp",
+            "short",
+            "quick",
+        ),
         nargs="+",
         default=("step", "smooth", "margin"),
     )

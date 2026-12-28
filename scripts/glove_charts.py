@@ -572,6 +572,99 @@ def duration(report):
     im.save(TARGET / "duty.png")
 
 
+def unload(report):
+    im, d = frame(
+        "松手时，哪根关节需要先动",
+        "固定腕   /   拇指助力 50%   /   持握 30 秒后释放",
+        "RELEASE",
+        12,
+    )
+    title(im, (103, 237), "小指掌骨角度  /  °")
+    label(im, (941, 237), "第 000 组", 25, MUTED, anchor="rm")
+    colors = (
+        ("step", "立即切换", RED),
+        ("ramp", "平滑 140 ms", BLUE),
+        ("short", "提前 + 40 ms", TEAL),
+    )
+    with (TARGET / "unload_trace.csv").open() as f:
+        trace = list(csv.DictReader(f))
+    x, y = axes(
+        im, (182, 371, 925, 780), [0, 100, 200, 300, 400], [-1, 0, 1, 2, 3, 4, 5]
+    )
+    d.rectangle((x(0), y(0), x(400), y(-1)), fill=(63, 35, 40))
+    d.line([(x(0), y(0)), (x(400), y(0))], fill=TEXT, width=2)
+    label(im, (x(10), y(-0.59)), "低于下限", 21, RED)
+    for i, (k, name, color) in enumerate(colors):
+        xx = 120 + 272 * i
+        point(d, xx, 310, color, 7)
+        label(im, (xx + 19, 310), name, 25, color)
+        samples = [
+            (x(float(r["ms"])), y(float(r["pinky_CMC_deg"])))
+            for r in trace
+            if r["method"] == k and 0 <= int(r["ms"]) <= 400
+        ]
+        d.line(samples, fill=color, width=5)
+    label(im, (548, 876), "开始卸力后的时间  /  ms", 24, MUTED, anchor="mm")
+    label(im, (105, 917), "角度来自仿真关节。软止挡允许短暂超出几何下限。", 23, MUTED)
+
+    title(im, (1065, 237), "相同握姿下的五种松手方式")
+    for xx, word in zip(
+        [1064, 1442, 1567, 1698, 1818],
+        ["过渡", "越界", "力矩步差", "冲量", "脱离"],
+        strict=True,
+    ):
+        label(im, (xx, 320), word, 23, MUTED, anchor="lm" if xx == 1064 else "rm")
+    for xx, word in zip(
+        [1442, 1567, 1698, 1818], ["组", "N·m", "N·s", "ms"], strict=True
+    ):
+        label(im, (xx, 358), word, 21, MUTED, anchor="rm")
+    batch = report["release"]["release"]
+    for i, (method, desc, color) in enumerate(
+        (
+            ("step", "立即切换", RED),
+            ("early", "只提前本轴", TEXT),
+            ("ramp", "只平滑 140 ms", BLUE),
+            ("advance", "提前 + 140 ms", TEXT),
+            ("short", "提前 + 40 ms", TEAL),
+        )
+    ):
+        stats = batch["transfer050_" + method]
+        yy = 423 + i * 67
+        d.line([(1064, yy - 34), (1818, yy - 34)], fill=LINE, width=2)
+        label(im, (1064, yy), desc, 25, color, "Medium")
+        values = [
+            f"{stats['release_excess_deg_events']}/{stats['n']}",
+            f"{stats['peak_step_Nm']['median']:.3f}",
+            f"{stats['inter_impulse_Ns']['median']:.3f}",
+            f"{stats['clear_ms']['median']:.1f}",
+        ]
+        for xx, value in zip([1442, 1567, 1698, 1818], values, strict=True):
+            label(im, (xx, yy), value, 24, color, anchor="rm", mono=True)
+    d.line([(1064, 725), (1818, 725)], fill=LINE, width=2)
+    label(im, (1064, 782), "末三列分别取中位数。冲量只计指间接触。", 24, MUTED)
+    confirm = report["release"]["release_pairs"]
+    for i, (mode, word) in enumerate(
+        [("transfer", "常规握持"), ("brace", "握持并纠偏")]
+    ):
+        a, b = [
+            confirm[f"{mode}050_{m}"]["release_excess_deg_events"]
+            for m in ("quick", "short")
+        ]
+        label(
+            im,
+            (1064, 844 + 54 * i),
+            f"另 32 组{word}，固定 40 ms，提前后越界 {a} → {b} 组。",
+            24,
+            TEAL,
+        )
+    footer(
+        im,
+        "本轴距端点不足 2° 且计划远离时，先移动至多 4°。力矩步差取前 800 ms 所有电机每毫秒变化绝对值的最大值。",
+        "仿真   /   编码器反馈",
+    )
+    im.save(TARGET / "unload.png")
+
+
 if __name__ == "__main__":
     result = load(TARGET / "summary.json")
     precision(result)
@@ -580,3 +673,4 @@ if __name__ == "__main__":
     calibration(result)
     isolation(result)
     duration(result)
+    unload(result)

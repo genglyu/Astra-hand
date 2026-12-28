@@ -568,6 +568,165 @@ def ablation(src, dst, run="thumb", hands=12):
     return output
 
 
+RELEASE = (
+    "pre_excess_deg",
+    "release_excess_deg",
+    "release_stop_Nm",
+    "jump_Nm",
+    "peak_step_Nm",
+    "inter_peak_N",
+    "inter_after_400ms_N",
+    "inter_impulse_Ns",
+    "release_speed_ratio",
+    "clear_ms",
+    "firmware_violations",
+    "saturated",
+    "reopen_max_abs_deg",
+    "reopen_max_pp_deg",
+    "reopen_Nm2s",
+    "cycle_Nm2s",
+    "rotation_deg",
+    "drift_mm",
+    "depth_after_release_mm",
+)
+
+
+def releases(src, dst):
+    """Check the pre-release state and the unchanged digit references in each pair."""
+    summary, rows, signal = {}, [], []
+    for run, n, seed, setups, methods in (
+        (
+            "release",
+            32,
+            16571093,
+            (("transfer", 50),),
+            ("step", "early", "ramp", "advance", "short"),
+        ),
+        (
+            "release_sides",
+            12,
+            16571093,
+            (("transfer", 0), ("transfer", 100)),
+            ("step", "advance", "short"),
+        ),
+        (
+            "release_pairs",
+            32,
+            99035027,
+            (("transfer", 50), ("brace", 50)),
+            ("quick", "short"),
+        ),
+    ):
+        where = src / run / "release"
+        trials = load(where / "metrics.json", n * len(setups) * len(methods))
+        for policy, scale in setups:
+            for method in methods:
+                tag = f"{policy}{scale:03}_{method}"
+                block = {i: trials[f"{i:03}_{tag}"] for i in range(n)}
+                for i, result in block.items():
+                    ref = trials[f"{i:03}_{policy}{scale:03}_{methods[0]}"]
+                    trial = result["test"]
+                    if (
+                        ref["start_sha256"] != result["start_sha256"]
+                        or trial != ref["test"]
+                        or trial["duration"] != 30
+                        or result["policy"] != policy
+                        or trial["seed"] != seed + 101 * i
+                        or trial["thumb"] != scale / 100
+                        or result["method"] != method
+                        or result["external"]
+                        or result["actuator_replay_error_Nm"] > 1e-10
+                    ):
+                        raise ValueError(
+                            f"Input changed before unloading {tag} case {i}"
+                        )
+                    early = np.flatnonzero(result["advance_deg"])
+                    active = {FINGERS[j] for j in early}
+                    match = {"early": "step", "advance": "ramp", "short": "quick"}.get(
+                        method
+                    )
+                    if match in methods:
+                        pair = trials[f"{i:03}_{policy}{scale:03}_{match}"]
+                        for digit, (a, b) in enumerate(
+                            zip(
+                                pair["angle_command_sha256"],
+                                result["angle_command_sha256"],
+                                strict=True,
+                            )
+                        ):
+                            if digit not in active and a != b:
+                                raise ValueError(
+                                    "Other digit's command affected by local advance"
+                                )
+                    rows.append(
+                        dict(
+                            run=run,
+                            case=i,
+                            method=method,
+                            policy=policy,
+                            thumb_percent=scale,
+                            seed=trial["seed"],
+                            **pick(
+                                result,
+                                RELEASE
+                                + (
+                                    "release_axis",
+                                    "start_sha256",
+                                    "retained",
+                                    "aligned",
+                                    "opened",
+                                    "released",
+                                ),
+                            ),
+                            **{
+                                f"command_{j}": h
+                                for j, h in enumerate(result["angle_command_sha256"])
+                            },
+                            **{
+                                f"advance_{j:02}_deg": q
+                                for j, q in enumerate(result["advance_deg"])
+                            },
+                        )
+                    )
+                vals = list(block.values())
+                summary.setdefault(run, {})[tag] = {
+                    **summarize(vals, RELEASE),
+                    **{
+                        k: sum(bool(v[k]) for v in vals)
+                        for k in ("aligned", "retained", "released", "opened")
+                    },
+                    **{
+                        k + "_events": sum(v[k] > 1e-6 for v in vals)
+                        for k in (
+                            "pre_excess_deg",
+                            "release_excess_deg",
+                            "firmware_violations",
+                            "saturated",
+                        )
+                    },
+                    "inter_after_400ms_over_0.1N": sum(
+                        v["inter_after_400ms_N"] > 0.1 for v in vals
+                    ),
+                }
+                if run == "release":
+                    with np.load(where / f"000_{tag}.npz", allow_pickle=False) as t:
+                        for j in range(0, len(t["q"]), 2):
+                            signal.append(
+                                {
+                                    "method": method,
+                                    "ms": j - 200,
+                                    "pinky_CMC_deg": np.rad2deg(t["q"][j, 17]),
+                                    "pinky_command_deg": np.rad2deg(t["u"][j, 17]),
+                                    "joint_stop_Nm": t["stops"][j, 17],
+                                    "inter_N": t["inter"][j],
+                                    "grip_N": t["normal"][j],
+                                }
+                            )
+    save(dst, "unload", rows)
+    save(dst, "unload_trace", signal)
+    return summary
+
+
 def loaded(src, dst):
     rows, summary, matched = [], {}, {}
     for run, n in (
@@ -784,6 +943,7 @@ def main():
         "cycles": cycles(opt.source / "cycles", dst),
         "hold": hold(src, dst),
         "coupling": loaded(src, dst),
+        "release": releases(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),

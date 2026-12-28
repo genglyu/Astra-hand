@@ -36,6 +36,7 @@ from glove_servo import (
 )
 from glove_support import Support
 from glove_torsion import REST, K
+from glove_unload import Relax
 from spin import HIGH, LOW
 
 
@@ -425,6 +426,35 @@ class SpringTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             Probe(0.0, "finger", axis=2)
+
+    def test_local_unload(self):
+        cfg = next(block("cylinder", 1, 6921))[1]
+        seq = Relax(cfg, "transfer", "short")
+        low, high = seq.travel.T
+        y = (low + high) / 2
+        y[[0, 3, 17]] = low[[0, 3, 17]] + np.deg2rad(1)
+        y[15] = high[15] - np.deg2rad(1)
+        # Move away from a lower and an upper stop. Also include an axis
+        # moving toward its near stop, a stationary axis and a distant axis.
+        delta = np.zeros(22)
+        delta[[0, 15, 3, 10]] = np.deg2rad([2.5, -8, -0.5, 10])
+        q, v, a = [
+            s * delta
+            for s in tracking.minimum_jerk(np.arange(1001)[:, None] - 400, 600)
+        ]
+        q += y
+        before = [t.copy() for t in (q, v, a)]
+        out = seq.advance_from_limits(y, q, v, a)
+        np.testing.assert_array_equal(np.flatnonzero(seq.advance), [0, 15])
+        np.testing.assert_allclose(np.rad2deg(seq.advance[[0, 15]]), [2.5, -4])
+        np.testing.assert_allclose(out[0][280], y + seq.advance)
+        for prev, now in zip(before, out, strict=True):
+            np.testing.assert_array_equal(
+                prev[:, seq.advance == 0], now[:, seq.advance == 0]
+            )
+            np.testing.assert_allclose(prev[[0, -1]], now[[0, -1]], atol=1e-12)
+        seq.advance_from_limits((high + low) / 2, *before)
+        self.assertFalse(seq.advance.any())
 
     def test_dorsal_envelope(self):
         base = Cycle()
