@@ -74,6 +74,14 @@ case "${1:-help}" in
     pixels)
         "$py" scripts/desk_pixels.py --root "$OUT" --out "$OUT/pixels/${PEN_GL:-mesa}.json"
         ;;
+    pixels-turn)
+        "$py" scripts/desk_pixels.py --root "$OUT" --runs grips/nominal grips/random \
+            corner_spin/base corner_spin/guard probe/default probe/fused \
+            --out "$OUT/pixels/turn/${PEN_GL:-mesa}.json"
+        ;;
+    pixels-turn-check)
+        python3 research/pen/pixels.py --root "$OUT" --turn
+        ;;
     pixels-check)
         python3 research/pen/pixels.py --root "$OUT"
         ;;
@@ -179,7 +187,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | sweep [ARM] | relief [ARM] | grips [ARM] | fit | probe [ARM]
-  film | grip-film | media | wrist | pixels | pixels-check | load-check | core | survey | evidence | site
+  film | grip-film | media | wrist | pixels | pixels-check | pixels-turn | pixels-turn-check | load-check | core | survey | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

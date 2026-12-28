@@ -80,6 +80,10 @@ research/pen/run.sh site
 PEN_GL=mesa research/pen/run.sh pixels
 PEN_GL=nvidia research/pen/run.sh pixels
 research/pen/run.sh pixels-check
+# 完成 grips、corner-spin、probe 后核对这三项的首次桌面和近景曝光
+PEN_GL=mesa research/pen/run.sh pixels-turn
+PEN_GL=nvidia research/pen/run.sh pixels-turn
+research/pen/run.sh pixels-turn-check
 ```
 
 | 阶段 | 固定种子 | 参数与产物 |
@@ -125,3 +129,9 @@ research/pen/run.sh score
 - 评分端 [desk_evidence.py](../../scripts/desk_evidence.py)复核完整状态机、每圈物理门槛、首个违规时刻、交接许可与配对。它同时验证已归档电机流的哈希与重放误差。原始全量轨迹仅保存在运行机 `outputs/`，仓库保留可复算的逐场指标、摘要和代表性影片。
 - [validate.py](validate.py)仅用标准库检查发布表的内容摘要、配对、分母、动作预算和累计成绩。它可以在无图形硬件、无仿真环境的机器上运行，不能替代从电机指令重新积分。
 - [hand_edge](../../deploy/hand_edge/README.md)回放手部网络、桌面跟踪、交接许可与结束判据。速度保护及制动使用仿真的无噪关节速度。身体伺服还使用理想关节状态和机器人动力学。尚未验证只有带噪角度、无速度通道的设备，也不包含真机驱动。
+
+### 后端像素复核
+
+除主批次的像素记录外，随机交接、桌角完整任务和缺帧补估共 6 种控制条件的 24 份归档也用双后端重绘。保留归档的完整姿态、镜头与曝光时刻，取桌面和近景首次曝光各 24 张。NVIDIA EGL 逐像素匹配 48 / 48 张，Mesa 匹配 0 / 48 张。固定姿态仅交换隐藏配重后，两个后端各自重绘的 48 对图像均无改变。核验只覆盖这些曝光时刻。GPU 后端的差异与物体运动造成的画面变化需要分开解释。
+
+[汇总](../../reports/pen/pixels_turn/summary.json) · [NVIDIA EGL 指纹](../../reports/pen/pixels_turn/nvidia.json) · [Mesa 指纹](../../reports/pen/pixels_turn/mesa.json)
