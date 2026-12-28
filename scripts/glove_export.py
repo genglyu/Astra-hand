@@ -11,7 +11,18 @@ from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-from glove_accuracy import ROOT, STEP, Case, calibration, program, reference_model
+from glove_accuracy import (
+    ROOT,
+    STEP,
+    Case,
+    calibration,
+    measure,
+    pose,
+    program,
+    readings,
+    reference_model,
+)
+from glove_contact import CONTACT, Test
 from glove_inverse import HandTree
 from glove_study import rne
 from hand import ROOT as REPO
@@ -105,12 +116,13 @@ def export(dest):
     tab = calibration()
     law = tab.pop("law")
     tables.update(tab)
+    tables.update(open_drive=pose(True, True)[0], open_local=pose(False, True)[0])
     tables.update({"law_" + k: x for k, x in law.items() if k != "name"})
     np.savez_compressed(dest / "calibration.npz", **tables)
     for name in ("inverse", "runtime", "control", "servo"):
         path = Path(__file__).with_name("glove_" + name + ".py")
         shutil.copyfile(path, dest / path.name)
-    metrics = json.loads((ROOT / "final/nominal/metrics.json").read_text())
+    metrics = json.loads((ROOT / "blind/nominal/metrics.json").read_text())
     manifest = {
         "rne_examples": 1024,
         "rne_max_abs_Nm": err,
@@ -124,7 +136,7 @@ def export(dest):
     for tag in ["work_local", "edge_drive"]:
         row = metrics[tag]
         c = Case(**row["case"])
-        z = np.load(ROOT / "final/nominal" / (tag + ".npz"))
+        z = np.load(ROOT / "blind/nominal" / (tag + ".npz"))
         q, v, a, _ = program(c)
         np.testing.assert_array_equal(q, z["reference"])
         # Preserve only consumed encoder samples and desired trajectories.
@@ -152,6 +164,28 @@ def export(dest):
             "n": len(i),
             "age_s": 0.001 * (c.encoder_ms + c.estimate_ms),
         }
+    for tag, label in (
+        ("reopen_drive", "cylinder_preload_cut"),
+        ("reopen_local", "cylinder_cut_local_native"),
+    ):
+        path = CONTACT / "bench" / label
+        c = Test(**json.loads(path.with_suffix(".json").read_text())["test"])
+        case = c.readings
+        with np.load(path.with_suffix(".npz")) as f:
+            q = f["q"][:, :22]
+            i = np.arange(int(f["stop"]), len(q) - 1 - c.transmit_ms, STEP)
+            noise = readings(case, len(q) - 1)
+            inputs[tag + "_enc"] = measure(q[i - c.encoder_ms], noise[i], c.quantum_deg)
+            refs[tag + "_command"] = f["command"][i + c.transmit_ms]
+            refs[tag + "_feed"] = f["feed"][i + c.transmit_ms]
+        manifest["tests"][tag] = {
+            "mode": c.interface,
+            "n": len(i),
+            "release": True,
+            "age_s": 0.001 * (c.encoder_ms + case.estimate_ms),
+            "encoder_ms": c.encoder_ms,
+            "estimate_ms": case.estimate_ms,
+        }
     np.savez_compressed(dest / "inputs.npz", **inputs)
     np.savez_compressed(dest / "reference.npz", **refs)
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -174,7 +208,7 @@ def export(dest):
         raise RuntimeError(proc.stderr)
     print(proc.stdout)
     metrics = json.loads(proc.stdout)
-    out = ROOT / "final/runtime.json"
+    out = ROOT / "blind/runtime.json"
     out.write_text(json.dumps(metrics, indent=2) + "\n")
     with zipfile.ZipFile(
         dest.with_suffix(".zip"), "w", compression=zipfile.ZIP_DEFLATED

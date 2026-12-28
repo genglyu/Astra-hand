@@ -5,14 +5,47 @@ import unittest
 import glove_accuracy as tracking
 import mujoco as mj
 import numpy as np
+from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
+from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_precision import reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
-from glove_servo import GUARDED
+from glove_runtime import Servo
+from glove_servo import ADAPTIVE, GUARDED
 from spin import HIGH, LOW
 
 
 class SpringTests(unittest.TestCase):
+    def test_inverse(self):
+        tree, _ = tracking.reference_model(False)
+        self.assertLess(validate_tree(HandTree(pack_tree(tree)), tree, 128), 1e-10)
+
+    def test_stale_encoders(self):
+        x = arrivals(
+            10,
+            np.arange(5),
+            np.array([2, 5, 2, 1, 3]),
+            np.array([False, False, False, False, True]),
+        )
+        np.testing.assert_array_equal(x, [0, 0, 0, 0, 3, 3, 3, 3, 3, 3])
+        z = np.zeros(22)
+        servo = Servo(DEST)
+        q = tracking.pose(False, True)[0]
+        for _ in range(100):
+            servo.tick(q + 0.05, q, q, z, z, age_s=0.080)
+        np.testing.assert_array_equal(servo.control.bias, z)
+        with self.assertRaises(ValueError):
+            servo.tick(q, q, q, z, z, age_s=-0.005)
+
+    def test_calibration(self):
+        servo = Servo(DEST)
+        np.testing.assert_array_equal(servo.control.glove.effort, preload()["Nm"])
+        self.assertEqual(servo.control.g, ADAPTIVE)
+        clean = Servo(DEST, "drive", release=True)
+        self.assertEqual(clean.control.g, GUARDED)
+        with self.assertRaises(ValueError):
+            clean.reopen(np.zeros(22), elapsed_ms=4)
+
     def test_energy(self):
         law = preload()
         spring = passive()
@@ -44,7 +77,7 @@ class SpringTests(unittest.TestCase):
 
     def test_opening_feedback(self):
         for end, mode in [("work", "local"), ("edge", "drive")]:
-            result, _ = tracking.simulate(tracking.Case(end=end), mode, GUARDED)
+            result, _ = tracking.simulate(tracking.Case(end=end), mode, ADAPTIVE)
             score = reduce(result)
             self.assertTrue(score["pass"], score)
             self.assertLess(score["worst_tail_abs_deg"], 0.10)

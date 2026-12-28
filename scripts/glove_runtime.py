@@ -12,22 +12,25 @@ from time import perf_counter_ns
 
 import numpy as np
 from glove_inverse import HandTree
-from glove_servo import GUARDED, Local
+from glove_servo import ADAPTIVE, GUARDED, Local
 
 HERE = Path(__file__).resolve().parent
 
 
 class Servo:
-    def __init__(self, folder=HERE, mode="local"):
+    def __init__(self, folder=HERE, mode="local", *, release=False):
         with np.load(folder / "calibration.npz", allow_pickle=False) as src:
             data = dict(src)
         tab = {k: x for k, x in data.items() if not k.startswith("law_")}
         tab["law"] = {k[4:]: x for k, x in data.items() if k.startswith("law_")}
         self.hand = HandTree(data)
-        self.control = Local(tab, mode, GUARDED, dt=0.002)
+        self.control = Local(tab, mode, GUARDED if release else ADAPTIVE, dt=0.002)
+        self.endpoint = tab.get("open_" + mode) if release else None
+        self.begin = None
 
     def reset(self):
         self.control.reset()
+        self.begin = None
 
     def tick(
         self,
@@ -58,6 +61,37 @@ class Servo:
             force_mask=blocked,
         )
 
+    def reopen(self, measurement, *, elapsed_ms, encoder_ms=2, estimate_ms=2):
+        """Re-energize from measured pose. Keep integral action off in contact."""
+        if self.endpoint is None:
+            raise ValueError("Build a release session with release=True.")
+        if elapsed_ms != self.control.n * 2 or encoder_ms < 0 or estimate_ms < 0:
+            raise ValueError("Expected contiguous 2-ms ticks and nonnegative delays.")
+        if self.begin is None:
+            if measurement.shape != (22,) or not np.isfinite(measurement).all():
+                raise ValueError("Invalid encoder sample")
+            self.begin = measurement.clip(self.control.lo, self.control.hi)
+        span = self.endpoint - self.begin
+
+        def sample(ms):
+            f = min(1.0, max(0.0, ms / 1300.0))
+            x = f * f * f * (10.0 + f * (6.0 * f - 15.0))
+            rate = 1.0 / 1.3
+            v = 30.0 * f * f * (1.0 - f) ** 2 * rate
+            a = 60.0 * f * (1.0 - f) * (1.0 - 2.0 * f) * rate * rate
+            return self.begin + x * span, v * span, a * span
+
+        past = sample(elapsed_ms - encoder_ms)[0]
+        goal = sample(elapsed_ms + estimate_ms + 1)
+        blocked = (abs(measurement - past) > np.deg2rad(3.5)) | (elapsed_ms < 350)
+        return self.tick(
+            measurement,
+            past,
+            *goal,
+            age_s=0.001 * (encoder_ms + estimate_ms),
+            blocked=blocked,
+        )
+
 
 def check(folder, repeat):
     info = json.loads((folder / "manifest.json").read_text())
@@ -65,21 +99,34 @@ def check(folder, repeat):
     ref = dict(np.load(folder / "reference.npz", allow_pickle=False))
     result = {"tests": {}}
     for name, opts in info["tests"].items():
-        servo = Servo(folder, opts["mode"])
+        release = opts.get("release", False)
+        servo = Servo(folder, opts["mode"], release=release)
         n = opts["n"]
         u = np.empty((n, 22))
         ff = np.empty_like(u)
         times = np.empty((repeat, n))
-        series = tuple(
-            inputs[name + "_" + key]
-            for key in ("enc", "reference", "target", "velocity", "acceleration")
+        series = (
+            (inputs[name + "_enc"],)
+            if release
+            else tuple(
+                inputs[name + "_" + key]
+                for key in ("enc", "reference", "target", "velocity", "acceleration")
+            )
         )
         age = opts["age_s"]
         for j in range(repeat):
             servo.reset()
             for i, args in enumerate(zip(*series, strict=True)):
                 start = perf_counter_ns()
-                command, feed = servo.tick(*args, age_s=age)
+                if release:
+                    command, feed = servo.reopen(
+                        *args,
+                        elapsed_ms=i * 2,
+                        encoder_ms=opts["encoder_ms"],
+                        estimate_ms=opts["estimate_ms"],
+                    )
+                else:
+                    command, feed = servo.tick(*args, age_s=age)
                 times[j, i] = (perf_counter_ns() - start) / 1000.0
                 u[i] = command
                 ff[i] = feed

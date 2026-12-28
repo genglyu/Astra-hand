@@ -636,10 +636,10 @@ def cases(name, n, seed):
 
 
 def process(params):
-    dst, label, c, record = params
+    dst, reuse, label, c, record = params
     path = dst / (label + ".json")
     archive = dst / (label + ".npz")
-    if path.is_file() and (not record or archive.exists()):
+    if reuse and path.is_file() and (not record or archive.exists()):
         row = json.loads(path.read_text())
         assert row["test"] == asdict(c)
         return label, row
@@ -654,7 +654,7 @@ def main(o):
     dst = CONTACT / o.phase
     dst.mkdir(exist_ok=True, parents=True)
     t = monotonic()
-    entries = [(dst, *v) for v in cases(o.phase, o.n, o.seed)]
+    entries = [(dst, o.reuse, *v) for v in cases(o.phase, o.n, o.seed)]
     data = {}
     with get_context("spawn").Pool(o.jobs) as pool:
         for label, x in pool.imap_unordered(process, entries):
@@ -679,6 +679,11 @@ if __name__ == "__main__":
         ),
     )
     p.add_argument("--seed", type=int, default=134398)
+    p.add_argument(
+        "--reuse",
+        action="store_true",
+        help="Reuse existing case files from this code revision only.",
+    )
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=48)
     main(p.parse_args())

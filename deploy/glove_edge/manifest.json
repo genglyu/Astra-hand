@@ -41,6 +41,22 @@
       "mode": "drive",
       "n": 2529,
       "age_s": 0.004
+    },
+    "reopen_drive": {
+      "mode": "drive",
+      "n": 1549,
+      "release": true,
+      "age_s": 0.004,
+      "encoder_ms": 2,
+      "estimate_ms": 2
+    },
+    "reopen_local": {
+      "mode": "local",
+      "n": 1549,
+      "release": true,
+      "age_s": 0.004,
+      "encoder_ms": 2,
+      "estimate_ms": 2
     }
   }
 }

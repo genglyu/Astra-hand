@@ -32,6 +32,7 @@ class Gains:
     hold_lag: float = 0.036
     hold_factor: float = 1.0
     age_limit: bool = False
+    adapt_speed: float = 0.0
 
 
 STEADY = Gains(
@@ -44,6 +45,10 @@ STEADY = Gains(
 )
 
 GUARDED = Gains(**{**vars(STEADY), "age_limit": True})
+
+# Independent coefficient for speed-dependent drag. Static trim survives
+# the end of a stroke but speed compensation must vanish at zero velocity.
+ADAPTIVE = Gains(**{**vars(GUARDED), "adapt_speed": 42.0})
 
 
 class Local:
@@ -85,6 +90,7 @@ class Local:
     def reset(self):
         self.bias = np.zeros(22)
         self.err = np.zeros(22)
+        self.rate_bias = np.zeros(22)
         self.stroke = np.zeros(22)
         self.slow_prop = np.zeros(22)
         self.n = 0
@@ -132,7 +138,8 @@ class Local:
                 # The near-rest plant is approximately first order because of
                 # regularised joint friction. Match gains to its measured time
                 # scale, taper out the slow path during commanded motion.
-                speed = abs(target - self.stroke) / self.dt
+                rate = (target - self.stroke) / self.dt
+                speed = abs(rate)
                 self.stroke[:] = target
                 slow = (1.0 - speed / 0.045).clip(0.0, 1.0)
                 ki = g.trim + (g.hold_trim - g.trim) * slow
@@ -140,6 +147,21 @@ class Local:
                 prompt = (slow * self.hold_kp * e).clip(-0.024, 0.024)
                 self.slow_prop += self.slow * (prompt - self.slow_prop)
                 prop += self.slow_prop
+                if g.adapt_speed > 0.0 and self.n:
+                    # Use only the commanded reference rate. A bounded
+                    # per-axis update decouples moving drag from static bias.
+                    feat = np.clip(rate / 2.0, -1.0, 1.0)
+                    fade = np.clip((0.024 - age_s) / 0.012, 0.0, 1.0)
+                    inc = (
+                        (g.adapt_speed * small * feat).clip(-g.rate, g.rate)
+                        * self.dt
+                        * fade
+                    )
+                    inc[self.clips] = 0.0
+                    if force_mask is not None:
+                        inc[force_mask] = 0.0
+                    self.rate_bias = (self.rate_bias + inc).clip(-0.045, 0.045)
+                    prop += self.rate_bias * feat
             if g.age_limit:
                 # Delay reserve. Stale encoder errors must not keep driving
                 # the integral. The underlying position servo remains local.

@@ -8,7 +8,7 @@ from time import monotonic
 import numpy as np
 from glove_accuracy import ROOT, Case, describe, simulate
 from glove_model import write_json
-from glove_servo import GUARDED, MODES, STEADY, Gains
+from glove_servo import ADAPTIVE, GUARDED, MODES, STEADY, Gains
 
 
 def protocol(n, seed, phase):
@@ -254,5 +254,7 @@ if __name__ == "__main__":
         o.seed,
         o.jobs,
         o.version,
-        {"v1": Gains(), "v2": STEADY}.get(o.version, GUARDED),
+        {"v1": Gains(), "v2": STEADY, "adapt": ADAPTIVE, "blind": ADAPTIVE}.get(
+            o.version, GUARDED
+        ),
     )
