@@ -21,6 +21,20 @@ vision_stage() {
     case "$1" in
         smoke) vision_step smoke ;;
         check) vision_step smoke; vision_step verify ;;
+        desk-test)
+            vision_step desk_test
+            vision_step recovery_test ;;
+        handover)
+            for scope in grips corners sweep mesa_sweep mesa_grips; do
+                vision_step desk_events "$scope"
+                vision_step desk_analysis "$scope"
+            done
+            vision_step desk_backends sweep
+            vision_step desk_backends grips ;;
+        fixed-pose) vision_step desk_fixed ;;
+        recovery)
+            vision_step recovery_analysis logic
+            vision_step recovery_analysis holdout ;;
         bank)
             mkdir -p .cache/vision
             "$py" -B scripts/turn_bank.py --jobs "$jobs" --size 64 --batches 32 \
@@ -65,6 +79,7 @@ vision_stage() {
             done ;;
         -h|--help|help)
             echo "research/vision/run.sh smoke|check|closed|desk|partial|shifted|properties|long_gap|deadlines|continuous|guard|partitions|figures|trace|timing|v4"
+            echo "Desk transfer replay: desk-test|handover|fixed-pose|recovery"
             echo "Development and full rerun: bank|train|calibrate|bands|pilot|all" ;;
         *) echo "Unknown stage $1" >&2; exit 2 ;;
     esac
