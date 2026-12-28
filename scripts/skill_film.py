@@ -50,7 +50,9 @@ class Studio:
 
     def __init__(self, rec, size=(1072, 628)):
         self.rec = rec
-        self.m = m = build(rec.sample, visual=True, backdrop=True)
+        self.m = m = build(
+            rec.sample, visual=True, backdrop=True, dual=getattr(rec, "dual", False)
+        )
         self.d = mj.MjData(m)
         m.vis.global_.offwidth, m.vis.global_.offheight = size
         m.vis.global_.fovy = 22.0

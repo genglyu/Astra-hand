@@ -25,7 +25,54 @@ def audit_matches(row, audit):
     )
 
 
+def check_handoff(root):
+    from skill_handoff import finger_ok
+    from skill_world import Sample
+
+    record = json.loads((root / "handoff.json").read_text())
+    report = record["report"]
+    score = report["score"]
+    assert report["sample"] == asdict(Sample(kind="coin"))
+    assert score["passed"] and not score["failures"] and score["pickup"]["passed"]
+    assert score["steps"] == 8 * report["times_ms"]["end"]
+    assert score["unsupported_steps"] == 0 and score["shared_ms"] >= 100
+    a, b = score["shared_window_ms"]
+    assert b - a == score["shared_ms"] and a < report["times_ms"]["open"] < b
+    assert score["left_min_n"] > 0.03 and score["right_max_n"] == 0
+    assert score["error_mm"] <= 2.5 and score["normal_deg"] <= 8
+    assert record["audit"]["reconstructed"]["qpos"] == score["state_sha256"]
+    assert record["audit"]["reconstructed"]["rgb"] == score["camera_sha256"]
+    tests = record["audit"]["faults"]
+    assert sorted(k for k, v in tests.items() if not v["opened"]) == [
+        "align_left_wrist",
+        "rim_encoders",
+        "rim_wrist",
+        "trim_wrist",
+    ]
+    assert sorted(k for k, v in tests.items() if v["opened"]) == [
+        "back_wrist",
+        "restore_wrist",
+    ]
+    closed = [s for s in report["policy"]["wrist"] if s["stage"] == "rim"]
+    assert [s["ms"] - report["times_ms"]["rim"] for s in closed] == [700, 760]
+    assert finger_ok([s["gap_mm"] for s in closed])
+    empty = json.loads((root / "empty.json").read_text())
+    assert [r["step_us"] for r in empty] == [250, 125, 62.5]
+    for test in empty:
+        assert not finger_ok([test["gap_mm"][k] for k in ("700", "760")])
+    print(
+        "handoff",
+        score["steps"],
+        "steps",
+        score["shared_ms"],
+        "ms shared",
+        len(tests),
+        "faults",
+    )
+
+
 def check(root):
+    check_handoff(root)
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
     before = [r for r in primary if r["mode"] == "predict"]
