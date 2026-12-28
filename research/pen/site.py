@@ -400,11 +400,16 @@ def build(root, publish=None, partial=False):
             shutil.copyfile(base / name, folder / name)
         if (base / "wrist.json").exists():
             shutil.copyfile(base / "wrist.json", folder / "wrist.json")
-    paired = None
+    paired = funnel = None
     if "sweep" in meta and (base / "paired_load.json").is_file():
         paired = read(base / "paired_load.json")
         if publish:
             for name in ("paired_load.json", "paired_load.csv"):
+                shutil.copyfile(base / name, folder / name)
+    if paired and (base / "opposite_funnel.json").exists():
+        funnel = read(base / "opposite_funnel.json")
+        if publish:
+            for name in ("opposite_attempts.csv", "opposite_funnel.json"):
                 shutil.copyfile(base / name, folder / name)
     files = []
     for key in ("random", "mixed", "drop"):
@@ -486,6 +491,7 @@ def build(root, publish=None, partial=False):
     details = {
         "runs": runs,
         "decisions": meta.get("sweep", {}).get("decision_paths", {}),
+        "unconfirmed": [r["id"] for r in funnel["unconfirmed"]] if funnel else [],
         "names": selected,
         "groups": GROUPS,
         "fields": FIELDS,
@@ -522,7 +528,21 @@ def build(root, publish=None, partial=False):
             f"{lost} 次从成功变为失败，{gained} 次从失败变为成功。</p>"
         )
         wrist_link = f'<a href="{data_prefix}wrist.json">固定腕空间复核</a>'
+    stages = ""
+    if funnel:
+        seq = funnel["stages"]
+        stages = (
+            "<details><summary>配重方向已判对，为什么还有整对没通过？</summary>"
+            f"<p>固定 ±14 mm 组 {seq['assigned']['pairs']} 对全部提稳并交接。"
+            f"先排除整场曾越界的笔，留下 {seq['safe']['pairs']} 对。"
+            f"两支都能完成五圈的有 {seq['five']['pairs']} 对，制动后仍有 {seq['braked']['pairs']} 对。"
+            f"最终两支都收到有效确认的有 {seq['confirmed']['pairs']} 对。"
+            "这些是逐层核对的结果，一场可以有多种失败原因。</p>"
+            f"<p>从「逐场核对」选择「已判对，未确认」查看各支笔的实际动作和违规时刻。"
+            f'<a href="{data_prefix}opposite_attempts.csv">导出 {funnel["attempts"]} 次转动的分段评分</a></p></details>'
+        )
     values = {
+        "STAGES": stages,
         "WRIST": wrist,
         "WRISTLINK": wrist_link,
         "EXTRA": extra,
