@@ -143,6 +143,15 @@ def main(o):
     design = max(
         (i for i, enabled in enumerate(versions, start=1) if enabled), default=0
     )
+    config = Spiral(o.spiral) if o.spiral else None
+    if o.sizing:
+        if not config:
+            raise ValueError("Per-axis sizes require --spiral")
+        from pathlib import Path
+
+        from glove_balance import absolute
+
+        config = replace(config, ratios=absolute(Path(o.sizing)))
     tasks = [
         (
             dest,
@@ -150,7 +159,7 @@ def main(o):
             o.damper,
             t[-1],
             design,
-            Spiral(o.spiral) if o.spiral else None,
+            config,
         )
         for t in jobs(o)
     ]
@@ -221,4 +230,5 @@ if __name__ == "__main__":
     p.add_argument("--margin", action="store_true")
     p.add_argument("--damper", type=float, default=0.0)
     p.add_argument("--spiral", choices=("linear", "elastic", "memory"))
+    p.add_argument("--sizing", help="Apply frozen independent Wave spring strengths")
     main(p.parse_args())

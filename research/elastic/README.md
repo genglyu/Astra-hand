@@ -6,11 +6,13 @@
 
 这是 Moying5090 上固定右腕、正常重力的 MuJoCo 概念验证。手为 [Sharpa Wave 01](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/main/wave_01)，22 轴，1 ms 物理步，2 ms 控制周期。载荷为普通自由圆柱。所有卷簧参数、台架读数、驱动器和接触均为仿真值。未进行实机试验。
 
+**[逐轴强度、松手和掉电缓冲](SIZING.md)** 记录随后使用同一非线性模型的轻握对照。逐轴手相对原手轻握，64 组的力矩平方和在稳定阶段降低 71.8%，完整动作积分降低 26.7%。两者为配对降幅的中位数。正机械功增加。下文各阶段使用不同参考强度和握持策略。
+
 ## 关节受力
 
 卷簧的恒定力矩、恒定刚度和可变刚度是不同设定。理想线性扭簧的力矩随转角变化，斜率固定。对于会发生圈间接触的平面卷簧，有效工作长度和摩擦也可能随卷绕变化，见 [Associated Spring 设计手册第 108 页](https://www.amft.com/docs/Associated-Springs-Spring-Guide-2025.pdf#page=108)。独立扭力杆也可作为力矩来源。跨指共用扭力梁会把相对位移变成传递力矩，本试验没有这条力路。
 
-按[关节序号](../../deploy/spiral_edge/manifest.json)，拇指 0、1、2、4 和中指 9–12、无名指 13–16、小指 18–21 装 16 个独立元件。食指 5–8、拇指 3 和小指 17 不加元件。屈曲轴末端仍有预紧，三根长指根部各自回中，拇指基部侧摆另有对掌偏置。每根轴的反力由自身相邻指节或掌部承担。没有共用滑轮、腱绳、跨指连杆或耦合约束。固定腕消除了腕部随动产生的指间影响。
+按[关节序号](../../deploy/spiral_edge/manifest.json)，拇指 0、1、2、4 和中指 9–12、无名指 13–16、小指 18–21 装 16 个独立元件。食指 5–8、拇指 3 和小指 17 不加卷簧。仅后续缓冲组在第 17 轴的行程末端增加独立缓冲。屈曲轴末端仍有预紧，三根长指根部各自回中，拇指基部侧摆另有对掌偏置。每根轴的反力由自身相邻指节或掌部承担。没有共用滑轮、腱绳、跨指连杆或耦合约束。固定腕消除了腕部随动产生的指间影响。
 
 用弧度记角度，力矩沿编码器正方向为正。屈曲轴在参考末端角 $q_f$ 仍有力矩 $R$。令 $x=(q_f-q)/s$，其中 $s=q_f$。弹性项为
 
@@ -181,7 +183,8 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty release release-pairs fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
+    thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release \
+    buffer-pilot buffer-check fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
 done
 bash research/elastic/run.sh film

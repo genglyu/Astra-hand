@@ -5,12 +5,13 @@ Each row is a whole virtual hand, or an explicitly labeled probe of one axis.
 """
 
 import argparse
-import csv
 import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
+from glove_results import compare, describe, load, pick, save, summarize
+from glove_sizing_report import THUMB_FIELDS, buffer, clearance, reserve, sizing
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "outputs/glove/clamped/preload"
@@ -94,67 +95,12 @@ LOADED = (
 FINGERS = (0,) * 5 + (1,) * 4 + (2,) * 4 + (3,) * 4 + (4,) * 5
 
 
-def load(path, count=None):
-    rows = json.loads(path.read_text())
-    if count is not None and len(rows) != count:
-        raise ValueError(f"{path} contains {len(rows)} rows, expected {count}")
-    return rows
-
-
-def save(dst, table, rows):
-    with (dst / f"{table}.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
-        w.writeheader()
-        w.writerows(rows)
-
-
-def pick(record, keys):
-    return {k: record[k] for k in keys}
-
-
-def describe(values):
-    u = np.percentile(values, [0, 50, 95, 100]).tolist()
-    return dict(zip(("min", "median", "p95", "max"), u, strict=True))
-
-
-def paired(x, y, *, reduction=False):
-    """Row-matched median effect with a hand-level percentile bootstrap."""
-    a, b = np.asarray(x), np.asarray(y)
-    if a.shape != b.shape or a.ndim != 1 or not (np.isfinite(a + b)).all():
-        raise ValueError("Mismatched paired measurements")
-    if reduction and not np.all(a > 0):
-        raise ValueError("Need a positive baseline")
-    z = 100 * (1 - b / a) if reduction else b - a
-    rng = np.random.default_rng(692724205)
-    reps = np.concatenate(
-        [np.median(rng.choice(z, (250, len(z))), axis=1) for _ in range(40)]
-    )
-    return {
-        "pairs": len(z),
-        **describe(z),
-        "median_ci95": np.percentile(reps, [2.5, 97.5]).tolist(),
-        "lower_in_second": int((b < a).sum()),
-    }
-
-
-def compare(a, b, key, *, reduction=False):
-    if a.keys() != b.keys():
-        raise ValueError("Mismatched trials")
-    ids = sorted(a)
-    return paired(
-        [a[k][key] for k in ids], [b[k][key] for k in ids], reduction=reduction
-    )
-
-
-def summarize(rows, keys):
-    return {"n": len(rows), **{k: describe([r[k] for r in rows]) for k in keys}}
-
-
 def tracking(src, dst):
     batches = {
         "verify": ["verify_linear", "verify_elastic", "verify_memory", "capped_memory"],
         "repeat": ["repeat_linear", "repeat_elastic", "repeat_memory"],
         "probe": ["probe_cap", "probe_balanced"],
+        "sized": ["sized_linear", "sized_elastic", "sized_memory"],
     }
     rows = []
     comparisons = {}
@@ -174,6 +120,20 @@ def tracking(src, dst):
                 v["damper"] != 1 or not v["spiral"]["scatter"] for v in raw.values()
             ):
                 raise ValueError(f"Unexpected plant in {run}")
+            if group == "sized":
+                reference = load(REPO / "models/glove/reserve.json")
+                ratio = [
+                    c * (0.5 if j < 5 else 1)
+                    for j, c in zip(
+                        reference["joints"], reference["ratio"], strict=True
+                    )
+                ]
+                if any(
+                    v["spiral"]["ratios"] != ratio
+                    or v["spiral"]["model"] != run.split("_")[1]
+                    for v in raw.values()
+                ):
+                    raise ValueError(f"Wrong frozen design in {run}")
             scores = load(folder / "summary.json")["drive"]["rows"]
             if scores.keys() != raw.keys():
                 raise ValueError(f"Missing results in {run}")
@@ -225,7 +185,13 @@ def tracking(src, dst):
 
 def exercises(src, dst):
     result, pulses = {}, []
-    for run in ("verify_memory", "repeat_memory", "probe_balanced", "probe_cap"):
+    for run in (
+        "verify_memory",
+        "repeat_memory",
+        "probe_balanced",
+        "probe_cap",
+        "sized_memory",
+    ):
         group = {}
         phases = (
             {"edge": 96}
@@ -443,25 +409,6 @@ def hold(src, dst):
     return out
 
 
-THUMB_FIELDS = (
-    "thumb_static_Nm2",
-    "largest_rms_Nm",
-    "close_Nm2s",
-    "hold_Nm2s",
-    "reopen_Nm2s",
-    "cycle_Nm2s",
-    "thumb_cycle_Nm2s",
-    "active_work_J",
-    "duration_s",
-    "peak_speed_ratio",
-    "peak_effort_ratio",
-    "joint_stop_Nm",
-    "excess_angle_deg",
-    "reopen_max_abs_deg",
-    "reopen_max_pp_deg",
-)
-
-
 def ablation(src, dst, run="thumb", hands=12):
     """Compare single-digit assistance under a complete pick/hold/release schedule."""
     pilot = run == "thumb"
@@ -567,138 +514,6 @@ def ablation(src, dst, run="thumb", hands=12):
             },
         }
     return output
-
-
-RESERVE = (
-    "static_cost_Nm2",
-    "hold_force_N",
-    "final_normal_N",
-    "min_normal_N",
-    "support_peak_N",
-    "drift_mm",
-    "rotation_deg",
-    "hold_pp_deg",
-    "release_inter_Ns",
-    "firmware_violations",
-    "saturated",
-    "travel_excess_deg",
-    "feed_clips",
-    "clear_ms",
-) + THUMB_FIELDS
-RESERVE_COSTS = ("static_cost_Nm2", "cycle_Nm2s", "largest_rms_Nm", "final_normal_N")
-
-
-def reserve(src, dst):
-    """Preserve failures and condition effort comparisons on both poses passing."""
-    raw = load(src / "reserve/reserve/metrics.json", 480)
-    groups, rows = {}, []
-    for key, r in raw.items():
-        case, arm = key.split("_")
-        t = r["test"]
-        kind, p = r["plant"], r["percent"]
-        bare = kind == "stock"
-        plant = "damped" if kind == "active" else kind
-        shared = raw[case + "_stock000"]
-        if (
-            t["seed"] != 60095417 + 101 * int(case)
-            or t["springs"] != (kind == "passive")
-            or t["system"] != ("stock" if bare else "spiral")
-            or t["duration"] != 30
-            or t["thumb"] != 0.5
-            or t["control"] != "capped"
-            or any(
-                t[k] != shared["test"][k] for k in t if k not in ("springs", "system")
-            )
-            or arm != f"{kind}{p:03}"
-            or any(r[k] != shared[k] for k in ("initial_sha256", "reference_sha256"))
-            or r["close_sha256"] != raw[f"{case}_{plant}000"]["close_sha256"]
-            or r["external"]
-            or r["actuator_replay_error_Nm"] > 1e-10
-        ):
-            raise ValueError(f"Wrong matched hold setup for {key}")
-        effort = np.array(r["active_peak_Nm"])
-        if (
-            np.any(effort > 0.0) != (kind == "active")
-            or effort[[3, 5, 6, 7, 8, 17]].any()
-        ):
-            raise ValueError(f"Unexpected emulation term for {key}")
-        groups.setdefault(arm, {})[case] = r
-        rows.append(
-            {
-                "case": case,
-                "arm": arm,
-                "policy": kind,
-                "percent": p,
-                **pick(t, ("seed", "mass", "mu", "radius", "wrist", "solver")),
-                **pick(
-                    r,
-                    (
-                        "initial_sha256",
-                        "reference_sha256",
-                        "close_sha256",
-                        "retained",
-                        "aligned",
-                        "opened",
-                        "released",
-                        "travel_axis",
-                        "max_joint",
-                    )
-                    + RESERVE,
-                ),
-                **{
-                    f"rms_{j:02}_Nm": value for j, value in enumerate(r["motor_rms_Nm"])
-                },
-                **{f"emulation_{j:02}_Nm": value for j, value in enumerate(effort)},
-            }
-        )
-    save(dst, "reserve", rows)
-    summaries, comparisons = {}, {}
-    for arm, block in groups.items():
-        if len(block) != 48:
-            raise ValueError("Incomplete matched hold study")
-        batch = list(block.values())
-        aligned = [v for v in batch if v["aligned"]]
-        summaries[arm] = {
-            "n": len(batch),
-            **{
-                k: sum(v[k] for v in batch)
-                for k in ("aligned", "retained", "released", "opened")
-            },
-            **{
-                k + "_events": sum(v[k] > 1e-6 for v in batch)
-                for k in (
-                    "travel_excess_deg",
-                    "firmware_violations",
-                    "feed_clips",
-                    "saturated",
-                )
-            },
-            "pose_ok": summarize(aligned, RESERVE) if aligned else None,
-        }
-    # The last two comparisons change retention and are explicitly exploratory.
-    tests = (
-        [("active000", "passive000")]
-        + [
-            (f"{base}{p:03}", f"passive{p:03}")
-            for p in (0, 50, 100)
-            for base in ("stock", "damped")
-        ]
-        + [("stock050", "passive000"), ("stock100", "passive000")]
-    )
-    for a, b in tests:
-        ids = sorted(
-            k for k in groups[a] if groups[a][k]["aligned"] and groups[b][k]["aligned"]
-        )
-        common = [{k: groups[arm][k] for k in ids} for arm in (a, b)]
-        comparisons[a + "_to_" + b] = {
-            "cases": ids,
-            **(
-                {k: compare(*common, k, reduction=True) for k in RESERVE_COSTS}
-                if ids
-                else {}
-            ),
-        }
-    return {"arms": summaries, "comparisons": comparisons}
 
 
 RELEASE = (
@@ -1134,6 +949,9 @@ def main():
         "coupling": loaded(src, dst),
         "release": releases(src, dst),
         "reserve": reserve(src, dst),
+        "sizing": sizing(src, dst),
+        "clearance": clearance(src, dst),
+        "buffer": buffer(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),

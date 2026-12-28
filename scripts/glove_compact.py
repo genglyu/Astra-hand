@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from glove_accuracy import STEP, Case, calibration, program, reference_model, simulate
 from glove_export import REPO, pack_tree, save_package, validate_tree
-from glove_hysteresis import Spiral, nominal
+from glove_hysteresis import Spiral, reference
 from glove_inverse import HandTree
 from glove_isolation import OUT
 from glove_servo import BALANCED, CAPPED
@@ -80,9 +80,11 @@ def checked_profile(path):
     return law
 
 
-def export(dest, *, identified=None, unit_seed=None):
-    custom = identified is not None
-    if unit_seed is not None and not custom:
+def export(dest, *, identified=None, unit_seed=None, sizing=None):
+    custom = identified is not None or sizing is not None
+    if identified is not None and sizing is not None:
+        raise ValueError("Do not rescale a measured table")
+    if unit_seed is not None and identified is None:
         raise ValueError("A virtual bench unit needs a separately identified profile")
     if custom and dest.resolve() == DEST.resolve():
         raise ValueError("Choose a separate --dest for an identified unit")
@@ -99,7 +101,16 @@ def export(dest, *, identified=None, unit_seed=None):
         }
         if any(f.name not in allowed or f.is_symlink() for f in dest.iterdir()):
             raise ValueError("Use a dedicated directory for each replay package")
-    law = checked_profile(identified) if custom else nominal("memory", 1.0)
+    config = Spiral()
+    if sizing is not None:
+        from glove_balance import absolute
+
+        config = Spiral(ratios=absolute(sizing))
+    law = (
+        checked_profile(identified)
+        if identified is not None
+        else reference(config, 1.0)
+    )
     dest.mkdir(parents=True, exist_ok=True)
     m, _ = reference_model(True)
     tables = pack_tree(m)
@@ -123,7 +134,13 @@ def export(dest, *, identified=None, unit_seed=None):
         "joints": [m.joint(i).name for i in range(22)],
         "tests": {},
     }
-    if custom:
+    if sizing is not None:
+        manifest["sizing"] = {
+            "sha256": hashlib.sha256(sizing.read_bytes()).hexdigest(),
+            "joints": law["joints"].tolist(),
+            "absolute_scale": config.ratios,
+        }
+    if identified is not None:
         manifest["fit"] = {
             "sha256": hashlib.sha256(identified.read_bytes()).hexdigest(),
             "virtual_bench_seed": unit_seed,
@@ -171,8 +188,8 @@ def export(dest, *, identified=None, unit_seed=None):
         if balanced:
             name += "_balanced"
         # Never use the fitted controller table as its own test plant.
-        options = {"spiral": Spiral()}
-        if custom:
+        options = {"spiral": config}
+        if identified is not None:
             from glove_hysteresis import plant
 
             if unit_seed is None:
@@ -227,5 +244,15 @@ if __name__ == "__main__":
         type=int,
         help="Synthetic bench plant seed, for reproducing tests only",
     )
+    p.add_argument(
+        "--sizing",
+        type=Path,
+        help="Nominal table with individual Wave spring strength settings",
+    )
     args = p.parse_args()
-    export(args.dest, identified=args.identified, unit_seed=args.unit_seed)
+    export(
+        args.dest,
+        identified=args.identified,
+        unit_seed=args.unit_seed,
+        sizing=args.sizing,
+    )

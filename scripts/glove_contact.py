@@ -250,6 +250,10 @@ def prepare(c):
         ratios = getattr(c, "ratios", None)
         tab["law"] = size_elements(tab["law"], ratios)
         physical = plant(case, cfg, damper, thumb=thumb, springs=springs, ratios=ratios)
+        if getattr(c, "buffer", False):
+            from glove_hysteresis import StopBuffer
+
+            physical = StopBuffer(physical)
     if c.system == "torsion":
         damper = getattr(c, "damper", 1.0)
         tab["law"] = torsion_profile(damper)

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 import glove_accuracy as tracking
 import mujoco as mj
 import numpy as np
+from glove_balance import absolute, solution, weights
 from glove_bus import arrivals
 from glove_compact import checked_profile
 from glove_contact import Test, cases, prepare, simulate
@@ -15,7 +16,16 @@ from glove_control import Glove
 from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
-from glove_hysteresis import Spiral, damping_only, nominal, table, thumb_variant
+from glove_hysteresis import (
+    Spiral,
+    StopBuffer,
+    damping_only,
+    nominal,
+    plant,
+    size_elements,
+    table,
+    thumb_variant,
+)
 from glove_identify import FIELDS, history, identify, pack, read
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
@@ -239,6 +249,60 @@ class SpringTests(unittest.TestCase):
         seq.update(y, CUT + 2, seq.nominal.copy())
         np.testing.assert_array_equal(np.flatnonzero(seq.emulated - before), [9])
         np.testing.assert_array_equal(seq.emulated[[3, 5, 6, 7, 8, 17]], 0.0)
+
+    def test_stop_buffer_is_local_conservative_and_passive(self):
+        h = 1e-7
+        law = StopBuffer
+        self.assertEqual(law.torque(law.travel), 0.0)
+        self.assertEqual(law.torque(-1.0), law.moment)
+        for angle in np.linspace(-0.01, 2 * law.travel, 83):
+            derivative = (law.energy(angle + h) - law.energy(angle - h)) / (2 * h)
+            self.assertAlmostEqual(law.torque(angle), -derivative, places=8)
+            self.assertGreaterEqual(law.energy(angle), 0)
+        m, _ = tracking.reference_model(True)
+        self.assertEqual(m.jnt_range[law.axis, 0], 0.0)
+        a, b = mj.MjData(m), mj.MjData(m)
+        ref = Glove(nominal("memory", 1.0), viscous=1)
+        pad = StopBuffer(Glove(nominal("memory", 1.0), viscous=1))
+        for q in (0.004, 0.0, 0.015, 0.02, 0.01):
+            a.qpos[:] = b.qpos[:] = EXTENDED
+            a.qpos[law.axis] = b.qpos[law.axis] = q
+            a.qfrc_passive[:] = b.qfrc_passive[:] = 0
+            ref.passive(m, a)
+            pad.passive(m, b)
+            np.testing.assert_allclose(
+                b.qfrc_passive - a.qfrc_passive,
+                np.eye(22)[law.axis] * law.torque(q),
+                atol=1e-15,
+            )
+            np.testing.assert_array_equal(ref.bristle, pad.base.bristle)
+
+    def test_individual_strengths_and_calibration_order(self):
+        scale = np.array(absolute())
+        self.assertEqual(len(scale), 16)
+        self.assertGreaterEqual(min(scale), 0.125)
+        current = nominal("memory", 1)
+        sized = size_elements(current, scale)
+        for k in ("Ns", "width", "joints", "initial"):
+            np.testing.assert_array_equal(current[k], sized[k])
+        np.testing.assert_array_equal(
+            sized["plateau"], current["plateau"] * scale[None, :]
+        )
+        case = tracking.Case()
+        a = plant(case, Spiral(ratios=absolute()), 1)
+        b = plant(case, Spiral(), 1, thumb=0.5, ratios=weights())
+        for k in ("effort", "plateau", "energy", "damping", "bristle"):
+            np.testing.assert_array_equal(getattr(a, k), getattr(b, k))
+        with self.assertRaises(ValueError):
+            size_elements(current, scale[:-1])
+        with self.assertRaises(ValueError):
+            plant(case, Spiral(ratios=absolute()), 1, thumb=0.5)
+        # Changing one joint's statistics cannot change a neighbor's setting.
+        z = np.zeros(16)
+        np.testing.assert_array_equal(solution(z, z), np.full(16, 0.5))
+        for i in range(16):
+            change = solution(np.eye(16)[i], z)
+            np.testing.assert_array_equal(np.flatnonzero(change != 0.5), [i])
 
     def test_spiral_cut(self):
         c = Cycle(

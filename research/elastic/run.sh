@@ -191,10 +191,49 @@ case "${1:-smoke}" in
     size-fit)
         .venv/bin/python -B scripts/glove_balance.py train --jobs "$workers"
         ;;
+    size-edge)
+        ./run.sh glove-compact --sizing models/glove/reserve.json \
+            --dest outputs/glove/clamped/preload/torsion/fit/controller
+        ;;
+    size-debug)
+        .venv/bin/python -B scripts/glove_balance.py counterexample --n 64 --jobs "$workers"
+        ;;
+    size-release)
+        .venv/bin/python -B scripts/glove_balance.py release --seed 19276548 --n 64 --jobs "$workers"
+        ;;
+    size-motion)
+        sizing=(--sizing models/glove/reserve.json --cap)
+        for model in linear elastic memory; do
+            precision_trial sized_"$model" "$model" challenge 512 34257931 "${sizing[@]}"
+        done
+        precision_trial sized_memory memory isolate 16 34257932 "${sizing[@]}"
+        precision_trial sized_memory memory edge 96 34257933 "${sizing[@]}"
+        precision_trial sized_memory memory dwell 1 34257934 "${sizing[@]}"
+        ;;
     size-test)
         .venv/bin/python -B scripts/glove_balance.py verify --n 64 --jobs "$workers"
         for phase in tangent long off; do
             .venv/bin/python -B scripts/glove_balance.py "$phase" --n 16 --jobs "$workers"
+        done
+        ;;
+    buffer-pilot)
+        .venv/bin/python -B scripts/glove_buffer.py pilot --jobs "$workers"
+        ;;
+    buffer-check)
+        .venv/bin/python -B scripts/glove_buffer.py confirm --jobs "$workers"
+        ;;
+    duration)
+        .venv/bin/python -B scripts/glove_duration.py --jobs "$workers"
+        ;;
+    size-fingers)
+        for setup in plain buffered; do
+            hardware=(--fitted)
+            if [[ $setup == buffered ]]; then hardware+=(--buffer); fi
+            for policy in seated pad; do
+                ./run.sh glove-coupling --system spiral --policy "$policy" --run "${setup}_$policy" \
+                    --n 12 --seed 50937417 --jobs "$workers" --control capped \
+                    --all-axes --both-directions --damper 1 --dwell-ms 5700 "${hardware[@]}"
+            done
         done
         ;;
     retention)
@@ -221,5 +260,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|size-edge|size-debug|size-release|buffer-pilot|buffer-check|size-fingers|duration|hold' >&2; exit 2 ;;
 esac
