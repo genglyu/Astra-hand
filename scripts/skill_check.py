@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import skill_coins
+import skill_pairs
 import skill_trials
 from skill_audit import FAULTS
 from skill_entry import automatic
@@ -150,6 +151,7 @@ def check(root):
     check_return(root)
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
+    pairs = skill_pairs.check(root)
     before = [r for r in primary if r["mode"] == "predict"]
     by_id = {r["id"]: r for r in before}
     metadata = json.loads((root / "metrics.json").read_text())
@@ -199,8 +201,10 @@ def check(root):
         )
 
     # IDs are local to each experiment. Compare the physical conditions.
-    conditions = {json.dumps(r["sample"], sort_keys=True) for r in before + coins}
-    assert len(conditions) == len(before) + len(coins) // 2
+    conditions = {
+        json.dumps(r["sample"], sort_keys=True) for r in before + coins + pairs
+    }
+    assert len(conditions) == len(before) + len(coins) // 2 + len(pairs) // 2
     rows = [json.loads(line) for line in (root / "auto.jsonl").read_text().splitlines()]
     assert len(rows) == 12
     for seed, row in enumerate(rows):
