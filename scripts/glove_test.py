@@ -202,6 +202,36 @@ class SpringTests(unittest.TestCase):
         g.torque(y, v)
         self.assertGreater(g.bristle[1, j], 0.0)
 
+    def test_matched_load_accepts_one_separate_pair_of_spring_models(self):
+        from glove_mixed import controller, mixed_hand
+        from glove_reopen import conditions
+
+        c = conditions(next(block("cylinder", 1, 4441))[1], "powered", 100, False)
+        c = replace(c, spring=1.0, scatter=0.0, viscous=0.0, thumb=1.0, ratios=None)
+        unit = Glove(mixed_hand(3), viscous=1.0)
+        ref = controller(3, "nominal")
+        for setup, estimated, physical in (
+            (c, None, unit),
+            (c, ref, None),
+            (replace(c, system="stock"), ref, unit),
+            (replace(c, ratios=weights()), ref, unit),
+            (replace(c, springs=False), ref, unit),
+            (c, {**ref, "joints": ref["joints"][::-1]}, unit),
+        ):
+            with self.assertRaises(ValueError):
+                prepare(setup, reference_law=estimated, test_spring=physical)
+        tab, _, _, actual = prepare(c, reference_law=ref, test_spring=unit)
+        self.assertIs(tab["law"], ref)
+        self.assertIs(actual.base, unit)
+        self.assertFalse(np.array_equal(ref["Nm"], unit.effort))
+        # Nominal coefficients must agree with the old scaled design.
+        expected = prepare(replace(c, thumb=0.5, ratios=weights()))[0]["law"]
+        for k, arr in expected.items():
+            np.testing.assert_array_equal(arr, ref[k])
+        unit.torque(np.zeros(22), np.zeros(22))
+        with self.assertRaises(ValueError):
+            prepare(c, reference_law=ref, test_spring=unit)
+
     def test_split_fixed_palm_keeps_geometry_and_dynamics(self):
         from glove_paths import Mount
         from glove_rig import assembly, fixed_branches

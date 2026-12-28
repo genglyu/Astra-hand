@@ -1062,6 +1062,37 @@ def check_common_pulses(report, loaded):
 
 def check_paths(report, loaded):
     rows = data("paths", 196)
+    sample = next(
+        r
+        for r in rows
+        if r["roots"] == "both"
+        and r["policy"] == "pad"
+        and r["case"] == "014_01"
+        and r["mode"] == "normal"
+    )
+    example = data("path_trace", 3904)
+    logs = {k: np.array([float(v[k]) for v in example]) for k in example[0]}
+    np.testing.assert_array_equal(logs["ms"], np.arange(3904))
+    np.testing.assert_array_equal(logs["thumb_ref_deg"], logs["no_load_thumb_ref_deg"])
+    for key in (
+        "middle_ref_deg",
+        "no_load_middle_ref_deg",
+        "no_load_middle_deg",
+        "no_load_object_mm",
+        "no_load_middle_contact_N",
+        "no_load_middle_spring_Nm",
+        "no_load_middle_motor_Nm",
+    ):
+        assert not logs[key].any()
+    assert abs(logs["middle_deg"]).max() == float(sample["peak_other_deg"])
+    assert int(np.argmax(abs(logs["middle_deg"]))) == int(sample["peak_delay_ms"])
+    assert logs["object_mm"].max() == float(sample["delta_object_mm"])
+    np.testing.assert_allclose(
+        logs["thumb_deg"][-250:].mean(),
+        float(sample["actual_deg"]),
+        rtol=0.0,
+        atol=1e-12,
+    )
     cases = grouped(rows, "policy", "seed", "roots")
     assert {r["roots"] for r in rows} == {"shared", "both", "plant", "reference"}
     for (policy, seed, roots), batch in cases.items():
