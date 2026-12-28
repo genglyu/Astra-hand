@@ -53,7 +53,7 @@ def chart(rows):
     <figcaption>移动滑杆查看每毫秒的最大绝对差。三条曲线各自取 22 个手指轴中差值最大的一个，对应轴号可随时间改变。</figcaption>
     </figure>
     <script type="application/json" id="traceValues">{json.dumps(values, separators=(",", ":"))}</script>
-    """
+    """.rstrip()
 
 
 def panel(source, publish=None, *, pilot=False):
@@ -101,7 +101,7 @@ def panel(source, publish=None, *, pilot=False):
     <p class="accent">三次都在模拟器中驱动整机。每一步指令都改变接下来的相机画面与关节数据。</p></div></div>
     {independent(result)}
     <p class="note emplace">{links}</p></section>
-    """
+    """.rstrip()
 
 
 def independent(result):

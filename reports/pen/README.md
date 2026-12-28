@@ -21,6 +21,8 @@
 
 [独立减夹复核](../../research/pen/RELIEF.md)附[首次转动逐场观测](relief_first.csv)和[同位判断及去重结果](relief_first.json)。[端侧减夹命令](relief_edge.json)从这一批独立归档的首次转笔复算，和上面的 10 个窗口分开统计。
 
+[初握图像迟到](../../research/pen/LATE.md)另存[逐场对照](late_probe.csv)、[原场 81 的逐毫秒手指差异](late_probe_trace.csv)和[分组及重放摘要](late_probe.json)。原场为单独复现。新起姿 16 对在三种时序下各跑一遍，连同原场共 99 个完整记录，均未并入上表 3,992 场。
+
 另见[配重反转逐像素检查](pixels.json)和[缺帧补估器训练核验](probe_training.json)。前者固定相机和完整握姿，后者以原始场景为单位划分训练折和保留折。
 
 ## 读表
