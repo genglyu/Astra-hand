@@ -31,11 +31,16 @@ def measurements(c, x, r):
     expected = (
         StopBuffer.moment * z * z * (3 - 2 * z) if c.buffer else np.zeros_like(effort)
     )
+    if getattr(c, "end_stops", False):
+        upper = limits[j, 1] - q[:-1, j]
+        other = (1 - upper / StopBuffer.travel).clip(0, 1)
+        cap = min(0.13, 0.5 * r["limit"][j])
+        expected = cap * (z * z * (3 - 2 * z) - other * other * (3 - 2 * other))
     # Simulator reads the pre-integration configuration at each 1 ms step.
     np.testing.assert_allclose(effort, expected, rtol=0, atol=1e-12)
     b = r["stop"]
     out = {
-        "buffer_peak_Nm": float(effort.max()),
+        "buffer_peak_Nm": float(abs(effort).max()),
         "contact_ms": int(np.count_nonzero(effort)),
         "min_gap_deg": float(np.rad2deg(gap.min())),
         "motion_deg": float(np.rad2deg(gap.max() - gap.min())),

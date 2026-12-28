@@ -181,9 +181,88 @@ class StopBuffer:
         u = max(0.0, min(1.0, z))
         return cls.moment * cls.travel * (u**3 - 0.5 * u**4 + max(0.0, z - 1.0))
 
+    @classmethod
+    def augment(cls, law):
+        """Append one conservative row to an independently calibrated reference table."""
+        if cls.axis in law["joints"]:
+            raise ValueError("Buffer coordinate already occupied")
+        # A 1-degree legacy grid would replace the entire curved stop by a
+        # straight chord. Keep all existing knots and refine each interval.
+        steps = int(np.ceil(law["dq"] / cls.travel * 10 - 1e-10))
+        if steps > 1:
+            old = np.arange(law["Nm"].shape[1])
+            nodes = np.arange(old[-1] * steps + 1) / steps
+            law = {**law, "dq": law["dq"] / steps}
+            for key in ("Nm", "J", "drag"):
+                law[key] = np.stack([np.interp(nodes, old, row) for row in law[key]])
+        q = law["q0"] + law["dq"] * np.arange(law["Nm"].shape[1])
+        row = np.asarray([cls.torque(u) for u in q])
+        well = np.asarray([cls.energy(u) for u in q])
+        result = {
+            **law,
+            "joints": np.r_[law["joints"], cls.axis],
+            "Nm": np.vstack((law["Nm"], row)),
+            "J": np.vstack((law["J"], well)),
+            "Ns": np.r_[law["Ns"], 0.0],
+            "drag": np.vstack((law["drag"], np.zeros_like(row))),
+        }
+        if "width" in law:
+            # Nonzero denominator and no slider force at the local stop.
+            result.update(
+                width=np.column_stack((law["width"], np.ones(law["width"].shape[0]))),
+                plateau=np.column_stack(
+                    (law["plateau"], np.zeros(law["plateau"].shape[0]))
+                ),
+                initial=np.r_[law["initial"], 0.0],
+            )
+        return result
+
     def passive(self, m, d):
         self.base.passive(m, d)
         j = self.axis
         self.last[:] = self.base.last
         self.last[j] = self.torque(d.qpos[j] - m.jnt_range[j, 0])
         d.qfrc_passive[j] += self.last[j]
+
+
+class EndStops:
+    """Separable compressive reaction near each end of an assisted axis.
+
+    Independent of the simulator's own joint limits. Equal and opposite
+    signs at the two ends. No friction term and no coupling across axes.
+    """
+
+    def __init__(self, glove, m):
+        self.base = glove
+        self.axes = np.sort(np.r_[glove.indices, StopBuffer.axis])
+        if len(np.unique(self.axes)) != len(self.axes):
+            raise ValueError("Duplicate travel stop")
+        self.low, self.high = m.jnt_range[self.axes].T.copy()
+        self.cap = np.minimum(0.13, 0.5 * m.actuator_forcerange[self.axes, 1])
+        self.width = StopBuffer.travel
+        if np.any(self.high - self.low <= 2 * self.width) or np.any(self.cap <= 0):
+            raise ValueError("Invalid travel or stop effort")
+        self.last = np.zeros(22)
+
+    def normalized(self, q):
+        # Positive near the lower limit, negative near the upper limit.
+        return (
+            np.maximum(self.low + self.width - q, 0)
+            - np.maximum(q - self.high + self.width, 0)
+        ) / self.width
+
+    def torque(self, q):
+        x = np.clip(self.normalized(q), -1, 1)
+        return self.cap * x * abs(x) * (3 - 2 * abs(x))
+
+    def energy(self, q):
+        raw = abs(self.normalized(q))
+        z = np.minimum(raw, 1)
+        return self.cap * self.width * (z**3 - 0.5 * z**4 + np.maximum(0, raw - 1))
+
+    def passive(self, m, d):
+        self.base.passive(m, d)
+        u = self.torque(d.qpos[self.axes])
+        self.last[:] = self.base.last
+        self.last[self.axes] += u
+        d.qfrc_passive[self.axes] += u
