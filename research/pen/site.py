@@ -348,6 +348,8 @@ def build(root, publish=None, partial=False):
             raise ValueError("Cannot publish a partial run")
         for name in ("episodes.csv", "pickup.csv", "summary.json"):
             shutil.copyfile(base / name, folder / name)
+        if (base / "wrist.json").exists():
+            shutil.copyfile(base / "wrist.json", folder / "wrist.json")
     files = []
     for key in ("random", "mixed", "drop"):
         if key == "drop" and publish:

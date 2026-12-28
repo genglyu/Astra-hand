@@ -81,7 +81,8 @@ case "${1:-help}" in
         research/pen/grips.sh "${2:-all}"
         ;;
     relief-clock)
-        "$py" research/pen/relief_clock.py "$OUT/response/relieve_device"
+        shift
+        "$py" research/pen/relief_clock.py "$OUT/response/relieve_device" "$@"
         ;;
     relief-edge)
         batch="${2:-response}"
@@ -151,6 +152,11 @@ case "${1:-help}" in
         scope=()
         if [[ "$1" != evidence ]]; then scope=("--$1"); fi
         "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence" "${scope[@]}"
+        "$py" scripts/desk_wrist.py --root "$OUT"
+        python3 research/pen/validate.py "$OUT/evidence"
+        ;;
+    wrist)
+        "$py" scripts/desk_wrist.py --root "$OUT"
         python3 research/pen/validate.py "$OUT/evidence"
         ;;
     site)
@@ -167,13 +173,13 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   validate [FOLDER]   check the published paired CSVs using standard Python
   setup               provision the frozen models and simulation dependencies
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
-  relief-clock        pace the response replay at 1 kHz on two Linux CPU cores
+  relief-clock [--out FOLDER]    pace the response replay at 1 kHz on two Linux CPU cores
   relief-edge [response|relief]    check the optional relief correction from saved RGB and angles
   pair --x-mm X --y-mm Y --yaw-deg A   one custom matched pair (see pair --help)
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | sweep [ARM] | relief [ARM] | grips [ARM] | fit | probe [ARM]
-  film | grip-film | media | pixels | pixels-check | load-check | core | survey | evidence | site
+  film | grip-film | media | wrist | pixels | pixels-check | load-check | core | survey | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

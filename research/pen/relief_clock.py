@@ -7,6 +7,7 @@ import os
 import platform
 import sys
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter_ns, sleep
 
@@ -140,7 +141,13 @@ def stats(path, frames, mode):
     }
 
 
-def benchmark(folder):
+def host_snapshot():
+    return {"time_utc": datetime.now(UTC).isoformat(), "load_1_5_15": os.getloadavg()}
+
+
+def benchmark(folder, output=None):
+    output = folder if output is None else output
+    output.mkdir(parents=True, exist_ok=True)
     config = json.loads((folder / "manifest.json").read_text())
     assert config["batch"] == "response" and len(config["archives"]) == 10
     cpus = sorted(os.sched_getaffinity(0))[:2]
@@ -157,6 +164,8 @@ def benchmark(folder):
     assert digest(Path(correction.__file__)) == receipt["pass_delay_sha256"]
     record = {
         "platform": platform.machine(),
+        "logical_cores": os.cpu_count(),
+        "start": host_snapshot(),
         "python": sys.version.split()[0],
         "numpy": np.__version__,
         "cpus": cpus,
@@ -201,10 +210,11 @@ def benchmark(folder):
         record[mode] = stats(p, f, mode)
         print(mode, record[mode])
     assert {"torch", "mujoco", "scipy"}.isdisjoint(sys.modules)
-    path = folder / "clock.npz"
+    record["end"] = host_snapshot()
+    path = output / "clock.npz"
     np.savez_compressed(path, **traces)
     record["traces_sha256"] = digest(path)
-    (folder / "clock.json").write_text(
+    (output / "clock.json").write_text(
         json.dumps(record, indent=2, allow_nan=False) + "\n"
     )
 
@@ -214,4 +224,6 @@ if __name__ == "__main__":
         raise RuntimeError("Replay verification must be enabled")
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
-    benchmark(p.parse_args().folder)
+    p.add_argument("--out", type=Path)
+    args = p.parse_args()
+    benchmark(args.folder, args.out)

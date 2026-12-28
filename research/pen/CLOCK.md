@@ -11,11 +11,18 @@
 
 ## 运行
 
-准备同一批归档并执行 `research/pen/run.sh relief-edge response`，再运行 `taskset --cpu-list 2,4 nice -n 5 research/pen/run.sh relief-clock`。可选择其他可用的两个 CPU 核。逐毫秒时序及摘要保存在 `$OUT/response/relieve_device`。不同负载和频率调整会改变实测耗时。
+准备同一批归档并执行 `research/pen/run.sh relief-edge response`，再运行 `taskset --cpu-list 2,4 nice -n 5 research/pen/run.sh relief-clock`。可选择其他可用的两个 CPU 核。逐毫秒时序及摘要保存在 `$OUT/response/relieve_device`。不同负载和频率调整会改变实测耗时。按相同配置复跑时，可保持 `OUT` 指向原始传感记录，并另设时序输出目录。
+
+```bash
+target=$(mktemp -d outputs/v5/clock-repeat.XXXXXXXX)
+taskset --cpu-list 2,4 nice -n 5 research/pen/run.sh relief-clock --out "$target"
+```
+
+新版入口额外写入测试起止的 UTC 时间、主机逻辑核数和 1、5、15 分钟系统负载。未改变循环、调度或输入。
 
 ## 实测
 
-本次使用 Moying5090 的 Intel Core Ultra 9 285K，逻辑核 2 和 4，普通 Linux 进程、nice 5、Python 3.14.4、NumPy 2.5.5。主机同时运行物理仿真。每种方案的 34,400 次指令和视觉预判与各自原始录包的最大差都为 0。下表以每个控制时刻的**绝对计划时间**为零，命令就绪包含进程唤醒和通信。
+本次使用 Moying5090 的 Intel Core Ultra 9 285K，逻辑核 2 和 4，普通 Linux 进程、nice 5、Python 3.14.4、NumPy 2.5.5。主机同时运行物理仿真。24 个逻辑核，主机在 2026 年 12 月 28 日 UTC 12:46:20 和 12:50:02 的 1、5、15 分钟系统平均负载分别为 22.10 / 20.48 / 21.49 和 34.64 / 26.93 / 23.77。这是测试前后的快照，没有测量每次迟发的原因。每种方案的 34,400 次指令和视觉预判与各自原始录包的最大差都为 0。下表以每个控制时刻的**绝对计划时间**为零，命令就绪包含进程唤醒和通信。
 
 | 调度 | 就绪中位数 | 就绪 P99 | 最慢一次 | 超过 1 ms | 其中有图像 | 超过 3 ms |
 |---|---:|---:|---:|---:|---:|---:|
