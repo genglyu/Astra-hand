@@ -3,6 +3,7 @@
 import argparse
 
 import numpy as np
+from desk_diagnostics import incidents, tradeoff
 from desk_readout import collect
 from desk_score import (
     FIELDS,
@@ -206,6 +207,8 @@ def evaluate(folder, scope):
         }
     if packets:
         entry["direction_failures"] = direction_failures(rows, packets, r)
+        entry["timing"] = incidents(packets, rows, r)
+        entry["abstention"] = tradeoff(fields, rows, spins, r, packets)
         target = labels(folder, rows, packets)
         entry["pose"], entry["reversals"] = pose_scores(packets, r, target)
         entry["reversal_cases"] = len({item["id"] for item in entry["reversals"]})

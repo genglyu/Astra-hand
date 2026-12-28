@@ -217,6 +217,122 @@
         ]
       }
     ],
+    "timing": {
+      "sensor": {
+        "affected_cases": 1,
+        "wrong_ticks": 7,
+        "later_correct": 1,
+        "last_emitted_wrong": 0,
+        "longest_bad_run_ticks_within_one_round": 7,
+        "first_wrong_at_age_40_or_less": 1,
+        "phases": {
+          "initial": {
+            "issued": 6,
+            "wrong": 1,
+            "wrong_ticks": 6
+          },
+          "first_arc": {
+            "issued": 8,
+            "wrong": 1,
+            "wrong_ticks": 1
+          },
+          "after_update": {
+            "issued": 8,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 8,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 10,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      },
+      "memory": {
+        "affected_cases": 0,
+        "wrong_ticks": 0,
+        "later_correct": 0,
+        "last_emitted_wrong": 0,
+        "longest_bad_run_ticks_within_one_round": 0,
+        "first_wrong_at_age_40_or_less": 0,
+        "phases": {
+          "initial": {
+            "issued": 0,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "first_arc": {
+            "issued": 3,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "after_update": {
+            "issued": 4,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "brake": {
+            "issued": 4,
+            "wrong": 0,
+            "wrong_ticks": 0
+          },
+          "later_turns": {
+            "issued": 4,
+            "wrong": 0,
+            "wrong_ticks": 0
+          }
+        }
+      }
+    },
+    "abstention": {
+      "observed": 10,
+      "memory_silent": 6,
+      "all_segments_locked": 5,
+      "locked_but_other_properties_available": 5,
+      "locked_revision_over_threshold": 2,
+      "of_which_wrong": 0,
+      "silent_with_sensor_correct_only": 5,
+      "silent_with_sensor_errors": 1,
+      "silent_with_sensor_also_silent": 0,
+      "stop_failures": {
+        "old_angles": {
+          "missed_after_abstention": 2,
+          "prior_invalid_only": [
+            0,
+            144
+          ],
+          "false_local": []
+        },
+        "rgb": {
+          "missed_after_abstention": 7,
+          "prior_invalid_only": [
+            0
+          ],
+          "false_local": []
+        },
+        "fusion": {
+          "missed_after_abstention": 4,
+          "prior_invalid_only": [
+            0
+          ],
+          "false_local": [
+            {
+              "id": 144,
+              "round": 2,
+              "also_invalid_prefix": true,
+              "reasons": [
+                "com_span"
+              ]
+            }
+          ]
+        }
+      }
+    },
     "pose": {
       "20": {
         "settle": {
