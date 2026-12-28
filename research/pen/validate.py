@@ -106,7 +106,15 @@ def check_desk(label, rows, stats):
         stop = (
             label in ("stop", "sweep/sensor")
             or label.startswith(
-                ("response/", "grips/", "probe/", "corner_spin/", "relief/", "late/")
+                (
+                    "response/",
+                    "grips/",
+                    "probe/",
+                    "corner_spin/",
+                    "relief/",
+                    "late/",
+                    "hold/",
+                )
             )
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
@@ -141,7 +149,7 @@ def check_desk(label, rows, stats):
                     "sweep/planned",
                     "sweep/sensor",
                 )
-        if label.startswith(("sweep/", "relief/", "late/")):
+        if label.startswith(("sweep/", "relief/", "late/", "hold/")):
             check_landings(a, s["landing"])
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
@@ -725,6 +733,18 @@ def validate(folder, partial=False):
         from late_check import validate_late
 
         validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast)
+    if any(folder.glob("hold_*.*")):
+        from hold_check import validate_hold
+
+        validate_hold(
+            folder,
+            runs,
+            pickup,
+            same_initial,
+            check_desk,
+            check_contrast,
+            check_first_decisions,
+        )
     if "response" in meta:
         check_response(runs, meta["response"])
     if "corner_spin" in meta:

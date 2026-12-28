@@ -125,6 +125,11 @@ def records(folder, cfg):
         for j, event in enumerate(events):
             tested = j == 0 and cfg["timing"] != "ontime"
             assert ("probe_timing" in event) == tested
+            if tested and cfg["timing"] == "hold":
+                from desk_hold import check_window
+
+                check_window(event)
+                continue
             if tested:
                 clock = event["probe_timing"]
                 assert clock["mode"] == cfg["timing"] and clock["arrivals"] == [

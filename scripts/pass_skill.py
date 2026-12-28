@@ -124,11 +124,16 @@ class Exchange(Motion):
 
             ctrl.agent = LoadController(net)
         clock = None
-        if timing is not None:
+        hold = timing == "hold"
+        if hold:
+            from pass_hold import HoldClock
+
+            clock = HoldClock(ctrl, net, observer, self.calibration)
+        elif timing is not None:
             from pass_late import CameraClock
 
             clock = CameraClock(ctrl, timing)
-        duration = PROBE + END
+        duration = PROBE + END + (FRAME if hold else 0)
         u = support_rows(io.current, duration)
         if takeoff:
             path = self.route.depart
@@ -149,14 +154,18 @@ class Exchange(Motion):
             packet = io.feedback()
             if t >= duration - 40:
                 monitor.observe(io.current[self.v], packet.q[self.v], packet.dq[self.v])
-            action = ctrl.update(t, packet.q[self.v])
+            action = (clock if hold else ctrl).update(t, packet.q[self.v])
             u[t, self.v] = U0 if action is None else action
             io.send(u[t], velocity[t], accel[t])
+        if hold:
+            assert clock.window.shift == FRAME
+            ctrl = clock.window.active
         pre = sum(
             int(np.isfinite(v).all()) for j, v in ctrl.frames.items() if j < PROBE
         )
         return {
             "probe_valid": pre,
+            **({"probe_ms": PROBE + FRAME} if hold else {}),
             **({"probe_timing": clock.info()} if clock is not None else {}),
             **({"calibration": ctrl.info()} if self.calibration else {}),
             "readable": sum(int(np.isfinite(v).all()) for v in ctrl.frames.values()),
