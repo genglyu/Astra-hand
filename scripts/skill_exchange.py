@@ -277,7 +277,9 @@ def cycle_score(sample, m, tape, log, times, clips):
     return result
 
 
-def policy_for(correct, early, cycle, resume=None, refine=False):
+def policy_for(
+    correct, early, cycle, resume=None, refine=False, fusion=False, balance=False
+):
     if resume:
         from skill_continue import EarlyNext, NextPass
 
@@ -287,11 +289,15 @@ def policy_for(correct, early, cycle, resume=None, refine=False):
 
         policy = (EarlyReturn if early else Return)(correct)
     else:
-        if refine:
-            raise ValueError("The alternate outline fit applies only to the return")
+        if refine or fusion or balance:
+            raise ValueError("These options apply only to the return")
         return (Approach if early else Exchange)(correct)
     if refine:
         policy.log["refine"] = True
+    if fusion:
+        policy.log["fusion"] = True
+    if balance:
+        policy.log["balance"] = True
     return policy
 
 
@@ -315,6 +321,8 @@ def recorded_policy(report):
         "return" in log,
         continuation(log),
         log.get("refine", False),
+        log.get("fusion", False),
+        log.get("balance", False),
     )
 
 
@@ -328,10 +336,19 @@ def assess(sample, m, tape, log, times, clips):
 
 
 def run(
-    sample, eyes, *, correct=True, early=False, cycle=False, resume=None, refine=False
+    sample,
+    eyes,
+    *,
+    correct=True,
+    early=False,
+    cycle=False,
+    resume=None,
+    refine=False,
+    fusion=False,
+    balance=False,
 ):
     cycle = cycle or resume is not None
-    policy = policy_for(correct, early, cycle, resume, refine)
+    policy = policy_for(correct, early, cycle, resume, refine, fusion, balance)
     dev = Drive(sample, policy.plan.robot, eyes, middle=True)
     clips = {}
 
@@ -545,6 +562,16 @@ def main():
     )
     p.add_argument("--slippery", action="store_true")
     p.add_argument(
+        "--balance",
+        action="store_true",
+        help="blend the loaded left hand to the old donor preload while the right approaches",
+    )
+    p.add_argument(
+        "--fusion",
+        action="store_true",
+        help="fit simultaneous wrist outlines jointly if the standard return gate is uncertain",
+    )
+    p.add_argument(
         "--refine",
         action="store_true",
         help="use the existing constrained silhouette fit on uncertain return images",
@@ -577,11 +604,13 @@ def main():
         p.error("--index requires a nonnegative number and --seed")
     if args.resume:
         args.cycle = True
-    if args.refine and not args.cycle:
-        p.error("--refine requires --return or --continue")
+    if (args.refine or args.fusion or args.balance) and not args.cycle:
+        p.error("the return options require --return or --continue")
     if args.empty:
         if (
             args.refine
+            or args.fusion
+            or args.balance
             or (args.resume and args.resume != "brake")
             or args.check
             or args.audit
@@ -633,6 +662,8 @@ def main():
         key += "_still" if args.still else "_servo"
         key += "_return" if args.cycle else ""
         key += "_refined" if args.refine else ""
+        key += "_fusion" if args.fusion else ""
+        key += "_balanced" if args.balance else ""
         key += "_" + args.resume if args.resume else ""
         path = args.record or args.out / key
         if args.check or args.record:
@@ -641,6 +672,8 @@ def main():
             if not args.record:
                 assert args.resume == continuation(report["policy"])
                 assert args.refine == report["policy"].get("refine", False)
+                assert args.fusion == report["policy"].get("fusion", False)
+                assert args.balance == report["policy"].get("balance", False)
                 assert args.cycle == cycle and args.early == (
                     "standoff_mm" in report["policy"]
                 )
@@ -669,6 +702,8 @@ def main():
                     cycle=cycle,
                     resume=args.resume,
                     refine=args.refine,
+                    fusion=args.fusion,
+                    balance=args.balance,
                 )
                 save(path, report, tape)
             record = {"report": report}
