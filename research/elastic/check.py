@@ -432,6 +432,207 @@ def check_mixed_load(report):
                 assert float(r["hold_Nm2s"]) == 0.0
 
 
+def check_restore(report):
+    from glove_mixed_report import (
+        RESTORE_FIELDS,
+        RESTORE_GROUPS,
+        RESTORE_REF,
+        compared_to,
+    )
+
+    rows = data("restore_pairs", 2088)
+    previous = {(v["index"], v["mode"]): v for v in data("mixed_load", 432)}
+    checks = report["restore"]
+    summaries = {(r["group"], r["rule"]): r for r in data("restore_summary", 17)}
+    assert checks.keys() == RESTORE_GROUPS.keys()
+    by_case = grouped(rows, "group", "index", "mode")
+    assert len(by_case) == 504
+    for group, (n, seed) in RESTORE_GROUPS.items():
+        methods = set(RESTORE_REF)
+        if group in ("validation", "final"):
+            methods.remove("planned")
+        if group == "final":
+            methods.remove("buffer")
+        assert set(checks[group]) == methods
+        for i in range(n):
+            reference = previous[str(i % 18), "chosen"]
+            for mode in ("sudden", "fade"):
+                batch = by_case[group, str(i), mode]
+                arms = {v["rule"]: v for v in batch}
+                assert set(arms) == methods and len(batch) == len(methods)
+                original = arms["advance"]
+                if group == "reviewed":
+                    v = previous[str(i), mode]
+                    for k in original.keys() & v.keys():
+                        assert original[k] == v[k], (i, mode, k)
+                for k in ("unit_sha256", "controller_sha256"):
+                    assert original[k] == reference[k]
+                for k in (
+                    "unit_sha256",
+                    "controller_sha256",
+                    "initial_sha256",
+                    "noise_sha256",
+                    "drive_sha256",
+                    "posture_sha256",
+                    "before_restore_N",
+                    "dark_peak_N",
+                    "onset_dark_ms",
+                    "before_restore_ms",
+                    "aligned",
+                    "retained",
+                    "rotation_deg",
+                    "drift_mm",
+                ):
+                    assert len({a[k] for a in batch}) == 1
+                for arm, v in arms.items():
+                    assert int(v["seed"]) == seed + i * 101 and int(v["unit"]) == i % 18
+                    assert v["compared_to"] == compared_to(group, arm)
+                    base = arms[v["compared_to"]]
+                    changes = np.array(
+                        [float(v[f"change_{j:02}_deg"]) for j in range(22)]
+                    )
+                    assert (
+                        min(changes) >= 0
+                        and max(changes)
+                        <= (1 if v["compared_to"] != "advance" else 4) + 1e-9
+                    )
+                    if v["compared_to"] != "advance":
+                        assert not np.any(changes[[3, 5, 6, 7, 8]])
+                    if not np.any(changes):
+                        for k in (
+                            "ref_sha256",
+                            "command_sha256",
+                            "release_drive_sha256",
+                            "stroke_peak_N",
+                            "travel_excess_deg",
+                        ):
+                            assert v[k] == base[k]
+                    else:
+                        assert v["ref_sha256"] != base["ref_sha256"]
+                    for k in ("off_peak_Nm", "hold_Nm2s", "external"):
+                        assert float(v[k]) == 0
+                    assert float(v["actuator_replay_error_Nm"]) < 1e-10
+                    assert float(v["travel_excess_deg"]) >= float(
+                        v["release_excess_deg"]
+                    )
+                    assert (v["aligned"] == "True") == (
+                        v["retained"] == "True"
+                        and float(v["drift_mm"]) <= 10
+                        and float(v["rotation_deg"]) <= 10
+                    )
+                    assert float(v["before_restore_N"]) <= float(v["dark_peak_N"])
+                    assert int(v["first_gt_ms"]) == 0
+                    last = int(v["last_gt_ms"])
+                    assert 0 < int(v["duration_gt_ms"]) <= last + 1
+                    assert (float(v["stroke_peak_N"]) > 0.1) == (last >= 400)
+                    assert (float(v["clear_peak_N"]) > 0.1) == (
+                        last >= int(v["clear_ms"])
+                    )
+                    peak = max(float(v[k]) for k in ("stroke_peak_N", "restore_peak_N"))
+                    assert peak == float(v["release_inter_peak_N"])
+                    assert all(
+                        float(v[k]) <= peak
+                        for k in (
+                            "thumb_index_N",
+                            "thumb_middle_N",
+                            "thumb_ring_N",
+                            "thumb_small_N",
+                            "other_pairs_N",
+                        )
+                    )
+        for method in methods:
+            batch = [v for v in rows if v["group"] == group and v["rule"] == method]
+            stats = checks[group][method]
+            assert len(batch) == stats["n"] == 2 * n
+            for key in RESTORE_FIELDS:
+                check_stats(batch, key, stats)
+            for k in ("opened", "retained", "aligned", "released"):
+                assert stats[k] == sum(v[k] == "True" for v in batch)
+            for k in (
+                "before_restore_N",
+                "restore_peak_N",
+                "stroke_peak_N",
+                "clear_peak_N",
+                "reopen_max_abs_deg",
+            ):
+                assert stats[k + "_gt"] == sum(float(v[k]) > 0.1 for v in batch)
+            assert stats["saturations"] == sum(int(r["saturated"]) > 0 for r in batch)
+            assert stats["violations"] == sum(
+                int(r["firmware_violations"]) for r in batch
+            )
+            assert stats["past_limit"] == [
+                [int(r["index"]), r["mode"]]
+                for r in batch
+                if float(r["travel_excess_deg"]) > 1e-6
+            ]
+            affected = {
+                str(j): sum(float(v[f"change_{j:02}_deg"]) > 1e-10 for v in batch)
+                for j in range(22)
+            }
+            assert stats["affected_axes"] == {k: n for k, n in affected.items() if n}
+            summary = summaries[group, method]
+            for column, key in {
+                "n": "n",
+                "held": "retained",
+                "aligned": "aligned",
+                "released": "released",
+                "opened": "opened",
+                "pre_contact": "before_restore_N_gt",
+                "restore_contact": "restore_peak_N_gt",
+                "stroke_contact": "stroke_peak_N_gt",
+                "after_load_contact": "clear_peak_N_gt",
+                "saturated": "saturations",
+                "violations": "violations",
+                "above_terminal_limit": "reopen_max_abs_deg_gt",
+            }.items():
+                assert int(summary[column]) == stats[key]
+            assert int(summary["past_limit"]) == len(stats["past_limit"])
+            for k, value in summary.items():
+                if k.startswith(("max_", "median_")):
+                    which, measure = k.split("_", 1)
+                    assert float(value) == stats[measure][which]
+
+
+def check_restore_trace(report):
+    samples = data("restore_trace", 1401)
+    assert [int(v["ms"]) for v in samples] == list(range(1401))
+    arms = {
+        r["rule"]: r
+        for r in data("restore_pairs", 2088)
+        if r["group"] == "reviewed" and r["index"] == "55" and r["mode"] == "fade"
+    }
+    for rule, goal in [("advance", 4.0), ("guard", 2.0), ("rebound", 1.0)]:
+
+        def values(field, rule=rule):
+            x = np.array([float(v[f"{rule}_{field}"]) for v in samples])
+            assert np.all(np.isfinite(x))
+            return x
+
+        observed = values("actual_deg")
+        target = values("target_deg")
+        force = values("ring_pinky_N")
+        total = values("inter_N")
+        assert np.all(observed >= 0) and np.all(observed < 6)
+        np.testing.assert_allclose(target[468], goal, atol=1e-12, rtol=0)
+        np.testing.assert_allclose(
+            target[0], float(samples[0]["advance_target_deg"]), atol=1e-12, rtol=0
+        )
+        assert not values("ring_ref_delta_deg").any()
+        assert np.all((force >= 0) & (force <= total))
+        assert np.all(values("thumb_N") <= total)
+        stats = arms[rule]
+        assert total[:400].max() == float(stats["restore_peak_N"])
+        assert total[400:].max() == float(stats["stroke_peak_N"])
+        assert np.flatnonzero(total > 0.1)[-1] == int(stats["last_gt_ms"])
+        np.testing.assert_array_equal(force[400:], total[400:])
+        assert not values("hand_load_N")[int(stats["clear_ms"]) :].any()
+        if rule == "guard":
+            assert force.argmax() == 468
+            assert observed[468] > 3
+        if rule == "rebound":
+            assert not force.any()
+
+
 def check_curves(report):
     from glove_mixed_report import AXES as ACTIVE
     from glove_mixed_report import METHODS as CHOICES
@@ -1479,6 +1680,8 @@ def main():
         check_cross,
         check_mixed,
         check_mixed_load,
+        check_restore,
+        check_restore_trace,
         check_curves,
         check_digits,
         check_bench,

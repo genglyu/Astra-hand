@@ -127,7 +127,7 @@ def render(data):
     for x, c, txt in (
         (336, TEAL, "实测角度"),
         (593, MUTED, "目标角度"),
-        (872, AMBER, "恢复驱动结束  400 ms"),
+        (872, AMBER, "正式行程起点  400 ms"),
         (1339, BLUE, "标记点  468 ms"),
     ):
         if c == MUTED:

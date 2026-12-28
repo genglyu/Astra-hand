@@ -269,3 +269,197 @@ def mixed_load(src, dst):
             )
     save(dst, "mixed_load_review", notes)
     return {"arms": budget, "reduction_pct": comparisons}
+
+
+RESTORE_FIELDS = (
+    "before_restore_N",
+    "dark_peak_N",
+    "onset_dark_ms",
+    "restore_peak_N",
+    "stroke_peak_N",
+    "clear_peak_N",
+    "last_gt_ms",
+    "duration_gt_ms",
+    "release_inter_Ns",
+    "clear_ms",
+    "normal_release_N",
+    "reopen_Nm2s",
+    "cycle_Nm2s",
+    "active_work_J",
+    "opening_rms_deg",
+    "entry_error_deg",
+    "reopen_max_abs_deg",
+    "reopen_max_pp_deg",
+    "peak_amp_deg",
+    "peak_effort_ratio",
+    "peak_speed_ratio",
+    "travel_excess_deg",
+)
+
+RESTORE_GROUPS = {
+    "reviewed": (72, 41682035),
+    "fresh": (36, 19854735),
+    "validation": (72, 32640971),
+    "final": (72, 70195613),
+}
+RESTORE_REF = {
+    "advance": "advance",
+    "planned": "advance",
+    "buffer": "advance",
+    "guard": "buffer",
+    "rebound": "guard",
+}
+
+
+def compared_to(group, rule):
+    return "advance" if group == "final" and rule == "guard" else RESTORE_REF[rule]
+
+
+def restore(src, dst):
+    """Compare matched releases. Duplicate runs must give identical outcomes."""
+    raw = src / "mixed_load"
+    details = {(r["index"], r["mode"]): r for r in load(raw / "restore.json", 144)}
+    records = {}
+    changes = [f"change_{j:02}_deg" for j in range(22)]
+    for path, count, base, variant in (
+        ("paired", 432, "advance", "planned"),
+        ("edge", 432, "advance", "buffer"),
+        ("validation", 288, "advance", "buffer"),
+        ("guard", 720, "buffer", "guard"),
+        ("replicate", 288, "advance", "guard"),
+        ("rebound", 1008, "guard", "rebound"),
+    ):
+        cases = load(raw / path / "metrics.json", count)
+        for a, b in zip(cases[::2], cases[1::2], strict=True):
+            if (a["rule"], b["rule"]) != (base, variant):
+                raise ValueError(f"Unexpected rules in {path}")
+            if any(
+                a[k] != b[k]
+                for k in (
+                    *changes,
+                    "group",
+                    "index",
+                    "mode",
+                    "unit",
+                    "seed",
+                    "posture_sha256",
+                    "drive_sha256",
+                )
+            ):
+                raise ValueError(f"Unpaired restoration {path}")
+            for v in (a, b):
+                key = (v["group"], v["index"], v["mode"], v["rule"])
+                if (
+                    v["rule"] == "advance"
+                    and v["group"] == "reviewed"
+                    and any(
+                        v[k] != x for k, x in details[v["index"], v["mode"]].items()
+                    )
+                ):
+                    raise ValueError(f"Mismatch against original recovery {key}")
+                if key in records:
+                    # change_j always refers to the two arms in the source
+                    # experiment. It may differ between repeat runs.
+                    if v is not a or any(
+                        v[k] != x for k, x in records[key].items() if k not in changes
+                    ):
+                        raise ValueError(f"Inconsistent recovery replay {key}")
+                else:
+                    if base != "advance" and v is a:
+                        raise ValueError("Missing reference comparison")
+                    records[key] = {
+                        **v,
+                        **({k: 0.0 for k in changes} if v is a else {}),
+                    }
+    rows = [
+        {"compared_to": compared_to(v["group"], v["rule"]), **v}
+        for _, v in sorted(records.items())
+    ]
+    if len(rows) != 2088:
+        raise ValueError("Wrong number of distinct releases")
+    save(dst, "restore_pairs", rows)
+    summary = []
+    result = {}
+    for group, (size, _) in RESTORE_GROUPS.items():
+        result[group] = {}
+        for method in RESTORE_REF:
+            if (method == "planned" and group in ("validation", "final")) or (
+                method == "buffer" and group == "final"
+            ):
+                continue
+            batch = [r for r in rows if r["group"] == group and r["rule"] == method]
+            if len(batch) != size * 2:
+                raise ValueError("Incomplete recovery arm")
+            result[group][method] = {
+                **summarize(batch, RESTORE_FIELDS),
+                **{
+                    k: sum(v[k] for v in batch)
+                    for k in ("opened", "retained", "aligned", "released")
+                },
+                **{
+                    k + "_gt": sum(v[k] > 0.1 for v in batch)
+                    for k in (
+                        "before_restore_N",
+                        "restore_peak_N",
+                        "stroke_peak_N",
+                        "clear_peak_N",
+                        "reopen_max_abs_deg",
+                    )
+                },
+                "saturations": sum(bool(r["saturated"]) for r in batch),
+                "violations": sum(r["firmware_violations"] for r in batch),
+                "past_limit": [
+                    [r["index"], r["mode"]]
+                    for r in batch
+                    if r["travel_excess_deg"] > 1e-6
+                ],
+                "affected_axes": {
+                    str(j): sum(r[k] > 1e-10 for r in batch)
+                    for j, k in enumerate(changes)
+                    if any(v[k] > 1e-10 for v in batch)
+                },
+            }
+            stat = result[group][method]
+            summary.append(
+                {
+                    "group": group,
+                    "rule": method,
+                    "n": len(batch),
+                    "held": stat["retained"],
+                    "aligned": stat["aligned"],
+                    "released": stat["released"],
+                    "opened": stat["opened"],
+                    "pre_contact": stat["before_restore_N_gt"],
+                    "restore_contact": stat["restore_peak_N_gt"],
+                    "stroke_contact": stat["stroke_peak_N_gt"],
+                    "after_load_contact": stat["clear_peak_N_gt"],
+                    "past_limit": len(stat["past_limit"]),
+                    "saturated": stat["saturations"],
+                    "violations": stat["violations"],
+                    "above_terminal_limit": stat["reopen_max_abs_deg_gt"],
+                    **{
+                        f"max_{k}": stat[k]["max"]
+                        for k in (
+                            "restore_peak_N",
+                            "stroke_peak_N",
+                            "travel_excess_deg",
+                            "reopen_max_abs_deg",
+                            "reopen_max_pp_deg",
+                            "peak_speed_ratio",
+                            "peak_effort_ratio",
+                        )
+                    },
+                    **{
+                        f"median_{k}": stat[k]["median"]
+                        for k in (
+                            "last_gt_ms",
+                            "release_inter_Ns",
+                            "opening_rms_deg",
+                            "clear_ms",
+                            "reopen_Nm2s",
+                        )
+                    },
+                }
+            )
+    save(dst, "restore_summary", summary)
+    return result
