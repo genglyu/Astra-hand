@@ -18,6 +18,7 @@
 | 随机桌面进入指夹起姿 | [单手牌与币](reports/skills/entry.mp4) · [低抓力推币与再定位](reports/skills/recovery.mp4) · [配对试验与失败记录](research/skills/README.md) | 先定位桌沿，再拖动 0.20 mm 弹性单牌或双指推币。完全松手后转腕夹取，试提并持稳 |
 | 桌面取币后直接交给左手 | [完整过程](reports/skills/handoff.mp4) · [实测记录](research/skills/README.md#从桌面接入双手交接) | 从右手夹面换成左手夹边，核对腕部照片和关节读数后松手，四指连续共夹 463 ms |
 | 桌面取币与三次连续交接 | [实速 28.84 秒](reports/skills/continuation.mp4) · [接续复核](research/skills/README.md#随机首组的三次连续交接) · [标称制动对照](reports/skills/closure.png) | 随机首组同一枚币先交左手，再回传到原演示的右手起姿，接着由左手夹边带走 91.74 mm |
+| 核对随机初态的成败 | [逐组结果](reports/skills/outcomes.png) · [末次松手后的图像与接触](reports/skills/separation.png) · [分段评分](research/skills/README.md#新初态的三次连续交接) | 独立 32 组均取到硬币，17 组回到原右手起姿，8 组连续完成三次交接并通过全程评分 |
 | 从桌面开始 | [单目扫描取币](outputs/v3/magic/scan_views.mp4) | 腕部平移形成视差，估计桌面高度后调整取币位置 |
 | 捏住两张牌并捻动 | [侧面](outputs/v3/magic/pinch_side.png) · [受力慢放](outputs/v3/magic/pinch_forces.mp4) | 仅拇指、食指指腹接触，区分牌间滑动和指腹打滑 |
 | 一手握盒、拇指升牌 | [正反同步](outputs/v3/magic/rise_both.mp4) · [腕部反馈](outputs/v3/magic/wristrise.mp4) | 背面开窗能看到拇指怎样推牌和回收 |

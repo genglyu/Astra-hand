@@ -1,0 +1,140 @@
+{
+  "seed": 91532704,
+  "count": 16,
+  "mujoco": "3.10.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rows_sha256": "f4a206cd18eb7d4e92733d4ee8d1ac42d2544a3059c722de663f1c03e200a6a1",
+  "summary": {
+    "random": {
+      "pickup_passed": 16,
+      "handoff_passed": 12,
+      "right_released": 14,
+      "left_released": 11,
+      "n": 16,
+      "passed": 1,
+      "ready": 9,
+      "confirmed": 1,
+      "failures": {
+        "demo_open_gap": 2,
+        "handoff_off_target": 2,
+        "ret_rim_gap": 1,
+        "ret_align_stereo": 1,
+        "prior_return_off_target": 5,
+        "demo_align_shape": 2,
+        "demo_align_rgb": 3,
+        "ret_away_rgb": 1,
+        "align_left_rgb": 2,
+        "unexpected_contact": 2,
+        "ret_back_rgb": 1,
+        "demo_open_rgb": 1,
+        "ret_aim_stereo": 1
+      },
+      "start_passed": 4,
+      "attempted": 9,
+      "touched": 4,
+      "unsupported_steps": 0,
+      "unplanned_contacts": 2,
+      "last_released": 4,
+      "waited": 3,
+      "passed_below_008": 1,
+      "error_mm": {
+        "min": 0.6824542112850311,
+        "median": 0.6824542112850311,
+        "max": 0.6824542112850311
+      },
+      "shared_ms": {
+        "min": 234.375,
+        "median": 234.375,
+        "max": 234.375
+      },
+      "peak_digit_n": {
+        "min": 1.1145642433234022,
+        "median": 1.1145642433234022,
+        "max": 1.1145642433234022
+      },
+      "left_min_n": {
+        "min": 0.26266722042056695,
+        "median": 0.26266722042056695,
+        "max": 0.26266722042056695
+      },
+      "translation_mm": {
+        "min": 91.75321348731063,
+        "median": 91.75321348731063,
+        "max": 91.75321348731063
+      },
+      "demo_overlap_mm": {
+        "min": 0.07595773819046912,
+        "median": 0.07595773819046912,
+        "max": 0.07595773819046912
+      },
+      "settling_mm": {
+        "min": 0.04147255280861234,
+        "median": 0.04147255280861234,
+        "max": 0.04147255280861234
+      }
+    },
+    "slippery": {
+      "pickup_passed": 16,
+      "handoff_passed": 15,
+      "right_released": 16,
+      "left_released": 15,
+      "n": 16,
+      "passed": 7,
+      "ready": 14,
+      "confirmed": 8,
+      "failures": {
+        "demo_open_rgb": 3,
+        "demo_rim_stereo": 1,
+        "prior_handoff_off_target": 1,
+        "demo_align_rgb": 1,
+        "ret_away_rgb": 1,
+        "demo_settle_rgb": 1,
+        "ret_align_stereo": 1
+      },
+      "start_passed": 13,
+      "attempted": 14,
+      "touched": 13,
+      "unsupported_steps": 0,
+      "unplanned_contacts": 0,
+      "last_released": 11,
+      "waited": 6,
+      "passed_below_008": 5,
+      "error_mm": {
+        "min": 0.45464180121687725,
+        "median": 0.6697372978362517,
+        "max": 0.7185186729043223
+      },
+      "shared_ms": {
+        "min": 225.0,
+        "median": 231.375,
+        "max": 373.25
+      },
+      "peak_digit_n": {
+        "min": 1.2023721662329399,
+        "median": 1.2275596781894595,
+        "max": 1.5485628797893876
+      },
+      "left_min_n": {
+        "min": 0.2156657481964906,
+        "median": 0.26254492256808876,
+        "max": 0.2730838548972421
+      },
+      "translation_mm": {
+        "min": 91.59979961522427,
+        "median": 91.65841713192975,
+        "max": 91.74833625661815
+      },
+      "demo_overlap_mm": {
+        "min": 0.07152810390386301,
+        "median": 0.07814447513705179,
+        "max": 0.08535350402611268
+      },
+      "settling_mm": {
+        "min": 0.017156517827170183,
+        "median": 0.03971962268620569,
+        "max": 0.041801010168730335
+      }
+    }
+  }
+}

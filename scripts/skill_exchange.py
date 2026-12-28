@@ -345,23 +345,10 @@ def assess(sample, m, tape, log, times, clips):
     return fn(sample, m, tape, log, times, clips)
 
 
-def run(
-    sample,
-    eyes,
-    *,
-    correct=True,
-    early=False,
-    cycle=False,
-    resume=None,
-    refine=False,
-    fusion=False,
-    balance=False,
-    orient=False,
-):
-    cycle = cycle or resume is not None
-    policy = policy_for(correct, early, cycle, resume, refine, fusion, balance, orient)
+def drive(sample, eyes, policy, *, cycle, prepare_brake):
+    """Integrate one uninterrupted policy. Scoring starts after this function."""
     dev = Drive(
-        sample, policy.plan.robot, eyes, middle=True, prepare_brake=resume == "brake"
+        sample, policy.plan.robot, eyes, middle=True, prepare_brake=prepare_brake
     )
     clips = {}
 
@@ -382,6 +369,27 @@ def run(
     times, digest = stream(policy, execute)
     clips.update(all=dev.clips)
     clips.setdefault("pickup", dev.clips)
+    return dev, times, digest, clips
+
+
+def run(
+    sample,
+    eyes,
+    *,
+    correct=True,
+    early=False,
+    cycle=False,
+    resume=None,
+    refine=False,
+    fusion=False,
+    balance=False,
+    orient=False,
+):
+    cycle = cycle or resume is not None
+    policy = policy_for(correct, early, cycle, resume, refine, fusion, balance, orient)
+    dev, times, digest, clips = drive(
+        sample, eyes, policy, cycle=cycle, prepare_brake=resume == "brake"
+    )
     tape = dev.trace.finish(dev.d)
     report = {
         "sample": asdict(sample),

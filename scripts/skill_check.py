@@ -9,7 +9,9 @@ from pathlib import Path
 import numpy as np
 import skill_coins
 import skill_cycles
+import skill_incidents
 import skill_pairs
+import skill_pause
 import skill_probe
 import skill_timestep
 import skill_timing
@@ -280,6 +282,60 @@ def check_alignment(root, fusion):
     return after
 
 
+def check_follow(root, rows):
+    import skill_separation
+    from skill_gap import Settings
+    from skill_handoff import finger_ok
+
+    source = {r["id"]: r for r in rows}
+    original = json.loads((root / "continuation_brake.json").read_text())["audit"][
+        "demo_references"
+    ]
+    evidence = []
+    for case in skill_separation.CASES:
+        data = json.loads((root / f"follow_{case}.json").read_text())
+        evidence.append(data)
+        r = data["report"]
+        audit = data["audit"]
+        assert skill_cycles.compact(case, r) == source[case]
+        assert audit["demo_references"] == original
+        assert r["policy"]["left_brake"] == Settings()._asdict()
+        s, t = r["score"], r["times_ms"]
+        for key, name in (("qpos", "state"), ("rgb", "camera")):
+            assert audit["reconstructed"][key] == s[name + "_sha256"]
+        assert all(
+            len(audit["reconstructed"][name]) == 64
+            for name in ("qvel", "force", "depth_mm")
+        )
+        assert s["unsupported_steps"] == 0
+        assert s["left_min_n"] > 0.05 and s["right_max_n"] == 0
+        for score, stage in (
+            (s["return"]["handoff"], "open"),
+            (s["return"], "ret_open"),
+            (s, "demo_open"),
+        ):
+            lo, hi = score["shared_window_ms"]
+            assert hi - lo == score["shared_ms"] > 100
+            assert lo < t[stage] < hi
+        frames = r["policy"]["demo"]
+        assert all(row["used_ms"] - row["ms"] >= 40 for row in frames)
+        if "demo_settle" in t:
+            assert finger_ok(
+                [r["gap_mm"] for r in frames if r["stage"] == "demo_settle"]
+            )
+        tests = audit["faults"]
+        if not s["passed"]:
+            assert not tests and "demo_show" not in t
+        else:
+            assert s["passed"] and len(tests) == 17 + ("demo_settle" in t)
+            assert {k for k, v in tests.items() if v["last_opened"]} == {
+                "demo_open_wrist",
+                "demo_show_wrist",
+            }
+        print("fresh audit", case, s["steps"], s["frames"], len(tests), s["failures"])
+    skill_separation.check(json.loads((root / "separation.json").read_text()), evidence)
+
+
 def check_plane_response():
     """Known input planes, including reversed signs and rejected inter-frame motion."""
     from scipy.spatial.transform import Rotation
@@ -364,6 +420,10 @@ def check(root):
     assert check_alignment(root, fusion) == next(
         row for row in oriented if row["id"] == "slippery_coin_00"
     )
+    follow = skill_cycles.check(root, fusion=True, orient=True, follow="brake")
+    check_follow(root, follow)
+    skill_incidents.check(json.loads((root / "incidents.json").read_text()), follow)
+    skill_pause.check(json.loads((root / "pause.json").read_text()), root)
     random = json.loads((root / "return_random.json").read_text())
     assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
     for key, field in (("qpos", "state"), ("rgb", "camera")):
@@ -422,11 +482,12 @@ def check(root):
 
     # IDs are local to each experiment. Compare the physical conditions.
     conditions = {
-        json.dumps(r["sample"], sort_keys=True) for r in before + coins + pairs + cycles
+        json.dumps(r["sample"], sort_keys=True)
+        for r in before + coins + pairs + cycles + follow
     }
     assert len(conditions) == len(before) + len(coins) // 2 + len(pairs) // 2 + len(
         cycles
-    )
+    ) + len(follow)
     rows = [json.loads(line) for line in (root / "auto.jsonl").read_text().splitlines()]
     assert len(rows) == 12
     for seed, row in enumerate(rows):
