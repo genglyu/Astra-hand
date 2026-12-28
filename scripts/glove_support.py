@@ -1,6 +1,6 @@
 """Paired comparison of powered posture, spring-supported equilibrium and power loss.
 
-All four conditions use the same ordered pickup and cylinder perturbations.
+The --timed option applies identical pickup schedules in every condition.
 After pickup, the support transfer sees only encoder angles. Never change the
 spring, object or torque limit during the hold.
 """
@@ -12,13 +12,14 @@ from time import monotonic
 
 import numpy as np
 from glove_contact import CUT, simulate
-from glove_coupling import Probe, Transfer
+from glove_coupling import SETTLE, Probe, Transfer
 from glove_cycles import Cycle, block, trial
 from glove_isolation import OUT
 from glove_model import write_json
 from glove_servo import CONTACT_GAINS
 
 CONDITIONS = ("stock", "cancel", "transfer", "off")
+TESTS = ("reserve", "brace")
 
 
 class Support(Probe):
@@ -29,12 +30,31 @@ class Support(Probe):
     that posture has settled. The gains and actuator limits do not change.
     """
 
-    def __init__(self, duration_ms, *, timing=None):
+    def __init__(self, duration_ms, *, timing=None, policy="transfer"):
         super().__init__(0.0, "anchor", duration_ms, timing=timing)
         self.transfer = Transfer()
+        self.policy = policy
+        self.trim = np.zeros(22)
 
     def maintain(self, ctl, y, i, t, previous, ff, lead):
-        return self.transfer.apply(y, i, previous, ff)
+        u, torque, clips = self.transfer.apply(y, i, previous, ff)
+        if self.policy == "reserve":
+            # Retain 15% of the former motor equilibrium throughout.
+            beta = 0.15
+            u = (1 - beta) * u + beta * self.transfer.original
+            torque = (1 - beta) * torque + beta * self.transfer.bias
+        if self.policy == "brace" and i >= CUT + SETTLE:
+            # Slow, bounded reaction to encoder drift. Each joint only uses
+            # its own angle. Do not continue driving into an obstruction.
+            if i == CUT + SETTLE:
+                self.recent = y.copy()
+            self.recent += 0.08 * (y - self.recent)
+            e = u - self.recent
+            e = np.sign(e) * np.maximum(abs(e) - np.deg2rad(0.12), 0.0)
+            limit = 0.05 * ctl.limit
+            self.trim = np.clip(self.trim + ctl.dt * 1.5 * ctl.kp * e, -limit, limit)
+            torque = np.clip(self.trim + 0.4 * ctl.kp * e, -limit, limit)
+        return u, torque, clips
 
 
 def execute(spec, policy, *, timed=False):
@@ -59,8 +79,8 @@ def execute(spec, policy, *, timed=False):
             c = replace(c, release="plan", jitter_ms=0.0, rate=0.0)
         timing = c if timed else None
         seq = (
-            Support(duration, timing=timing)
-            if policy == "transfer"
+            Support(duration, timing=timing, policy=policy)
+            if policy in ("transfer", *TESTS)
             else Probe(0.0, "anchor", duration, timing=timing)
         )
         x, r = simulate(c, sequence=seq)
@@ -195,7 +215,9 @@ if __name__ == "__main__":
         help="Apply the same timing perturbations to powered and off trials",
     )
     p.add_argument("--control", choices=tuple(CONTACT_GAINS), default="guarded")
-    p.add_argument("--conditions", nargs="+", choices=CONDITIONS, default=CONDITIONS)
+    p.add_argument(
+        "--conditions", nargs="+", choices=(*CONDITIONS, *TESTS), default=CONDITIONS
+    )
     opts = p.parse_args()
     if opts.seconds < 3 or opts.n < 0:
         p.error("At least three seconds and a non-negative pairing count are required")

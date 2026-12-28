@@ -132,6 +132,10 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run matched --n 32 --seconds 30 --jobs "$workers" \
             --seed 25130672 --control balanced --timed
         ;;
+    bracing)
+        ./run.sh glove-support --run bracing --n 32 --seconds 30 --jobs "$workers" \
+            --seed 25130672 --control balanced --timed --conditions reserve brace
+        ;;
     fingers)
         for method in baseline anchor; do
             ./run.sh glove-coupling --system spiral --policy "$method" --run load_"$method" \
@@ -144,5 +148,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|hold' >&2; exit 2 ;;
 esac
