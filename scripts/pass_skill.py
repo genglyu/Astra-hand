@@ -109,7 +109,7 @@ class Exchange(Motion):
         self.stream(self.open[::-1])
         self.stream(self.to[::-1])
 
-    def rotate(self, net, memory=None, *, takeoff=True, observer=None):
+    def rotate(self, net, memory=None, *, takeoff=True, observer=None, timing=None):
         io = self.io
         skip = PROBE if memory is not None else 0
         anchor = io.tick - skip
@@ -123,6 +123,11 @@ class Exchange(Motion):
             from pass_load import LoadController
 
             ctrl.agent = LoadController(net)
+        clock = None
+        if timing is not None:
+            from pass_late import CameraClock
+
+            clock = CameraClock(ctrl, timing)
         duration = PROBE + END
         u = support_rows(io.current, duration)
         if takeoff:
@@ -135,7 +140,12 @@ class Exchange(Motion):
             if frame is not None:
                 s, _px, ends = frame
                 if s - anchor >= -20:
-                    ctrl.image(s - anchor, t, ends)
+                    if clock is None:
+                        ctrl.image(s - anchor, t, ends)
+                    else:
+                        clock.receive(s - anchor, t, _px, ends)
+            if clock is not None:
+                clock.before_update(t)
             packet = io.feedback()
             if t >= duration - 40:
                 monitor.observe(io.current[self.v], packet.q[self.v], packet.dq[self.v])
@@ -147,6 +157,7 @@ class Exchange(Motion):
         )
         return {
             "probe_valid": pre,
+            **({"probe_timing": clock.info()} if clock is not None else {}),
             **({"calibration": ctrl.info()} if self.calibration else {}),
             "readable": sum(int(np.isfinite(v).all()) for v in ctrl.frames.values()),
             "received": len(ctrl.frames),
@@ -181,11 +192,13 @@ class Handoff:
         policy="adaptive",
         observer=None,
         stop=False,
+        probe_timing=None,
     ):
         if stop and observer is None:
             raise ValueError("A stop rule requires a sensor observer")
         self.observer = observer
         self.stop = stop
+        self.probe_timing = probe_timing
         self.policy = policy
         self.planner = planner
         self.routes = routes
@@ -234,7 +247,13 @@ class Handoff:
             )
             record = run.events[-1]
             record.update(
-                pas.rotate(self.actor, memory, takeoff=fresh, observer=self.observer)
+                pas.rotate(
+                    self.actor,
+                    memory,
+                    takeoff=fresh,
+                    observer=self.observer,
+                    timing=self.probe_timing if run.spin_count == 1 else None,
+                )
             )
             if not record["retained"]:
                 if (

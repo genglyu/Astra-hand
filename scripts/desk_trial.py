@@ -53,6 +53,7 @@ def run(args, rows, index, moving):
         policy=args.policy,
         observer=observer,
         stop=args.stop,
+        probe_timing=getattr(args, "probe_timing", None),
     )
     output = []
     variations = getattr(args, "grip_delta_mm_deg", None)
