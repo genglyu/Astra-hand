@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img">
+<title>桌缘第 135 场 · 初握估错后连续六拍报错</title><desc>Mesa 复验。初始值和当前值在 720 ms 之前来自同一读数，合计占偏心权重 93.03%。横轴从探测结束起算。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="850.00" rx="12" fill="#0a1017"/>
+<text x="42.00" y="43.00" fill="#5de3c5" font-size="15" text-anchor="start" font-weight="600">ASTRA HAND    /    RGB + 关节角    /    MUJOCO</text>
+<text x="42.00" y="96.00" fill="#f2f6f9" font-size="32" text-anchor="start" font-weight="650">桌缘第 135 场 · 初握估错后连续六拍报错</text>
+<text x="42.00" y="133.00" fill="#abc1d0" font-size="18" text-anchor="start" font-weight="400">Mesa 复验。初始值和当前值在 720 ms 之前来自同一读数，合计占偏心权重 93.03%。横轴从探测结束起算。</text>
+<rect x="570.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#96b6e3"/>
+<text x="592.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">控制器估计</text>
+<rect x="742.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#f5c07c"/>
+<text x="764.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">视觉均值</text>
+<rect x="896.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#ff8579"/>
+<text x="918.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">实际报错</text>
+<rect x="1044.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#5de3c5"/>
+<text x="1066.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">事后真值</text>
+<text x="45.00" y="184.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">mm</text>
+<rect x="562.88" y="190.00" width="144.29" height="304.00" rx="2" fill="#3a272d"/>
+<rect x="118.00" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="262.29" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="406.57" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="550.86" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="695.14" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="839.43" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<rect x="983.71" y="190.00" width="1.60" height="304.00" rx="0" fill="#96b6e3"/>
+<rect x="1128.00" y="190.00" width="1.00" height="304.00" rx="0" fill="#263d50"/>
+<text x="99.00" y="196.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">2</text>
+<rect x="118.00" y="191.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="260.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">0</text>
+<rect x="118.00" y="255.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="324.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-2</text>
+<rect x="118.00" y="319.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="388.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-4</text>
+<rect x="118.00" y="383.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="452.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-6</text>
+<rect x="118.00" y="447.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<polyline points="118.00,205.08 142.05,205.08 166.10,205.08 190.14,205.08 214.19,205.08 238.24,205.08 262.29,205.08 286.33,205.08 310.38,205.08 334.43,205.08 358.48,205.08 382.52,205.08 406.57,205.08 430.62,205.08 454.67,205.08 478.71,205.08 502.76,205.08 526.81,205.08 550.86,205.08 574.90,205.08 598.95,205.08 623.00,205.08 647.05,205.08 671.10,205.08 695.14,205.08 719.19,205.08 743.24,205.08 767.29,205.08 791.33,205.08 815.38,205.08 839.43,205.08 863.48,205.08 887.52,205.08 911.57,205.08 935.62,205.08 959.67,205.08 983.71,205.08 1007.76,205.08 1031.81,205.08 1055.86,205.08 1079.90,205.08 1103.95,205.08 1128.00,205.08" stroke="#5de3c5" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="118.00,475.36 142.05,475.36 142.05,475.36 166.10,475.36 166.10,475.36 190.14,475.36 190.14,475.36 214.19,475.36 214.19,475.36 238.24,475.36 238.24,475.36 262.29,475.36 262.29,475.36 286.33,475.36 286.33,475.36 310.38,475.36 310.38,475.36 334.43,475.36 334.43,475.36 358.48,475.36 358.48,475.36 382.52,475.36 382.52,475.36 406.57,475.36 406.57,475.36 430.62,475.36 430.62,475.36 454.67,475.36 454.67,475.36 478.71,475.36 478.71,475.36 502.76,475.36 502.76,475.36 526.81,475.36 526.81,475.36 550.86,475.36 550.86,475.36 574.90,475.36 574.90,475.36 598.95,475.36 598.95,475.36 623.00,475.36 623.00,475.36 647.05,475.36 647.05,475.36 671.10,475.36 671.10,475.36 695.14,475.36 695.14,475.36 719.19,475.36 719.19,475.36 743.24,475.36 743.24,475.36 767.29,475.36 767.29,475.36 791.33,475.36 791.33,475.36 815.38,475.36 815.38,475.36 839.43,475.36 839.43,475.36 863.48,475.36 863.48,475.36 887.52,475.36 887.52,475.36 911.57,475.36 911.57,475.36 935.62,475.36 935.62,475.36 959.67,475.36 959.67,475.36 983.71,475.36 983.71,298.85 1007.76,298.85 1007.76,298.85 1031.81,298.85 1031.81,298.85 1055.86,298.85 1055.86,298.85 1079.90,298.85 1079.90,298.85 1103.95,298.85 1103.95,298.85 1128.00,298.85 1128.00,298.85" stroke="#96b6e3" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="406.57,301.60 430.62,304.79 454.67,303.75 478.71,306.71 502.76,308.07 526.81,313.18 550.86,316.71 574.90,320.24 598.95,322.46 623.00,323.85 647.05,323.77 671.10,323.39 695.14,320.83 719.19,317.71 743.24,314.10 767.29,310.62 791.33,307.55 815.38,305.22 839.43,303.16 863.48,301.14 887.52,299.78 911.57,298.53 935.62,297.41 959.67,296.22 983.71,294.52 1007.76,292.57 1031.81,291.65 1055.86,290.79 1079.90,289.98 1103.95,288.90 1128.00,287.90" stroke="#f5c07c" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="574.90" cy="464.56" r="6.5" fill="#ff8579"><title>380 ms 　-6.549 mm</title></circle>
+<circle cx="598.95" cy="464.71" r="6.5" fill="#ff8579"><title>400 ms 　-6.553 mm</title></circle>
+<circle cx="623.00" cy="464.81" r="6.5" fill="#ff8579"><title>420 ms 　-6.556 mm</title></circle>
+<circle cx="647.05" cy="464.80" r="6.5" fill="#ff8579"><title>440 ms 　-6.556 mm</title></circle>
+<circle cx="671.10" cy="464.78" r="6.5" fill="#ff8579"><title>460 ms 　-6.555 mm</title></circle>
+<circle cx="695.14" cy="464.60" r="6.5" fill="#ff8579"><title>480 ms 　-6.550 mm</title></circle>
+<text x="574.90" y="434.20" fill="#ff8579" font-size="17" text-anchor="start" font-weight="400">380–480 ms 组合输出</text>
+<text x="148.06" y="461.40" fill="#96b6e3" font-size="16" text-anchor="start" font-weight="400">初握 −6.89</text>
+<text x="142.05" y="226.20" fill="#5de3c5" font-size="16" text-anchor="start" font-weight="400">真实偏心 +1.56</text>
+<text x="993.71" y="285.40" fill="#96b6e3" font-size="16" text-anchor="start" font-weight="400">更新 −1.37</text>
+<text x="45.00" y="537.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">下图放大视觉均值。跌破 −2 mm 后，三份读数的方向和幅值同时满足门槛。</text>
+<rect x="562.88" y="566.00" width="144.29" height="129.00" rx="2" fill="#3a272d"/>
+<rect x="118.00" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="262.29" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="406.57" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="550.86" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="695.14" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="839.43" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<rect x="983.71" y="566.00" width="1.60" height="129.00" rx="0" fill="#96b6e3"/>
+<rect x="1128.00" y="566.00" width="1.00" height="129.00" rx="0" fill="#263d50"/>
+<text x="99.00" y="575.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-1</text>
+<rect x="118.00" y="570.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="619.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-1.5</text>
+<rect x="118.00" y="614.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<text x="99.00" y="663.00" fill="#abc1d0" font-size="15" text-anchor="end" font-weight="400">-2</text>
+<rect x="118.00" y="658.00" width="1010.00" height="1.00" rx="0" fill="#304250"/>
+<rect x="118.00" y="658.00" width="1010.00" height="1.30" rx="0" fill="#f5c07c"/>
+<polyline points="406.57,610.14 430.62,618.93 454.67,616.07 478.71,624.20 502.76,627.93 526.81,641.98 550.86,651.70 574.90,661.40 598.95,667.51 623.00,671.33 647.05,671.11 671.10,670.07 695.14,663.04 719.19,654.46 743.24,644.52 767.29,634.94 791.33,626.51 815.38,620.11 839.43,614.45 863.48,608.89 887.52,605.15 911.57,601.70 935.62,598.63 959.67,595.35 983.71,590.68 1007.76,585.32 1031.81,582.78 1055.86,580.43 1079.90,578.20 1103.95,575.21 1128.00,572.48" stroke="#f5c07c" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<text x="118.00" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<text x="262.29" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">120</text>
+<text x="406.57" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">240</text>
+<text x="550.86" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">360</text>
+<text x="695.14" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">480</text>
+<text x="839.43" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">600</text>
+<text x="983.71" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">720</text>
+<text x="1128.00" y="725.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">840</text>
+<text x="1151.00" y="725.00" fill="#abc1d0" font-size="14" text-anchor="start" font-weight="400">ms</text>
+<rect x="42.00" y="757.00" width="1116.00" height="58.00" rx="8" fill="#263d50"/>
+<text x="63.00" y="793.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">500 ms，视觉均值回到 −1.96 mm，记忆停止报告。六次错误均早于 720 ms 的首圈更新。</text>
+</svg>
