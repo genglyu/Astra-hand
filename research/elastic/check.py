@@ -11,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "reports/elastic"
 sys.path.insert(0, str(ROOT / "scripts"))
-from glove_digest import FINGERS, FLAGS, RMS, describe, paired
+from glove_digest import FINGERS, FLAGS, RELEASE, RMS, describe, paired
 from glove_response import WEIGHTS, read_weights
 
 
@@ -184,6 +184,48 @@ def check_cycle_costs(report, run, n, arms):
             check_pair(variants["stock"], trial, k, s["reduction_percent_" + k])
 
 
+def check_release(report):
+    trials = data("unload", 32 * 5 + 12 * 6 + 32 * 4)
+    by_arm = grouped(trials, "run", "policy", "thumb_percent", "method")
+    assert len(by_arm) == 15
+    for (run, mode, thumb, method), batch in by_arm.items():
+        size = 12 if run == "release_sides" else 32
+        seed = 99035027 if run == "release_pairs" else 16571093
+        stats = report["release"][run][f"{mode}{int(thumb):03}_{method}"]
+        assert len(batch) == stats["n"] == size
+        assert {int(v["case"]) for v in batch} == set(range(size))
+        assert all(int(v["seed"]) == seed + 101 * int(v["case"]) for v in batch)
+        for key in ("pre_excess_deg", "release_excess_deg"):
+            assert sum(float(v[key]) > 1e-6 for v in batch) == stats[key + "_events"]
+        for key in ("aligned", "retained", "released", "opened"):
+            assert sum(v[key] == "True" for v in batch) == stats[key]
+        for key in ("saturated", "firmware_violations"):
+            assert sum(int(v[key]) != 0 for v in batch) == stats[key + "_events"]
+        for key in RELEASE:
+            check_stats(batch, key, stats)
+    for batch in grouped(trials, "run", "policy", "thumb_percent", "seed").values():
+        assert len({v["start_sha256"] for v in batch}) == 1
+        arms = {row["method"]: row for row in batch}
+        for arm, v in arms.items():
+            moved = [i for i in range(22) if float(v[f"advance_{i:02}_deg"])]
+            assert all(abs(float(v[f"advance_{i:02}_deg"])) <= 4.000001 for i in moved)
+            assert not moved or arm in ("early", "advance", "short")
+            other = {"early": "step", "advance": "ramp", "short": "quick"}.get(arm)
+            if other in arms:
+                for digit in set(range(5)) - {FINGERS[i] for i in moved}:
+                    assert v[f"command_{digit}"] == arms[other][f"command_{digit}"]
+    traces = grouped(data("unload_trace", 4750), "method")
+    for (method,), rows in traces.items():
+        assert [int(r["ms"]) for r in rows] == list(range(-200, 1700, 2))
+        ref = next(
+            v for v in by_arm["release", "transfer", "50", method] if v["case"] == "0"
+        )
+        assert (
+            min(float(r["pinky_CMC_deg"]) for r in rows)
+            >= -float(ref["release_excess_deg"]) - 1e-10
+        )
+
+
 def check_digits(report):
     read_weights()
     with np.load(WEIGHTS, allow_pickle=False) as m:
@@ -273,7 +315,14 @@ def main():
     if not __debug__:
         raise SystemExit("Disable Python optimization for these checks")
     report = json.loads((BASE / "summary.json").read_text())
-    for fn in (check_tracking, check_digits, check_bench, check_cycles, check_holds):
+    for fn in (
+        check_tracking,
+        check_digits,
+        check_bench,
+        check_cycles,
+        check_holds,
+        check_release,
+    ):
         fn(report)
         print(fn.__name__, "ok")
 

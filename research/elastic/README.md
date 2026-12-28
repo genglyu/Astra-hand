@@ -1,6 +1,6 @@
 # 独立卷簧、开合精度与持握出力
 
-[29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
+[29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)
 
 **建议保留每根轴独立的预紧与滞回状态，按动作阶段分配电机出力。** 张开时补偿弹簧，握稳后逐步将支撑交给弹簧。固定腕空手开合的独立复核中，考虑换向历史使配对跟踪误差中位数降低 27.7%。带载时需要同时看姿态、各电机持续出力和再张开代价。弹簧越强，松手后保持张开越费力。
 
@@ -112,6 +112,26 @@ $$
 
 该组的指令均符合软件限制。释放时第 17 轴的实际角度可短暂低于几何下限。MuJoCo 将关节止挡作为软约束，允许出现偏差。姿态合格这一列只衡量持握期间圆柱的位姿，不能当作整个动作通过。松手阶段的对照保留旧数据，独立重做。
 
+## 有电松手的先后次序
+
+[松手角度与力矩](../../reports/elastic/unload.png) · [每次释放](../../reports/elastic/unload.csv) · [第 000 组轨迹](../../reports/elastic/unload_trace.csv) · [释放策略](../../scripts/glove_unload.py)
+
+用 32 个新条件，握持 30 秒，拇指助力 50%。五种动作在释放前具有逐步相同的关节与圆柱位姿。每根轴仅在实测距止挡不足 2°、且规划方向会离开止挡时，才抽取本轴计划行程中至多 4° 提前到最初的 280 ms。这里触发的只有小指掌骨第 17 轴。另将旧的位置与前馈力矩平滑过渡到新的指令。所有阈值只用编码器和已知行程。
+
+| 释放方式 | 关节角越界 | 最大单步力矩变化 N·m | 指间冲量 N·s | 完全脱离时间 ms |
+|---|---:|---:|---:|---:|
+| 立即切换 | 31/32 | 0.546 | 0.032 | 319.5 |
+| 仅提前本轴 | 2/32 | 0.546 | 0.036 | 311.5 |
+| 仅平滑 140 ms | 30/32 | 0.028 | 0.245 | 684.5 |
+| 提前本轴 + 140 ms | 0/32 | 0.030 | 0.250 | 897.5 |
+| 提前本轴 + 40 ms | 0/32 | 0.051 | 0.106 | 355.5 |
+
+末三列分别取中位数。步差按开始卸力后的 800 ms 内所有电机中最大的 1 ms 力矩改变量计，冲量为整个释放期间各指间法向力之和的时间积分。完全脱离取最后一次手与物体总法向力大于 0.02 N 的下一步。全部握住并最终张开，握持阶段各有 29/32 组姿态达标。立即切换时最坏超过几何下限 0.523°。提前加 40 ms 切换相对 140 ms 缩短了脱离时间，仍比立即切换产生更多指间冲量。所有组从第 400 ms 起未再出现超过 0.1 N 的指间接触。
+
+同一批前 12 组分别换成 0% 和 100% 拇指助力，直接切换时越界 9/12 和 12/12，提前加两种平滑都为 0/12。
+
+再换 32 组新条件，只比较相同的 40 ms 过渡下是否提前。常规转交与带本轴纠偏两种握法分别从 31/32 和 24/32 次越界降至 0/32。触发提前的分别为 32 和 31 组。其他四指的目标角逐步完全相同，由物体接触引起的实际运动仍可不同。两种握法下指间冲量中位数分别从 0.102、0.092 变为 0.101、0.089 N·s。开启提前后，两组最后 600 ms 最坏绝对误差 0.054°、峰峰值 0.042° 以内。这里不包含断电后的再上电步骤，不能外推到意外掉电。
+
 ## 从样件替换模型
 
 [虚拟台架比较](../../reports/elastic/calibration.png) · [每根轴的力矩残差](../../reports/elastic/bench.csv) · [标定后闭环记录](../../reports/elastic/calibrated.csv)
@@ -145,7 +165,7 @@ JOBS=3 bash research/elastic/run.sh smoke
 set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
-    thumb duty fingers all-axes seated tangent pad pad-local responses generalize bench portable report; do
+    thumb duty release release-pairs fingers all-axes seated tangent pad pad-local responses generalize bench portable report; do
     bash research/elastic/run.sh "$stage"
 done
 bash research/elastic/run.sh film

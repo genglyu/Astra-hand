@@ -29,6 +29,10 @@ class Relax(Support):
         q, v, a = super().opening(measured)
         if self.method not in ("advance", "early", "short"):
             return q, v, a
+        return self.advance_from_limits(measured, q, v, a)
+
+    def advance_from_limits(self, measured, q, v, a):
+        self.advance.fill(0.0)
         # Restore motion away from an end stop early, during unloading, using
         # only the measured position and the same joint's requested travel.
         # The remainder of its original curve stays synchronized.
