@@ -456,6 +456,7 @@ def simulate(c, *, sequence=None, record=None):
                         EndStops(ctl.glove, reference_model(True)[0]),
                         goal[-1],
                         c.stop_settle,
+                        only=getattr(c, "only_axis", None),
                     )
                 ctl.reset()
             if not off and i % STEP == 0:

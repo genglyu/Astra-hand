@@ -12,7 +12,7 @@ DT = 0.002
 
 
 class Settle:
-    def __init__(self, nominal, final_target, method):
+    def __init__(self, nominal, final_target, method, *, only=None):
         if method not in ("late", "local"):
             raise ValueError("Unknown end-stop adjustment")
         self.method = method
@@ -22,6 +22,10 @@ class Settle:
         self.limit = nominal.cap
         self.term = np.zeros_like(self.goal)
         self.enabled = self.base != 0.0
+        if only is not None:
+            if only not in self.axes[self.enabled]:
+                raise ValueError("Requested axis does not end within a stop")
+            self.enabled &= self.axes == only
 
     def apply(self, j, y, ff, limit):
         if j < START:
