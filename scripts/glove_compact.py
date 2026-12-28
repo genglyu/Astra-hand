@@ -10,7 +10,7 @@ from glove_export import REPO, pack_tree, save_package, validate_tree
 from glove_hysteresis import Spiral, nominal
 from glove_inverse import HandTree
 from glove_isolation import OUT
-from glove_servo import CAPPED
+from glove_servo import BALANCED, CAPPED
 
 DEST = REPO / "deploy/spiral_edge"
 
@@ -40,7 +40,7 @@ def export(dest):
         "tests": {},
     }
     inputs, refs = {}, {}
-    for name, spec in (
+    trials = (
         (
             "extend",
             Case(
@@ -71,8 +71,15 @@ def export(dest):
                 estimate_ms=6,
             ),
         ),
-    ):
-        _, z = simulate(spec, "drive", CAPPED, damper=1.0, spiral=Spiral())
+    )
+    for name, spec, balanced in [
+        (name, spec, enabled) for enabled in (False, True) for name, spec in trials
+    ]:
+        if balanced:
+            name += "_balanced"
+        _, z = simulate(
+            spec, "drive", BALANCED if balanced else CAPPED, damper=1.0, spiral=Spiral()
+        )
         q, v, a, _ = program(spec)
         np.testing.assert_array_equal(z["reference"], q)
         i = np.arange(0, len(q) - 1 - spec.transmit_ms, STEP)
@@ -95,6 +102,7 @@ def export(dest):
         )
         manifest["tests"][name] = {
             "mode": "drive",
+            "balanced": balanced,
             "n": len(i),
             "age_s": 0.001 * (spec.encoder_ms + spec.estimate_ms),
         }

@@ -36,11 +36,25 @@
   "tests": {
     "extend": {
       "mode": "drive",
+      "balanced": false,
       "n": 2496,
       "age_s": 0.02
     },
     "reverse": {
       "mode": "drive",
+      "balanced": false,
+      "n": 1978,
+      "age_s": 0.01
+    },
+    "extend_balanced": {
+      "mode": "drive",
+      "balanced": true,
+      "n": 2496,
+      "age_s": 0.02
+    },
+    "reverse_balanced": {
+      "mode": "drive",
+      "balanced": true,
       "n": 1978,
       "age_s": 0.01
     }

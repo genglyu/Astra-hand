@@ -32,7 +32,7 @@ from glove_precision import protocol, reduce
 from glove_preload import ASSISTED
 from glove_rig import scene
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE, CAPPED
+from glove_servo import ADAPTIVE, BALANCED, CAPPED
 
 OUT = ROOT / "bus"
 
@@ -72,13 +72,15 @@ def schedule(c, n, windows, kind):
     return sense, apply
 
 
-def run(c, kind, spiral=False):
+def run(c, kind, spiral=False, balanced=False):
+    if balanced and not spiral:
+        raise ValueError("Balanced gain requires the spiral model")
     if spiral:
         from glove_compact import DEST as SPIRAL_DIR
         from glove_hysteresis import Spiral, plant
 
         c = replace(c, bare=True, loaded=True)
-        servo = Servo(SPIRAL_DIR, mode="drive")
+        servo = Servo(SPIRAL_DIR, mode="drive", balanced=balanced)
     else:
         servo = Servo(DEST, mode="local")
     m = scene(setting(c), empty=True)
@@ -157,7 +159,13 @@ def run(c, kind, spiral=False):
     )
     if kind == "fixed":
         if spiral:
-            _, canonical = simulate(c, "drive", CAPPED, damper=1.0, spiral=Spiral())
+            _, canonical = simulate(
+                c,
+                "drive",
+                BALANCED if balanced else CAPPED,
+                damper=1.0,
+                spiral=Spiral(),
+            )
         else:
             _, canonical = simulate(c, "local", ADAPTIVE)
         result["diff_rad"] = float(np.max(abs(x - canonical["q"])))
@@ -166,21 +174,21 @@ def run(c, kind, spiral=False):
 
 
 def worker(args):
-    name, c, kind, save, spiral, out = args
-    row, r, sense, apply = run(c, kind, spiral)
+    name, c, kind, save, spiral, balanced, out = args
+    row, r, sense, apply = run(c, kind, spiral, balanced)
     if save:
         np.savez_compressed(out / (name + ".npz"), **r, arrival=sense, drive=apply)
     return name, row
 
 
-def main(n, seed, jobs, spiral=False):
+def main(n, seed, jobs, spiral=False, balanced=False):
     out = OUT
     if spiral:
         from glove_isolation import OUT as STUDY
 
-        out = STUDY / "portable/bus"
+        out = STUDY / ("portable/bus_balanced" if balanced else "portable/bus")
     out.mkdir(exist_ok=True, parents=True)
-    initial = run(Case(), "fixed", spiral)[0]
+    initial = run(Case(), "fixed", spiral, balanced)[0]
     print("simulator-free vs RNE", initial["diff_rad"], flush=True)
     tasks = []
     for name, c, _, keep in protocol(n, seed, "short"):
@@ -192,6 +200,7 @@ def main(n, seed, jobs, spiral=False):
                     kind,
                     keep,
                     spiral,
+                    balanced,
                     out,
                 )
             )
@@ -237,5 +246,6 @@ if __name__ == "__main__":
     p.add_argument("--n", type=int, default=96)
     p.add_argument("--seed", type=int, default=94273083)
     p.add_argument("--spiral", action="store_true")
+    p.add_argument("--balanced", action="store_true")
     args = p.parse_args()
-    main(args.n, args.seed, args.jobs, args.spiral)
+    main(args.n, args.seed, args.jobs, args.spiral, args.balanced)

@@ -2,7 +2,7 @@
 
 运行 `OPENBLAS_NUM_THREADS=1 python -B glove_runtime.py --repeat 3`。只需 Python 和 NumPy。测试先伸直、再小幅反转，重复回放以检查摩擦记忆有没有在新的试次重置。对照的是仿真产生的指令和前馈力矩。
 
-在此目录中导入 `from glove_runtime import Servo`，新建 `s = Servo(mode="drive")`。每 2 ms 调用一次 `u, ff = s.tick(y, r_old, r, v, a, age_s=age)`。五个向量都是形状为 `(22,)` 的浮点 NumPy 数组。顺序见 `manifest.json`，角度、速度、加速度使用弧度和秒。
+在此目录中导入 `from glove_runtime import Servo`，新建 `s = Servo(mode="drive")`。默认使用统一增益限制的 `CAPPED`。使用 `s = Servo(mode="drive", balanced=True)` 可改为根据各关节名义阻尼调节的 `BALANCED`，只适用于同一份概念标定。两种模式的伸直和微动反转均有独立回放记录。每 2 ms 调用一次 `u, ff = s.tick(y, r_old, r, v, a, age_s=age)`。五个向量都是形状为 `(22,)` 的浮点 NumPy 数组。顺序见 `manifest.json`，角度、速度、加速度使用弧度和秒。
 
 - `y` 是实测关节角，`r_old` 是编码器采样时的参考角。`r, v, a` 是预计指令生效时的期望状态。`age` 是采样到预计生效的时间，单位秒。
 - `u` 是要求的关节角，`ff` 是同一个限力矩电机的前馈项，单位 N·m。假设底层有局部位置刚度、速度阻尼和统一的总力矩上限。模型含内置被动阻尼、16 轴独立弹性、每轴两个滞回状态，食指全无弹性。

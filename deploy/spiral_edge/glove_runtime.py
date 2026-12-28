@@ -14,6 +14,7 @@ import numpy as np
 from glove_inverse import HandTree
 from glove_servo import (
     ADAPTIVE,
+    BALANCED,
     CAPPED,
     GUARDED,
     RESTORE_MS,
@@ -26,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 
 
 class Servo:
-    def __init__(self, folder=HERE, mode="local", *, release=False):
+    def __init__(self, folder=HERE, mode="local", *, release=False, balanced=False):
         with np.load(folder / "calibration.npz", allow_pickle=False) as src:
             data = dict(src)
         tab = {k: x for k, x in data.items() if not k.startswith("law_")}
@@ -39,7 +40,13 @@ class Servo:
             raise ValueError(
                 "This package needs an external collision-aware release plan"
             )
-        gains = CAPPED if profile == "spiral" else (GUARDED if release else ADAPTIVE)
+        if balanced and profile != "spiral":
+            raise ValueError("The damping correction requires spiral calibration")
+        gains = (
+            (BALANCED if balanced else CAPPED)
+            if profile == "spiral"
+            else (GUARDED if release else ADAPTIVE)
+        )
         self.control = Local(tab, mode, gains, dt=0.002)
         self.endpoint = tab.get("open_" + mode) if release else None
         self.begin = None
@@ -143,7 +150,9 @@ def check(folder, repeat):
     result = {"tests": {}}
     for name, opts in info["tests"].items():
         release = opts.get("release", False)
-        servo = Servo(folder, opts["mode"], release=release)
+        servo = Servo(
+            folder, opts["mode"], release=release, balanced=opts.get("balanced", False)
+        )
         n = opts["n"]
         soft = opts.get("soft", False)
         u = np.empty((n, 22))
