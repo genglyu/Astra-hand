@@ -54,6 +54,13 @@ natural,agreement,350,hardware,47,-1,2,0,,shaft
 natural,agreement,429,roll,14,1,3,0,,table|other_collision
 natural,agreement,537,area,12,1,1,0,,table
 natural,agreement,559,area,23,1,2,0,,other_collision
+natural,rgb,284,hardware,14,-1,3,0,,shaft
+natural,rgb,290,hardware,17,-1,2,0,,table
+natural,rgb,331,hardware,37,1,3,0,,shaft
+natural,rgb,340,hardware,42,-1,3,0,,shaft
+natural,rgb,350,hardware,47,-1,2,0,,shaft
+natural,rgb,429,roll,14,1,3,0,,table|other_collision
+natural,rgb,559,area,23,1,2,0,,other_collision
 natural,logged_velocity,6,opposite,3,-1,3,0,,other_collision
 natural,logged_velocity,20,opposite,10,-1,2,0,,other_collision
 natural,logged_velocity,29,opposite,14,1,2,0,,other_collision

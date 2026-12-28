@@ -1,6 +1,7 @@
 {
   "frozen_sha256": "8fb2ad4b79345347053e210676dca39e1dc97c9ad01491cb3fcf7524c8ddb42f",
   "observer_sha256": "159d98430b4675885e31218115fda67a511c5bb919f61e577f7bd79a86c785cb",
+  "rgb_calibration_sha256": "5bb50791cd8df919616b8e55d845d0e9040816992992778cd61ce02f8c106904",
   "error_stats": [
     "mean",
     "p90"
@@ -23,7 +24,7 @@
     531
   ],
   "protocol_sha256": "89c23d1a3fe9065d4b4a13e7c7496b7ad451f4c9d6bab509e4fe71d05e2ef070",
-  "sample_ids_sha256": "fa3e6b57a8b89d4abdaa705af087c5d324b6211022135b6fd3e99c1aa806e5b0",
+  "forecast_sha256": "fa3e6b57a8b89d4abdaa705af087c5d324b6211022135b6fd3e99c1aa806e5b0",
   "natural": {
     "readable_frames": 100518,
     "scheduled_frames": 156156,
@@ -120,6 +121,37 @@
         "local_false_pairs": 0,
         "zero_pair_one_sided95": 0.00932
       },
+      "rgb": {
+        "called": 126,
+        "no_call": 514,
+        "correct_local": 126,
+        "false_local": 0,
+        "failed_prefix_only": 7,
+        "correct_full": 119,
+        "false_full": 7,
+        "missed_local": 459,
+        "missed_full": 412,
+        "both_full": 29,
+        "stopped_round": [
+          77,
+          28,
+          21
+        ],
+        "rounds_executed": 1677,
+        "precision_local": 1.0,
+        "precision_full": 0.94444,
+        "full_delta_pp": [
+          -52.5,
+          -56.41016,
+          -48.4375
+        ],
+        "full_precision_interval": [
+          0.90164,
+          0.98001
+        ],
+        "local_false_pairs": 0,
+        "zero_pair_one_sided95": 0.00932
+      },
       "logged_velocity": {
         "called": 491,
         "no_call": 149,
@@ -171,8 +203,16 @@
             0.84689
           ],
           "mean_width": [
-            4.0696001052856445,
-            7.570400238037109
+            4.0696,
+            7.5704
+          ],
+          "within_rgb_width": [
+            0.84596,
+            0.91948
+          ],
+          "rgb_width": [
+            5.30821,
+            9.34655
           ],
           "frozen_center_mm": [
             4.64481,
@@ -212,8 +252,16 @@
             0.72303
           ],
           "mean_width": [
-            4.804500102996826,
-            8.000300407409668
+            4.80451,
+            8.00026
+          ],
+          "within_rgb_width": [
+            0.62564,
+            0.86318
+          ],
+          "rgb_width": [
+            6.55672,
+            11.11292
           ],
           "frozen_center_mm": [
             5.88612,
@@ -253,8 +301,16 @@
             0.84754
           ],
           "mean_width": [
-            3.919300079345703,
-            7.35260009765625
+            3.91929,
+            7.35264
+          ],
+          "within_rgb_width": [
+            0.84753,
+            0.91972
+          ],
+          "rgb_width": [
+            5.09769,
+            9.02154
           ],
           "frozen_center_mm": [
             4.46572,
@@ -276,6 +332,55 @@
             -1.16595
           ]
         },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 212830,
+          "center_mm": [
+            3.28247,
+            5.74846
+          ],
+          "axis_deg": [
+            4.3123,
+            8.26877
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.68108,
+            0.84728
+          ],
+          "mean_width": [
+            3.87407,
+            7.2538
+          ],
+          "within_rgb_width": [
+            0.84717,
+            0.91949
+          ],
+          "rgb_width": [
+            5.03623,
+            8.89036
+          ],
+          "frozen_center_mm": [
+            4.42576,
+            7.63283
+          ],
+          "frozen_axis_deg": [
+            5.50905,
+            10.56819
+          ],
+          "frozen_reversed_windows": 0,
+          "center_paired_delta": [
+            -1.16435,
+            -1.23768,
+            -1.09447
+          ],
+          "axis_paired_delta": [
+            -1.20537,
+            -1.25681,
+            -1.15141
+          ]
+        },
         "short_gap": {
           "placements": 632,
           "windows": 37590,
@@ -294,8 +399,16 @@
             0.79862
           ],
           "mean_width": [
-            3.782900094985962,
-            6.3684000968933105
+            3.78293,
+            6.36839
+          ],
+          "within_rgb_width": [
+            0.90591,
+            0.89002
+          ],
+          "rgb_width": [
+            5.02642,
+            7.82753
           ],
           "frozen_center_mm": [
             4.52567,
@@ -335,8 +448,16 @@
             0.90087
           ],
           "mean_width": [
-            3.9054999351501465,
-            7.75629997253418
+            3.90548,
+            7.75626
+          ],
+          "within_rgb_width": [
+            0.90225,
+            0.94606
+          ],
+          "rgb_width": [
+            4.97348,
+            9.1782
           ],
           "frozen_center_mm": [
             4.26813,
@@ -364,6 +485,8 @@
           "placements": 45,
           "confident_windows": 5,
           "confident_reversed": 1,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.50235,
             124.85685
@@ -393,8 +516,16 @@
             0.84949
           ],
           "mean_width": [
-            4.1875,
-            8.656700134277344
+            4.18751,
+            8.65671
+          ],
+          "within_rgb_width": [
+            0.84402,
+            0.91605
+          ],
+          "rgb_width": [
+            5.41391,
+            10.56119
           ]
         },
         "missing_3": {
@@ -415,8 +546,16 @@
             0.73374
           ],
           "mean_width": [
-            5.028600215911865,
-            9.323599815368652
+            5.02864,
+            9.32362
+          ],
+          "within_rgb_width": [
+            0.58887,
+            0.8653
+          ],
+          "rgb_width": [
+            6.64802,
+            12.90185
           ]
         },
         "confident": {
@@ -437,8 +576,46 @@
             0.84921
           ],
           "mean_width": [
-            4.014500141143799,
-            8.347999572753906
+            4.01454,
+            8.34796
+          ],
+          "within_rgb_width": [
+            0.84552,
+            0.91565
+          ],
+          "rgb_width": [
+            5.18295,
+            10.1189
+          ]
+        },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 208096,
+          "center_mm": [
+            3.27938,
+            5.85022
+          ],
+          "axis_deg": [
+            4.84172,
+            9.34062
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.69483,
+            0.84871
+          ],
+          "mean_width": [
+            3.95135,
+            8.17637
+          ],
+          "within_rgb_width": [
+            0.84579,
+            0.91517
+          ],
+          "rgb_width": [
+            5.09981,
+            9.89441
           ]
         },
         "short_gap": {
@@ -459,8 +636,16 @@
             0.81244
           ],
           "mean_width": [
-            3.80649995803833,
-            6.838500022888184
+            3.80646,
+            6.83851
+          ],
+          "within_rgb_width": [
+            0.91721,
+            0.87904
+          ],
+          "rgb_width": [
+            5.04849,
+            7.95585
           ]
         },
         "recent": {
@@ -481,8 +666,16 @@
             0.89818
           ],
           "mean_width": [
-            4.012800216674805,
-            8.935600280761719
+            4.01275,
+            8.93556
+          ],
+          "within_rgb_width": [
+            0.9087,
+            0.94312
+          ],
+          "rgb_width": [
+            5.1042,
+            10.50042
           ]
         },
         "away": {
@@ -491,6 +684,8 @@
           "placements": 45,
           "confident_windows": 6,
           "confident_reversed": 0,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             84.90401,
             125.27051
@@ -520,8 +715,16 @@
             0.87451
           ],
           "mean_width": [
-            5.213900089263916,
-            11.433899879455566
+            5.21393,
+            11.43388
+          ],
+          "within_rgb_width": [
+            0.89307,
+            0.91625
+          ],
+          "rgb_width": [
+            6.54073,
+            13.30742
           ]
         },
         "missing_3": {
@@ -542,8 +745,16 @@
             0.79858
           ],
           "mean_width": [
-            6.2144999504089355,
-            12.921099662780762
+            6.21451,
+            12.92112
+          ],
+          "within_rgb_width": [
+            0.72095,
+            0.8935
+          ],
+          "rgb_width": [
+            8.21945,
+            17.36039
           ]
         },
         "confident": {
@@ -564,8 +775,46 @@
             0.87224
           ],
           "mean_width": [
-            4.950399875640869,
-            10.776399612426758
+            4.95039,
+            10.77643
+          ],
+          "within_rgb_width": [
+            0.89324,
+            0.91404
+          ],
+          "rgb_width": [
+            6.19137,
+            12.46641
+          ]
+        },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 192195,
+          "center_mm": [
+            3.57048,
+            6.40742
+          ],
+          "axis_deg": [
+            5.84773,
+            11.39009
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.77986,
+            0.87255
+          ],
+          "mean_width": [
+            4.82824,
+            10.39741
+          ],
+          "within_rgb_width": [
+            0.89583,
+            0.91295
+          ],
+          "rgb_width": [
+            6.02571,
+            11.95197
           ]
         },
         "short_gap": {
@@ -586,8 +835,16 @@
             0.85878
           ],
           "mean_width": [
-            4.736100196838379,
-            8.856300354003906
+            4.73612,
+            8.85633
+          ],
+          "within_rgb_width": [
+            0.94129,
+            0.87687
+          ],
+          "rgb_width": [
+            5.70762,
+            9.31649
           ]
         },
         "recent": {
@@ -608,8 +865,16 @@
             0.9046
           ],
           "mean_width": [
-            5.0106000900268555,
-            11.657699584960938
+            5.01057,
+            11.65767
+          ],
+          "within_rgb_width": [
+            0.93763,
+            0.93502
+          ],
+          "rgb_width": [
+            6.20833,
+            13.06245
           ]
         },
         "away": {
@@ -618,6 +883,8 @@
           "placements": 45,
           "confident_windows": 6,
           "confident_reversed": 0,
+          "rgb_confident_windows": 1,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             84.25347,
             124.83801
@@ -627,6 +894,181 @@
             817.48523
           ]
         }
+      }
+    },
+    "brake": {
+      "near": {
+        "placements": 632,
+        "windows": 64365,
+        "center_mm": [
+          2.71211,
+          4.83676
+        ],
+        "axis_deg": [
+          1.84502,
+          3.6957
+        ],
+        "reversed_windows": 1,
+        "reversed_placements": 1,
+        "within_width": [
+          0.5697,
+          0.836
+        ],
+        "mean_width": [
+          2.89119,
+          2.78232
+        ],
+        "within_rgb_width": [
+          0.79327,
+          0.93437
+        ],
+        "rgb_width": [
+          3.94296,
+          3.78908
+        ],
+        "frozen_center_mm": [
+          4.28288,
+          7.85654
+        ],
+        "frozen_axis_deg": [
+          3.30623,
+          6.14286
+        ],
+        "frozen_reversed_windows": 2
+      },
+      "missing_3": {
+        "placements": 388,
+        "windows": 17182,
+        "center_mm": [
+          4.25413,
+          6.45069
+        ],
+        "axis_deg": [
+          3.32917,
+          8.1002
+        ],
+        "reversed_windows": 0,
+        "reversed_placements": 0,
+        "within_width": [
+          0.35566,
+          0.58503
+        ],
+        "mean_width": [
+          3.90077,
+          3.45597
+        ],
+        "within_rgb_width": [
+          0.85467,
+          0.97096
+        ],
+        "rgb_width": [
+          6.62964,
+          7.35987
+        ],
+        "frozen_center_mm": [
+          6.27799,
+          13.9207
+        ],
+        "frozen_axis_deg": [
+          6.99659,
+          21.78916
+        ],
+        "frozen_reversed_windows": 0
+      },
+      "confident": {
+        "placements": 630,
+        "windows": 51581,
+        "center_mm": [
+          2.27783,
+          3.91098
+        ],
+        "axis_deg": [
+          1.4216,
+          2.56621
+        ],
+        "reversed_windows": 1,
+        "reversed_placements": 1,
+        "within_width": [
+          0.62682,
+          0.90679
+        ],
+        "mean_width": [
+          2.59479,
+          2.57332
+        ],
+        "within_rgb_width": [
+          0.78099,
+          0.92639
+        ],
+        "rgb_width": [
+          3.20101,
+          2.81781
+        ],
+        "frozen_center_mm": [
+          3.7211,
+          6.23457
+        ],
+        "frozen_axis_deg": [
+          2.23447,
+          3.69292
+        ],
+        "frozen_reversed_windows": 2
+      },
+      "rgb_confident": {
+        "placements": 628,
+        "windows": 51414,
+        "center_mm": [
+          2.24397,
+          3.87723
+        ],
+        "axis_deg": [
+          1.3741,
+          2.52876
+        ],
+        "reversed_windows": 0,
+        "reversed_placements": 0,
+        "within_width": [
+          0.62662,
+          0.90892
+        ],
+        "mean_width": [
+          2.5644,
+          2.54994
+        ],
+        "within_rgb_width": [
+          0.78076,
+          0.9272
+        ],
+        "rgb_width": [
+          3.15007,
+          2.76588
+        ],
+        "frozen_center_mm": [
+          3.66717,
+          6.19192
+        ],
+        "frozen_axis_deg": [
+          2.12958,
+          3.62884
+        ],
+        "frozen_reversed_windows": 0
+      },
+      "away": {
+        "windows": 2559,
+        "reversed_windows": 1427,
+        "placements": 80,
+        "confident_windows": 75,
+        "confident_reversed": 13,
+        "rgb_confident_windows": 38,
+        "rgb_confident_reversed": 4,
+        "axis_deg": [
+          88.16441,
+          127.19715
+        ],
+        "center_mm": [
+          577.64014,
+          745.06219
+        ]
       }
     },
     "balance": {
@@ -911,6 +1353,26 @@
         "rounds_executed": 1622,
         "precision_local": 1.0,
         "precision_full": 0.95092
+      },
+      "rgb": {
+        "called": 75,
+        "no_call": 565,
+        "correct_local": 75,
+        "false_local": 0,
+        "failed_prefix_only": 5,
+        "correct_full": 70,
+        "false_full": 5,
+        "missed_local": 510,
+        "missed_full": 461,
+        "both_full": 14,
+        "stopped_round": [
+          40,
+          15,
+          20
+        ],
+        "rounds_executed": 1764,
+        "precision_local": 1.0,
+        "precision_full": 0.93333
       }
     },
     "pose": {
@@ -933,8 +1395,16 @@
             0.83856
           ],
           "mean_width": [
-            4.257699966430664,
-            8.133700370788574
+            4.25766,
+            8.1337
+          ],
+          "within_rgb_width": [
+            0.8426,
+            0.9209
+          ],
+          "rgb_width": [
+            5.63355,
+            10.41342
           ],
           "frozen_center_mm": [
             4.93963,
@@ -964,8 +1434,16 @@
             0.76833
           ],
           "mean_width": [
-            4.965099811553955,
-            9.33899974822998
+            4.96507,
+            9.33896
+          ],
+          "within_rgb_width": [
+            0.70266,
+            0.89412
+          ],
+          "rgb_width": [
+            6.77584,
+            12.97252
           ],
           "frozen_center_mm": [
             5.88952,
@@ -995,8 +1473,16 @@
             0.83907
           ],
           "mean_width": [
-            3.9969000816345215,
-            7.64169979095459
+            3.99692,
+            7.6417
+          ],
+          "within_rgb_width": [
+            0.84075,
+            0.91996
+          ],
+          "rgb_width": [
+            5.25834,
+            9.63513
           ],
           "frozen_center_mm": [
             4.66738,
@@ -1008,12 +1494,53 @@
           ],
           "frozen_reversed_windows": 0
         },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 194191,
+          "center_mm": [
+            3.41715,
+            6.24734
+          ],
+          "axis_deg": [
+            4.50278,
+            8.64863
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.66256,
+            0.83821
+          ],
+          "mean_width": [
+            3.93427,
+            7.46145
+          ],
+          "within_rgb_width": [
+            0.83923,
+            0.91921
+          ],
+          "rgb_width": [
+            5.1709,
+            9.37855
+          ],
+          "frozen_center_mm": [
+            4.62563,
+            8.22545
+          ],
+          "frozen_axis_deg": [
+            5.77198,
+            10.9968
+          ],
+          "frozen_reversed_windows": 0
+        },
         "away": {
           "windows": 2045,
           "reversed_windows": 968,
           "placements": 45,
           "confident_windows": 1,
           "confident_reversed": 1,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.50153,
             124.85685
@@ -1089,6 +1616,26 @@
         "rounds_executed": 1622,
         "precision_local": 1.0,
         "precision_full": 0.95092
+      },
+      "rgb": {
+        "called": 75,
+        "no_call": 565,
+        "correct_local": 75,
+        "false_local": 0,
+        "failed_prefix_only": 5,
+        "correct_full": 70,
+        "false_full": 5,
+        "missed_local": 510,
+        "missed_full": 461,
+        "both_full": 14,
+        "stopped_round": [
+          40,
+          15,
+          20
+        ],
+        "rounds_executed": 1764,
+        "precision_local": 1.0,
+        "precision_full": 0.93333
       }
     },
     "pose": {
@@ -1111,8 +1658,16 @@
             0.83856
           ],
           "mean_width": [
-            4.257699966430664,
-            8.133700370788574
+            4.25766,
+            8.1337
+          ],
+          "within_rgb_width": [
+            0.8426,
+            0.9209
+          ],
+          "rgb_width": [
+            5.63355,
+            10.41342
           ],
           "frozen_center_mm": [
             4.93963,
@@ -1142,8 +1697,16 @@
             0.76833
           ],
           "mean_width": [
-            4.965099811553955,
-            9.33899974822998
+            4.96507,
+            9.33896
+          ],
+          "within_rgb_width": [
+            0.70266,
+            0.89412
+          ],
+          "rgb_width": [
+            6.77584,
+            12.97252
           ],
           "frozen_center_mm": [
             5.88952,
@@ -1173,8 +1736,16 @@
             0.83907
           ],
           "mean_width": [
-            3.9969000816345215,
-            7.64169979095459
+            3.99692,
+            7.6417
+          ],
+          "within_rgb_width": [
+            0.84075,
+            0.91996
+          ],
+          "rgb_width": [
+            5.25834,
+            9.63513
           ],
           "frozen_center_mm": [
             4.66738,
@@ -1186,12 +1757,53 @@
           ],
           "frozen_reversed_windows": 0
         },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 194191,
+          "center_mm": [
+            3.41715,
+            6.24734
+          ],
+          "axis_deg": [
+            4.50278,
+            8.64863
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.66256,
+            0.83821
+          ],
+          "mean_width": [
+            3.93427,
+            7.46145
+          ],
+          "within_rgb_width": [
+            0.83923,
+            0.91921
+          ],
+          "rgb_width": [
+            5.1709,
+            9.37855
+          ],
+          "frozen_center_mm": [
+            4.62563,
+            8.22545
+          ],
+          "frozen_axis_deg": [
+            5.77198,
+            10.9968
+          ],
+          "frozen_reversed_windows": 0
+        },
         "away": {
           "windows": 2045,
           "reversed_windows": 968,
           "placements": 45,
           "confident_windows": 1,
           "confident_reversed": 1,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.50153,
             124.85685
@@ -1267,6 +1879,26 @@
         "rounds_executed": 1678,
         "precision_local": 1.0,
         "precision_full": 0.98214
+      },
+      "rgb": {
+        "called": 75,
+        "no_call": 565,
+        "correct_local": 75,
+        "false_local": 0,
+        "failed_prefix_only": 5,
+        "correct_full": 70,
+        "false_full": 5,
+        "missed_local": 510,
+        "missed_full": 461,
+        "both_full": 14,
+        "stopped_round": [
+          40,
+          15,
+          20
+        ],
+        "rounds_executed": 1764,
+        "precision_local": 1.0,
+        "precision_full": 0.93333
       }
     },
     "pose": {
@@ -1289,8 +1921,16 @@
             0.83856
           ],
           "mean_width": [
-            4.257699966430664,
-            8.133700370788574
+            4.25766,
+            8.1337
+          ],
+          "within_rgb_width": [
+            0.8426,
+            0.9209
+          ],
+          "rgb_width": [
+            5.63355,
+            10.41342
           ],
           "frozen_center_mm": [
             6.88526,
@@ -1320,8 +1960,16 @@
             0.76833
           ],
           "mean_width": [
-            4.965099811553955,
-            9.33899974822998
+            4.96507,
+            9.33896
+          ],
+          "within_rgb_width": [
+            0.70266,
+            0.89412
+          ],
+          "rgb_width": [
+            6.77584,
+            12.97252
           ],
           "frozen_center_mm": [
             8.39841,
@@ -1351,8 +1999,16 @@
             0.83907
           ],
           "mean_width": [
-            3.9969000816345215,
-            7.64169979095459
+            3.99692,
+            7.6417
+          ],
+          "within_rgb_width": [
+            0.84075,
+            0.91996
+          ],
+          "rgb_width": [
+            5.25834,
+            9.63513
           ],
           "frozen_center_mm": [
             6.42693,
@@ -1364,12 +2020,53 @@
           ],
           "frozen_reversed_windows": 0
         },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 194191,
+          "center_mm": [
+            3.41715,
+            6.24734
+          ],
+          "axis_deg": [
+            4.50278,
+            8.64863
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.66256,
+            0.83821
+          ],
+          "mean_width": [
+            3.93427,
+            7.46145
+          ],
+          "within_rgb_width": [
+            0.83923,
+            0.91921
+          ],
+          "rgb_width": [
+            5.1709,
+            9.37855
+          ],
+          "frozen_center_mm": [
+            6.34294,
+            11.9876
+          ],
+          "frozen_axis_deg": [
+            8.02253,
+            15.70099
+          ],
+          "frozen_reversed_windows": 0
+        },
         "away": {
           "windows": 2045,
           "reversed_windows": 968,
           "placements": 45,
           "confident_windows": 1,
           "confident_reversed": 1,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.50153,
             124.85685
@@ -1445,6 +2142,26 @@
         "rounds_executed": 1859,
         "precision_local": null,
         "precision_full": null
+      },
+      "rgb": {
+        "called": 0,
+        "no_call": 640,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 585,
+        "missed_full": 531,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 1859,
+        "precision_local": null,
+        "precision_full": null
       }
     },
     "pose": {
@@ -1467,8 +2184,16 @@
             0.84689
           ],
           "mean_width": [
-            4.0696001052856445,
-            7.570400238037109
+            4.0696,
+            7.5704
+          ],
+          "within_rgb_width": [
+            0.84596,
+            0.91948
+          ],
+          "rgb_width": [
+            5.30821,
+            9.34655
           ],
           "frozen_center_mm": [
             4.64481,
@@ -1498,8 +2223,16 @@
             0.72303
           ],
           "mean_width": [
-            4.804500102996826,
-            8.000300407409668
+            4.80451,
+            8.00026
+          ],
+          "within_rgb_width": [
+            0.62564,
+            0.86318
+          ],
+          "rgb_width": [
+            6.55672,
+            11.11292
           ],
           "frozen_center_mm": [
             5.88612,
@@ -1529,8 +2262,16 @@
             0.84754
           ],
           "mean_width": [
-            3.919300079345703,
-            7.35260009765625
+            3.91929,
+            7.35264
+          ],
+          "within_rgb_width": [
+            0.84753,
+            0.91972
+          ],
+          "rgb_width": [
+            5.09769,
+            9.02154
           ],
           "frozen_center_mm": [
             4.46572,
@@ -1542,12 +2283,53 @@
           ],
           "frozen_reversed_windows": 0
         },
+        "rgb_confident": {
+          "placements": 632,
+          "windows": 212830,
+          "center_mm": [
+            3.28247,
+            5.74846
+          ],
+          "axis_deg": [
+            4.3123,
+            8.26877
+          ],
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "within_width": [
+            0.68108,
+            0.84728
+          ],
+          "mean_width": [
+            3.87407,
+            7.2538
+          ],
+          "within_rgb_width": [
+            0.84717,
+            0.91949
+          ],
+          "rgb_width": [
+            5.03623,
+            8.89036
+          ],
+          "frozen_center_mm": [
+            4.42576,
+            7.63283
+          ],
+          "frozen_axis_deg": [
+            5.50905,
+            10.56819
+          ],
+          "frozen_reversed_windows": 0
+        },
         "away": {
           "windows": 2045,
           "reversed_windows": 968,
           "placements": 45,
           "confident_windows": 5,
           "confident_reversed": 1,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.50235,
             124.85685
@@ -1557,6 +2339,181 @@
             824.02509
           ]
         }
+      }
+    },
+    "brake": {
+      "near": {
+        "placements": 632,
+        "windows": 64365,
+        "center_mm": [
+          3.49734,
+          5.68885
+        ],
+        "axis_deg": [
+          2.96725,
+          6.06771
+        ],
+        "reversed_windows": 1,
+        "reversed_placements": 1,
+        "within_width": [
+          0.52967,
+          0.72758
+        ],
+        "mean_width": [
+          3.65516,
+          3.99093
+        ],
+        "within_rgb_width": [
+          0.85416,
+          0.93024
+        ],
+        "rgb_width": [
+          5.93154,
+          7.81522
+        ],
+        "frozen_center_mm": [
+          4.6225,
+          8.58452
+        ],
+        "frozen_axis_deg": [
+          4.04622,
+          7.29987
+        ],
+        "frozen_reversed_windows": 2
+      },
+      "missing_3": {
+        "placements": 632,
+        "windows": 54364,
+        "center_mm": [
+          3.51218,
+          5.74342
+        ],
+        "axis_deg": [
+          3.10323,
+          6.33643
+        ],
+        "reversed_windows": 1,
+        "reversed_placements": 1,
+        "within_width": [
+          0.53,
+          0.69986
+        ],
+        "mean_width": [
+          3.66037,
+          3.9604
+        ],
+        "within_rgb_width": [
+          0.88641,
+          0.9349
+        ],
+        "rgb_width": [
+          6.22108,
+          8.43408
+        ],
+        "frozen_center_mm": [
+          4.70915,
+          9.09229
+        ],
+        "frozen_axis_deg": [
+          4.22718,
+          7.70636
+        ],
+        "frozen_reversed_windows": 2
+      },
+      "confident": {
+        "placements": 627,
+        "windows": 22188,
+        "center_mm": [
+          3.36661,
+          5.22786
+        ],
+        "axis_deg": [
+          2.4281,
+          4.63343
+        ],
+        "reversed_windows": 0,
+        "reversed_placements": 0,
+        "within_width": [
+          0.54561,
+          0.81634
+        ],
+        "mean_width": [
+          3.58068,
+          4.04129
+        ],
+        "within_rgb_width": [
+          0.81688,
+          0.94303
+        ],
+        "rgb_width": [
+          5.27974,
+          6.63492
+        ],
+        "frozen_center_mm": [
+          4.40375,
+          7.40714
+        ],
+        "frozen_axis_deg": [
+          3.15675,
+          5.54947
+        ],
+        "frozen_reversed_windows": 0
+      },
+      "rgb_confident": {
+        "placements": 625,
+        "windows": 21740,
+        "center_mm": [
+          3.29859,
+          5.15904
+        ],
+        "axis_deg": [
+          2.30832,
+          4.4738
+        ],
+        "reversed_windows": 0,
+        "reversed_placements": 0,
+        "within_width": [
+          0.53956,
+          0.81789
+        ],
+        "mean_width": [
+          3.47882,
+          3.89819
+        ],
+        "within_rgb_width": [
+          0.81403,
+          0.94333
+        ],
+        "rgb_width": [
+          5.09475,
+          6.29619
+        ],
+        "frozen_center_mm": [
+          4.29512,
+          7.23192
+        ],
+        "frozen_axis_deg": [
+          2.85934,
+          5.33958
+        ],
+        "frozen_reversed_windows": 0
+      },
+      "away": {
+        "windows": 2559,
+        "reversed_windows": 1428,
+        "placements": 80,
+        "confident_windows": 23,
+        "confident_reversed": 3,
+        "rgb_confident_windows": 1,
+        "rgb_confident_reversed": 0,
+        "axis_deg": [
+          88.14505,
+          127.19715
+        ],
+        "center_mm": [
+          577.69153,
+          745.06219
+        ]
       }
     }
   },
@@ -1623,6 +2580,26 @@
         "rounds_executed": 1859,
         "precision_local": null,
         "precision_full": null
+      },
+      "rgb": {
+        "called": 0,
+        "no_call": 640,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 585,
+        "missed_full": 531,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 1859,
+        "precision_local": null,
+        "precision_full": null
       }
     },
     "pose": {
@@ -1645,8 +2622,16 @@
             0.85547
           ],
           "mean_width": [
-            5.600599765777588,
-            10.292699813842773
+            5.60064,
+            10.29266
+          ],
+          "within_rgb_width": [
+            0.88582,
+            0.94737
+          ],
+          "rgb_width": [
+            7.64323,
+            14.29744
           ],
           "frozen_center_mm": [
             6.21835,
@@ -1676,8 +2661,16 @@
             0.85547
           ],
           "mean_width": [
-            5.600599765777588,
-            10.292699813842773
+            5.60064,
+            10.29266
+          ],
+          "within_rgb_width": [
+            0.88582,
+            0.94737
+          ],
+          "rgb_width": [
+            7.64323,
+            14.29744
           ],
           "frozen_center_mm": [
             6.21835,
@@ -1700,12 +2693,25 @@
           "frozen_axis_deg": null,
           "frozen_reversed_windows": 0
         },
+        "rgb_confident": {
+          "placements": 0,
+          "windows": 0,
+          "center_mm": null,
+          "axis_deg": null,
+          "reversed_windows": 0,
+          "reversed_placements": 0,
+          "frozen_center_mm": null,
+          "frozen_axis_deg": null,
+          "frozen_reversed_windows": 0
+        },
         "away": {
           "windows": 2045,
           "reversed_windows": 964,
           "placements": 45,
           "confident_windows": 0,
           "confident_reversed": 0,
+          "rgb_confident_windows": 0,
+          "rgb_confident_reversed": 0,
           "axis_deg": [
             85.52546,
             125.41502
