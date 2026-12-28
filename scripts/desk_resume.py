@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import desk_landing
+import desk_relief
 import desk_sweep
 import desk_trial
 import pick_check
@@ -45,6 +46,7 @@ KINDS = (
     *PROBES,
     *EDGES,
     *desk_sweep.RUNS,
+    *desk_relief.RUNS,
 )
 
 
@@ -94,7 +96,7 @@ def options(kind, folder, cfg):
         / ("training/desk_regularized.npz" if kind == "pulse" else "desk_spin.npz")
     )
     sense = ROOT / "models/turn_sense.npz"
-    study = kind.startswith("response/")
+    study = kind.startswith("response/") or kind in desk_relief.RUNS
     expected = {
         "cases": desk_sweep.sweep_cases()
         if kind in desk_sweep.RUNS
@@ -123,8 +125,12 @@ def options(kind, folder, cfg):
     if kind == "probe/fused":
         probe = ROOT / "models/training/probe_load.npz"
         expected["probe_load"] = checksum(probe)
-    if kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS):
+    if kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS, *desk_relief.RUNS):
         expected.update(isolated_planner=True)
+    if kind in desk_relief.RUNS:
+        file = folder.parent / "cases.json"
+        desk_relief.check_frozen(file)
+        expected.update(case_file=checksum(file), onset_audit=True, landing_audit=True)
     if kind in desk_sweep.RUNS:
         expected.update(landing_audit=True)
     if kind in (*EDGES, *desk_sweep.RUNS):
@@ -181,6 +187,8 @@ def existing(parts, cfg, opt):
                 check_episode(row, cfg)
                 if cfg.get("landing_audit"):
                     desk_landing.verify(row, opt.out)
+                if cfg.get("onset_audit"):
+                    desk_relief.verify(row, opt.out)
             else:
                 assert row["success"] == (
                     row["declared"] and row["held"] and row["safe"]

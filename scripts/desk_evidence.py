@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 import desk_landing
+import desk_relief
 import desk_sweep
 import numpy as np
 from hand_stack import Executive, Mission
@@ -57,6 +58,8 @@ def protocol(kind):
             "area": 40,
             "rim": 24,
         }
+    if kind in desk_relief.RUNS:
+        return desk_relief.SEED, desk_relief.SIZES
     if kind in desk_sweep.RUNS:
         return desk_sweep.SEED, desk_sweep.SIZES
     if kind in EDGES:
@@ -284,6 +287,15 @@ def check_source(root, kind):
         assert cfg["case_file"] == sha(root / "corners/cases.json")
         assert cfg["cases"] == read(root / "corners/cases.json") == corner_cases()
         assert cfg.get("edge_guard", False) == (path.name == "guard")
+    elif kind in desk_relief.RUNS:
+        assert cfg["seed"] == desk_relief.SEED
+        file = root / "relief/cases.json"
+        desk_relief.check_frozen(file)
+        assert cfg["case_file"] == sha(file)
+        assert cfg["cases"] == read(file) == cases(desk_relief.SEED, desk_relief.SIZES)
+        for r in rows:
+            desk_landing.verify(r, path)
+            desk_relief.verify(r, path)
     elif kind in desk_sweep.RUNS:
         assert cfg["seed"] == desk_sweep.SEED
         file = root / "sweep/cases.json"
@@ -314,19 +326,23 @@ def check_source(root, kind):
         assert cfg["attempts"] == cfg["pickups"] == 3
         assert cfg["policy"] == (
             path.name
-            if kind in ("forget", "slow") or kind.startswith("response/")
+            if kind in ("forget", "slow", *desk_relief.RUNS)
+            or kind.startswith("response/")
             else "adaptive"
         )
         assert cfg["stop_on_confidence"] == (
-            kind in ("stop", "sweep/sensor")
+            kind in ("stop", "sweep/sensor", *desk_relief.RUNS)
             or kind.startswith("response/")
             or kind in (*GRIPS, *PROBES, *EDGES)
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
         assert cfg.get("isolated_planner", False) == (
-            kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS)
+            kind in (*GRIPS, *PROBES, *EDGES, *desk_sweep.RUNS, *desk_relief.RUNS)
         )
-        assert cfg.get("landing_audit", False) == (kind in desk_sweep.RUNS)
+        assert cfg.get("landing_audit", False) == (
+            kind in (*desk_sweep.RUNS, *desk_relief.RUNS)
+        )
+        assert cfg.get("onset_audit", False) == (kind in desk_relief.RUNS)
         if kind == "probe/fused":
             assert cfg["probe_load"] == sha(ROOT / "models/training/probe_load.npz")
         else:
@@ -483,6 +499,9 @@ def compact(source, r, variations=None):
     return {
         "run": source,
         **desk_landing.compact(r),
+        "first_action_ms": r.get("onset_audit", {}).get("ms"),
+        "pre_action_motor_sha256": r.get("onset_audit", {}).get("motor_sha256"),
+        "pre_action_position_sha256": r.get("onset_audit", {}).get("position_sha256"),
         "id": r["id"],
         "group": c["group"],
         "pair": c["pair"],
@@ -1015,12 +1034,18 @@ def response(study):
     return result
 
 
-def report(root, out, partial=False, core=False):
+def report(root, out, partial=False, core=False, survey=False):
     if not __debug__:
         raise RuntimeError("Do not disable evidence assertions")
     out.mkdir(exist_ok=True, parents=True)
     evidence = {
-        "scope": "partial" if partial else "core" if core else "extended",
+        "scope": "partial"
+        if partial
+        else "core"
+        if core
+        else "survey"
+        if survey
+        else "extended",
         "pair_bootstrap": {"draws": DRAWS, "seed": SEED},
         "sources": {},
         "groups": {},
@@ -1037,7 +1062,10 @@ def report(root, out, partial=False, core=False):
         *PROBES,
         *EDGES,
         *desk_sweep.RUNS,
+        *desk_relief.RUNS,
     ):
+        if survey and name in desk_relief.RUNS:
+            continue
         if core and name not in ("desk", *COMPARE):
             continue
         path = root / name
@@ -1081,6 +1109,18 @@ def report(root, out, partial=False, core=False):
                     for x, y in matched
                 ]
             ),
+        }
+    if all(name in study for name in desk_relief.RUNS):
+        a, b = (study[name] for name in desk_relief.RUNS)
+        evidence["relief"] = {
+            "contrast": comparison(b, a),
+            "onset": desk_relief.compare_onset(a, b),
+            "applied": intervention(b),
+            "first_decisions": {
+                "adaptive": first_decisions(a),
+                "relieve": first_decisions(b),
+            },
+            "controller_sha256": desk_relief.CORRECTION,
         }
     if all(name in study for name in desk_sweep.RUNS):
         planned, sensor = (study[name] for name in desk_sweep.RUNS)
@@ -1128,5 +1168,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Permit unfinished comparison arms during a long run",
     )
+    scope.add_argument(
+        "--survey",
+        action="store_true",
+        help="Complete through the table survey, excluding the later relief replication",
+    )
     opts = ap.parse_args()
-    report(opts.root, opts.out or (opts.root / "evidence"), opts.partial, opts.core)
+    report(
+        opts.root,
+        opts.out or (opts.root / "evidence"),
+        opts.partial,
+        opts.core,
+        opts.survey,
+    )

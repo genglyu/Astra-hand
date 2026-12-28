@@ -26,6 +26,8 @@ DESK = {
     "corner_spin/guard": 48,
     "sweep/planned": 192,
     "sweep/sensor": 192,
+    "relief/adaptive": 160,
+    "relief/relieve": 160,
 }
 PICKUP = {
     "pickup": 800,
@@ -103,7 +105,9 @@ def check_desk(label, rows, stats):
         assert not passed or int(r["five_before_brake"])
         stop = (
             label in ("stop", "sweep/sensor")
-            or label.startswith(("response/", "grips/", "probe/", "corner_spin/"))
+            or label.startswith(
+                ("response/", "grips/", "probe/", "corner_spin/", "relief/")
+            )
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
         if stop:
@@ -135,7 +139,7 @@ def check_desk(label, rows, stats):
                     "sweep/planned",
                     "sweep/sensor",
                 )
-        if label.startswith("sweep/"):
+        if label.startswith(("sweep/", "relief/")):
             check_landings(a, s["landing"])
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
@@ -349,6 +353,37 @@ def check_response(runs, result):
             check_first_decisions(rows, arm["first_decisions"])
 
 
+def check_relief(runs, scores):
+    original, candidate = runs["relief/adaptive"], runs["relief/relieve"]
+    mismatch = []
+    for a, b in zip(original, candidate, strict=True):
+        same_initial(a, b)
+        for r in (a, b):
+            assert r["decision_prefix_ms"] == r["elapsed_ms"]
+            assert 0 < int(r["first_action_ms"]) <= int(r["elapsed_ms"])
+            for k in ("pre_action_motor_sha256", "pre_action_position_sha256"):
+                assert len(bytes.fromhex(r[k])) == 32
+        keys = (
+            "first_action_ms",
+            "pre_action_motor_sha256",
+            "pre_action_position_sha256",
+        )
+        if any(a[k] != b[k] for k in keys):
+            mismatch.append(int(a["id"]))
+    assert scores["onset"] == {
+        "n": len(original),
+        "identical_prefix": len(original) - len(mismatch),
+        "mismatched_ids": mismatch,
+    }
+    assert scores["contrast"]["success"]["values"] == [
+        sum(int(r["success"]) for r in a) for a in (candidate, original)
+    ]
+    check_intervention(candidate, scores["applied"])
+    assert scores["applied"]["advance_scenes"] == 0
+    check_first_decisions(original, scores["first_decisions"]["adaptive"])
+    check_first_decisions(candidate, scores["first_decisions"]["relieve"])
+
+
 def check_diagnostics(folder, meta):
     files = [folder / "load_probe.json", folder / "load_release.json"]
     if any(p.exists() for p in files) and "probe" in meta:
@@ -413,8 +448,12 @@ def validate(folder, partial=False):
     assert set(meta["sources"]) == set(runs) | set(pickup)
     assert set(meta["groups"]) == set(runs)
     if not partial:
-        assert meta["scope"] in ("core", "extended")
+        assert meta["scope"] in ("core", "survey", "extended")
         desk_expected, pickup_expected = DESK, PICKUP
+        if meta["scope"] == "survey":
+            desk_expected = {
+                k: v for k, v in DESK.items() if not k.startswith("relief/")
+            }
         if meta["scope"] == "core":
             desk_expected = {k: v for k, v in DESK.items() if "/" not in k}
             pickup_expected = {
@@ -440,6 +479,10 @@ def validate(folder, partial=False):
             runs["corner_spin/base"], runs["corner_spin/guard"], strict=True
         ):
             same_initial(a, b)
+    if "relief" in meta:
+        check_relief(runs, meta["relief"])
+    elif not partial:
+        assert "relief/relieve" not in runs
     if "sweep" in meta:
         check_sweep(runs, meta["sweep"])
     elif not partial:

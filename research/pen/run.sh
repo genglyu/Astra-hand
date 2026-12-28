@@ -79,6 +79,9 @@ case "${1:-help}" in
     grips)
         research/pen/grips.sh "${2:-all}"
         ;;
+    relief)
+        research/pen/relief.sh "${2:-all}"
+        ;;
     sweep)
         research/pen/sweep.sh "${2:-all}"
         ;;
@@ -135,9 +138,9 @@ case "${1:-help}" in
         if [[ -f "$OUT/desk_random.json" ]]; then groups+=(random); fi
         "$py" research/pen/media.py --root "$OUT" --groups "${groups[@]}"
         ;;
-    evidence|core)
+    evidence|core|survey)
         scope=()
-        if [[ "$1" == core ]]; then scope=(--core); fi
+        if [[ "$1" != evidence ]]; then scope=("--$1"); fi
         "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence" "${scope[@]}"
         python3 research/pen/validate.py "$OUT/evidence"
         ;;
@@ -145,7 +148,7 @@ case "${1:-help}" in
         python3 research/pen/site.py --root "$OUT"
         ;;
     full)
-        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe corner-spin sweep load-check film grip-film evidence site; do
+        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe corner-spin sweep relief load-check film grip-film evidence site; do
             research/pen/run.sh "$study"
         done
         ;;
@@ -158,8 +161,8 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   pair --x-mm X --y-mm Y --yaw-deg A   one custom matched pair (see pair --help)
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
-  pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | sweep [ARM] | grips [ARM] | fit | probe [ARM]
-  film | grip-film | media | pixels | pixels-check | load-check | core | evidence | site
+  pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | sweep [ARM] | relief [ARM] | grips [ARM] | fit | probe [ARM]
+  film | grip-film | media | pixels | pixels-check | load-check | core | survey | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;
