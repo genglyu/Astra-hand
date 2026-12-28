@@ -41,6 +41,7 @@ research/vision/run.sh fixed-pose
 JOBS=6 research/vision/recovery_replay.sh
 research/vision/run.sh recovery
 research/vision/run.sh desk-charts
+research/vision/run.sh desk-manifest
 research/vision/run.sh desk-check
 ```
 
@@ -54,3 +55,8 @@ research/vision/run.sh desk-check
 - `*_readout` 是未更改动作的逐拍复查。每个窗口只有当前带噪关节读数、4 ms 前的原始需求值、此前图像和当时已可用的估计。时间 0 以当前角度替代旧需求。所有标签在预测完成后才评分。未保存的轨迹不计入真正拒报。方向错误按一场中任何一次错向计，误停看首次批准。局部未合格优先计入局部错误，同时前置未合格时另记录交集。
 - `*_backends` 要求完整起姿、扰动和冻结权重一致。电机和位置签名覆盖到原始首次批准或轨迹结束。图像额外要求绝对曝光时刻、裁剪窗口或手和轴序相同。若还要求状态相同，必须满足此前全部广义位置相同且近景安装参数相同。
 - `fixed-pose` 单独取各个原始首对第一轮的相同运动状态，首轮 −100 到 260 ms 每 40 ms 一张，另取 700、1660、2660、3300 ms 四张。只检查图像和双端拟合对渲染的敏感性。没有模型读取这些补绘图片，也不补任何遗失帧。对照用 Mesa 自己的第 0 号存档，要求重新渲染逐字节相同。
+
+
+## 原始记录校验
+
+`research/vision/run.sh desk-manifest` 核对原始完整存档与只用电机指令进行的物理重放审计，逐场核对全部可评分轮次的传感文件是否齐全。文件清单写到 `.cache/vision/transfer/records.sha256`。备份后在工作树根目录运行 `sha256sum --check --quiet .cache/vision/transfer/records.sha256`。重跑可能因传感档案压缩元数据或图形栈不同产生不同的字节校验值，应另行核对实际传感读数和动作。

@@ -33,6 +33,7 @@ vision_stage() {
             vision_step desk_backends grips ;;
         fixed-pose) vision_step desk_fixed ;;
         desk-charts) vision_step desk_charts ;;
+        desk-manifest) vision_step desk_manifest ;;
         desk-check)
             vision_stage desk-test
             vision_step desk_verify ;;
@@ -83,7 +84,7 @@ vision_stage() {
             done ;;
         -h|--help|help)
             echo "research/vision/run.sh smoke|check|closed|desk|partial|shifted|properties|long_gap|deadlines|continuous|guard|partitions|figures|trace|timing|v4"
-            echo "Desk transfer replay: desk-test|handover|fixed-pose|recovery|desk-charts|desk-check"
+            echo "Desk transfer replay: desk-test|handover|fixed-pose|recovery|desk-charts|desk-manifest|desk-check"
             echo "Development and full rerun: bank|train|calibrate|bands|pilot|all" ;;
         *) echo "Unknown stage $1" >&2; exit 2 ;;
     esac
