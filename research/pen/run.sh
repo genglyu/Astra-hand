@@ -160,8 +160,18 @@ case "${1:-help}" in
         scope=()
         if [[ "$1" != evidence ]]; then scope=("--$1"); fi
         "$py" scripts/desk_evidence.py --root "$OUT" --out "$OUT/evidence" "${scope[@]}"
+        if [[ "$1" != core ]]; then
+            python3 research/pen/paired_load.py "$OUT/evidence"
+            python3 research/pen/opposite_funnel.py --root "$OUT"
+        fi
         "$py" scripts/desk_wrist.py --root "$OUT"
         python3 research/pen/validate.py "$OUT/evidence"
+        ;;
+    funnel)
+        python3 research/pen/opposite_funnel.py --root "$OUT"
+        ;;
+    paired-load)
+        python3 research/pen/paired_load.py "${2:-$OUT/evidence}"
         ;;
     wrist)
         "$py" scripts/desk_wrist.py --root "$OUT"
@@ -187,7 +197,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | sweep [ARM] | relief [ARM] | grips [ARM] | fit | probe [ARM]
-  film | grip-film | media | wrist | pixels | pixels-check | pixels-turn | pixels-turn-check | load-check | core | survey | evidence | site
+  film | grip-film | media | paired-load | funnel | wrist | pixels | pixels-check | pixels-turn | pixels-turn-check | load-check | core | survey | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

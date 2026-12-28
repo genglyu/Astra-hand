@@ -13,6 +13,8 @@
 | [summary.json](summary.json) | 分组计数、配对差异与区间、数据来源与内容摘要。合计核验 180 条电机流，含独立取笔与完整任务 |
 | [wrist.json](wrist.json) | [固定腕空间复核](../../research/pen/WRIST.md)覆盖 134 份完整任务归档，含 326 次转笔。重算随掌坐标系下的局部判定 |
 
+[逐对重心判断](paired_load.csv)与[交接后起姿、判断和完成率交集](paired_load.json)均由整机表中 `sweep/sensor` 192 行重算，仅含这些原始场景。同一位置、同一目标下的两支反配重笔，其实际交接姿态可以不同。固定物性组 24 对另有[逐次分段评分](opposite_attempts.csv)和[未能确认的场次](opposite_funnel.json)。
+
 [在指定桌面位置自选的一对笔](custom_pair.csv)附[完整条件及复算摘要](custom_pair.json)。该对使用 Mesa，同上表任何一组均不合并。建议先读[全桌面随机交接试验](../../research/pen/SWEEP.md)，了解尝试、结束、掉落和重新提稳的定义。
 
 [同一握姿配重反转](load_probe.json)和[从松手时反转](load_release.json)仅用于离线物理归因。它们直接复用已归档的起转状态，不能加入从桌面开始的成功场数。[端侧减夹复算](response_edge.json)和[前一次计时](response_edge_trial1.json)给出 10 个首轮窗口的误差与耗时。[实际时钟调度](response_clock.json)另有[逐时刻记录](response_clock.npz)，计时窗口、主机负载和限制见[说明](../../research/pen/CLOCK.md)。

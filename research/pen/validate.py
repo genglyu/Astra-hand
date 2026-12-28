@@ -688,6 +688,20 @@ def validate(folder, partial=False):
         assert "relief/relieve" not in runs
     if "sweep" in meta:
         check_sweep(runs, meta["sweep"])
+        if (folder / "paired_load.json").exists() or (
+            folder / "paired_load.csv"
+        ).exists():
+            from paired_load import check
+
+            check(folder)
+        if (folder / "opposite_funnel.json").exists() or (
+            folder / "opposite_attempts.csv"
+        ).exists():
+            from opposite_funnel import analysis
+
+            assert analysis(folder) == json.loads(
+                (folder / "opposite_funnel.json").read_text(encoding="utf-8")
+            )
     elif not partial:
         assert "sweep/sensor" not in runs
     if "probe" in meta:
