@@ -1,0 +1,364 @@
+{
+  "model_sha256": "40ac3390848ba4a7ec5c2e9c096791ca4fa26629b8ce16db45c52e01cb9dc4f9",
+  "probe_ms": 80,
+  "reversal_ms_before_probe": 0,
+  "distinct_poses": 24,
+  "groups": {
+    "desk": {
+      "seed": 26122873,
+      "n": 18,
+      "skipped": {
+        "no_probe": 0,
+        "duplicate_start": 0
+      },
+      "rows": [
+        {
+          "archive": "opposite_0_-1.npz",
+          "id": 0,
+          "pose_sha256": "6e29c24dbafd294754d16090a678cf36b1afb60c53845110689ea5f08b322f45",
+          "archive_sha256": "f3f25d7a194678b862a34c511823c853e63de1d79f03a86222a06bcb4bdee72d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.2924507654080978,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -12.210345340463649,
+          "estimated_plus_mm": -6.549496616936056
+        },
+        {
+          "archive": "opposite_0_+1.npz",
+          "id": 1,
+          "pose_sha256": "13945722ff6bf4381ff88d188cc6ae701be08a93fe99eba8778ea843131c81a4",
+          "archive_sha256": "d368162582c9d7cca31db8b7e6a574305e77f9b4e9b7710f50e4ee6901a7e03a",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.16423848607510103,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": 8.792197746995342,
+          "estimated_plus_mm": 13.372067528086431
+        },
+        {
+          "archive": "mixed_0_-1.npz",
+          "id": 128,
+          "pose_sha256": "5e3e3df34b8fefe7647be485cf568617905284c409a51df824ab80973522696d",
+          "archive_sha256": "467745165ddeb8126b98dbe15b944befdd89416ae3645dfb6c60481f8eb951d8",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.09309996270517766,
+          "axis_offset_mm": 7.759170423529258,
+          "estimated_minus_mm": -4.0562073651854895,
+          "estimated_plus_mm": -1.4656454754507173
+        },
+        {
+          "archive": "mixed_0_+1.npz",
+          "id": 129,
+          "pose_sha256": "c3cd9446b055dbe9fddda601cb648ed99bb5bb6e26193314315f6075f5ef8fe0",
+          "archive_sha256": "5a9acffa610328cb24fb05f135f82545ba0b9894c0cbde96cc0c7cb6ed6df4b3",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.0909615771396456,
+          "axis_offset_mm": 7.759170423529258,
+          "estimated_minus_mm": 8.003550493419972,
+          "estimated_plus_mm": 10.226913710467956
+        },
+        {
+          "archive": "hardware_0_-1.npz",
+          "id": 256,
+          "pose_sha256": "913d43bbaec5a986227e8561c1ce928ba94208d4b9f32af1166a8b56e686636e",
+          "archive_sha256": "cdf649dfc88d78a335363a545fd696ce4302cdf80c1529ad7bb5ef2ef60814e3",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.09353725797289766,
+          "axis_offset_mm": 11.782043963814793,
+          "estimated_minus_mm": -15.5,
+          "estimated_plus_mm": -15.5
+        },
+        {
+          "archive": "hardware_0_+1.npz",
+          "id": 257,
+          "pose_sha256": "1322a19bcae19b158cb8c7edd84f9c514c32dfb28e0b7edb68c799b4574da425",
+          "archive_sha256": "875e318be167b78c7059f16301e17ca9b37b58a6cfb56215b38d9cbab5e0d32b",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.18226429596802496,
+          "axis_offset_mm": 11.782043963814793,
+          "estimated_minus_mm": -8.634825885312738,
+          "estimated_plus_mm": -5.9475938796578
+        },
+        {
+          "archive": "boundary_0_-1.npz",
+          "id": 352,
+          "pose_sha256": "6b5ca445b69e8f347f25f70ee154b64f4de1c77121c29294ae01aa712a554514",
+          "archive_sha256": "c63c80858a85f0f07e17774c3f8419c87fb2fb9b182c5697857f88c5e7bd56a8",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.11213928405898882,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -13.019089517462985,
+          "estimated_plus_mm": -10.583814689119157
+        },
+        {
+          "archive": "boundary_0_+1.npz",
+          "id": 353,
+          "pose_sha256": "6d00e117c3504835016989948ba0634275c476162e3ec3296f09fbedc6f68a42",
+          "archive_sha256": "df4cbbf9ad2786d20e06e26d499e66ff70c3be4e2dacaaa19fe9560ccaf5073f",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.39426149818529904,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": 9.221352175666352,
+          "estimated_plus_mm": 14.89335721984315
+        },
+        {
+          "archive": "roll_0_-1.npz",
+          "id": 400,
+          "pose_sha256": "6ee0f9fcabd28d951937bdd5486ddc763bfaa57b8506a72333fe140ccabe5946",
+          "archive_sha256": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.16612343911139557,
+          "axis_offset_mm": 15.26233644001798,
+          "estimated_minus_mm": -10.091276625781555,
+          "estimated_plus_mm": -5.496393058297332
+        },
+        {
+          "archive": "roll_0_+1.npz",
+          "id": 401,
+          "pose_sha256": "b2880bc89db347b14fc9d35f286fa03d5db3b7d930514d063b2ba8f8b4a581ec",
+          "archive_sha256": "77c8272ca1227178cb6473b9c24459fa8fe5dfb22736e45992d028c3ee0c06c1",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.3078213522452431,
+          "axis_offset_mm": 15.26233644001798,
+          "estimated_minus_mm": 7.443393707221007,
+          "estimated_plus_mm": 12.140133694220841
+        },
+        {
+          "archive": "drop_0_-1.npz",
+          "id": 448,
+          "pose_sha256": "a2f362ee7dbed33cedc623ecabc7000d07a5c6178cec26a2ef93f7cce32f06d9",
+          "archive_sha256": "052ca92a4adb7712801073f732c269ce367ede62712e5994569e75fdfbb3b601",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.11072432042085271,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -15.19030929085925,
+          "estimated_plus_mm": -12.27515677558771
+        },
+        {
+          "archive": "drop_0_+1.npz",
+          "id": 449,
+          "pose_sha256": "9dda6f7d0b6d25c817b5412be696afb408cf7bc0b03fe6f17c0b468392ded931",
+          "archive_sha256": "13415e02d91dd49adb1e340e726d1eac2c1f2be0b70e9bdc6be773ca7b599b8d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.48315034239432303,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": 3.9599745010446616,
+          "estimated_plus_mm": 9.776841023670475
+        },
+        {
+          "archive": "recovery_0_-1.npz",
+          "id": 480,
+          "pose_sha256": "7ba7839dc19547be8b50dbd4295b78aca6b19d024c70d29ae20d7dd88d878d8a",
+          "archive_sha256": "94ffe0f061a659478caa57d4a450c1d1c71c02c538072d6797e11d4d9537f893",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.13842769738600183,
+          "axis_offset_mm": 8.958862674284116,
+          "estimated_minus_mm": -7.230896485005937,
+          "estimated_plus_mm": -3.3424081811050494
+        },
+        {
+          "archive": "recovery_0_+1.npz",
+          "id": 481,
+          "pose_sha256": "18718cc522dccf3e30f305f4abf00ef5ef4944af6080f42d478494a19581b4a4",
+          "archive_sha256": "29043b5ce2fe2654ce27f2fbec18392504280f71bfce1853c1a57a449fc9d6fb",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.13830166305418387,
+          "axis_offset_mm": 8.958862674284116,
+          "estimated_minus_mm": 10.388955496675141,
+          "estimated_plus_mm": 9.757032194078764
+        },
+        {
+          "archive": "area_0_-1.npz",
+          "id": 512,
+          "pose_sha256": "af78486a0cf69b708bf58c7faffecd2ab9ce8aa42d1739faa98d47efa56d28d7",
+          "archive_sha256": "af981343e8149c357926b7ed8b58e0688ce5745d035654fcd1ac1fc7b7b5685a",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.027821500631553572,
+          "axis_offset_mm": 2.4737569305107767,
+          "estimated_minus_mm": -2.4701559605420793,
+          "estimated_plus_mm": -1.5403678650784467
+        },
+        {
+          "archive": "area_0_+1.npz",
+          "id": 513,
+          "pose_sha256": "45aa1f66b111e474a9d51bec38698be175c3a6786d4d25d9002761316198d2f2",
+          "archive_sha256": "feae37d919313f53f9086d8d286cadc6b8b9e9569c942fe156afd92471e9f9ed",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.036785549818770774,
+          "axis_offset_mm": 2.4737569305107767,
+          "estimated_minus_mm": 4.159860863904392,
+          "estimated_plus_mm": 5.106058348333901
+        },
+        {
+          "archive": "rim_0_-1.npz",
+          "id": 592,
+          "pose_sha256": "ec365710c31d00849f42dab2bf18a30c29431940d3308d145fdff7d82647916b",
+          "archive_sha256": "1609b25c4b90da5f7aa8869f0eff839a34aedbd1ed1aead270690a3eb51cbada",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.06794811105671077,
+          "axis_offset_mm": 6.8184672689125225,
+          "estimated_minus_mm": -7.012255512754325,
+          "estimated_plus_mm": -5.0875361579797564
+        },
+        {
+          "archive": "rim_0_+1.npz",
+          "id": 593,
+          "pose_sha256": "945c98a07b3089ee94c2fdf172551a590467fdad1e779ee0dce39b4ae51e0c5d",
+          "archive_sha256": "9a32fc1ea58adec888e75fff87371973aa1938d32a2f0f3dfac3f15908fe147b",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.07744907061830805,
+          "axis_offset_mm": 6.8184672689125225,
+          "estimated_minus_mm": -0.07677931549985684,
+          "estimated_plus_mm": 2.056834165198066
+        }
+      ],
+      "minus": {
+        "n": 18,
+        "correct": 11,
+        "wrong": 7,
+        "abstained": 0,
+        "mae_mm": 8.710584790553913
+      },
+      "plus": {
+        "n": 18,
+        "correct": 8,
+        "wrong": 10,
+        "abstained": 0,
+        "mae_mm": 10.78619961701392
+      },
+      "both_correct": 1,
+      "paired_difference": {
+        "n": 18,
+        "correct": 16,
+        "wrong": 1,
+        "abstained": 1,
+        "mae_mm": 18.17527051698051
+      },
+      "difference_median_mm": 2.638896947694855,
+      "center_bias_median_abs_mm": 8.454533471991702
+    },
+    "probe/default": {
+      "seed": 39102913,
+      "n": 6,
+      "skipped": {
+        "no_probe": 0,
+        "duplicate_start": 0
+      },
+      "rows": [
+        {
+          "archive": "opposite_0_-1.npz",
+          "id": 0,
+          "pose_sha256": "123c4240e6ad0aad4ded68f9eb9aab4867fd5faef7df4afe647ecbfe2fd6d332",
+          "archive_sha256": "80c7a6cf8bba42ad03587a8f815c10a8feb82d44f8b4db7b761a7305f04adc50",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.522280769790472,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -15.5,
+          "estimated_plus_mm": -10.834892226610357
+        },
+        {
+          "archive": "opposite_0_+1.npz",
+          "id": 1,
+          "pose_sha256": "2c96d68005017272a3f5b88bdab18d111c72033720060582ae2ca84008fbf614",
+          "archive_sha256": "813742b30e0b81ecc78ccfe8fd776f2d99e2d9967d1a5be8d7b03ef17e8e952c",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.11118889003703251,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": 6.764221720588835,
+          "estimated_plus_mm": 9.084778365282919
+        },
+        {
+          "archive": "mixed_0_-1.npz",
+          "id": 32,
+          "pose_sha256": "98e31933cb0caa9661b10f5529b2ee3c297ac276be0065b12af1ee1c1a9346de",
+          "archive_sha256": "7739e7e87793746a452de2e241e133bc8daa03350b2d182ad101e37626a9d39f",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.2437892192291831,
+          "axis_offset_mm": 5.030940846397854,
+          "estimated_minus_mm": 5.9059370535526385,
+          "estimated_plus_mm": 8.141929826642688
+        },
+        {
+          "archive": "mixed_0_+1.npz",
+          "id": 33,
+          "pose_sha256": "ad89c9820a4b45c7f36c04fd314c6e9563c5c9e0e64d26cb4726784e06632416",
+          "archive_sha256": "ed3577fdfba1b5b875455004b49c23edfa9bf606bba38e4e4a4e50ae5f43c5e1",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.2670620267394766,
+          "axis_offset_mm": 5.030940846397854,
+          "estimated_minus_mm": 9.629604610040444,
+          "estimated_plus_mm": 11.712717065509038
+        },
+        {
+          "archive": "hardware_0_-1.npz",
+          "id": 80,
+          "pose_sha256": "b90cda0916bd82ac55a13f726b275733c7c398c3da6c7b6e7e23554ff1abfd1f",
+          "archive_sha256": "7591bbf75beb2de55277699d6193d14f68481b7d73d337cb17039fec28dbf569",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.027472056748395562,
+          "axis_offset_mm": 2.234496777616277,
+          "estimated_minus_mm": 3.1590975132360293,
+          "estimated_plus_mm": 3.7428732509610247
+        },
+        {
+          "archive": "hardware_0_+1.npz",
+          "id": 81,
+          "pose_sha256": "8e265cba40fa1d292ed4ea78ed55a10d44513656da782420372c2481150bd681",
+          "archive_sha256": "36c4256c588bced33af869697bdf44a4c23717047668a04d9e27786dc9a11774",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.0,
+          "final_displacement_mm": 0.035036171748870436,
+          "axis_offset_mm": 2.234496777616277,
+          "estimated_minus_mm": -0.9501145139062233,
+          "estimated_plus_mm": -0.9789080466440607
+        }
+      ],
+      "minus": {
+        "n": 6,
+        "correct": 2,
+        "wrong": 4,
+        "abstained": 0,
+        "mae_mm": 9.089936938589998
+      },
+      "plus": {
+        "n": 6,
+        "correct": 4,
+        "wrong": 2,
+        "abstained": 0,
+        "mae_mm": 7.3774433930480905
+      },
+      "both_correct": 0,
+      "paired_difference": {
+        "n": 6,
+        "correct": 5,
+        "wrong": 1,
+        "abstained": 0,
+        "mae_mm": 12.200333107404498
+      },
+      "difference_median_mm": 2.1595526142793218,
+      "center_bias_median_abs_mm": 7.47421674151677
+    }
+  }
+}

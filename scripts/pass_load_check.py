@@ -136,7 +136,23 @@ def check(folder, seen, model, release):
         }
         print(folder.name, path.name, ref_error, np.round(estimate, 3), flush=True)
         result.append(item)
-    return {"n": len(result), "skipped": skips, "rows": result}
+    return {"seed": config["seed"], "n": len(result), "skipped": skips, "rows": result}
+
+
+def summarize(rows):
+    if not rows:
+        return {}
+    y = np.array([[r["estimated_minus_mm"], r["estimated_plus_mm"]] for r in rows])
+    t = np.array([r["axis_offset_mm"] for r in rows])
+    diff = y[:, 1] - y[:, 0]
+    return {
+        "minus": metrics(-t, y[:, 0]),
+        "plus": metrics(t, y[:, 1]),
+        "both_correct": int(((y[:, 0] < 0) & (y[:, 1] > 0)).sum()),
+        "paired_difference": metrics(2.0 * t, diff),
+        "difference_median_mm": float(np.median(diff)),
+        "center_bias_median_abs_mm": float(np.median(np.abs(y.mean(axis=1)))),
+    }
 
 
 def main(root, runs, out, release=False):
@@ -145,21 +161,14 @@ def main(root, runs, out, release=False):
     model = dict(np.load(MODEL, allow_pickle=False))
     seen = set()
     groups = {name: check(root / name, seen, model, release) for name in runs}
-    rows = [r for g in groups.values() for r in g["rows"]]
-    y = np.array([[r["estimated_minus_mm"], r["estimated_plus_mm"]] for r in rows])
-    t = np.array([r["axis_offset_mm"] for r in rows])
-    diff = y[:, 1] - y[:, 0]
+    for name, group in groups.items():
+        group.update(summarize(group["rows"]))
+        print(name, {k: v for k, v in group.items() if k != "rows"})
     result = {
         "model_sha256": sha(MODEL),
         "probe_ms": PROBE,
         "reversal_ms_before_probe": 175 if release else 0,
-        "distinct_poses": len(rows),
-        "minus": metrics(-t, y[:, 0]),
-        "plus": metrics(t, y[:, 1]),
-        "both_correct": int(((y[:, 0] < 0) & (y[:, 1] > 0)).sum()),
-        "paired_difference": metrics(2.0 * t, diff),
-        "difference_median_mm": float(np.median(diff)),
-        "center_bias_median_abs_mm": float(np.median(np.abs(y.mean(axis=1)))),
+        "distinct_poses": len(seen),
         "groups": groups,
     }
     out.parent.mkdir(parents=True, exist_ok=True)

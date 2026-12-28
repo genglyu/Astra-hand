@@ -22,6 +22,8 @@ DESK = {
     "grips/random": 96,
     "probe/default": 96,
     "probe/fused": 96,
+    "corner_spin/base": 48,
+    "corner_spin/guard": 48,
 }
 PICKUP = {
     "pickup": 800,
@@ -54,7 +56,8 @@ def table(path, meta):
             for key in a:
                 if key.startswith("target_"):
                     assert a[key] == b[key] and bool(a[key]) == (
-                        label == "grips/random" or label.startswith("probe/")
+                        label == "grips/random"
+                        or label.startswith(("probe/", "corner_spin/"))
                     )
             token = a["group"], a["pair"]
             assert token not in seen
@@ -97,7 +100,8 @@ def check_desk(label, rows, stats):
         assert int(r["success"]) == passed
         assert not passed or int(r["five_before_brake"])
         stop = (
-            label == "stop" or label.startswith(("response/", "grips/", "probe/"))
+            label == "stop"
+            or label.startswith(("response/", "grips/", "probe/", "corner_spin/"))
         ) and "1" in votes
         assert stop == int(r["sensor_stop"])
         if stop:
@@ -107,6 +111,10 @@ def check_desk(label, rows, stats):
     for group, s in stats.items():
         a = [r for r in rows if group == "all" or r["group"] == group]
         count(a, s)
+        assert s["by_sign"] == [
+            sum(int(r["success"]) for r in a if int(r["sign"]) == sign)
+            for sign in (-1, 1)
+        ]
         if "success_no_placement" in s:
             assert s["success_no_placement"] == sum(
                 int(r["success"]) and not int(r["placements"]) for r in a

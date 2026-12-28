@@ -75,6 +75,9 @@ case "${1:-help}" in
     grips)
         research/pen/grips.sh "${2:-all}"
         ;;
+    corner-spin)
+        research/pen/corner_spin.sh "${2:-all}"
+        ;;
     corners)
         research/pen/corners.sh
         ;;
@@ -135,7 +138,7 @@ case "${1:-help}" in
         python3 research/pen/site.py --root "$OUT"
         ;;
     full)
-        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe load-check film grip-film evidence site; do
+        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe corner-spin load-check film grip-film evidence site; do
             research/pen/run.sh "$study"
         done
         ;;
@@ -147,7 +150,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
-  pickup | coverage | guidance | reflex | response [ARM] | corners | grips [ARM] | fit | probe [ARM]
+  pickup | coverage | guidance | reflex | response [ARM] | corners | corner-spin [ARM] | grips [ARM] | fit | probe [ARM]
   film | grip-film | media | pixels | pixels-check | load-check | core | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE

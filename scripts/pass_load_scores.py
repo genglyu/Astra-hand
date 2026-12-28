@@ -1,11 +1,12 @@
 """Paired audit of the first probe, using logged sensor samples after testing."""
 
 import numpy as np
-from pass_load import LoadController
+from pass_load import LoadController, linear
 from pass_load_fit import ACTOR, MODEL, metrics, sha
 from pass_policy import MEASURE, OBSERVE, PROBE
 from pass_samples import PHOTOS, TIMES
 from pen_condition import Controller
+from pen_response import pre
 
 CLOCK = np.searchsorted(TIMES, MEASURE - PROBE)
 IMAGES = np.searchsorted(PHOTOS, np.array(OBSERVE) - PROBE)
@@ -49,6 +50,7 @@ def evaluate(root, baseline, candidate):
     sel = []
     traces = set()
     error = []
+    raw_sensors = []
     for a, b in zip(baseline, candidate, strict=True):
         assert a["case"] == b["case"] and a["id"] == b["id"]
         old, new = read_probe(root / "default", a), read_probe(root / "fused", b)
@@ -80,6 +82,7 @@ def evaluate(root, baseline, candidate):
         ):
             observed = controller.probe(p, q, extracted=True)
             error.append(float(np.abs(observed - original).max()))
+        raw_sensors.append((p, q, s["direction"]))
         sel.append(
             (
                 a["case"]["z"][1],
@@ -94,7 +97,15 @@ def evaluate(root, baseline, candidate):
     assert max(error) < 1e-3
     t, count, y, z, old, new = np.array(sel).T
     used = y != z
+    p, q, sign = (np.stack(x) for x in zip(*raw_sensors, strict=True))
+    missing = count < 2
+    raw = pre(actor, p, q)[:, 1] * sign
+    ridge = linear(net, q) * sign
     result = {
+        "diagnostic_only_missing": {
+            "raw_network": metrics(t[missing], raw[missing]),
+            "linear": metrics(t[missing], ridge[missing]),
+        },
         "n": len(baseline),
         "paired_samples": len(sel),
         "no_sample": len(baseline) - len(sel),

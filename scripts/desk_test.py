@@ -18,7 +18,7 @@ from pass_variation import BASIS, BOUNDS, VariedRoutes, perturbations
 from pen_condition import Controller
 from pen_response import pre
 from pick_check import cases
-from pick_corner import PAIRS, corner_cases
+from pick_corner import PAIRS, TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
 from pick_slide import instructions, support_margin
 from table_vision import Sight
 from turn_batch import replay, signals
@@ -193,6 +193,23 @@ class Corners(unittest.TestCase):
             gaps = np.array([0.817, 0.585]) - np.abs(a["xy"]) - reach
             self.assertTrue((gaps >= 0.0015).all())
             self.assertTrue((gaps <= [0.0265, 0.0135]).all())
+
+    def test_new_corners_and_identical_perturbations_by_pair(self):
+        full = corner_cases(TASK_SEED, TASK_PAIRS)
+        self.assertEqual(len(full), 2 * TASK_PAIRS)
+        self.assertEqual(full, corner_cases(TASK_SEED, TASK_PAIRS))
+
+        def xy(rows):
+            return {tuple(r["xy"]) for r in rows}
+
+        self.assertEqual(len(xy(full)), TASK_PAIRS)
+        self.assertFalse(xy(full) & xy(corner_cases()))
+        offsets = perturbations(TASK_GRIP, full)
+        self.assertEqual(offsets, perturbations(TASK_GRIP, full))
+        self.assertEqual(len(offsets), len(full) // 2)
+        with self.assertRaises(ValueError):
+            perturbations(TASK_GRIP, full[2:3] + full[1:])
+        self.assertEqual(len({tuple(v) for v in offsets}), TASK_PAIRS)
 
     def test_mirrored_guard_only_at_risk(self):
         for sign in (-1, 1):

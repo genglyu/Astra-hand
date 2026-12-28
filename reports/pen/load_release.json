@@ -1,0 +1,364 @@
+{
+  "model_sha256": "40ac3390848ba4a7ec5c2e9c096791ca4fa26629b8ce16db45c52e01cb9dc4f9",
+  "probe_ms": 80,
+  "reversal_ms_before_probe": 175,
+  "distinct_poses": 24,
+  "groups": {
+    "desk": {
+      "seed": 26122873,
+      "n": 18,
+      "skipped": {
+        "no_probe": 0,
+        "duplicate_start": 0
+      },
+      "rows": [
+        {
+          "archive": "opposite_0_-1.npz",
+          "id": 0,
+          "pose_sha256": "7aa41909ea5a3984a4c0cac85729f20e4bd92eebe39e8cd13c4c37af0753bb90",
+          "archive_sha256": "f3f25d7a194678b862a34c511823c853e63de1d79f03a86222a06bcb4bdee72d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 1.1417426750858952,
+          "final_displacement_mm": 2.7008274666732905,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -12.210345340463649,
+          "estimated_plus_mm": 5.484019798916403
+        },
+        {
+          "archive": "opposite_0_+1.npz",
+          "id": 1,
+          "pose_sha256": "2d18e7ef8d4fc78593c4ec6d11a3c251c234528b72d983fbad71af2c87285e53",
+          "archive_sha256": "d368162582c9d7cca31db8b7e6a574305e77f9b4e9b7710f50e4ee6901a7e03a",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.7822518414433075,
+          "final_displacement_mm": 2.0484648971861903,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -6.95589799333117,
+          "estimated_plus_mm": 13.372067528086431
+        },
+        {
+          "archive": "mixed_0_-1.npz",
+          "id": 128,
+          "pose_sha256": "f2a9cb93b88df07b423746ea65ee4ac6a566d17158ccfb6c1cb61a3687cd3bb9",
+          "archive_sha256": "467745165ddeb8126b98dbe15b944befdd89416ae3645dfb6c60481f8eb951d8",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.6972843359053869,
+          "final_displacement_mm": 1.5512640666031683,
+          "axis_offset_mm": 7.759170423529258,
+          "estimated_minus_mm": -4.0562073651854895,
+          "estimated_plus_mm": 8.954509546764887
+        },
+        {
+          "archive": "mixed_0_+1.npz",
+          "id": 129,
+          "pose_sha256": "e1cf46de195bc0058cf9d80f3f6d89bc42e0bb1aa212f8cb3d86404441435a94",
+          "archive_sha256": "5a9acffa610328cb24fb05f135f82545ba0b9894c0cbde96cc0c7cb6ed6df4b3",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.29595443081775935,
+          "final_displacement_mm": 0.8041855152579356,
+          "axis_offset_mm": 7.759170423529258,
+          "estimated_minus_mm": 0.8766100524602427,
+          "estimated_plus_mm": 10.226913710467956
+        },
+        {
+          "archive": "hardware_0_-1.npz",
+          "id": 256,
+          "pose_sha256": "73fc46657983cabb68cf1d78647bc3886d6ec27101e9157f463bba9a1433d670",
+          "archive_sha256": "cdf649dfc88d78a335363a545fd696ce4302cdf80c1529ad7bb5ef2ef60814e3",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.310339366904465,
+          "final_displacement_mm": 0.7735914165668495,
+          "axis_offset_mm": 11.782043963814793,
+          "estimated_minus_mm": -15.5,
+          "estimated_plus_mm": -15.183408735537116
+        },
+        {
+          "archive": "hardware_0_+1.npz",
+          "id": 257,
+          "pose_sha256": "6c056d0b4a78d270a58736f8cb8f744835e651da95314d282d03b6bf9d647cdf",
+          "archive_sha256": "875e318be167b78c7059f16301e17ca9b37b58a6cfb56215b38d9cbab5e0d32b",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.3413802270805171,
+          "final_displacement_mm": 0.929785918407241,
+          "axis_offset_mm": 11.782043963814793,
+          "estimated_minus_mm": -13.97022284890339,
+          "estimated_plus_mm": -5.9475938796578
+        },
+        {
+          "archive": "boundary_0_-1.npz",
+          "id": 352,
+          "pose_sha256": "4948b231af55f1ff7ac922a242d29b5a854f574850f1acc486c3ddc31f87b87b",
+          "archive_sha256": "c63c80858a85f0f07e17774c3f8419c87fb2fb9b182c5697857f88c5e7bd56a8",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.500640878445523,
+          "final_displacement_mm": 1.4199944847744053,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -13.019089517462985,
+          "estimated_plus_mm": 0.32548076595602665
+        },
+        {
+          "archive": "boundary_0_+1.npz",
+          "id": 353,
+          "pose_sha256": "2c11141fc7132529ff88b36e2102f6c9369e8b9efba246298673244695c44a44",
+          "archive_sha256": "df4cbbf9ad2786d20e06e26d499e66ff70c3be4e2dacaaa19fe9560ccaf5073f",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.6873216501941917,
+          "final_displacement_mm": 1.7298835250111424,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -6.622513582000119,
+          "estimated_plus_mm": 14.89335721984315
+        },
+        {
+          "archive": "roll_0_-1.npz",
+          "id": 400,
+          "pose_sha256": "22deb62fe2e55c64a7e9efd79d70819f6eaeb33b269323cfff3799175f6199d1",
+          "archive_sha256": "ed2acf8d6f67deb1aff691c245f0a11c675d77d0c920eea77189b7ce85cc839d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.7418963357496835,
+          "final_displacement_mm": 1.86227845073033,
+          "axis_offset_mm": 15.26233644001798,
+          "estimated_minus_mm": -10.091276625781555,
+          "estimated_plus_mm": 8.675881288614924
+        },
+        {
+          "archive": "roll_0_+1.npz",
+          "id": 401,
+          "pose_sha256": "c62ed064731650e01b7c4498f40a80490b4c54608fb0f1dd52a8de36d6f8b53f",
+          "archive_sha256": "77c8272ca1227178cb6473b9c24459fa8fe5dfb22736e45992d028c3ee0c06c1",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.5349074050020058,
+          "final_displacement_mm": 1.3545755928225893,
+          "axis_offset_mm": 15.26233644001798,
+          "estimated_minus_mm": 1.658416261277245,
+          "estimated_plus_mm": 12.140133694220841
+        },
+        {
+          "archive": "drop_0_-1.npz",
+          "id": 448,
+          "pose_sha256": "3390cf0a9bb209b5b4b450b83bac96fcbd5596a920f8fa9219dd7e108d8ad2e3",
+          "archive_sha256": "052ca92a4adb7712801073f732c269ce367ede62712e5994569e75fdfbb3b601",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.4637807014459411,
+          "final_displacement_mm": 1.3101745678455956,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -15.19030929085925,
+          "estimated_plus_mm": -2.507165263500158
+        },
+        {
+          "archive": "drop_0_+1.npz",
+          "id": 449,
+          "pose_sha256": "f2061963a1626f406531217aafa8b5147ed42331c5e83565382726ad2e90b029",
+          "archive_sha256": "13415e02d91dd49adb1e340e726d1eac2c1f2be0b70e9bdc6be773ca7b599b8d",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.6080858384609404,
+          "final_displacement_mm": 1.6525663692985753,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -9.397222438964642,
+          "estimated_plus_mm": 9.776841023670475
+        },
+        {
+          "archive": "recovery_0_-1.npz",
+          "id": 480,
+          "pose_sha256": "7eb0e2ac92b5ba8acb6ea805fbb50468fc1813918826173fd40f93dd07c40af2",
+          "archive_sha256": "94ffe0f061a659478caa57d4a450c1d1c71c02c538072d6797e11d4d9537f893",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.39092569705691754,
+          "final_displacement_mm": 0.9869026634602893,
+          "axis_offset_mm": 8.958862674284116,
+          "estimated_minus_mm": -7.230896485005937,
+          "estimated_plus_mm": 5.177337072396779
+        },
+        {
+          "archive": "recovery_0_+1.npz",
+          "id": 481,
+          "pose_sha256": "fac0133d12681fc4626cb3bbef52d707e96780d98ab3592f7e65b091620c7c6c",
+          "archive_sha256": "29043b5ce2fe2654ce27f2fbec18392504280f71bfce1853c1a57a449fc9d6fb",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.2726724057181752,
+          "final_displacement_mm": 0.592865401986,
+          "axis_offset_mm": 8.958862674284116,
+          "estimated_minus_mm": -3.6388081382010813,
+          "estimated_plus_mm": 9.757032194078764
+        },
+        {
+          "archive": "area_0_-1.npz",
+          "id": 512,
+          "pose_sha256": "41e6297ea95c447a8cf1ea5c3e13fe3e9738a51aef9dd82407b1f7bd5e28fdcb",
+          "archive_sha256": "af981343e8149c357926b7ed8b58e0688ce5745d035654fcd1ac1fc7b7b5685a",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.2097418950070594,
+          "final_displacement_mm": 0.5208407698942384,
+          "axis_offset_mm": 2.4737569305107767,
+          "estimated_minus_mm": -2.4701559605420793,
+          "estimated_plus_mm": 3.0560184358502096
+        },
+        {
+          "archive": "area_0_+1.npz",
+          "id": 513,
+          "pose_sha256": "4b61fb30168c25563fd2b44d6f4863c8f50f3548f83124a9c529af2d3fcd51ee",
+          "archive_sha256": "feae37d919313f53f9086d8d286cadc6b8b9e9569c942fe156afd92471e9f9ed",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.23894175159656716,
+          "final_displacement_mm": 0.5303948934064611,
+          "axis_offset_mm": 2.4737569305107767,
+          "estimated_minus_mm": -2.0921339752949577,
+          "estimated_plus_mm": 5.106058348333901
+        },
+        {
+          "archive": "rim_0_-1.npz",
+          "id": 592,
+          "pose_sha256": "f40edb072ab1cb42b8574ca4a46555493ff96dfadd2199f5e922544efaf01014",
+          "archive_sha256": "1609b25c4b90da5f7aa8869f0eff839a34aedbd1ed1aead270690a3eb51cbada",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.3912510110753608,
+          "final_displacement_mm": 0.8637102503376058,
+          "axis_offset_mm": 6.8184672689125225,
+          "estimated_minus_mm": -7.012255512754325,
+          "estimated_plus_mm": 3.0931310656078574
+        },
+        {
+          "archive": "rim_0_+1.npz",
+          "id": 593,
+          "pose_sha256": "678e7b46c1c8cfa9e9140f6f3671a362b972c8fcf26863f166dc37a1224a2f15",
+          "archive_sha256": "9a32fc1ea58adec888e75fff87371973aa1938d32a2f0f3dfac3f15908fe147b",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.2811339000939864,
+          "final_displacement_mm": 0.6894210814878304,
+          "axis_offset_mm": 6.8184672689125225,
+          "estimated_minus_mm": -4.540388244371308,
+          "estimated_plus_mm": 2.056834165198066
+        }
+      ],
+      "minus": {
+        "n": 18,
+        "correct": 16,
+        "wrong": 2,
+        "abstained": 0,
+        "mae_mm": 4.068169072705787
+      },
+      "plus": {
+        "n": 18,
+        "correct": 15,
+        "wrong": 3,
+        "abstained": 0,
+        "mae_mm": 6.599453976043148
+      },
+      "both_correct": 13,
+      "paired_difference": {
+        "n": 18,
+        "correct": 18,
+        "wrong": 0,
+        "abstained": 0,
+        "mae_mm": 9.2198379897521
+      },
+      "difference_median_mm": 12.545688792380904,
+      "center_bias_median_abs_mm": 3.133598397658236
+    },
+    "probe/default": {
+      "seed": 39102913,
+      "n": 6,
+      "skipped": {
+        "no_probe": 0,
+        "duplicate_start": 0
+      },
+      "rows": [
+        {
+          "archive": "opposite_0_-1.npz",
+          "id": 0,
+          "pose_sha256": "f0b25499ae6eb442572e92c3954957f00c11a699b8327276d7e5ae0696c1c88e",
+          "archive_sha256": "80c7a6cf8bba42ad03587a8f815c10a8feb82d44f8b4db7b761a7305f04adc50",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.6022714249184209,
+          "final_displacement_mm": 1.5984376142823695,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -15.5,
+          "estimated_plus_mm": 2.8650486139438307
+        },
+        {
+          "archive": "opposite_0_+1.npz",
+          "id": 1,
+          "pose_sha256": "9049424f973c280a3632c041d3df71c3f703ba5ead53135aabb9bd52267ed9d5",
+          "archive_sha256": "813742b30e0b81ecc78ccfe8fd776f2d99e2d9967d1a5be8d7b03ef17e8e952c",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.41160381487405817,
+          "final_displacement_mm": 1.3153898725828927,
+          "axis_offset_mm": 14.0,
+          "estimated_minus_mm": -7.552938652044264,
+          "estimated_plus_mm": 9.084778365282919
+        },
+        {
+          "archive": "mixed_0_-1.npz",
+          "id": 32,
+          "pose_sha256": "d207dffe883bbc74e71988c8b5f112a2f01b6a89db9a670ba6a046f75d62d662",
+          "archive_sha256": "7739e7e87793746a452de2e241e133bc8daa03350b2d182ad101e37626a9d39f",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.3791476514209959,
+          "final_displacement_mm": 0.9305402213527075,
+          "axis_offset_mm": 5.030940846397854,
+          "estimated_minus_mm": 5.9059370535526385,
+          "estimated_plus_mm": 11.277620779077731
+        },
+        {
+          "archive": "mixed_0_+1.npz",
+          "id": 33,
+          "pose_sha256": "167b4507372749cd08cb8cd6be689fdcaa4bb3d22b64c9d2ce2777f8338f3224",
+          "archive_sha256": "ed3577fdfba1b5b875455004b49c23edfa9bf606bba38e4e4a4e50ae5f43c5e1",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.39344617879861843,
+          "final_displacement_mm": 0.9833638520612515,
+          "axis_offset_mm": 5.030940846397854,
+          "estimated_minus_mm": 6.392045984719332,
+          "estimated_plus_mm": 11.712717065509038
+        },
+        {
+          "archive": "hardware_0_-1.npz",
+          "id": 80,
+          "pose_sha256": "11a30389153f94fce8c16287c48feb5eb9e036cea7fd0fabb33fa370a4b0943b",
+          "archive_sha256": "7591bbf75beb2de55277699d6193d14f68481b7d73d337cb17039fec28dbf569",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.05261428539709031,
+          "final_displacement_mm": 0.1470255676404404,
+          "axis_offset_mm": 2.234496777616277,
+          "estimated_minus_mm": 3.1590975132360293,
+          "estimated_plus_mm": 4.789578020334774
+        },
+        {
+          "archive": "hardware_0_+1.npz",
+          "id": 81,
+          "pose_sha256": "1612520587b70378a93a3be36b0cbf326427ce3c3b4f581bffef08ad4b4a4898",
+          "archive_sha256": "36c4256c588bced33af869697bdf44a4c23717047668a04d9e27786dc9a11774",
+          "reference_position_max_abs": 0.0,
+          "initial_probe_displacement_mm": 0.025733586796319333,
+          "final_displacement_mm": 0.10310795874261948,
+          "axis_offset_mm": 2.234496777616277,
+          "estimated_minus_mm": -1.2450148967304915,
+          "estimated_plus_mm": -0.9789080466440607
+        }
+      ],
+      "minus": {
+        "n": 6,
+        "correct": 3,
+        "wrong": 3,
+        "abstained": 0,
+        "mae_mm": 6.115000375126917
+      },
+      "plus": {
+        "n": 6,
+        "correct": 5,
+        "wrong": 1,
+        "abstained": 0,
+        "mae_mm": 5.7911858732571915
+      },
+      "both_correct": 2,
+      "paired_difference": {
+        "n": 6,
+        "correct": 6,
+        "wrong": 0,
+        "abstained": 0,
+        "mae_mm": 6.245007116880923
+      },
+      "difference_median_mm": 5.346177403157399,
+      "center_bias_median_abs_mm": 5.145906729906743
+    }
+  }
+}
