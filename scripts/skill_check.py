@@ -295,6 +295,15 @@ def check(root):
     cycles = skill_cycles.check(root)
     refined = skill_cycles.check(root, refine=True)
     print("alternate contour fit", skill_cycles.compare(cycles, refined))
+    balanced = skill_cycles.check(root, balance=True)
+    outcome = skill_cycles.compare(cycles, balanced)
+    print(
+        "static left preload",
+        len(outcome["changed"]),
+        "changed",
+        outcome["new_pass"],
+        outcome["lost_pass"],
+    )
     probes = [
         json.loads(line)
         for line in (root / "fusion_probe.jsonl").read_text().splitlines()

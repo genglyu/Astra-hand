@@ -140,6 +140,16 @@ scripts/skill_run.sh cycles --refine --check --report reports/skills
 
 `scripts/skill_run.sh check` 另外检查了法向符号翻转、正负倾斜修正、指端位移上限和两次观测失配。独立接续试验固定使用种子 91532704、常规与低抓力各 16 个初态，第三次交接采用 `brake`。选定一种回传策略后整批使用同一套控制器，不按场景挑选动作。
 
+| 回传方法 | 常规松手 / 在线确认 / 通过 | 低抓力松手 / 在线确认 / 通过 | 新增通过 | 原通过转失败 |
+| --- | ---: | ---: | ---: | ---: |
+| [原方法](../../reports/skills/cycles.json) | 5 / 5 / 4 | 13 / 12 / 10 | — | — |
+| [单目重试](../../reports/skills/cycles_refined.json) | 5 / 5 / 4 | 13 / 12 / 10 | 0 | 0 |
+| [切换左手持币预载](../../reports/skills/cycles_balanced.json) | 10 / 5 / 5 | 12 / 10 / 9 | 3 | 3 |
+
+每列条件有 16 组。松手指实际发出左手松开命令。通过要求从桌面开始的整段物理轨迹都符合要求。最后两列在同一批 32 组上与原方法逐组比较。
+
+[改预载的 32 条记录](../../reports/skills/cycles_balanced.jsonl)中，`random_coin_01` 的末段法向偏差从 15.19° 降到 1.48°。`random_coin_05` 和 `slippery_coin_12` 也恢复通过。但原本通过的三组在切换后失败，`random_coin_07` 回位时指距不足，`slippery_coin_04` 和 `slippery_coin_14` 在合指后被腕部图像检查拒绝。整程通过数仍为 14/32，松开左手后未通过的记录从 4 组增至 8 组。没有检出双方同时失去成对接触的积分步。后续角度校正保留原左手握力时序。可用 `scripts/skill_run.sh cycles --balance --jobs 3` 复现此对照。
+
 ## 进入原演示后再做一次交接
 
 ```bash
