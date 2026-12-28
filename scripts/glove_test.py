@@ -2,6 +2,8 @@
 
 import unittest
 from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import glove_accuracy as tracking
 import mujoco as mj
@@ -13,6 +15,7 @@ from glove_coupling import CUT, TRANSFER_MS, Probe, tangent_step
 from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
 from glove_hysteresis import Spiral, nominal, table
+from glove_identify import FIELDS, history, identify, read
 from glove_isolation import measure_pair, pulse
 from glove_modes import crossing
 from glove_phase import DIGIT, EXTENDED, FIST, Sequence
@@ -319,12 +322,52 @@ class SpringTests(unittest.TestCase):
         ctl.glove.torque(FIST, z)
         memory = ctl.glove.bristle.copy()
         for j in range(22):
-            help_step = tangent_step(ctl, j, EXTENDED, EXTENDED, z)
-            np.testing.assert_array_equal(help_step[DIGIT != DIGIT[j]], 0.0)
-            self.assertEqual(help_step[j], 0.0)
-            self.assertLessEqual(np.linalg.norm(help_step), 1.0 + 1e-12)
+            for pad, limit in ((False, 1.0), (True, 2.5)):
+                help_step = tangent_step(ctl, j, EXTENDED, EXTENDED, z, pad=pad)
+                np.testing.assert_array_equal(help_step[DIGIT != DIGIT[j]], 0.0)
+                self.assertEqual(help_step[j], 0.0)
+                self.assertLessEqual(np.linalg.norm(help_step), limit + 1e-12)
         np.testing.assert_array_equal(ctl.glove.bristle, memory)
         np.testing.assert_array_equal(ctl.glove.previous, FIST[ASSISTED])
+
+    def test_bench_identification_is_causal_and_monotone(self):
+        folder = Path(__file__).resolve().parents[1] / "research/elastic"
+        data = read(folder / "middle_mcp_synthetic.csv")
+        laws, rows = identify(data)
+        score = {v["model"]: v["rms_mNm"] for v in rows}
+        self.assertLess(score["memory"], score["curve"] / 4)
+        self.assertGreater(rows[0]["excluded_test"], 0)
+        self.assertEqual(set(data), {9})
+        # Withheld torques can change reported error but no fitted coefficient.
+        data[9]["test"][0][2][:] += 0.1
+        other, changed = identify(data)
+        self.assertGreater(changed[-1]["rms_mNm"], 90)
+        for kind, law in laws.items():
+            for k, v in law.items():
+                np.testing.assert_array_equal(v, other[kind][k])
+            self.assertLessEqual(np.diff(law["Nm"], axis=1).max(), 1e-10)
+            self.assertTrue(np.all(law["plateau"] >= 0))
+            self.assertGreaterEqual(law["Ns"].min(), 0)
+        device = Glove(laws["memory"], viscous=1.0)
+        q = np.zeros(22)
+        tau = []
+        for deg in (0, 50, 47, 45, 45, 43, 45):
+            q[9] = np.deg2rad(deg)
+            tau.append(device.torque(q, np.zeros_like(q))[0])
+        self.assertEqual(tau[3], tau[4])
+        self.assertGreater(tau[3], tau[-1])
+
+    def test_unknown_history_and_incomplete_csv(self):
+        _, ok = history(np.deg2rad([0.0, 2.0, 2.0, 4.0, 12.0, 11.0, 10.0]))
+        np.testing.assert_array_equal(ok, [False] * 4 + [True] * 3)
+        with TemporaryDirectory() as dest:
+            f = Path(dest) / "malformed.csv"
+            f.write_text(",".join(FIELDS) + "\n9,fit,a,0,0,0,nan\n")
+            with self.assertRaises(ValueError):
+                read(f)
+            f.write_text("axis,split\n")
+            with self.assertRaises(ValueError):
+                read(f)
 
     def test_matched_transfer_timing(self):
         spec = next(block("cylinder", 1, 6921))[1]
