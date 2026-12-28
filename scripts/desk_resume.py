@@ -17,6 +17,7 @@ import pick_check
 from desk_evidence import (
     COMPARE,
     CORNERS,
+    EDGES,
     GRIPS,
     PROBES,
     RESPONSE,
@@ -27,7 +28,7 @@ from hand_stats import read
 from pass_path import OFFSET
 from pass_variation import perturbations
 from pen_protocol import checksum, dump
-from pick_corner import corner_cases
+from pick_corner import TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
 from pick_place import PRIOR
 from pick_world import OUT, ROOT
 
@@ -39,6 +40,7 @@ KINDS = (
     *CORNERS,
     *GRIPS,
     *PROBES,
+    *EDGES,
 )
 
 
@@ -90,7 +92,9 @@ def options(kind, folder, cfg):
     sense = ROOT / "models/turn_sense.npz"
     study = kind.startswith("response/")
     expected = {
-        "cases": pick_check.cases(seed, sizes),
+        "cases": corner_cases(TASK_SEED, TASK_PAIRS)
+        if kind in EDGES
+        else pick_check.cases(seed, sizes),
         "seed": seed,
         "moving": "roll" in sizes,
         "pick": checksum(grip),
@@ -104,17 +108,25 @@ def options(kind, folder, cfg):
         "policy": kind.split("/")[-1]
         if study or kind in ("forget", "slow")
         else "adaptive",
-        "stop_on_confidence": kind == "stop" or study or kind in (*GRIPS, *PROBES),
+        "stop_on_confidence": kind == "stop"
+        or study
+        or kind in (*GRIPS, *PROBES, *EDGES),
         "carry_prior": checksum(PRIOR),
     }
     probe = None
     if kind == "probe/fused":
         probe = ROOT / "models/training/probe_load.npz"
         expected["probe_load"] = checksum(probe)
-    if kind in (*GRIPS, *PROBES):
+    if kind in (*GRIPS, *PROBES, *EDGES):
         expected.update(isolated_planner=True)
-    if kind == "grips/random" or kind in PROBES:
-        grip_seed = 39102914 if kind in PROBES else 39102854
+    if kind in EDGES:
+        expected["case_file"] = checksum(folder.parent / "cases.json")
+        if kind == "corner_spin/guard":
+            expected["edge_guard"] = True
+    if kind == "grips/random" or kind in (*PROBES, *EDGES):
+        grip_seed = (
+            TASK_GRIP if kind in EDGES else 39102914 if kind in PROBES else 39102854
+        )
         expected.update(
             grip_seed=grip_seed,
             grip_delta_mm_deg=perturbations(grip_seed, expected["cases"]),

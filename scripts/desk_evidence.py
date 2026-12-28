@@ -29,7 +29,7 @@ from hand_stats import (
 from pass_variation import perturbations
 from pen_policy import END
 from pick_check import cases
-from pick_corner import corner_cases
+from pick_corner import TASK_GRIP, TASK_PAIRS, TASK_SEED, corner_cases
 from pick_world import OUT, ROOT
 from table_vision import DECK
 
@@ -39,6 +39,7 @@ FAULT = ("hardware", "recovery")
 CORNERS = ("corners/base", "corners/guard")
 GRIPS = ("grips/nominal", "grips/random")
 PROBES = ("probe/default", "probe/fused")
+EDGES = ("corner_spin/base", "corner_spin/guard")
 
 
 def protocol(kind):
@@ -54,6 +55,8 @@ def protocol(kind):
             "area": 40,
             "rim": 24,
         }
+    if kind in EDGES:
+        return TASK_SEED, {"corner": TASK_PAIRS}
     if kind in PROBES:
         return 39102913, {"opposite": 16, "mixed": 24, "hardware": 8}
     if kind in GRIPS:
@@ -265,6 +268,11 @@ def check_source(root, kind):
         assert cfg["case_file"] == sha(root / "corners/cases.json")
         assert cfg["cases"] == read(root / "corners/cases.json") == corner_cases()
         assert cfg.get("edge_guard", False) == (path.name == "guard")
+    elif kind in EDGES:
+        assert cfg["seed"] == TASK_SEED
+        file = root / "corner_spin/cases.json"
+        assert cfg["case_file"] == sha(file)
+        assert cfg["cases"] == read(file) == corner_cases(TASK_SEED, TASK_PAIRS)
     elif kind == "extensions":
         assert cfg["seed"] == 38150699
         assert cfg["case_file"] == sha(root / "coverage/extensions.json")
@@ -287,16 +295,21 @@ def check_source(root, kind):
             else "adaptive"
         )
         assert cfg["stop_on_confidence"] == (
-            kind == "stop" or kind.startswith("response/") or kind in (*GRIPS, *PROBES)
+            kind == "stop"
+            or kind.startswith("response/")
+            or kind in (*GRIPS, *PROBES, *EDGES)
         )
         assert cfg["moving"] == any("disturbance" in c for c in cfg["cases"])
-        assert cfg.get("isolated_planner", False) == (kind in (*GRIPS, *PROBES))
+        assert cfg.get("isolated_planner", False) == (kind in (*GRIPS, *PROBES, *EDGES))
         if kind == "probe/fused":
             assert cfg["probe_load"] == sha(ROOT / "models/training/probe_load.npz")
         else:
             assert "probe_load" not in cfg
-        if kind == "grips/random" or kind in PROBES:
-            assert cfg["grip_seed"] == (39102914 if kind in PROBES else 39102854)
+        assert cfg.get("edge_guard", False) == (kind == "corner_spin/guard")
+        if kind == "grips/random" or kind in (*PROBES, *EDGES):
+            assert cfg["grip_seed"] == (
+                TASK_GRIP if kind in EDGES else 39102914 if kind in PROBES else 39102854
+            )
             assert cfg["grip_delta_mm_deg"] == perturbations(
                 cfg["grip_seed"], cfg["cases"]
             )
@@ -460,6 +473,9 @@ def compact(source, r, variations=None):
         "five_before_brake": int(r["five"]),
         "placements": r["regrips"],
         "nudges": r["nudges"],
+        "adjustment_actions": "|".join(
+            e["skill"] for e in r["events"] if e["state"] == "nudge"
+        ),
         "forced_release_ms": r["drop_ms"],
         "final_height_mm": round(r["last_mm"][2] - 1000 * DECK, 5),
         "recoveries": "|".join(e["reason"] for e in slips),
@@ -624,6 +640,9 @@ def counts(rows):
         ),
         "confirmed": sum(r["confirmed_success"] for r in rows),
         "with_nudge": sum(r["nudges"] > 0 for r in rows),
+        "tip_draw_scenes": sum(
+            any(e.get("skill") == "tip_draw" for e in r["events"]) for r in rows
+        ),
         "with_reposition": sum(r["regrips"] > 0 for r in rows),
         "success_no_placement": sum(not r["regrips"] for r in success),
         "success_first_pick_no_nudge": sum(
@@ -937,6 +956,7 @@ def report(root, out, partial=False, core=False):
         *["response/" + x for x in RESPONSE],
         *GRIPS,
         *PROBES,
+        *EDGES,
     ):
         if core and name not in ("desk", *COMPARE):
             continue
@@ -982,6 +1002,9 @@ def report(root, out, partial=False, core=False):
                 ]
             ),
         }
+    if all(name in study for name in EDGES):
+        base, guard = (study[name] for name in EDGES)
+        evidence["corner_spin"] = {"contrast": comparison(guard, base)}
     if all(name in study for name in PROBES):
         from pass_load_scores import evaluate
 

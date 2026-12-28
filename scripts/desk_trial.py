@@ -1,6 +1,7 @@
 """Blind continuous episodes, table to exchange to wrist-fixed turns."""
 
 import argparse
+import functools
 import json
 import multiprocessing as mp
 from collections import Counter
@@ -38,6 +39,11 @@ def run(args, rows, index, moving):
                 raise ValueError("Unexpected probe weights")
             actor.update(extra)
     net = dict(np.load(args.pick))
+    nudge = (
+        functools.partial(slide, edge_guard=True)
+        if getattr(args, "edge_guard", False)
+        else slide
+    )
     mission = Mission(pickups=args.pickups, attempts=args.attempts)
     observer = dict(np.load(args.sense)) if args.sense else None
     skill = Handoff(
@@ -78,7 +84,7 @@ def run(args, rows, index, moving):
                 mission=mission,
                 save=target,
                 binary=args.binary,
-                nudge=slide,
+                nudge=nudge,
                 offset=OFFSET,
                 on_held=skill,
                 guidance=args.guidance,
@@ -163,6 +169,11 @@ def main():
     )
     ap.add_argument("--cases", type=Path)
     ap.add_argument(
+        "--edge-guard",
+        action="store_true",
+        help="Allow axial tip draw before an unsafe sweep",
+    )
+    ap.add_argument(
         "--guidance",
         choices=["fixed", "last", "predict", "long", "loose"],
         default="predict",
@@ -222,6 +233,8 @@ def main():
         args.out / "protocol.json",
         {
             "cases": data,
+            **({"case_file": checksum(args.cases)} if args.cases else {}),
+            **({"edge_guard": True} if args.edge_guard else {}),
             "seed": args.seed,
             "moving": moving,
             "pick": checksum(args.pick),

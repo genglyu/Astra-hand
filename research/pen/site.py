@@ -21,6 +21,8 @@ NAMES = {
     "grips/nominal": "标准交接",
     "probe/default": "缺帧 · 回零",
     "probe/fused": "缺帧 · 关节补估",
+    "corner_spin/base": "桌角转笔 · 原始",
+    "corner_spin/guard": "桌角转笔 · 夹拉保护",
     "response/adaptive": "执行器测试 · 原始",
     "response/calibrate": "执行器测试 · 两项修正",
     "response/lead": "执行器测试 · 仅提前",
@@ -39,6 +41,8 @@ MATCHES = {
     "grips/nominal": ("grips/random",),
     "probe/default": ("probe/fused",),
     "probe/fused": ("probe/default",),
+    "corner_spin/base": ("corner_spin/guard",),
+    "corner_spin/guard": ("corner_spin/base",),
     "response/adaptive": ("response/calibrate", "response/lead", "response/relieve"),
     "response/calibrate": ("response/adaptive", "response/lead", "response/relieve"),
     "response/lead": ("response/adaptive", "response/calibrate", "response/relieve"),
@@ -54,6 +58,7 @@ GROUPS = {
     "recovery": "掉笔与扰动",
     "area": "扩展桌面",
     "rim": "桌沿",
+    "corner": "斜放桌角",
 }
 STRINGS = (
     "turn_pass",
@@ -153,6 +158,12 @@ def comparisons(summary):
             contrast(
                 "扰动下的执行器修正",
                 summary["response"]["fault"]["contrast"]["success"],
+            )
+        )
+    if "corner_spin" in summary:
+        rows.append(
+            contrast(
+                "桌角保护 · 完整任务", summary["corner_spin"]["contrast"]["success"]
             )
         )
     if "corner_contrasts" in summary["pickup"]:
