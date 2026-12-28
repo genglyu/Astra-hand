@@ -94,6 +94,7 @@ def cases(seed, groups):
 
 def chunk(args):
     opts, cases, start, jobs = args
+    part_index = getattr(opts, "part_index", start)
     io = Device(moving=opts.moving)
     if opts.for_transfer:
         from pick_place import HandoverSolver
@@ -144,7 +145,7 @@ def chunk(args):
                     round(time.monotonic() - tic, 1),
                     flush=True,
                 )
-            with (opts.out / f"part{start}.jsonl").open("a") as f:
+            with (opts.out / f"part{part_index}.jsonl").open("a") as f:
                 f.write(json.dumps(row, allow_nan=False) + "\n")
         return results
     finally:
