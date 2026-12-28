@@ -1,7 +1,7 @@
 """Cross the unknown passive torque law and the law assumed by the servo."""
 
 import argparse
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import lru_cache
 from hashlib import sha256
 from multiprocessing import get_context
@@ -72,10 +72,10 @@ def one(job):
     }
 
 
-def main(workers):
-    dest = OUT / "cross"
+def main(workers, lead):
+    dest = OUT / ("cross" if lead == 2 else "cross6")
     jobs = [
-        (i, c, plant_name, control)
+        (i, replace(c, estimate_ms=lead), plant_name, control)
         for i, (_, c, _, _) in enumerate(protocol(N, SEED, "challenge"))
         for plant_name in PHYSICAL
         for control in CONTROL
@@ -94,4 +94,6 @@ def main(workers):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--jobs", type=int, default=3)
-    main(p.parse_args().jobs)
+    p.add_argument("--lead", type=int, default=2, choices=(2, 6))
+    options = p.parse_args()
+    main(options.jobs, options.lead)
