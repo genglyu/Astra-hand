@@ -8,7 +8,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 from skill_drive import Eyes, Trace
-from skill_entry import decide, sha, verify
+from skill_entry import decide, run, save, sha, verify
 from skill_world import OUT, Sample, build, initial
 
 
@@ -110,14 +110,16 @@ def audit(path, eyes):
         tape = dict(src)
     verify(report, tape)
     hashes = reconstruct(report, tape, eyes)
-    faults = negatives(
-        report["policy"]["mode"],
-        tape["qpos"][:, :58].copy(),
-        round(0.001 / tape["dt"]),
-        tape["camera_ms"],
-        tape["rgb"],
-        report["times_ms"],
-    )
+    faults = {}
+    if report["policy"]["outcome"] == "confirmed":
+        faults = negatives(
+            report["policy"]["mode"],
+            tape["qpos"][:, :58].copy(),
+            round(0.001 / tape["dt"]),
+            tape["camera_ms"],
+            tape["rgb"],
+            report["times_ms"],
+        )
     return {
         "id": path.name,
         "steps": len(tape["ctrl"]),
@@ -128,33 +130,71 @@ def audit(path, eyes):
     }
 
 
+def recovery(source, eyes, check):
+    """Same long slide from the development set for both recordings."""
+    from skill_trials import cases
+
+    key = "slippery_coin_01"
+    sample = dict(cases())[key]
+    result = {"case": key}
+    for mode in ("guard", "push"):
+        path = source / mode
+        if not check:
+            report, tape = run(sample, eyes, mode=mode)
+            save(path, report, tape)
+            del tape
+        report = json.loads(path.with_suffix(".json").read_text())
+        assert Sample(**report["sample"]) == sample and report["policy"]["mode"] == mode
+        verified = audit(path, eyes)
+        result[mode] = {"report": report, "audit": verified}
+        print(
+            mode,
+            verified["steps"],
+            "steps reproduced",
+            report["score"]["failures"],
+            flush=True,
+        )
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--demo", action="store_true")
+    source_type = parser.add_mutually_exclusive_group()
+    source_type.add_argument("--demo", action="store_true")
+    source_type.add_argument("--recovery", action="store_true")
+    parser.add_argument(
+        "--check", action="store_true", help="reuse existing recovery tapes"
+    )
     parser.add_argument("--source", type=Path)
-    parser.add_argument("--out", type=Path, default=OUT / "audit.json")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    source = args.source or OUT / ("demo" if args.demo else "validation")
+    source = args.source or OUT / (
+        "comparison" if args.recovery else "demo" if args.demo else "validation"
+    )
+    output = args.out or (source if args.recovery else OUT) / "audit.json"
     eyes = Eyes()
     results = []
     try:
-        for k in ("card", "coin"):
-            result = audit(
-                source / (k if args.demo else f"random_{k}_00_predict"), eyes
-            )
-            results.append(result)
-            print(
-                result["id"],
-                result["steps"],
-                result["frames"],
-                len(result["faults"]),
-                "passed",
-                flush=True,
-            )
+        if args.recovery:
+            results = recovery(source, eyes, args.check)
+        else:
+            for k in ("card", "coin"):
+                result = audit(
+                    source / (k if args.demo else f"random_{k}_00_predict"), eyes
+                )
+                results.append(result)
+                print(
+                    result["id"],
+                    result["steps"],
+                    result["frames"],
+                    len(result["faults"]),
+                    "passed",
+                    flush=True,
+                )
     finally:
         eyes.close()
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

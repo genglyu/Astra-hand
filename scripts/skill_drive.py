@@ -14,6 +14,7 @@ class Block:
     stage: str
     path: tuple
     photos: tuple = ()  # ms before the end, newest last
+    finger_target: np.ndarray | None = None  # optional index/middle position loop
 
 
 @dataclass(frozen=True)
@@ -128,6 +129,24 @@ class Trace:
         return tape
 
 
+class FingerLoop:
+    """Bounded position correction from the preceding 2 ms encoder packet."""
+
+    def __init__(self, robot):
+        self.previous = robot[HAND[5:13]].copy()
+        self.trim = np.zeros(8)
+
+    def advance(self, robot, nominal, target):
+        aim = 0.0
+        if target is not None:
+            aim = np.clip(2.2 * (target - self.previous), -0.015, 0.040)
+        self.trim = 0.8 * self.trim + 0.2 * aim
+        self.previous = robot[HAND[5:13]].copy()
+        command = nominal.copy()
+        command[5:13] += self.trim
+        return command
+
+
 class Drive:
     """Native T800 PD with robot-only gravity and inertia feedforward, Wave at 500 Hz."""
 
@@ -149,6 +168,7 @@ class Drive:
         self.tick = 0
         self.trace = Trace(m, sample, middle=middle)
         self.last = robot[RBT].copy()
+        self.fingers = FingerLoop(robot)
 
     def execute(self, block):
         m, d, N = self.m, self.d, self.N
@@ -190,7 +210,11 @@ class Drive:
             )
             self.clips += int(np.any(abs(tau) > self.limit + 1e-9))
             d.ctrl[22:] = np.clip(tau, -self.limit, self.limit)
-            d.ctrl[:22] = hand[i // (N * 2)]
+            if i % (2 * N) == 0:
+                command = self.fingers.advance(
+                    d.qpos[:58], hand[i // (2 * N)], block.finger_target
+                )
+            d.ctrl[:22] = command
             mj.mj_step(m, d)
             self.trace.audit(d, i)
         self.tick += duration

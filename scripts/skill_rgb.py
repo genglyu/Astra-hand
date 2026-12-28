@@ -30,7 +30,7 @@ def axes(yaw):
     return np.array([[c, -s], [s, c]])
 
 
-def region(rgb, kind):
+def region(rgb, kind, *, minimum=140):
     """Keep connected regions of light stock or brass. Ignore the printed suit."""
     r, g, b = np.moveaxis(rgb.astype(np.int16), -1, 0)
     if kind == "card":
@@ -48,7 +48,7 @@ def region(rgb, kind):
         mask = ndimage.binary_fill_holes(mask)
     v, u = np.nonzero(mask)
     if (
-        len(u) < 140
+        len(u) < minimum
         or 0 in [u.min(), v.min()]
         or u.max() == SIZE[0] - 1
         or v.max() == SIZE[1] - 1

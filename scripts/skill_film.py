@@ -32,7 +32,10 @@ class Recording:
         self.exposures = self.report["policy"]["images"]
         assert [f["ms"] for f in self.exposures] == self.ms.tolist()
         self.card = self.sample.kind == "card"
-        self.color = MINT if self.card else AMBER
+        self.mode = self.report["policy"]["mode"]
+        self.recovery = self.mode in ("guard", "push")
+        self.dist = desk(self.q[:: self.n, 58:61])[:, 0]
+        self.color = MINT if self.card or self.mode == "push" else AMBER
         self.lift = desk(self.q[:: self.n, 58:61])[:, 2] - desk(self.q[0, 58:61])[2]
 
 
@@ -104,6 +107,18 @@ def shot(rec, ms):
     """Camera cuts and movements in the independent side view only."""
     t = rec.times
     x, y, _ = rec.score["initial_mm"]
+    if rec.recovery:
+        if ms < 1060:
+            return [61, y * 0.55, 19], -78, 47, 258
+        if rec.mode == "guard":
+            a = ramp(ms, 2530, 3200)
+            return [x - 13 - 14 * a, y, 10], 40, 40, 91 + 42 * a
+        if ms < 2180:
+            return [x + 4, y, 11], 23, 31, 82
+        if ms < t["uncover"] + 100:
+            return [120, y, 17], 45, 42, 169
+        if ms < t["withdraw"] + 250:
+            return [41, y, 11], 34, 39, 114
     w, p, h, f = (t[k] for k in ("withdraw", "pinch", "proof", "present"))
     if ms < 1000:
         return [0.26 * x, 0.65 * y, 15], -72, 45, 248
@@ -130,10 +145,15 @@ def shot(rec, ms):
         )
     if ms < f:
         a = ramp(ms, h, h + 320)
-        return [-9 - 12 * a, 0, 12 * a], -85, 7, 77 if rec.card else 58
-    a = ramp(ms, f, f + 600)
+        return (
+            [-9 - 12 * a, y if rec.recovery else 0, 12 * a],
+            -85,
+            7,
+            77 if rec.card else 58,
+        )
+    a = ramp(ms, f, t["end"] - 600)
     return (
-        [-22 - 33 * a, 0, 9 + 58 * a],
+        [-22 - 33 * a, y * (1 - a) if rec.recovery else 0, 9 + 58 * a],
         -70 + 12 * a,
         33 + 5 * a,
         134 if rec.card else 105,
@@ -144,20 +164,49 @@ def subtitle(rec, ms):
     t = rec.times
     if ms < t["reach"]:
         return "定位桌面", "用三条桌边估计桌高和相机偏移"
+    if rec.mode == "guard":
+        if ms < t["probe"]:
+            return "落指", "食指移向币面，逐渐下压"
+        if ms < t["brake"]:
+            return "试拖", "比较币缘和指腹的位移"
+        probe = rec.report["policy"]["probe"]
+        tip = probe["tip_progress_mm"][-1]
+        coin = probe["progress_mm"][-1]
+        return "撤手", f"指腹移了 {tip:.2f} mm，视觉估计硬币只移了 {coin:.2f} mm"
+    if rec.mode == "push":
+        if ms < t["align"]:
+            return "靠近", "将食指与中指分放在硬币后缘两侧"
+        if ms < t["brake"]:
+            return "双指推进", "从指缝观察币缘，每 2 ms 根据关节偏差修正手指"
+        if ms < t["reseat"]:
+            return "重新定位", "后缘接触偏移，抬指看清硬币当前位置"
+        if ms < rec.report["policy"]["push_windows_ms"][1][0]:
+            x = rec.report["policy"]["relock"]["xy_mm"][0]
+            return "再接触", f"币心距桌沿 {x:.1f} mm，两指再次靠向后缘"
+        if ms < t["withdraw"]:
+            return "继续推进", "预测滑动，修正币心距桌沿的距离"
     if ms < t["drag"]:
         return "落指", "根据两帧图像接近中心，用关节偏差确认下压"
     if ms < t["withdraw"]:
         return "单指拖动", "由图像和指尖位置预测相对滑动，修正落点"
     if ms < t["turn"]:
-        return "释放", "卸去压力，食指抬离桌面"
+        return (
+            "释放",
+            "食指与中指完全离开硬币" if rec.recovery else "卸去压力，食指抬离桌面",
+        )
     if ms < t["pinch"]:
         return "翻腕", "再次测量道具位置，检查桌边伸出的长度"
     if ms < t["proof"]:
         return "两指对夹", "食指从下方托住，拇指闭合，核对指间距"
     if ms < t["present"]:
         return "试提", "向外和向上各移 12 mm，视觉确认道具跟随"
-    if ms < t["present"] + 600:
-        return "抬起", "保持手腕姿态，继续向上移动 63 mm"
+    if ms < t["end"] - 600:
+        return (
+            "抬起",
+            "向中线移动，同时继续抬高 63 mm"
+            if rec.recovery
+            else "保持手腕姿态，继续向上移动 63 mm",
+        )
     return "持稳", "原位保持 600 ms，再次检查图像和指间距"
 
 
@@ -166,9 +215,21 @@ def compose(view, ms):
     im = Image.new("RGB", (1600, 900), BG)
     draw, put = layout(im)
     accent = rec.color
-    put(36, 58, "01" if rec.card else "02", 36, accent, "mono")
-    put(106, 54, "单手取牌" if rec.card else "单手取币", 40, face="bold")
-    put(308, 60, "0.20 mm 弹性单牌" if rec.card else "直径 28 mm 硬币", 25, MUTED)
+    if rec.recovery:
+        first = rec.mode == "guard"
+        put(36, 58, "01" if first else "02", 36, accent, "mono")
+        put(106, 54, "单指试拖" if first else "双指推币", 40, face="bold")
+        put(
+            308,
+            60,
+            f"同一初态   /   摩擦系数   桌面 {rec.sample.surface:.3f}   指腹 {rec.sample.pad:.3f}",
+            24,
+            MUTED,
+        )
+    else:
+        put(36, 58, "01" if rec.card else "02", 36, accent, "mono")
+        put(106, 54, "单手取牌" if rec.card else "单手取币", 40, face="bold")
+        put(308, 60, "0.20 mm 弹性单牌" if rec.card else "直径 28 mm 硬币", 25, MUTED)
     put(
         1564,
         58,
@@ -190,24 +251,49 @@ def compose(view, ms):
     else:
         draw.rectangle((left, 162, right, 504), PANEL)
         put((left + right) // 2, 330, "等待首组图像", 22, MUTED, anchor="mm")
-    put(left, 545, "接触力与抬升量", 23, face="bold")
+    put(left, 545, "法向接触力" if rec.recovery else "接触力与抬升量", 23, face="bold")
     put(right, 545, "离线核算", 20, MUTED, anchor="rm")
     k = ms * rec.n
-    avg = rec.force[max(0, k - 5 * rec.n) : k, :3].mean(0) if k else np.zeros(3)
-    for j, (digit, val, col) in enumerate(
-        zip(("食指", "拇指", "桌面"), avg[[2, 1, 0]], (MINT, AMBER, MUTED), strict=True)
-    ):
-        y = 604 + j * 59
+    avg = (
+        rec.force[max(0, k - 5 * rec.n) : k].mean(0)
+        if k
+        else np.zeros(rec.force.shape[1])
+    )
+    if rec.recovery:
+        mid = avg[4] if rec.mode == "push" else 0.0
+        labels = [
+            ("食指", avg[2], MINT),
+            ("中指", mid, "#80baff"),
+            ("拇指", avg[1], AMBER),
+            ("桌面", avg[0], MUTED),
+        ]
+    else:
+        labels = [
+            ("食指", avg[2], MINT),
+            ("拇指", avg[1], AMBER),
+            ("桌面", avg[0], MUTED),
+        ]
+    for j, (digit, val, col) in enumerate(labels):
+        y = 592 + j * 45 if rec.recovery else 604 + j * 59
         put(left, y, digit, 21)
         x = left + 74
         width = 234
         draw.rectangle((x, y - 4, x + width, y + 4), RULE)
         if val >= 0.005:
-            draw.rectangle((x, y - 4, x + round(width * min(1, val / 1.8)), y + 4), col)
+            draw.rectangle(
+                (
+                    x,
+                    y - 4,
+                    x + round(width * min(1, val / (2.5 if rec.recovery else 1.8))),
+                    y + 4,
+                ),
+                col,
+            )
         put(right, y, f"{val:4.2f} N", 23, col, "mono", "rm")
     draw.line((left, 766, right, 766), fill=RULE, width=2)
-    put(left, 816, "净抬升", 24, face="bold")
-    z = rec.lift[ms]
+    distance = rec.recovery and ms < rec.times.get("proof", np.inf)
+    put(left, 816, "币心距桌沿" if distance else "净抬升", 24, face="bold")
+    z = rec.dist[ms] if distance else rec.lift[ms]
     put(right, 818, f"{z if abs(z) >= 0.05 else 0:.1f} mm", 36, accent, "mono", "rm")
     total = rec.times["end"]
     draw.rectangle((36, 751, 1107, 755), RULE)
@@ -333,32 +419,52 @@ def poster(recs, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--demo", action="store_true", help="use nominal runs instead of random pair 00"
-    )
+    source_type = parser.add_mutually_exclusive_group()
+    source_type.add_argument("--demo", action="store_true")
+    source_type.add_argument("--recovery", action="store_true")
     parser.add_argument("--source", type=Path)
     parser.add_argument("--out", type=Path, default=OUT / "film")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--poster", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    source = args.source or OUT / ("demo" if args.demo else "validation")
-    recs = [
-        Recording(source / (k if args.demo else f"random_{k}_00_predict"))
-        for k in ("card", "coin")
-    ]
-    for rec in recs:
-        if not rec.score["passed"]:
+    if args.recovery:
+        source = args.source or OUT / "comparison"
+        recs = [Recording(source / name) for name in ("guard", "push")]
+        assert recs[0].sample == recs[1].sample
+        assert recs[0].report["policy"]["outcome"] == "lost_traction"
+        assert "relock" in recs[1].report["policy"] and recs[1].score["passed"]
+    else:
+        source = args.source or OUT / ("demo" if args.demo else "validation")
+        recs = [
+            Recording(source / (k if args.demo else f"random_{k}_00_predict"))
+            for k in ("card", "coin")
+        ]
+        if not all(rec.score["passed"] for rec in recs):
             raise ValueError(
-                "Example failed, inspect the failure log before showing it as a full pickup"
+                "Inspect the failure record before showing an incomplete pickup"
             )
     if args.poster:
+        if args.recovery:
+            parser.error("the poster uses the nominal or validation pair")
         poster(recs, args.out / "entry.png")
         return
     if args.preview:
         for rec in recs:
             view = Studio(rec)
             t = rec.times
+            if args.recovery:
+                times = (
+                    [1450, 2120, 2840]
+                    if rec.mode == "guard"
+                    else [1760, 2220, 3120, 3900, 4890, 5840, 7600, 9300, 11760]
+                )
+                try:
+                    for j, ms in enumerate(times):
+                        compose(view, ms).save(args.out / f"{rec.mode}-{j}.png")
+                finally:
+                    view.close()
+                continue
             try:
                 for j, ms in enumerate(
                     [
@@ -375,7 +481,7 @@ def main():
             finally:
                 view.close()
         return
-    target = args.out / "entry.mp4"
+    target = args.out / ("recovery.mp4" if args.recovery else "entry.mp4")
     frames = 0
     with encode(target) as stream:
         for rec in recs:

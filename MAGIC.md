@@ -15,7 +15,7 @@
 | 左手接过再送回 | [两次交接](outputs/v3/magic/roundtrip.mp4) | 两只手各 22 个驱动，左右手仅用拇指和食指。四指共同接触 210 和 230.5 ms |
 | 头部看不到物体时继续操作 | [转头接币](outputs/v3/magic/catch_views.mp4) | 头部偏转、七轴右臂迎接、实际采样时刻和掌面倾角 |
 | 手指也挡住镜头 | [松两指与对射光束](outputs/v3/magic/blind_views.mp4) | 两张残缺轮廓被拒绝，或切换为仅检查三路遮光量 |
-| 随机桌面进入指夹起姿 | [单手牌与币](reports/skills/entry.mp4) · [配对试验与失败记录](research/skills/README.md) | 先定位桌沿，再拖动 0.20 mm 弹性单牌或硬币。完全松手后转腕夹取，试提并持稳 |
+| 随机桌面进入指夹起姿 | [单手牌与币](reports/skills/entry.mp4) · [低抓力推币与再定位](reports/skills/recovery.mp4) · [配对试验与失败记录](research/skills/README.md) | 先定位桌沿，再拖动 0.20 mm 弹性单牌或双指推币。完全松手后转腕夹取，试提并持稳 |
 | 从桌面开始 | [单目扫描取币](outputs/v3/magic/scan_views.mp4) | 腕部平移形成视差，估计桌面高度后调整取币位置 |
 | 捏住两张牌并捻动 | [侧面](outputs/v3/magic/pinch_side.png) · [受力慢放](outputs/v3/magic/pinch_forces.mp4) | 仅拇指、食指指腹接触，区分牌间滑动和指腹打滑 |
 | 一手握盒、拇指升牌 | [正反同步](outputs/v3/magic/rise_both.mp4) · [腕部反馈](outputs/v3/magic/wristrise.mp4) | 背面开窗能看到拇指怎样推牌和回收 |
