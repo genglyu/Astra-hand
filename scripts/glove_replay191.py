@@ -11,9 +11,9 @@ from glove_contact import CUT, OFF, Gauge, prepare, ramp
 from glove_cross import digest
 from glove_hold191 import LIFT, OUT, components, signature
 from glove_model import write_json
-from glove_prop191 import PROFILE
 from glove_reopen import Reopen
 from glove_rig import LABELS
+from glove_shapes import silhouette
 
 SURFACES = ("grip", "bridge", "lower", "body", "external")
 
@@ -87,11 +87,11 @@ def replay(path):
     if signature(path) != row["archive_sha256"]:
         raise ValueError("Corrupt trajectory")
     c = Reopen(**row["test"])
-    if "pct" in row:
+    if "pct" in row or row.get("preload") == 250:
         from glove_bias191 import mechanics
         from glove_control import Glove
 
-        law, estimate = mechanics(row["unit"], row["pct"])
+        law, estimate = mechanics(row["unit"], row.get("pct", row.get("preload")))
         plant = Glove(law, viscous=1.0)
     else:
         estimate, plant = components(row["unit"], c.system == "stock")
@@ -109,7 +109,7 @@ def replay(path):
         strength = z["authority"]
     assert end == 32700 and digest(q[: end + 1]) == row["hold_state_sha256"]
     assert digest(tau[:end]) == row["hold_tau_sha256"] and np.array_equal(d.qpos, q[0])
-    descent = 0.82 if c.shape == PROFILE else 0.218
+    descent = 0.82 if silhouette(c.shape) else 0.218
     forces = Support(m)
     y = Gauge(m, False)
     test = np.empty_like(contacts)
