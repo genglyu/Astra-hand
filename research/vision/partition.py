@@ -60,7 +60,7 @@ def check():
         q = z["q"]
         sensor = {k: fingerprints(q[mask]) for k, mask in selection.items()}
     probes = {"desk": int(table["seed"])}
-    for name in ("rgb_development", "closed", "partial", "shifted"):
+    for name in ("rgb_development", "closed", "partial", "shifted", "long_gap"):
         p = json.loads((CACHE / name / "protocol.json").read_text())
         items = p["source" if name == "partial" else "cases"]
         probes[name] = p["seed"]

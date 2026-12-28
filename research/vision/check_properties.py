@@ -28,15 +28,15 @@ from property_filter import (
 from shifted import OUT, manifest, tasks
 
 
-def load_trial():
-    protocol = json.loads((OUT / "protocol.json").read_text())
-    assert protocol == manifest()
-    rows = read_rows(OUT / "results.jsonl")
+def load_trial(folder=OUT, protocol_fn=manifest):
+    protocol = json.loads((folder / "protocol.json").read_text())
+    assert protocol == protocol_fn()
+    rows = read_rows(folder / "results.jsonl")
     records, arrays = [], defaultdict(list)
     for (i, case, sign, phase), row in zip(tasks(protocol), rows, strict=True):
         assert row["group"] == case["group"] and row["pair"] == case["pair"]
         assert row["mode"] == phase and row["sign"] == sign
-        with np.load(OUT / f"{i:04d}.npz") as z:
+        with np.load(folder / f"{i:04d}.npz") as z:
             assert row == json.loads(str(z["meta"]))
             np.testing.assert_array_equal(z["repeat"], [False, True, True])
             np.testing.assert_array_equal(z["d"][1:, 0], z["d"][:-1, 1])
