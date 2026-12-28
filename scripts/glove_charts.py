@@ -665,6 +665,174 @@ def unload(report):
     im.save(TARGET / "unload.png")
 
 
+def sizing(report):
+    im, d = frame(
+        "持续握紧时，哪几个电机省力了",
+        "独立卷簧   /   普通圆柱   /   64 组配对复核",
+        "MOTOR LOAD",
+        13,
+    )
+    title(im, (105, 238), "相对原手轻握的出力降幅  /  %")
+    for x, word, color in [(125, "统一减半", BLUE), (360, "逐轴拟合", TEAL)]:
+        point(d, x, 307, color, 7)
+        label(im, (x + 18, 307), word, 25, color)
+    label(im, (943, 307), "线段表示 95% 区间", 22, MUTED, anchor="rm")
+    s = report["sizing"]["verify"]["comparisons"]
+    left, width = 342, 481
+
+    def loc(n):
+        return left + width * (n + 10) / 90
+
+    for v in (0, 20, 40, 60, 80):
+        xx = loc(v)
+        d.line([(xx, 373), (xx, 817)], fill=LINE if v else MUTED, width=2)
+        label(im, (xx, 850), str(v), 22, MUTED, anchor="mm", mono=True)
+    for i, (key, word, units) in enumerate(
+        (
+            ("static_cost_Nm2", "持握阶段", "力矩平方和"),
+            ("cycle_Nm2s", "完整动作", "力矩平方积分"),
+            ("largest_rms_Nm", "最吃力的轴", "力矩均方根"),
+        )
+    ):
+        yy = 436 + 156 * i
+        label(im, (105, yy - 19), word, 28, TEXT, "Medium")
+        label(im, (105, yy + 23), units, 23, MUTED)
+        for delta, method, color in ((-23, "half", BLUE), (23, "fitted", TEAL)):
+            data = s["stock_to_" + method][key]
+            low, high = data["median_ci95"]
+            val = data["median"]
+            y = yy + delta
+            d.line([(loc(low), y), (loc(high), y)], fill=color, width=5)
+            for h in (low, high):
+                d.line([(loc(h), y - 10), (loc(h), y + 10)], fill=color, width=3)
+            point(d, loc(val), y, color, 7)
+            label(im, (944, y), f"{val:.1f}%", 27, color, anchor="rm", mono=True)
+    label(
+        im, (105, 916), "各场分别计算相对变化后取中位数。负值表示出力增加。", 23, MUTED
+    )
+    title(im, (1067, 238), "各轴持握力矩均方根  /  mN·m")
+    for x, word, color in [(1081, "原手轻握", AMBER), (1341, "逐轴拟合", TEAL)]:
+        point(d, x, 307, color, 7)
+        label(im, (x + 18, 307), word, 25, color)
+    with (TARGET / "sizing.csv").open() as f:
+        rows = [r for r in csv.DictReader(f) if r["phase"] == "verify"]
+
+    def values(arm):
+        return (
+            np.median(
+                [
+                    [float(r[f"rms_{j:02}_Nm"]) for j in range(22)]
+                    for r in rows
+                    if r["arm"] == arm
+                ],
+                axis=0,
+            )
+            * 1000
+        )
+
+    a, b = values("stock"), values("fitted")
+    x, y = axes(
+        im, (1141, 381, 1811, 753), [0, 4, 8, 12, 16, 21], [0, 35, 70, 105, 140]
+    )
+    for j in (4, 8, 12, 16):
+        d.line([(x(j + 0.5), y(140)), (x(j + 0.5), y(0))], fill=LINE, width=2)
+    for j in range(22):
+        d.line([(x(j), y(a[j])), (x(j), y(b[j]))], fill=MUTED, width=3)
+        point(d, x(j), y(a[j]), AMBER, 6)
+        point(d, x(j), y(b[j]), TEAL, 6)
+    for j, word in [(2, "拇"), (6.5, "食"), (10.5, "中"), (14.5, "无名"), (19, "小")]:
+        label(im, (x(j), 822), word + "指", 23, MUTED, anchor="mm")
+    label(im, (1067, 875), "原手的峰值都落在小指第 20 轴。拟合后，", 24, TEXT)
+    label(im, (1067, 917), "拇指第 0、1 轴分别在 63 场和 1 场承担峰值。", 24, TEXT)
+    footer(
+        im,
+        "计入合手、持握 30 秒、松手和再张开。正机械功中位数从 1.27 J 增至 2.22 J。实际耗电需要测电流。",
+        "仿真   /   固定腕",
+    )
+    im.save(TARGET / "sizing.png")
+
+
+def buffer_plot(report):
+    im, d = frame(
+        "断电后，小指靠什么留在限位内",
+        "第 17 轴   /   被动缓冲   /   固定腕持握 30 秒",
+        "TRAVEL LIMIT",
+        14,
+    )
+    title(im, (104, 237), "小指掌骨距下限的角度  /  °")
+    for x, word, color in [(121, "原止挡", RED), (336, "增加局部缓冲", TEAL)]:
+        point(d, x, 306, color, 7)
+        label(im, (x + 18, 306), word, 25, color)
+    label(im, (941, 306), "开发样本 012", 24, MUTED, anchor="rm")
+    with (TARGET / "buffer_trace.csv").open() as f:
+        values = list(csv.DictReader(f))
+    xr = [0, 5, 10, 15, 20, 25, 30]
+    xy = axes(im, (179, 367, 927, 564), xr, [-0.3, 0, 0.3, 0.6, 0.9, 1.2])
+    x, y = xy
+    d.rectangle((x(0), y(0), x(30), y(-0.3)), fill=(63, 35, 40))
+    d.line([(x(0), y(0)), (x(30), y(0))], fill=TEXT, width=2)
+    label(im, (105, 651), "原止挡或缓冲件提供的反力矩  /  mN·m", 25, TEXT)
+    lower = axes(im, (179, 699, 927, 825), xr, [0, 25, 50])
+    for color, pad in [(RED, 0), (TEAL, 1)]:
+        rows = [r for r in values if int(r["buffer"]) == pad]
+        time = np.array([float(r["ms"]) * 1e-3 for r in rows])
+        gap = np.array([float(r["gap_deg"]) for r in rows])
+        torque = [1000 * (float(r["stop_Nm"]) + float(r["pad_Nm"])) for r in rows]
+        visible = gap <= 1.2
+        trace(d, xy, time[visible], gap[visible], color, 4)
+        trace(d, lower, time, torque, color, 4)
+        point(d, x(time[gap.argmin()]), y(gap.min()), color, 6)
+    label(im, (560, 908), "电机出力归零后的时间  /  s", 23, MUTED, anchor="mm")
+
+    title(im, (1064, 237), "48 组新负载的全程检查")
+
+    def row(y, fields, color=TEXT, size=25):
+        for i, (xx, word) in enumerate(
+            zip((1065, 1446, 1641, 1817), fields, strict=True)
+        ):
+            label(
+                im,
+                (xx, y),
+                word,
+                size,
+                color,
+                anchor="lm" if i == 0 else "rm",
+                mono=i > 0 and y > 370,
+            )
+
+    row(310, ["工况", "越界", "最小余量", "姿态合格"], MUTED, 23)
+    row(351, ["", "组", "°", "组"], MUTED, 21)
+    s = report["buffer"]["confirm"]
+    for i, (mode, desc) in enumerate(
+        (("powered", "有电松手"), ("fade", "渐进掉电"), ("sudden", "突然断电"))
+    ):
+        yy = 427 + i * 151
+        d.line([(1065, yy - 40), (1817, yy - 40)], fill=LINE, width=2)
+        for pad in (0, 1):
+            v = s[f"{mode}_{pad}"]
+            n = v["n"]
+            lo = v["min_gap_deg"]["min"]
+            row(
+                yy + 60 * pad,
+                [
+                    desc + ("  + 缓冲" if pad else ""),
+                    f"{v['travel_excess_deg_events']}/{n}",
+                    f"{lo:.3f}",
+                    f"{v['aligned']}/{n}",
+                ],
+                TEAL if pad else TEXT,
+            )
+    d.line([(1065, 845), (1817, 845)], fill=LINE, width=2)
+    label(im, (1064, 884), "限位检查含合手、持握与再张开。姿态只看圆柱。", 23, MUTED)
+    label(im, (1064, 923), "局部缓冲在距下限 1° 内受力，控制器不读取它。", 23, MUTED)
+    footer(
+        im,
+        "左图放大到下限附近，最初约 1.3 秒的角度超出显示范围。掉电 30 秒内，全部关节电机力矩均为零。",
+        "仿真   /   额外被动元件",
+    )
+    im.save(TARGET / "buffer.png")
+
+
 if __name__ == "__main__":
     result = load(TARGET / "summary.json")
     precision(result)
@@ -674,3 +842,5 @@ if __name__ == "__main__":
     isolation(result)
     duration(result)
     unload(result)
+    sizing(result)
+    buffer_plot(result)

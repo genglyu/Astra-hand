@@ -337,3 +337,200 @@ def sizing(src, dst):
             results["weight_sensitivity"] = weighted_load(groups, dst)
     save(dst, "sizing", rows)
     return results
+
+
+ENDPOINTS = ("retained", "aligned", "released", "opened")
+CLEARANCE = (
+    "before_excess_deg",
+    "after_excess_deg",
+    "torque_step_Nm",
+    "speed_release_ratio",
+    "inter_after_400ms_N",
+)
+BUFFER = (
+    "min_gap_deg",
+    "contact_ms",
+    "buffer_peak_Nm",
+    "motion_deg",
+    "close_excess_deg",
+    "hold_excess_deg",
+    "release_excess_deg",
+    "release_inter_peak_N",
+)
+DETAILS = ("seed", "mass", "radius", "mu", "wrist")
+LINKS = ("initial_sha256", "reference_sha256", "close_sha256")
+
+
+def endpoint_summary(rows, measures):
+    """Use every trial for safety and motion summaries, even if the object slipped."""
+    return {
+        **summarize(rows, measures),
+        **{k: sum(v[k] for v in rows) for k in ENDPOINTS},
+        **{
+            k + "_events": sum(v[k] > 1e-6 for v in rows)
+            for k in measures
+            if k.endswith("excess_deg") or k == "travel_excess_deg"
+        },
+    }
+
+
+def clearance(src, dst):
+    """A/B reference timing. Compare each of the five digit command streams separately."""
+    result, rows = {}, []
+    initial = load(src / "fit/verify/metrics.json")
+    failures = {k for k, v in initial.items() if v["travel_excess_deg"] > 1e-6}
+    for phase, n, seed0 in (
+        ("counterexample", 12, 80541261),
+        ("release", 128, 19276548),
+    ):
+        trials = load(src / "fit" / phase / "metrics.json", 2 * n)
+        groups = {}
+        dev = phase == "counterexample"
+        expected = (
+            failures
+            if dev
+            else {f"{i:03}_{a}" for i in range(64) for a in ("stock", "fitted")}
+        )
+        if {k.rsplit("_", 1)[0] for k in trials} != expected:
+            raise ValueError("Changed release cohort")
+        for key, v in trials.items():
+            case, arm, rule = key.split("_")
+            t = v["test"]
+            base = trials[f"{case}_{arm}_fixed"]
+            if (
+                v["held_sha256"] != base["held_sha256"]
+                or base["test"] != t
+                or t["seed"] != seed0 + 101 * int(case)
+                or v["plant"] != arm
+                or rule not in ("fixed", "period")
+                or v["fast"] != (rule == "period")
+                or v["external"]
+                or v["actuator_replay_error_Nm"] > 1e-10
+                or len(v["angles_sha256"]) != 5
+                or len(v["advances_deg"]) != 22
+            ):
+                raise ValueError(f"Mismatched clearance run {key}")
+            if (
+                dev
+                and rule == "fixed"
+                and any(v[k] != x for k, x in initial[f"{case}_{arm}"].items())
+            ):
+                raise ValueError(f"Did not reproduce {key}")
+            group = rule if dev else arm + "_" + rule
+            row = {
+                "phase": phase,
+                "group": group,
+                "case": case,
+                "arm": arm,
+                "rule": rule,
+                **pick(t, DETAILS),
+                **pick(
+                    v,
+                    LINKS
+                    + ENDPOINTS
+                    + RESERVE
+                    + CLEARANCE
+                    + ("held_sha256", "travel_axis", "when_ms"),
+                ),
+                **{f"advance_{j:02}_deg": x for j, x in enumerate(v["advances_deg"])},
+                **{f"command_{d}": x for d, x in enumerate(v["angles_sha256"])},
+            }
+            rows.append(row)
+            groups.setdefault(group, []).append(row)
+        result[phase] = {
+            k: endpoint_summary(batch, RESERVE + CLEARANCE)
+            for k, batch in groups.items()
+        }
+    save(dst, "clearance", rows)
+    return result
+
+
+def buffer_trace(src, dst):
+    # This one development example showed the largest stop excursion before buffering.
+    # Retain both extrema as well as the regular 10 ms samples.
+    rows = []
+    for pad in (0, 1):
+        with np.load(
+            src / f"buffer/pilot/012_fade_{pad}.npz", allow_pickle=False
+        ) as record:
+            q = np.rad2deg(record["q"])
+            z = np.clip(1 - q, 0, 1)
+            np.testing.assert_allclose(
+                record["pad"], pad * 0.05285 * z * z * (3 - 2 * z), atol=1e-12, rtol=0
+            )
+            if record["motor"][2700:32700].any():
+                raise ValueError("A motor remained on during simulated power loss")
+            for i in sorted(
+                set(range(2700, 32700, 10))
+                | {
+                    2700 + int(q[2700:32700].argmin()),
+                    2700 + int(np.argmax(abs(record["stop"][2700:32700]))),
+                }
+            ):
+                rows.append(
+                    {
+                        "buffer": pad,
+                        "ms": i - 2700,
+                        "gap_deg": q[i],
+                        **{k + "_Nm": record[k][i] for k in ("motor", "pad", "stop")},
+                    }
+                )
+    save(dst, "buffer_trace", rows)
+    return len(rows)
+
+
+def buffer(src, dst):
+    result, rows = {}, []
+    prior = load(src / "fit/off/metrics.json")
+    ratio = load(FOLDER / "reserve.json")["ratio"]
+    for phase, n, seed0 in (("pilot", 16, 80541261), ("confirm", 48, 50731798)):
+        modes = ("fade",) if phase == "pilot" else ("powered", "fade", "sudden")
+        trials = load(src / "buffer" / phase / "metrics.json", n * 2 * len(modes))
+        groups = {}
+        for key, v in trials.items():
+            case, mode, pad = key.split("_")
+            t = v["test"]
+            base = trials[f"{case}_{mode}_0"]
+            off = mode != "powered"
+            if (
+                mode not in modes
+                or t["seed"] != seed0 + 101 * int(case)
+                or t["buffer"] != (pad == "1")
+                or t["ratios"] != ratio
+                or t["duration"] != 30
+                or t["mode"] != ("soft_cut" if off else "powered")
+                or t["fade_ms"] != (520 if mode == "fade" else 0)
+                or any(x != base["test"][k] for k, x in t.items() if k != "buffer")
+                or any(v[k] != base[k] for k in LINKS[:2])
+                or v["external"]
+                or v["actuator_replay_error_Nm"] > 1e-10
+                or (off and (v["motor_peak_all_dark_Nm"] or v["hold_Nm2s"]))
+                or (not off and not v["fast"])
+            ):
+                raise ValueError(f"Mismatched buffer study {key}")
+            if phase == "pilot" and pad == "0":
+                original = prior[case + "_fitted"]
+                if any(v[k] != x for k, x in original.items() if k != "test") or any(
+                    t[k] != x for k, x in original["test"].items()
+                ):
+                    raise ValueError(f"Lost the original stop excursion for {key}")
+            group = mode + "_" + pad
+            row = {
+                "phase": phase,
+                "group": group,
+                "case": case,
+                "mode": mode,
+                "buffer": pad,
+                **pick(t, DETAILS),
+                **pick(v, LINKS + ENDPOINTS + RESERVE + BUFFER + ("travel_axis",)),
+                "motor_peak_all_dark_Nm": v.get("motor_peak_all_dark_Nm"),
+                **{f"normal_{j}_N": x for j, x in v["normal_while_holding"].items()},
+            }
+            rows.append(row)
+            groups.setdefault(group, []).append(row)
+        result[phase] = {
+            k: endpoint_summary(batch, RESERVE + BUFFER) for k, batch in groups.items()
+        }
+    save(dst, "buffer", rows)
+    result["trace_rows"] = buffer_trace(src, dst)
+    return result

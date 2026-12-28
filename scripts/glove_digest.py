@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from glove_results import compare, describe, load, pick, save, summarize
-from glove_sizing_report import THUMB_FIELDS, reserve, sizing
+from glove_sizing_report import THUMB_FIELDS, buffer, clearance, reserve, sizing
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "outputs/glove/clamped/preload"
@@ -950,6 +950,8 @@ def main():
         "release": releases(src, dst),
         "reserve": reserve(src, dst),
         "sizing": sizing(src, dst),
+        "clearance": clearance(src, dst),
+        "buffer": buffer(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),
