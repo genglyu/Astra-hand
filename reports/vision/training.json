@@ -1,0 +1,50 @@
+{
+  "seed": 622901,
+  "epochs": 96,
+  "hidden": 96,
+  "batch": 112,
+  "parameters": 43424,
+  "selected_epoch": 76,
+  "scene_groups": {
+    "train": {
+      "scenes": 126,
+      "rollouts": 3762
+    },
+    "selection": {
+      "scenes": 46,
+      "rollouts": 1416
+    },
+    "calibration": {
+      "scenes": 33,
+      "rollouts": 966
+    }
+  },
+  "calibration": {
+    "threshold": 0.964,
+    "tp": 415,
+    "fp": 6,
+    "trials": 966,
+    "scenes": 33,
+    "width_factor": [
+      [
+        1.8932178020477295,
+        2.3984100818634033
+      ],
+      [
+        1.9126774072647095,
+        2.404581069946289
+      ],
+      [
+        1.8954356908798218,
+        2.4538207054138184
+      ]
+    ]
+  },
+  "loss": 0.2815903127193451,
+  "source_sha256": "cfd706737ccfbb0014f1972031c7ad3e8bfaf9a5a08987701942fac9a62f7acf",
+  "actor_sha256": "c4d8fb9ee026b9b9f8b17f3d53123c87f9ca5a515f497bf71685878a2501defe",
+  "bank_sha256": "5625ca9fc8fc07f3beb9bdcfb7659bae1fb29fc5b5f0744cae10139c1856a2af",
+  "observer_sha256": "159d98430b4675885e31218115fda67a511c5bb919f61e577f7bd79a86c785cb",
+  "torch": "2.12.1+cpu",
+  "numpy": "2.5.5"
+}

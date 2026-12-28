@@ -1,0 +1,109 @@
+{
+  "scope": "First recorded mirror pair per desk group, all after-release 0 <= exposure < 3360 ms",
+  "ids": [
+    0,
+    1,
+    128,
+    129,
+    256,
+    257,
+    352,
+    353,
+    400,
+    401,
+    448,
+    449,
+    480,
+    481,
+    512,
+    513,
+    592,
+    593
+  ],
+  "placements": 18,
+  "pairs": 9,
+  "reversed_after_fit": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  },
+  "original": {
+    "frames": 4452,
+    "accepted": 3003,
+    "abstentions": 1449,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": [
+      0.02169,
+      0.07265,
+      0.43314
+    ]
+  },
+  "left_half": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  },
+  "right_half": {
+    "frames": 4452,
+    "accepted": 1269,
+    "abstentions": 3183,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": [
+      0.0267,
+      0.1271,
+      0.4056
+    ]
+  },
+  "central": {
+    "frames": 4452,
+    "accepted": 429,
+    "abstentions": 4023,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": [
+      0.04131,
+      0.25124,
+      0.36151
+    ]
+  },
+  "ring_hues_removed": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  },
+  "all_labels_reversed": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  },
+  "outer_labels_exchanged": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  },
+  "one_color_triplet": {
+    "frames": 4452,
+    "accepted": 0,
+    "abstentions": 4452,
+    "wrong_direction": 0,
+    "wrong_placements": [],
+    "angle_median_p90_max_deg": null
+  }
+}
