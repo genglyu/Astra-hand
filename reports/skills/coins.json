@@ -1,0 +1,386 @@
+{
+  "seed": 135027217,
+  "n_per_regime": 24,
+  "rows_sha256": "fcabe240b1ba15d209aab64b4601424b6cf33a21b2ca851d576ceb3a4455e785",
+  "mujoco": "3.10.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "summary": {
+    "random": {
+      "guard": {
+        "n": 24,
+        "passed": 23,
+        "confirmed": 23,
+        "failures": {
+          "no_slide_evidence": 1
+        },
+        "adjusted": 23,
+        "both_duty": {
+          "n": 23,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "camera_offset_error_mm": {
+          "n": 24,
+          "min": 0.001533876337855001,
+          "median": 0.004721360741048042,
+          "max": 0.010540542875615096
+        },
+        "drag_duty_ms": {
+          "n": 23,
+          "min": 0.9984848484848485,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "edge_error_mm": {
+          "n": 23,
+          "min": 0.26821977353257104,
+          "median": 0.4366534108001012,
+          "max": 0.589935205098843
+        },
+        "final_error_mm": {
+          "n": 23,
+          "min": 0.08403271045211419,
+          "median": 0.28821330976353643,
+          "max": 1.1018079312785096
+        },
+        "final_lift_mm": {
+          "n": 24,
+          "min": 0.012911087903244578,
+          "median": 74.94004040357316,
+          "max": 74.98953886527103
+        },
+        "height_error_mm": {
+          "n": 24,
+          "min": 0.0069105809717959765,
+          "median": 0.021880112220269865,
+          "max": 0.034484127639300644
+        },
+        "peak_digit_n": {
+          "n": 24,
+          "min": 0.9103880472021205,
+          "median": 1.438660403774373,
+          "max": 1.6052698441640414
+        },
+        "settling_mm": {
+          "n": 23,
+          "min": 0.031218272235869923,
+          "median": 0.09571119776399357,
+          "max": 0.5129758462776556
+        },
+        "speed_ratio": {
+          "n": 24,
+          "min": 0.648277524112214,
+          "median": 0.6858104605020245,
+          "max": 0.7052388553916793
+        },
+        "start_error_mm": {
+          "n": 24,
+          "min": 0.028183427175280495,
+          "median": 0.08659242985171434,
+          "max": 0.13533942074135988
+        },
+        "tilt_final_deg": {
+          "n": 24,
+          "min": 0.09111647156056332,
+          "median": 0.3418541534737496,
+          "max": 0.5701531653910916
+        },
+        "relocked": 0,
+        "relocked_passed": 0,
+        "successful_median_ms": 7920.0,
+        "successful_median_error_mm": 0.28821330976353643
+      },
+      "push": {
+        "n": 24,
+        "passed": 24,
+        "confirmed": 24,
+        "failures": {},
+        "adjusted": 24,
+        "both_duty": {
+          "n": 24,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "camera_offset_error_mm": {
+          "n": 24,
+          "min": 0.001533876337855001,
+          "median": 0.004721360741048042,
+          "max": 0.010540542875615096
+        },
+        "drag_duty_ms": {
+          "n": 24,
+          "min": 0.9941348973607038,
+          "median": 0.9985329168710257,
+          "max": 1.0
+        },
+        "edge_error_mm": {
+          "n": 24,
+          "min": 0.14401307174186345,
+          "median": 0.28627642024058453,
+          "max": 0.866570737560276
+        },
+        "final_error_mm": {
+          "n": 24,
+          "min": 0.05434209516278199,
+          "median": 0.5227691723455388,
+          "max": 1.521925949525848
+        },
+        "final_lift_mm": {
+          "n": 24,
+          "min": 74.83390636476538,
+          "median": 74.91725451001396,
+          "max": 74.96650166787222
+        },
+        "height_error_mm": {
+          "n": 24,
+          "min": 0.0069105809717959765,
+          "median": 0.021880112220269865,
+          "max": 0.034484127639300644
+        },
+        "peak_digit_n": {
+          "n": 24,
+          "min": 1.0019593316580835,
+          "median": 1.01089200712996,
+          "max": 1.0928153085301129
+        },
+        "settling_mm": {
+          "n": 24,
+          "min": 0.04487059389983387,
+          "median": 0.09320684669544438,
+          "max": 0.43474242153109505
+        },
+        "speed_ratio": {
+          "n": 24,
+          "min": 0.6778941990318074,
+          "median": 0.692799464980583,
+          "max": 0.90278145854247
+        },
+        "start_error_mm": {
+          "n": 24,
+          "min": 0.028183427175280495,
+          "median": 0.08659242985171434,
+          "max": 0.13533942074135988
+        },
+        "tilt_final_deg": {
+          "n": 24,
+          "min": 0.25491959669757946,
+          "median": 0.4019188786136562,
+          "max": 0.5476458102949601
+        },
+        "relocked": 0,
+        "relocked_passed": 0,
+        "successful_median_ms": 8720.0,
+        "successful_median_error_mm": 0.5227691723455388,
+        "shortest_simultaneous_push_ms": 623
+      },
+      "push_only": [
+        "random_coin_20"
+      ],
+      "guard_only": [],
+      "both": 23,
+      "neither": 0
+    },
+    "slippery": {
+      "guard": {
+        "n": 24,
+        "passed": 4,
+        "confirmed": 4,
+        "failures": {
+          "lost_traction": 17,
+          "coin_outside_pinch": 2,
+          "no_slide_evidence": 1
+        },
+        "adjusted": 6,
+        "both_duty": {
+          "n": 4,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "camera_offset_error_mm": {
+          "n": 24,
+          "min": 0.001042435766757126,
+          "median": 0.004805491853664197,
+          "max": 0.010131133447633696
+        },
+        "drag_duty_ms": {
+          "n": 6,
+          "min": 0.9952380952380953,
+          "median": 0.9991334182229767,
+          "max": 1.0
+        },
+        "edge_error_mm": {
+          "n": 6,
+          "min": 0.2210177976105745,
+          "median": 1.0583683409396,
+          "max": 5.720654150514947
+        },
+        "final_error_mm": {
+          "n": 4,
+          "min": 0.27813052971172475,
+          "median": 0.953385352142388,
+          "max": 1.6396201321415504
+        },
+        "final_lift_mm": {
+          "n": 24,
+          "min": 0.011613561603285305,
+          "median": 0.01279810062049247,
+          "max": 74.95035098003667
+        },
+        "height_error_mm": {
+          "n": 24,
+          "min": 0.00023262656348110866,
+          "median": 0.021240639636141534,
+          "max": 0.04816577301574121
+        },
+        "peak_digit_n": {
+          "n": 24,
+          "min": 0.5961085782359852,
+          "median": 0.6672956381979234,
+          "max": 1.710328659999239
+        },
+        "settling_mm": {
+          "n": 4,
+          "min": 0.04716315252814463,
+          "median": 0.062031938076168865,
+          "max": 0.19124558331142885
+        },
+        "speed_ratio": {
+          "n": 24,
+          "min": 0.6294022285633087,
+          "median": 0.6481351915229755,
+          "max": 0.7440891613682432
+        },
+        "start_error_mm": {
+          "n": 24,
+          "min": 0.02058912519467718,
+          "median": 0.09066841121424674,
+          "max": 0.194333223376719
+        },
+        "tilt_final_deg": {
+          "n": 24,
+          "min": 0.08953393221382036,
+          "median": 0.09055582356788623,
+          "max": 0.45640884085607536
+        },
+        "relocked": 0,
+        "relocked_passed": 0,
+        "successful_median_ms": 7910.0,
+        "successful_median_error_mm": 0.953385352142388
+      },
+      "push": {
+        "n": 24,
+        "passed": 23,
+        "confirmed": 23,
+        "failures": {
+          "coin_outside_pinch": 1
+        },
+        "adjusted": 24,
+        "both_duty": {
+          "n": 23,
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "camera_offset_error_mm": {
+          "n": 24,
+          "min": 0.001042435766757126,
+          "median": 0.004805491853664197,
+          "max": 0.010131133447633696
+        },
+        "drag_duty_ms": {
+          "n": 24,
+          "min": 0.9826224328593997,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "edge_error_mm": {
+          "n": 24,
+          "min": 0.12605902153139367,
+          "median": 0.37222559924372184,
+          "max": 4.291478575068737
+        },
+        "final_error_mm": {
+          "n": 23,
+          "min": 0.13704921973639858,
+          "median": 0.4541959580432916,
+          "max": 1.734165739359013
+        },
+        "final_lift_mm": {
+          "n": 24,
+          "min": 0.011113819427865934,
+          "median": 74.91384961956925,
+          "max": 74.97504369789354
+        },
+        "height_error_mm": {
+          "n": 24,
+          "min": 0.00023262656348110866,
+          "median": 0.021240639636141534,
+          "max": 0.04816577301574121
+        },
+        "peak_digit_n": {
+          "n": 24,
+          "min": 0.9905817883291562,
+          "median": 1.1756561381710218,
+          "max": 1.8173824098239395
+        },
+        "settling_mm": {
+          "n": 23,
+          "min": 0.03183195108924238,
+          "median": 0.06249247853733135,
+          "max": 0.2574317149400367
+        },
+        "speed_ratio": {
+          "n": 24,
+          "min": 0.676893270586004,
+          "median": 0.6849776172240303,
+          "max": 0.9333002291068243
+        },
+        "start_error_mm": {
+          "n": 24,
+          "min": 0.02058912519467718,
+          "median": 0.09066841121424674,
+          "max": 0.194333223376719
+        },
+        "tilt_final_deg": {
+          "n": 24,
+          "min": 0.0911853397988621,
+          "median": 0.4103041847252367,
+          "max": 0.5384714624792011
+        },
+        "relocked": 1,
+        "relocked_passed": 1,
+        "successful_median_ms": 9160.0,
+        "successful_median_error_mm": 0.4541959580432916,
+        "shortest_simultaneous_push_ms": 651
+      },
+      "push_only": [
+        "slippery_coin_01",
+        "slippery_coin_02",
+        "slippery_coin_03",
+        "slippery_coin_05",
+        "slippery_coin_06",
+        "slippery_coin_07",
+        "slippery_coin_08",
+        "slippery_coin_10",
+        "slippery_coin_11",
+        "slippery_coin_12",
+        "slippery_coin_13",
+        "slippery_coin_14",
+        "slippery_coin_15",
+        "slippery_coin_17",
+        "slippery_coin_18",
+        "slippery_coin_20",
+        "slippery_coin_21",
+        "slippery_coin_22",
+        "slippery_coin_23"
+      ],
+      "guard_only": [],
+      "both": 4,
+      "neither": 1
+    }
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "case": "slippery_coin_01",
+  "guard": {
+    "report": {
+      "sample": {
+        "kind": "coin",
+        "x": 188.4696965109174,
+        "y": 8.953859785591021,
+        "yaw": 65.21488988077328,
+        "surface": 0.5395834336290081,
+        "pad": 0.4173489315148075,
+        "modulus": 3.0,
+        "mass_ratio": 1.126643500965887,
+        "panels": 9,
+        "step_us": 125.0,
+        "height": -1.3182163375964078,
+        "offset_x": 0.4359273564181878,
+        "offset_y": 0.9421036183371845,
+        "rgb_sigma": 0.5918141830941648,
+        "seed": 211815345
+      },
+      "policy": {
+        "mode": "guard",
+        "images": [
+          {
+            "ms": 40,
+            "used_ms": 140,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.32572495714274,
+              8.975128038554203
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9705740183295645
+          },
+          {
+            "ms": 100,
+            "used_ms": 140,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.32572495714274,
+              8.975128038554203
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9705740183295645
+          },
+          {
+            "ms": 2002,
+            "used_ms": 2102,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.25742755699008,
+              9.002086869236336
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.5459889001015535
+          },
+          {
+            "ms": 2062,
+            "used_ms": 2102,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.233329196813,
+              8.941127532948485
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.6148937492730236
+          }
+        ],
+        "updates": [],
+        "gaps": [],
+        "registration_mm": [
+          80.43810781837794,
+          0.9470394819342198,
+          -1.3394150920866537
+        ],
+        "detected": "coin",
+        "start_mm": [
+          188.32572495714274,
+          8.975128038554203
+        ],
+        "goal_mm": [
+          3.5,
+          0.0
+        ],
+        "index_proxy": 0.7021347678255372,
+        "probe": {
+          "ms": 2102,
+          "tip_progress_mm": [
+            2.667008240929382,
+            4.6451456588144415
+          ],
+          "progress_mm": [
+            0.06690943859374689,
+            0.09393613447717701
+          ],
+          "slip_mm": [
+            2.61009929225707,
+            4.5610428438487345
+          ],
+          "stop_xy_mm": [
+            179.6422656257335,
+            8.553459684026999
+          ]
+        },
+        "outcome": "lost_traction"
+      },
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "probe": 1760,
+        "brake": 2102,
+        "withdraw": 2202,
+        "end": 3682
+      },
+      "reference_sha256": "aa73a022acc4b11f91829835a29bdbf51b74faefdbbd7b05751ebdd4a3c01927",
+      "score": {
+        "initial_mm": [
+          188.46969651091746,
+          8.953859785590998,
+          1.055000000000002
+        ],
+        "final_mm": [
+          188.19209613918744,
+          8.927857743273814,
+          1.0676099199151428
+        ],
+        "final_lift_mm": 0.012609919915140821,
+        "tilt_final_deg": 0.08954682418618966,
+        "tilt_peak_deg": 0.09491213788333254,
+        "peak_digit_n": 0.6687105680689939,
+        "overlap_mm": [
+          0.04901118477085298,
+          0.0,
+          0.07449405841244404,
+          0.0
+        ],
+        "speed_ratio": 0.6637813492062924,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "torque_clips": 0,
+        "max_hinge_deg": 0.0,
+        "control_sha256": "8378a41d85020ea7a8db9e2215286c40d459ffe83ee224103adc106a0914eb72",
+        "state_sha256": "267e2ad33f48e4044e3c61d9bd7c555885e779cda88b72d678899f8f8da7dd9f",
+        "camera_sha256": "0514d6dd493082df0558801ab58b2faffbed2673108abd4f7691b8ec5b15012b",
+        "height_error_mm": -0.021198754490245886,
+        "camera_offset_error_mm": 0.005396032228079208,
+        "start_error_mm": 0.14553400592443574,
+        "passed": false,
+        "failures": [
+          "lost_traction"
+        ]
+      }
+    },
+    "audit": {
+      "id": "guard",
+      "steps": 29456,
+      "frames": 4,
+      "sha256": {
+        "qpos": "267e2ad33f48e4044e3c61d9bd7c555885e779cda88b72d678899f8f8da7dd9f",
+        "qvel": "5cd71fdd7bb4f760fca77234bb143c3b18e487bd51d5950ba483060ec9e9923c",
+        "rgb": "0514d6dd493082df0558801ab58b2faffbed2673108abd4f7691b8ec5b15012b",
+        "force": "154a4109a5a60648aab258136750b96e7852f1e16f48f5e0c89bcf068bf71ea1",
+        "depth_mm": "0cc634262d9e9155ec69adfceaa8ec71a3a89c0ef45446f5f7247d7af29309ad",
+        "ctrl": "8378a41d85020ea7a8db9e2215286c40d459ffe83ee224103adc106a0914eb72",
+        "reference": "aa73a022acc4b11f91829835a29bdbf51b74faefdbbd7b05751ebdd4a3c01927"
+      },
+      "faults": {}
+    }
+  },
+  "push": {
+    "report": {
+      "sample": {
+        "kind": "coin",
+        "x": 188.4696965109174,
+        "y": 8.953859785591021,
+        "yaw": 65.21488988077328,
+        "surface": 0.5395834336290081,
+        "pad": 0.4173489315148075,
+        "modulus": 3.0,
+        "mass_ratio": 1.126643500965887,
+        "panels": 9,
+        "step_us": 125.0,
+        "height": -1.3182163375964078,
+        "offset_x": 0.4359273564181878,
+        "offset_y": 0.9421036183371845,
+        "rgb_sigma": 0.5918141830941648,
+        "seed": 211815345
+      },
+      "policy": {
+        "mode": "push",
+        "images": [
+          {
+            "ms": 40,
+            "used_ms": 140,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.32572495714274,
+              8.975128038554203
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9705740183295645
+          },
+          {
+            "ms": 100,
+            "used_ms": 140,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              188.32572495714274,
+              8.975128038554203
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9705740183295645
+          },
+          {
+            "ms": 2064,
+            "used_ms": 2164,
+            "valid": true,
+            "x_mm": 186.87302349940612,
+            "span_mm": 22.013540963467335
+          },
+          {
+            "ms": 2124,
+            "used_ms": 2164,
+            "valid": true,
+            "x_mm": 184.6623609011601,
+            "span_mm": 21.774528408206095
+          },
+          {
+            "ms": 2224,
+            "used_ms": 2324,
+            "valid": true,
+            "x_mm": 179.06609417922058,
+            "span_mm": 22.484858990370213
+          },
+          {
+            "ms": 2284,
+            "used_ms": 2324,
+            "valid": true,
+            "x_mm": 174.57180521459435,
+            "span_mm": 22.484858990370213
+          },
+          {
+            "ms": 2384,
+            "used_ms": 2484,
+            "valid": true,
+            "x_mm": 165.11190925843894,
+            "span_mm": 22.64420069387768
+          },
+          {
+            "ms": 2444,
+            "used_ms": 2484,
+            "valid": true,
+            "x_mm": 158.56629939907415,
+            "span_mm": 23.03584786902684
+          },
+          {
+            "ms": 2544,
+            "used_ms": 2644,
+            "valid": true,
+            "x_mm": 145.87343393911326,
+            "span_mm": 23.746178451190957
+          },
+          {
+            "ms": 2604,
+            "used_ms": 2644,
+            "valid": true,
+            "x_mm": 137.5155157402711,
+            "span_mm": 24.297167329847568
+          },
+          {
+            "ms": 2704,
+            "used_ms": 2804,
+            "valid": true,
+            "x_mm": 122.30001135866875,
+            "span_mm": 24.3768381816013
+          },
+          {
+            "ms": 2764,
+            "used_ms": 2804,
+            "valid": true,
+            "x_mm": 113.07242087415506,
+            "span_mm": 24.76848535675046
+          },
+          {
+            "ms": 2864,
+            "used_ms": 2964,
+            "valid": true,
+            "x_mm": 96.67526788348572,
+            "span_mm": 24.92782706025794
+          },
+          {
+            "ms": 2924,
+            "used_ms": 2964,
+            "valid": true,
+            "x_mm": 87.60701910247948,
+            "span_mm": 25.399145087160832
+          },
+          {
+            "ms": 3024,
+            "used_ms": 3124,
+            "valid": true,
+            "x_mm": 73.72309563007647,
+            "span_mm": 26.42145199272035
+          },
+          {
+            "ms": 3084,
+            "used_ms": 3124,
+            "valid": true,
+            "x_mm": 65.21524513110197,
+            "span_mm": 25.950133965817457
+          },
+          {
+            "ms": 3184,
+            "used_ms": 3284,
+            "valid": true,
+            "x_mm": 59.37390999233591,
+            "span_mm": 27.357380962906667
+          },
+          {
+            "ms": 3244,
+            "used_ms": 3284,
+            "valid": true,
+            "x_mm": 59.13825097888446,
+            "span_mm": 27.204746343018684
+          },
+          {
+            "ms": 4164,
+            "used_ms": 4264,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              59.05347194240235,
+              10.24151339061632
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9640116517418055
+          },
+          {
+            "ms": 4224,
+            "used_ms": 4264,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              59.05347194240235,
+              10.24151339061632
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9640116517418055
+          },
+          {
+            "ms": 5538,
+            "used_ms": 5638,
+            "valid": true,
+            "x_mm": 56.53864352524491,
+            "span_mm": 25.870463114063732
+          },
+          {
+            "ms": 5598,
+            "used_ms": 5638,
+            "valid": true,
+            "x_mm": 52.12402541237239,
+            "span_mm": 25.399145087160825
+          },
+          {
+            "ms": 5724,
+            "used_ms": 5824,
+            "valid": true,
+            "x_mm": 38.249511343344466,
+            "span_mm": 25.478815938914558
+          },
+          {
+            "ms": 5784,
+            "used_ms": 5824,
+            "valid": true,
+            "x_mm": 30.99357090181559,
+            "span_mm": 25.870463114063725
+          },
+          {
+            "ms": 5844,
+            "used_ms": 5944,
+            "valid": true,
+            "x_mm": 23.42565413689127,
+            "span_mm": 25.95013396581745
+          },
+          {
+            "ms": 5904,
+            "used_ms": 5944,
+            "valid": true,
+            "x_mm": 16.95971512928021,
+            "span_mm": 25.950133965817443
+          },
+          {
+            "ms": 5964,
+            "used_ms": 6064,
+            "valid": true,
+            "x_mm": 11.204106703833244,
+            "span_mm": 25.950133965817457
+          },
+          {
+            "ms": 6024,
+            "used_ms": 6064,
+            "valid": true,
+            "x_mm": 7.374257033928863,
+            "span_mm": 26.02980481757119
+          },
+          {
+            "ms": 8484,
+            "used_ms": 8584,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              2.716092602220779,
+              10.005607613897917
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9699177816707886
+          },
+          {
+            "ms": 8544,
+            "used_ms": 8584,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              2.716092602220779,
+              10.005607613897917
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.9699177816707886
+          },
+          {
+            "ms": 10424,
+            "used_ms": 10524,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              -8.92115665450509,
+              9.981074415709152
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.6700385529140465
+          },
+          {
+            "ms": 10484,
+            "used_ms": 10524,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              -8.923686792946741,
+              9.950874349736797
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.6700385529140465
+          },
+          {
+            "ms": 11984,
+            "used_ms": 12084,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              -41.694879914630036,
+              -0.0872557796642468
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.6929899523987302
+          },
+          {
+            "ms": 12044,
+            "used_ms": 12084,
+            "valid": true,
+            "kind": "coin",
+            "xy_mm": [
+              -41.680768954625734,
+              -0.07259069566430298
+            ],
+            "yaw_deg": 0.0,
+            "area_fraction": 0.6940359749683888
+          }
+        ],
+        "updates": [
+          {
+            "ms": 5824,
+            "remaining_ms": 360,
+            "forecast_x_mm": 5.232676931406611,
+            "adjust_mm": [
+              -1.386141545125289,
+              0.0
+            ]
+          },
+          {
+            "ms": 5944,
+            "remaining_ms": 240,
+            "forecast_x_mm": 3.8822474778333675,
+            "adjust_mm": [
+              -0.3057979822666941,
+              0.0
+            ]
+          },
+          {
+            "ms": 6064,
+            "remaining_ms": 120,
+            "forecast_x_mm": 4.106338402825746,
+            "adjust_mm": [
+              -0.48507072226059694,
+              0.0
+            ]
+          }
+        ],
+        "gaps": [
+          {
+            "ms": 10042,
+            "mm": 1.9599197737360363
+          },
+          {
+            "ms": 10522,
+            "mm": 1.977657113464904
+          },
+          {
+            "ms": 12082,
+            "mm": 1.9811788252634486
+          }
+        ],
+        "registration_mm": [
+          80.43810781837794,
+          0.9470394819342198,
+          -1.3394150920866537
+        ],
+        "detected": "coin",
+        "start_mm": [
+          188.32572495714274,
+          8.975128038554203
+        ],
+        "goal_mm": [
+          3.5,
+          0.0
+        ],
+        "slide_goal_mm": [
+          3.5,
+          8.975128038554203
+        ],
+        "push_windows_ms": [
+          [
+            2004,
+            3384
+          ],
+          [
+            5478,
+            6184
+          ]
+        ],
+        "relock": {
+          "ms": 4264,
+          "xy_mm": [
+            59.05347194240235,
+            10.24151339061632
+          ],
+          "reason": "push_slip"
+        },
+        "edge_mm": [
+          2.716092602220779,
+          10.005607613897917
+        ],
+        "tip_mm": [
+          -8.13390739777922,
+          10.005607613897917
+        ],
+        "recenter_mm": -10.005607613897917,
+        "outcome": "confirmed"
+      },
+      "times_ms": {
+        "seek": 0,
+        "reach": 140,
+        "align": 1780,
+        "drag": 2004,
+        "brake": 3284,
+        "uncover": 3384,
+        "reseat": 4264,
+        "withdraw": 6184,
+        "turn": 7864,
+        "pinch": 8584,
+        "proof": 10044,
+        "present": 10524,
+        "end": 12084
+      },
+      "reference_sha256": "443c1bdeff71f5137c7a46beb187902dceb3156635f3a0a94b0e1fae89439e4b",
+      "score": {
+        "initial_mm": [
+          188.46969651091746,
+          8.953859785590998,
+          1.055000000000002
+        ],
+        "final_mm": [
+          -41.84953007110854,
+          -0.08385361302585569,
+          75.95554442887484
+        ],
+        "final_lift_mm": 74.90054442887484,
+        "tilt_final_deg": 0.31483160867647225,
+        "tilt_peak_deg": 1.0120260213880505,
+        "peak_digit_n": 2.0164730601991994,
+        "overlap_mm": [
+          0.09138355819882094,
+          0.056470059274208756,
+          0.10480393473674796,
+          0.0,
+          0.03514341218577734
+        ],
+        "speed_ratio": 0.7146348420264085,
+        "excess_rad": 0.0,
+        "soft_errors": 0,
+        "torque_clips": 0,
+        "max_hinge_deg": 0.0,
+        "control_sha256": "3be24ed208ce3b4809e8da202b0dcb676d76d7149525c13f7d957bb855c516bc",
+        "state_sha256": "be1109004c5e181a9f5eb4a69baadff7a4e0e0c8504b29c4639e162a547343e2",
+        "camera_sha256": "445b3bad21fa083445057355a80d1cff44ce5aa27ae00528b0c4070c87170b6d",
+        "height_error_mm": -0.021198754490245886,
+        "camera_offset_error_mm": 0.005396032228079208,
+        "start_error_mm": 0.14553400592443574,
+        "push_ms": [
+          2085,
+          1804
+        ],
+        "push_together_ms": 1803,
+        "stroke_duty": [
+          1.0,
+          1.0
+        ],
+        "unloaded_ms": 2047,
+        "edge_mm": [
+          2.6032598557796645,
+          10.007376618688427
+        ],
+        "edge_error_mm": 1.3673624309031713,
+        "travel_mm": 185.86942237117964,
+        "drag_duty_ms": 1.0,
+        "drag_duty_raw": 0.9995805369127517,
+        "both_duty": 1.0,
+        "settling_mm": 0.0697282572261791,
+        "final_error_mm": 0.3716511185819426,
+        "carry_drift_mm": 0.22604261805161008,
+        "passed": true,
+        "failures": []
+      }
+    },
+    "audit": {
+      "id": "push",
+      "steps": 96672,
+      "frames": 34,
+      "sha256": {
+        "qpos": "be1109004c5e181a9f5eb4a69baadff7a4e0e0c8504b29c4639e162a547343e2",
+        "qvel": "904459458556042e3c2038211548f2c6f69e74df36a32b8a4e72989cf8aac529",
+        "rgb": "445b3bad21fa083445057355a80d1cff44ce5aa27ae00528b0c4070c87170b6d",
+        "force": "3346aca25108c93971fd0475a9e9503d9966d87407b4cdfb5837274d79d3b984",
+        "depth_mm": "a18efd1e7ce26d766f85ac25a7dc1667e6810783788b68e87409c1cb72390ae0",
+        "ctrl": "3be24ed208ce3b4809e8da202b0dcb676d76d7149525c13f7d957bb855c516bc",
+        "reference": "443c1bdeff71f5137c7a46beb187902dceb3156635f3a0a94b0e1fae89439e4b"
+      },
+      "faults": {
+        "lost_survey": {
+          "stage": "seek",
+          "ms": 140,
+          "outcome": "no_desk"
+        },
+        "lost_edge": {
+          "stage": "turn",
+          "ms": 8584,
+          "outcome": "no_clean_edge"
+        },
+        "stale_open_fingers": {
+          "stage": "pinch",
+          "ms": 10044,
+          "outcome": "encoder_gap"
+        },
+        "lost_proof": {
+          "stage": "proof",
+          "ms": 10524,
+          "outcome": "no_visible_proof"
+        },
+        "frozen_edge": {
+          "stage": "proof",
+          "ms": 10524,
+          "outcome": "failed_proof"
+        }
+      }
+    }
+  }
+}

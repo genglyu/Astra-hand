@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from demo import check_commands
 from scipy.spatial.transform import Rotation
-from skill_drive import Drive, Eyes, Frame, Reply
+from skill_drive import Drive, Eyes, FingerLoop, Frame, Reply
 from skill_policy import Policy
 from skill_world import OUT, Sample, build, desk
 from t800_record import prove
@@ -95,14 +95,29 @@ def evaluate(sample, m, tape, log, times, clips):
         t = times["turn"] * n
         slide = f[a:b, 2]
         if rim:
-            # Exclude the freely traversed 1.8 mm lead-in. Check that both
-            # pushing pads participated and preserve their separate contacts.
-            slide = slide + f[a:b, 4]
-            touch = f[a:b][:, [2, 4]].reshape(-1, n, 2).mean(1) > 0.02
+            # Separate all loading windows, excluding only alignment and the
+            # planned lift for a fresh view. Each push must have stable contact.
+            windows = log["push_windows_ms"]
+            pads = [f[left * n : right * n][:, [2, 4]] for left, right in windows]
+            contacts = [pad.reshape(-1, n, 2).mean(1) for pad in pads]
+            slide = np.concatenate(pads).sum(1)
+            touch = np.concatenate(contacts) > 0.02
             result["push_ms"] = touch.sum(0).tolist()
             result["push_together_ms"] = int(touch.all(1).sum())
-            if min(result["push_ms"]) < 30:
+            result["stroke_duty"] = [
+                float(np.mean(pair.sum(1) > 0.02)) for pair in contacts
+            ]
+            if min(result["push_ms"]) < 30 or min(result["stroke_duty"]) < 0.85:
                 reason.append("incomplete_push")
+            if len(windows) > 1:
+                pause = f[windows[0][1] * n : windows[1][0] * n]
+                clear = (
+                    pause.reshape(-1, n, len(channels) + 2)[:, :, 1:].max(axis=(1, 2))
+                    == 0
+                )
+                result["unloaded_ms"] = int(clear.sum())
+                if result["unloaded_ms"] < 120:
+                    reason.append("no_intermediate_release")
         edge = xyz[t, :2]
         duty = float(np.mean(slide.reshape(-1, n).mean(1) > 0.02))
         result.update(
@@ -156,6 +171,8 @@ def stream(policy, execute):
             times.setdefault(block.stage, tick)
             for v in block.path:
                 digest.update(np.ascontiguousarray(v))
+            if block.finger_target is not None:
+                digest.update(np.ascontiguousarray(block.finger_target))
             reply = execute(block)
             tick = reply.tick
             block = task.send(reply)
@@ -180,14 +197,20 @@ def run(sample, eyes, *, mode="predict"):
     return report, tape
 
 
-def decide(mode, q, n, camera_ms, rgb, fault=None):
+def decide(mode, q, n, camera_ms, rgb, fault=None, *, commands=None):
     """Rerun decisions with only the robot's encoder history and its RGB frames."""
     assert q.ndim == 2 and q.shape[1] == 58
     frames = dict(zip(camera_ms.tolist(), rgb, strict=True))
     tick = 0
 
+    fingers = FingerLoop(q[0])
+
     def replay(block):
         nonlocal tick
+        if commands is not None:
+            for j, nominal in enumerate(block.path[1]):
+                step = (tick + j * 2) * n
+                commands.append(fingers.advance(q[step], nominal, block.finger_target))
         tick += len(block.path[1]) * 2
         shown = tuple(
             Frame(t, q[n * t].copy(), frames[t])
@@ -209,8 +232,17 @@ def verify(report, tape):
         assert sha(tape[k]) == score[key + "_sha256"]
     n = round(0.001 / tape["dt"])
     q = tape["qpos"][:, :58]
+    commands = []
     policy, stamps, reference = decide(
-        report["policy"]["mode"], q.copy(), n, tape["camera_ms"], tape["rgb"]
+        report["policy"]["mode"],
+        q.copy(),
+        n,
+        tape["camera_ms"],
+        tape["rgb"],
+        commands=commands,
+    )
+    np.testing.assert_array_equal(
+        np.repeat(commands, n * 2, axis=0), tape["ctrl"][:, :22]
     )
     tick = stamps["end"]
     assert reference == report["reference_sha256"] and stamps == report["times_ms"]
@@ -229,30 +261,91 @@ def save(path, report, tape):
         np.savez_compressed(path.with_suffix(".npz"), **tape)
 
 
+def automatic(seed, slippery=False):
+    """Sample one scene. Only the plant receives the result, including the type."""
+    from skill_trials import cases
+
+    regime = "slippery" if slippery else "random"
+    index = int(np.random.default_rng([seed, 311]).integers(2))
+    sample = list(cases(seed, {regime: 1}))[index][1]
+    return f"{regime}_{seed}", sample
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("card", "coin"))
+    parser.add_argument("kind", choices=("card", "coin", "auto"))
     parser.add_argument("--out", type=Path)
-    parser.add_argument(
-        "--mode", choices=("fixed", "predict", "guard", "push"), default="predict"
-    )
+    parser.add_argument("--mode", choices=("fixed", "predict", "guard", "push"))
+    parser.add_argument("--seed", type=int, default=0, help="first auto scene seed")
+    parser.add_argument("--count", type=int, default=1, help="consecutive auto seeds")
+    parser.add_argument("--slippery", action="store_true", help="low-grip auto scenes")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    root = OUT if args.mode == "predict" else OUT / args.mode
-    path = (args.out or root / "demo") / args.kind
-    if args.check:
-        report = json.loads(path.with_suffix(".json").read_text())
-        with np.load(path.with_suffix(".npz")) as src:
-            verify(report, dict(src))
+    auto = args.kind == "auto"
+    if args.count < 1 or args.seed < 0:
+        parser.error("Use a positive count and nonnegative seed")
+    if not auto and (args.count != 1 or args.seed or args.slippery):
+        parser.error("--count, --seed and --slippery select auto scenes")
+    mode = args.mode or ("push" if auto else "predict")
+    if auto:
+        root = args.out or OUT / "auto" / mode
+        jobs = [
+            automatic(seed, args.slippery)
+            for seed in range(args.seed, args.seed + args.count)
+        ]
     else:
-        eyes = Eyes()
-        try:
-            report, tape = run(Sample(kind=args.kind), eyes, mode=args.mode)
-        finally:
+        root = args.out or (OUT if mode == "predict" else OUT / mode) / "demo"
+        jobs = [(args.kind, Sample(kind=args.kind))]
+    eyes = None if args.check else Eyes()
+    records = []
+    try:
+        for key, sample in jobs:
+            path = root / key
+            if args.check:
+                report = json.loads(path.with_suffix(".json").read_text())
+                assert (
+                    report["sample"] == asdict(sample)
+                    and report["policy"]["mode"] == mode
+                )
+                with np.load(path.with_suffix(".npz")) as src:
+                    verify(report, dict(src))
+            else:
+                report, tape = run(sample, eyes, mode=mode)
+                save(path, report, tape)
+                verify(report, tape)
+                del tape
+            records.append((key, report))
+            if args.count == 1:
+                print(
+                    path,
+                    report["policy"].get("detected"),
+                    json.dumps(report["score"], indent=2),
+                )
+            else:
+                print(
+                    key,
+                    report["policy"].get("detected"),
+                    report["score"]["passed"],
+                    report["score"]["failures"],
+                    flush=True,
+                )
+    finally:
+        if eyes is not None:
             eyes.close()
-        save(path, report, tape)
-        verify(report, tape)
-    print(path, json.dumps(report["score"], indent=2))
+    if args.count > 1:
+        from skill_trials import compact
+
+        text = "".join(
+            json.dumps(compact(key, report), allow_nan=False, separators=(",", ":"))
+            + "\n"
+            for key, report in records
+        )
+        index = root / f"{jobs[0][0]}_to_{args.seed + args.count - 1}.jsonl"
+        if args.check:
+            assert index.read_text() == text
+        else:
+            index.write_text(text)
+        print(index)
 
 
 if __name__ == "__main__":

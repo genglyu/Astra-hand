@@ -85,6 +85,24 @@ class PushPlan(Plan):
         t2 = np.arange(0, 1640, 2)
         return arm, blend(pull().cmd, self.press, mix(t2, 0, 900))
 
+    def reobserve(self):
+        # Unload and move just far enough to uncover the disk, staying local.
+        t = np.arange(0, 881, 20)
+        traj = self.end + mix(t, 20, 300) * [0.0, 0.0, 30.0]
+        traj -= mix(t, 150, 670) * [50.0, 0.0, 0.0]
+        self.wait = traj[-1]
+        arm = path(t, self.trace(traj, pull().tip, PULL, self.last))
+        return arm, np.tile(self.press, (440, 1))
+
+    def reseat(self, s):
+        t = np.arange(0, 1081, 20)
+        self.point = np.r_[s.xy, self.height] + self.offset + [LEAD, 0.0, 0.0]
+        traj = blend(self.wait, self.point + [0.0, 0.0, 30.0], mix(t, 0, 560))
+        traj -= mix(t, 590, 960) * [0.0, 0.0, 30.0]
+        return path(t, self.trace(traj, pull().tip, PULL, self.last)), np.tile(
+            self.press, (540, 1)
+        )
+
     def retreat(self):
         t = np.arange(0, 1681, 20)
         traj = self.end + mix(t, 90, 420) * [0.0, 0.0, 5.0]
@@ -97,30 +115,62 @@ class PushPlan(Plan):
 
 def coin_axis(rgb, registration):
     """Only x is observable through the slot. Do not estimate an occluded y."""
-    pix = region(rgb, "coin")
+    pix = region(rgb, "coin", minimum=72)
     if pix is None:
         return None
     scale = (EYE[2] - registration[2] - THICK["coin"]) / FOCAL
     x = registration[0] + scale * (pix @ ROLL[0, :2])
-    if not 24.0 <= np.ptp(x) <= 28.9:
+    if not 12.5 <= np.ptp(x) <= 28.9:
         return None
-    return float((x.min() + x.max()) / 2), float(np.ptp(x))
+    # The gap between the two distal phalanges exposes the trailing rim.
+    # With a narrow slot the near edge is truncated. Use the known radius
+    # at the top of the bevel until both sides of the diameter are visible.
+    center = (x.min() + x.max()) / 2 if np.ptp(x) > 26 else x.max() - (RADIUS - CHAMFER)
+    return float(center), float(np.ptp(x))
 
 
 def push(policy, s):
-    from skill_policy import EXPOSURES, Stop, motion
+    from skill_policy import EXPOSURES, Stop, on_desk, require
+
+    p = policy.plan
+    policy.log["slide_goal_mm"] = [policy.log["goal_mm"][0], float(s.xy[1])]
+    policy.log["push_windows_ms"] = []
+    yield Block("reach", p.approach(s))
+    reason = yield from stroke(policy, s)
+    if reason in ("push_slip", "push_stalled"):
+        reply = yield Block("uncover", p.reobserve(), EXPOSURES)
+        observed = policy.stable(reply, "push_no_relock")
+        require(observed.kind == "coin" and on_desk(observed), "push_outside_support")
+        require(
+            s.xy[0] - observed.xy[0] > 18 and abs(observed.xy[1] - s.xy[1]) < 7,
+            "insufficient_progress",
+        )
+        policy.log["relock"] = {
+            "ms": reply.tick,
+            "xy_mm": observed.xy.tolist(),
+            "reason": reason,
+        }
+        yield Block("reseat", p.reseat(observed))
+        reason = yield from stroke(policy, observed)
+    yield Block("withdraw", p.retreat())
+    if reason:
+        raise Stop(reason)
+
+
+def stroke(policy, s):
+    from skill_policy import EXPOSURES, motion
 
     p = policy.plan
     goal = np.r_[policy.log["goal_mm"][0], s.xy[1]]
-    policy.log["slide_goal_mm"] = goal.tolist()
-    yield Block("reach", p.approach(s))
+    q = np.r_[FINGER[5:9], MIDDLE]
     arm, hand = p.stroke(goal + p.offset[:2])
     duration = len(hand) * 2
     distance = p.point[0] - p.end[0]
     encounter = 2 * int(
         np.ceil(duration * brentq(lambda t: distance * smooth(t) - LEAD, 0.0, 1.0) / 2)
     )
-    yield Block("align", motion(arm, hand, 0, encounter))
+    r = yield Block("align", motion(arm, hand, 0, encounter), finger_target=q)
+    begin = r.tick
     start = encounter
     # Extra observations in the long central portion prevent a blind sweep if
     # the fingers ride over the coin. Only the final 360 ms change the endpoint.
@@ -132,7 +182,7 @@ def push(policy, s):
     ]
     for cut in cuts:
         rest = duration - cut
-        reply = yield Block("drag", motion(arm, hand, start, cut), EXPOSURES)
+        reply = yield Block("drag", motion(arm, hand, start, cut), EXPOSURES, q)
         start = cut
         xs = []
         last = 0
@@ -150,14 +200,14 @@ def push(policy, s):
         reason = None
         if not xs:
             reason = "push_occluded"
-        elif not 10.0 < tip[last] - xs[-1] < 24.0:
+        elif not 15.6 < tip[last] - xs[-1] < 24.0:
             reason = "push_slip"
         elif len(xs) == 2 and tip[0] - tip[1] > 3.2 and xs[0] - xs[1] < 0.6:
             reason = "push_stalled"
         if reason:
-            yield Block("brake", p.brake(arm, hand, start))
-            yield Block("withdraw", p.retreat())
-            raise Stop(reason)
+            halt = yield Block("brake", p.brake(arm, hand, start), finger_target=q)
+            policy.log["push_windows_ms"].append([begin, halt.tick])
+            return reason
         if rest > 360 or len(xs) != 2:
             continue
         residual = xs - tip
@@ -177,5 +227,6 @@ def push(policy, s):
             }
         )
         arm = p.displace(arm, start, delta)
-    yield Block("drag", motion(arm, hand, start, duration))
-    yield Block("withdraw", p.retreat())
+    r = yield Block("drag", motion(arm, hand, start, duration), finger_target=q)
+    policy.log["push_windows_ms"].append([begin, r.tick])
+    return None
