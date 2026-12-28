@@ -255,7 +255,7 @@ def prepare(c):
 
             if getattr(c, "buffer", False):
                 raise ValueError("Do not stack local stop designs")
-            physical = EndStops(physical, m)
+            physical = EndStops(physical, m, getattr(c, "stop_scale", 1.0))
         elif getattr(c, "buffer", False):
             from glove_hysteresis import StopBuffer
 
@@ -431,6 +431,20 @@ def simulate(c, *, sequence=None, record=None):
                 else:
                     goal, v, acc = sequence.opening(y0)
                     lead = precompute(setup, ctl, goal, v, acc)
+                if getattr(c, "stop_compensation", False):
+                    from glove_hysteresis import EndStops
+
+                    if not c.end_stops:
+                        raise ValueError("Missing local end stops")
+                    nominal = EndStops(ctl.glove, reference_model(True)[0])
+                    ticks = np.unique(
+                        (
+                            np.arange(0, len(goal) - 1, STEP)
+                            + setup.estimate_ms
+                            + STEP // 2
+                        ).clip(max=len(goal) - 1)
+                    )
+                    nominal.compensate(goal, lead, ctl.kp, ticks)
                 ctl.reset()
             if not off and i % STEP == 0:
                 t = max(0, i - c.encoder_ms)
