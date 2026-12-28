@@ -21,3 +21,26 @@ mkdir -p .cache/vision
 .venv/bin/python scripts/turn_bank.py --jobs 3 --size 64 --batches 32 \
     --repeat 3 --seed 14291228 --out .cache/vision/wrist.npz
 ```
+
+## 独立入口
+
+```bash
+export PYTHONPATH=scripts:.cache/adapt/cpu
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+.venv/bin/python research/vision/train.py
+.venv/bin/python research/vision/closed_loop.py --jobs 2
+.venv/bin/python research/vision/evaluate.py closed
+.venv/bin/python research/vision/evaluate.py desk
+```
+
+`observer.py` 可独立用 NumPy 调用。前两条计算命令互相独立，分别产生新的估计器与新场景原始记录。桌面回放额外需要既有的 `outputs/v5/desk/{samples,results.jsonl,protocol.json}` 和 `outputs/v5/forecast`。可用 `scripts/hand_evaluate.sh desk` 和 `scripts/hand_evaluate.sh forecast` 在空的 V5 输出目录生成这两组原始记录。
+
+## 固定判据
+
+估计器每次读无名指、小指的 9 个角度、4 ms 前的自身指令和一份可缺失的两端投影。首帧目标取当前角度。门控要求色环几何拟合和投影方向均可信。禁止把端点交换作为补救。朝向不明的帧整帧缺测。已知手的朝向和指法给出固定的正半空间先验，未覆盖笔在手中掉头再抓等任务。
+
+三个预测时距分别估计轴向误差和中心误差的尺度。在校准组用场景加权的误差与尺度比值第 90 百分位调整宽度。以预计角度宽度不超过 20°、位置宽度不超过 15 mm、末次可信曝光距今不超过 260 ms 作为可用区间。真实覆盖率要另外实测。覆盖不足或超出手部区域的失败同样统计。
+
+表中将冻结观察器、新观察器、二者同时同意三个停止规则并列。三者共享仅用角度和目标差分的保留门。新观察器额外要求末帧曝光年龄不超过 160 ms，整段至少 8 帧可用，预测相位、半径、末段支撑均通过后再应用校准阈值。校准中一次误批的代价取 24 次正确批准。停止许可只在一整轮结束后给出，每次放笔只取最早的许可。全程判定使用获准时刻以前的记录，后续强制重试结果不影响该次停机。
