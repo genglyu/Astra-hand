@@ -1,0 +1,274 @@
+"""Extract, replay and audit the same brake windows with and without the simulator's speed channel."""
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "deploy/hand_edge"))
+from encoder_brake import AngleBrake
+from pass_policy import END, Retention
+
+SOURCES = {"sweep/sensor": 10, "response/relieve": 10, "relief/relieve": 4}
+WIDTHS = (2, 5, 11, 21)
+DEST = ROOT / "reports/timing/brake"
+
+
+def file_hash(file):
+    with file.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def control(measured, prior, width):
+    """Use only the sensor stream. No event log or reference velocity argument."""
+    trial = AngleBrake(width)
+    velocities = []
+    for i, (pos, command) in enumerate(zip(measured, prior, strict=True)):
+        value = trial.observe(i, command, pos)
+        if value is not None:
+            velocities.append(value)
+    return trial.report(), np.stack(velocities[-40:])
+
+
+def reference(angles, requests, speed):
+    test = Retention()
+    for parts in zip(requests[-40:], angles[-40:], speed, strict=True):
+        test.observe(*parts)
+    return test.report()
+
+
+def extract(base, destination, sources):
+    """Rebuild measured and reference arrays separately using the original immutable episode IDs."""
+    destination.mkdir(parents=True, exist_ok=True)
+    summaries, records, angles, requests, velocities = [], [], [], [], []
+    for name, n in sources.items():
+        folder = base / name
+        results = folder / "results.jsonl"
+        selected = [
+            a
+            for a in map(json.loads, results.read_text().splitlines())
+            if a["case"]["pair"] == 0
+        ]
+        assert len(selected) == n and len({a["id"] for a in selected}) == n
+        scenarios = {(v["case"]["group"], v["case"]["sign"]) for v in selected}
+        assert len(scenarios) == n and all((g, -s) in scenarios for g, s in scenarios)
+        for row in sorted(selected, key=lambda r: r["id"]):
+            case = row["case"]
+            assert not row["binary"]
+            src = folder / f"{case['group']}_0_{case['sign']:+d}.npz"
+            with np.load(src, allow_pickle=False) as raw:
+                q, v, u = (raw[k] for k in ("encoders", "v", "demand"))
+            assert q.shape == u.shape == (len(v), 73)
+            metadata = {
+                "source": name,
+                "episode": row["id"],
+                "group": case["group"],
+                "sign": case["sign"],
+            }
+            attempts = 0
+            for i, event in enumerate(row["events"]):
+                if event["state"] != "spin":
+                    continue
+                attempts += 1
+                end = event["t"] + event["probe_ms"] + END
+                side = event["side"]
+                assert (
+                    row["events"][i + 1]["t"] == end
+                    and side in (0, 1)
+                    and end <= len(q)
+                )
+                # t800_dual.RH and LH, using the hand that received this pen.
+                j = (49, 20)[side]
+                measured = q[end - 60 : end, j : j + 22].copy()
+                prior = u[end - 61 : end - 1, j : j + 22].copy()
+                # The simulator stores velocity AFTER the step, hence -1.
+                speed = v[end - 41 : end - 1, j : j + 22].copy()
+                check = reference(measured, prior, speed)
+                # Demand is recorded before actuator limits. Check that the aggregate
+                # observed load really reproduces the post-limit firmware readback.
+                for key in ("brake_speed", "brake_load_mrad", "retained"):
+                    np.testing.assert_allclose(
+                        check[key], event[key], rtol=0, atol=1e-12
+                    )
+                angles.append(measured)
+                requests.append(prior)
+                velocities.append(speed)
+                records.append(
+                    {
+                        **metadata,
+                        "number": attempts,
+                        "end_ms": end,
+                        "side": side,
+                        "visual": event["forecast"]["approved"],
+                        **check,
+                    }
+                )
+            summaries.append(
+                {
+                    **metadata,
+                    "spins": attempts,
+                    "filename": src.name,
+                    "source_sha256": file_hash(src),
+                }
+            )
+    np.savez_compressed(destination / "samples.npz", angles=angles, previous=requests)
+    np.savez_compressed(destination / "reference.npz", speeds=velocities)
+    record = {
+        "episodes": summaries,
+        "windows": records,
+        "samples": file_hash(destination / "samples.npz"),
+        "reference": file_hash(destination / "reference.npz"),
+    }
+    (destination / "manifest.json").write_text(
+        json.dumps(record, allow_nan=False, sort_keys=True, indent=2) + "\n"
+    )
+
+
+def decide(item, permissions):
+    keep = bool(permissions["retained"])
+    return "stop" if keep and item["visual"] else "hold" if keep else "not_retained"
+
+
+def verify(destination, sources):
+    manifest = json.loads((destination / "manifest.json").read_text())
+    for k in ("samples", "reference"):
+        assert file_hash(destination / (k + ".npz")) == manifest[k]
+    with np.load(destination / "samples.npz", allow_pickle=False) as z:
+        assert set(z.files) == {"angles", "previous"}
+        q, u = z["angles"], z["previous"]
+    with np.load(destination / "reference.npz", allow_pickle=False) as z:
+        assert z.files == ["speeds"]
+        v = z["speeds"]
+    scenes = manifest["episodes"]
+    ids = {(s["source"], s["episode"]): s for s in scenes}
+    assert len(ids) == len(scenes) == sum(sources.values())
+    assert all(sum(s["source"] == k for s in scenes) == n for k, n in sources.items())
+    windows = manifest["windows"]
+    assert len(windows) == sum(s["spins"] for s in scenes)
+    assert q.shape == u.shape == (len(windows), 60, 22) and v.shape == (
+        len(windows),
+        40,
+        22,
+    )
+    assert all(np.isfinite(x).all() for x in (q, u, v))
+    first = set()
+    rows = []
+    indices = []
+    for i, w in enumerate(windows):
+        ident = (w["source"], w["episode"])
+        indices.append((*ident, w["number"]))
+        assert ids[ident]["group"] == w["group"] and ids[ident]["sign"] == w["sign"]
+        orig = reference(q[i], u[i], v[i])
+        for k in orig:
+            np.testing.assert_allclose(orig[k], w[k], rtol=0, atol=1e-12)
+        for width in WIDTHS:
+            test, vel = control(q[i], u[i], width)
+            assert orig["brake_load_mrad"] == test["brake_load_mrad"]
+            delta = vel[:, 13:] - v[i, :, 13:]
+            a, b = decide(w, orig), decide(w, test)
+            key = (*ident, width)
+            rows.append(
+                {
+                    **{
+                        k: w[k]
+                        for k in (
+                            "source",
+                            "episode",
+                            "group",
+                            "sign",
+                            "number",
+                            "side",
+                            "end_ms",
+                            "visual",
+                        )
+                    },
+                    "width": width,
+                    "actual_rad_s": orig["brake_speed"],
+                    "estimated_rad_s": test["brake_speed"],
+                    "abs_error_rad_s": abs(test["brake_speed"] - orig["brake_speed"]),
+                    "rms_rad_s": float(np.sqrt(np.mean(delta**2))),
+                    "speed_gate_diff": (test["brake_speed"] < 0.28)
+                    != (orig["brake_speed"] < 0.28),
+                    "ref_retained": orig["retained"],
+                    "est_retained": test["retained"],
+                    "reference": a,
+                    "estimate": b,
+                    "first_change": key not in first and a != b,
+                    "same_prefix": key not in first,
+                }
+            )
+            if a != b:
+                first.add(key)
+    assert indices == [
+        (s["source"], s["episode"], j + 1) for s in scenes for j in range(s["spins"])
+    ]
+    print(
+        len(scenes),
+        "retained archives,",
+        sum(not s["spins"] for s in scenes),
+        "without turns,",
+        len(windows),
+        "windows",
+    )
+    return rows
+
+
+def report(rows, destination, write):
+    csv_file = destination / "decisions.csv"
+    if write:
+        with csv_file.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+    else:
+        with csv_file.open() as f:
+            for saved, actual in zip(csv.DictReader(f), rows, strict=True):
+                assert saved.keys() == actual.keys()
+                for key, x in actual.items():
+                    if isinstance(x, float):
+                        assert np.isclose(x, float(saved[key]), rtol=1e-10, atol=1e-10)
+                    else:
+                        assert str(x) == saved[key]
+    for width in WIDTHS:
+        batch = [r for r in rows if r["width"] == width]
+        print(
+            width,
+            "samples. abs err p50 p95 max",
+            np.round(
+                np.percentile([v["abs_error_rad_s"] for v in batch], [50, 95, 100]), 5
+            ),
+            "speed verdicts changed",
+            sum(v["speed_gate_diff"] for v in batch),
+            "gained/removed retention",
+            sum(v["est_retained"] and not v["ref_retained"] for v in batch),
+            sum(v["ref_retained"] and not v["est_retained"] for v in batch),
+            "stop verdict changes",
+            sum((v["reference"] == "stop") != (v["estimate"] == "stop") for v in batch),
+            "episodes changed",
+            sum(v["first_change"] for v in batch),
+        )
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions to recompute the audit")
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument(
+        "--extract",
+        type=Path,
+        help="Directory containing full v5 motor and sensor archives",
+    )
+    args.add_argument("--dir", type=Path, default=DEST)
+    args.add_argument("--write", action="store_true")
+    opts = args.parse_args()
+    if opts.extract:
+        if not opts.write:
+            args.error("Re-extraction requires --write")
+        extract(opts.extract, opts.dir, SOURCES)
+    report(verify(opts.dir, SOURCES), opts.dir, opts.write)
+    assert {"torch", "mujoco", "scipy"}.isdisjoint(sys.modules)
