@@ -68,6 +68,13 @@ def signature(row, proto, mode):
     dropped = [] if audit is None else audit["drops_ms"]
     verified = [] if audit is None else audit["verified_holds_ms"]
     recovered = any(b > a for a in dropped for b in verified)
+    # Retention and probe events define online history. Only after scoring,
+    # audit any undetected physical return within a repeated sensor chain.
+    hidden_drop = sum(
+        any(spins[s.index - s.turn].start < t <= s.start for t in dropped)
+        for s in recorded
+        if not s.first
+    )
     if "grip_delta_mm_deg" in proto:
         delta = proto["grip_delta_mm_deg"][i // 2]
     else:
@@ -112,6 +119,7 @@ def signature(row, proto, mode):
         "first_claim_end_ms": 0 if old is None else spins[old].end,
         "drops": len(dropped) if audit is not None else None,
         "recovered": int(recovered) if audit is not None else None,
+        "repeats_after_unseen_drop": hidden_drop if audit is not None else None,
         "reason": row["reason"],
     }
     for k, field in enumerate(("start", "revision")):
@@ -195,6 +203,7 @@ def summary(pairs, fields, mask):
     if fields[0]["drops"] is not None:
         totals["dropped"] = int(((col("drops") > 0) & select).sum())
         totals["recovered"] = count("recovered")
+        totals["repeats_after_unseen_drop"] = count("repeats_after_unseen_drop")
     totals.update(
         {
             "placements": int(select.sum()),
