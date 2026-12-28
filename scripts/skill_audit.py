@@ -12,18 +12,18 @@ from skill_entry import decide, run, save, sha, verify
 from skill_world import OUT, Sample, build, initial
 
 
-def reconstruct(report, tape, eyes):
+def reconstruct(report, tape, eyes, *, dual=False):
     """Recompute every contact through mj_contactForce, independent of the logger.
 
     The only initial values read from the trajectory are the robot's 58 angles.
     The object's initial state is rebuilt from the trial specification.
     """
     sample = Sample(**report["sample"])
-    m = build(sample)
-    d = initial(m, sample, tape["qpos"][0, :58])
+    m = build(sample, dual=dual)
+    d = initial(m, sample, tape["qpos"][0, : m.nu])
     assert tape["dt"] == m.opt.timestep
     n = round(0.001 / tape["dt"])
-    classes = Trace(m, sample, middle=report["policy"]["mode"] == "push").lookup
+    classes = Trace(m, sample, middle=dual or report["policy"]["mode"] == "push").lookup
     check = {key: np.empty_like(tape[key]) for key in ("qpos", "qvel", "rgb")}
     for key in ("force", "depth_mm"):
         check[key] = np.zeros_like(tape[key])
@@ -38,6 +38,8 @@ def reconstruct(report, tape, eyes):
     for k, u in enumerate(tape["ctrl"]):
         check["qpos"][k] = d.qpos
         if k in frames:
+            if dual:
+                eyes.wrist = k >= times.get("align_left", times["end"]) * n
             rgb = eyes.read(sample, d.qpos)
             if sample.rgb_sigma:
                 camera = (
@@ -48,7 +50,7 @@ def reconstruct(report, tape, eyes):
             check["rgb"][frames[k]] = rgb
         d.ctrl[:] = u
         mj.mj_step(m, d)
-        check["qvel"][k] = d.qvel[:58]
+        check["qvel"][k] = d.qvel[: m.nu]
         for j, c in enumerate(d.contact):
             kind = classes[c.geom1, c.geom2]
             mj.mj_contactForce(m, d, j, wrench)

@@ -20,27 +20,46 @@ def sha(data):
     return hashlib.sha256(np.ascontiguousarray(data)).hexdigest()
 
 
+def actuator_check(m, tape):
+    q, v, u = (tape[k] for k in ("qpos", "qvel", "ctrl"))
+    if m.nu == 73:
+        from dual_trial import HANDS, RANGES, velocity_limits
+
+        speeds = velocity_limits(m)
+        hands = zip(HANDS, RANGES, strict=True)
+    else:
+        assert m.nu == 58
+        speeds = limits(m)
+        hands = [(HAND, slice(0, 22))]
+    ratio = float(np.max(abs(v) / speeds))
+    lo, hi = m.jnt_range[: m.nu].T
+    excess = float(max(0, np.max(q[:, : m.nu] - hi), np.max(lo - q[:, : m.nu])))
+    bad = sum(
+        check_commands([m.joint(j).name for j in h], u[:, g], q[:, h]) for h, g in hands
+    )
+    return ratio, excess, bad
+
+
 def evaluate(sample, m, tape, log, times, clips):
     """Ground truth is confined to post-run metrics."""
     n = round(0.001 / tape["dt"])
     q = tape["qpos"]
     f = tape["force"]
-    xyz = desk(q[:, 58:61]) - [0, 0, sample.height]
+    i = m.nu
+    xyz = desk(q[:, i : i + 3]) - [0, 0, sample.height]
     tilt = np.degrees(
         np.arccos(
             np.clip(
-                Rotation.from_quat(q[:, 61:65], scalar_first=True).as_matrix()[:, 2, 2],
+                Rotation.from_quat(q[:, i + 3 : i + 7], scalar_first=True).as_matrix()[
+                    :, 2, 2
+                ],
                 -1,
                 1,
             )
         )
     )
-    v = tape["qvel"]
     u = tape["ctrl"]
-    ratio = float(np.max(abs(v) / limits(m)))
-    lo, hi = m.jnt_range[:58].T
-    excess = float(max(0, np.max(q[:, :58] - hi), np.max(lo - q[:, :58])))
-    bad = check_commands([m.joint(j).name for j in HAND], u[:, :22], q[:, HAND])
+    ratio, excess, bad = actuator_check(m, tape)
     depth = tape["depth_mm"].max(0)
     rim = "slide_goal_mm" in log
     channels = [1, 2, 4] if rim else [1, 2]
@@ -76,7 +95,7 @@ def evaluate(sample, m, tape, log, times, clips):
         "excess_rad": excess,
         "soft_errors": bad,
         "torque_clips": clips,
-        "max_hinge_deg": float(np.degrees(np.abs(q[:, 65:]).max(initial=0))),
+        "max_hinge_deg": float(np.degrees(np.abs(q[:, i + 7 :]).max(initial=0))),
         "control_sha256": sha(u),
         "state_sha256": sha(q),
         "camera_sha256": sha(tape["rgb"]),
@@ -199,13 +218,20 @@ def run(sample, eyes, *, mode="predict"):
 
 def decide(mode, q, n, camera_ms, rgb, fault=None, *, commands=None):
     """Rerun decisions with only the robot's encoder history and its RGB frames."""
-    assert q.ndim == 2 and q.shape[1] == 58
+    return replay(Policy(mode), q, n, camera_ms, rgb, fault, commands=commands)
+
+
+def replay(policy, q, n, camera_ms, rgb, fault=None, *, commands=None, dual=False):
+    """Regenerate each setpoint. No free-joint coordinates may enter."""
+    from t800_dual import RH
+
+    assert q.ndim == 2 and q.shape[1] == (73 if dual else 58)
     frames = dict(zip(camera_ms.tolist(), rgb, strict=True))
     tick = 0
 
-    fingers = FingerLoop(q[0])
+    fingers = FingerLoop(q[0], RH if dual else HAND)
 
-    def replay(block):
+    def execute(block):
         nonlocal tick
         if commands is not None:
             for j, nominal in enumerate(block.path[1]):
@@ -219,8 +245,7 @@ def decide(mode, q, n, camera_ms, rgb, fault=None, *, commands=None):
         reply = Reply(tick, shown, q[(tick - 2) * n].copy())
         return reply if fault is None else fault(block.stage, reply)
 
-    policy = Policy(mode)
-    stamps, reference = stream(policy, replay)
+    stamps, reference = stream(policy, execute)
     return policy, stamps, reference
 
 
