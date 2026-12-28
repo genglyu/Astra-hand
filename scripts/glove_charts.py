@@ -833,6 +833,135 @@ def buffer_plot(report):
     im.save(TARGET / "buffer.png")
 
 
+def limits(report):
+    im, d = frame(
+        "握住两分钟，圆柱还在原位吗",
+        "独立预紧卷簧  /  接触设置、端部反力与松手补偿",
+        "HOLD AND RELEASE",
+        15,
+    )
+    title(im, (104, 237), "仍满足位姿要求的场数  /  每组 16 场")
+    with (TARGET / "duration.csv").open() as f:
+        data = list(csv.DictReader(f))
+    modes = ("stock", "powered", "fade", "sudden")
+    series = (
+        ("原手轻握", TEXT),
+        ("逐轴助力", TEAL),
+        ("渐进掉电", AMBER),
+        ("突然断电", RED),
+    )
+    for j, (caption, color) in enumerate(series):
+        pos = 117 + 213 * j
+        point(d, pos, 310, color, 7)
+        label(im, (pos + 16, 310), caption, 25, color)
+    x, y = axes(im, (166, 368, 914, 666), [0, 30, 60, 90, 120], [0, 4, 8, 12, 16])
+    times = report["duration"]["times"]
+    for mode, (_, color) in zip(modes, series, strict=True):
+        values = [row for row in data if row["arm"] == "native_" + mode]
+        events = sorted(
+            min(
+                (
+                    int(v[k])
+                    for k in ("first_position_ms", "first_orientation_ms")
+                    if v[k]
+                ),
+                default=121000,
+            )
+            for v in values
+        )
+        n = len(values)
+        steps = [(x(0), y(n))]
+        for ms in events:
+            if ms <= 120000:
+                steps.extend([(x(ms / 1000), y(n)), (x(ms / 1000), y(n - 1))])
+                n -= 1
+        steps.append((x(120), y(n)))
+        d.line(steps, fill=color, width=4)
+        for s in (30, 60, 90, 120):
+            test = times[f"native_{mode}_{s}"]
+            assert sum(ms > s * 1000 for ms in events) == test["aligned"]
+            point(d, x(s), y(test["aligned"]), color, 5)
+    label(im, (522, 748), "持握时长  /  s", 23, MUTED, anchor="mm")
+    d.line([(104, 787), (945, 787)], fill=LINE, width=2)
+    label(im, (104, 832), "曲线使用原接触参数。两种断电方式接近重合。", 25, TEXT)
+    label(
+        im,
+        (104, 878),
+        "仅将 impratio 从 5 改为 80，四组到 120 秒均为 16/16。",
+        24,
+        BLUE,
+    )
+    label(im, (104, 921), "两种设置共 128 场都握住了圆柱。", 23, MUTED)
+    title(im, (1064, 237), "端部缓冲与松手精度")
+
+    def row(y0, items, color=TEXT, size=25, header=False):
+        for i, (xx, word) in enumerate(
+            zip((1064, 1438, 1634, 1816), items, strict=True)
+        ):
+            label(
+                im,
+                (xx, y0),
+                word,
+                size,
+                color,
+                anchor="rm" if i else "lm",
+                mono=i > 0 and not header,
+            )
+
+    label(im, (1064, 302), "另 12 组，含两套接触设置、三种供电方式，120 秒", 23, MUTED)
+    row(369, ["被动缓冲", "关节越界", "握住", "位姿合格"], MUTED, 23, True)
+    arms = report["end_stops"]["end_pairs"]["arms"]
+    for i, (kind, caption) in enumerate((("single", "小指单端"), ("all", "17 轴双端"))):
+        u = [r for k, r in arms.items() if k.endswith("_" + kind)]
+        total = sum(r["n"] for r in u)
+        row(
+            427 + 59 * i,
+            [
+                caption,
+                *[
+                    f"{sum(r[k] for r in u)}/{total}"
+                    for k in ("travel_excess_deg_events", "retained", "aligned")
+                ],
+            ],
+            TEAL if i else TEXT,
+        )
+    d.line([(1064, 535), (1816, 535)], fill=LINE, width=2)
+    label(im, (1064, 585), "另 16 组，30 秒后松手  /  末段最大误差中位数", 25, TEXT)
+    row(649, ["实际缓冲", "无补偿 °", "补偿后 °", "误差降低"], MUTED, 23, True)
+    with (TARGET / "reopen.csv").open() as f:
+        records = list(csv.DictReader(f))
+    for j, pct in enumerate(("80", "100", "120")):
+        groups = [
+            {
+                (r["case"], r["mode"]): float(r["reopen_max_abs_deg"])
+                for r in records
+                if r["percent"] == pct and r["compensation"] == code
+            }
+            for code in ("0", "1")
+        ]
+        a, b = groups
+        count = sum(b[k] < a[k] for k in a)
+        row(
+            701 + 53 * j,
+            [
+                pct + "%",
+                *[f"{np.median(list(g.values())):.4f}" for g in groups],
+                f"{count}/{len(a)}",
+            ],
+            TEAL if pct == "100" else TEXT,
+        )
+    d.line([(1064, 850), (1816, 850)], fill=LINE, width=2)
+    label(
+        im, (1064, 893), "每对握姿和持握出力相同。每只手重复三种供电方式。", 23, MUTED
+    )
+    footer(
+        im,
+        "位姿判据为全程位移 ≤ 10 mm、转角 ≤ 10°。末段精度取松手后最后 600 ms 全部 22 轴的最坏值。",
+        "仿真   /   固定腕",
+    )
+    im.save(TARGET / "limits.png")
+
+
 if __name__ == "__main__":
     result = load(TARGET / "summary.json")
     precision(result)
@@ -844,3 +973,4 @@ if __name__ == "__main__":
     unload(result)
     sizing(result)
     buffer_plot(result)
+    limits(result)

@@ -23,7 +23,7 @@ from glove_sizing_report import (
     RESERVE_COSTS,
     TIME_SIGNALS,
 )
-from glove_stop_report import STOP_SIGNALS
+from glove_stop_report import MATCHED, REOPEN_EFFECTS, REOPEN_SIGNALS, STOP_SIGNALS
 
 
 def data(name, n):
@@ -441,6 +441,50 @@ def check_buffer(report):
         assert np.isclose(gaps.min(), float(ref["min_gap_deg"]))
 
 
+def check_reopen(report):
+    rows = data("reopen", 288)
+    stats = report["reopen"]
+    groups = grouped(rows, "arm")
+    assert len(groups) == len(stats["arms"]) == 18
+    assert len(stats["paired"]) == 9
+    for (arm,), group in groups.items():
+        check_endpoints(group, stats["arms"][arm], REOPEN_SIGNALS)
+        assert {int(v["case"]) for v in group} == set(range(16))
+    for (case, mode, pct), pair in grouped(rows, "case", "mode", "percent").items():
+        assert len(pair) == 2 and {v["compensation"] for v in pair} == {"0", "1"}
+        for key in MATCHED + ("seed", "mass", "radius", "mu", "wrist"):
+            assert pair[0][key] == pair[1][key]
+        for v in pair:
+            assert v["arm"] == f"{mode}_{pct}_{v['compensation']}"
+            assert int(v["seed"]) == 23081462 + 101 * int(case)
+            assert len(v["drive_sha256"]) == len(v["posture_sha256"]) == 64
+            peak = [float(v[f"terminal_{j:02}_deg"]) for j in range(22)]
+            assert max(peak) == float(v["reopen_max_abs_deg"])
+            assert peak.index(max(peak)) == int(v["terminal_axis"])
+            assert float(v["travel_excess_deg"]) == max(
+                float(v[k + "_excess_deg"]) for k in ("close", "hold", "release")
+            )
+            assert float(v["first_step_Nm"]) <= float(v["torque_step_Nm"])
+            if mode != "powered":
+                assert (
+                    float(v["motor_peak_all_dark_Nm"])
+                    == float(v["hold_peak_torque_Nm"])
+                    == float(v["hold_Nm2s"])
+                    == 0
+                )
+            else:
+                assert (
+                    not v["motor_peak_all_dark_Nm"]
+                    and float(v["hold_peak_torque_Nm"]) > 0
+                )
+    for mode in ("powered", "fade", "sudden"):
+        for pct in (80, 100, 120):
+            name = f"{mode}_{pct}"
+            a, b = (groups[name + s,] for s in ("_0", "_1"))
+            for key in REOPEN_EFFECTS:
+                check_pair(a, b, key, stats["paired"][name][key], reduction=False)
+
+
 def check_end_stops(report):
     rows = data("end_stops", 168)
     for v in rows:
@@ -800,6 +844,7 @@ def main():
         check_margin,
         check_duration,
         check_end_stops,
+        check_reopen,
         check_replays,
     ):
         fn(report)

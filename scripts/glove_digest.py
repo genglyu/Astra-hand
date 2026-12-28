@@ -20,7 +20,7 @@ from glove_sizing_report import (
     reserve,
     sizing,
 )
-from glove_stop_report import end_stops
+from glove_stop_report import end_stops, reopen
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "outputs/glove/clamped/preload"
@@ -1063,6 +1063,7 @@ def main():
         "buffer_feed": margin(src, dst, feed=True),
         "duration": duration(src, dst),
         "end_stops": end_stops(src, dst),
+        "reopen": reopen(src, dst),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),
