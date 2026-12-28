@@ -167,8 +167,16 @@ def export(dest):
     for tag, label in (
         ("reopen_drive", "cylinder_preload_cut"),
         ("reopen_local", "cylinder_cut_local_native"),
+        ("smooth_drive", "cylinder_soft_cut_drive"),
+        ("staged_drive", "cylinder_stage_cut_drive"),
+        ("staged_local", "cylinder_stage_cut_local"),
     ):
-        path = CONTACT / "bench" / label
+        folder = (
+            "staged"
+            if tag.startswith("staged")
+            else ("restore" if tag == "smooth_drive" else "bench")
+        )
+        path = CONTACT / folder / label
         c = Test(**json.loads(path.with_suffix(".json").read_text())["test"])
         case = c.readings
         with np.load(path.with_suffix(".npz")) as f:
@@ -178,10 +186,14 @@ def export(dest):
             inputs[tag + "_enc"] = measure(q[i - c.encoder_ms], noise[i], c.quantum_deg)
             refs[tag + "_command"] = f["command"][i + c.transmit_ms]
             refs[tag + "_feed"] = f["feed"][i + c.transmit_ms]
+            if c.ramp_ms:
+                refs[tag + "_authority"] = f["authority"][i]
         manifest["tests"][tag] = {
             "mode": c.interface,
             "n": len(i),
             "release": True,
+            "soft": bool(c.ramp_ms),
+            "staged": bool(c.lead_ms),
             "age_s": 0.001 * (c.encoder_ms + case.estimate_ms),
             "encoder_ms": c.encoder_ms,
             "estimate_ms": case.estimate_ms,

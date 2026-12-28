@@ -46,6 +46,8 @@
       "mode": "drive",
       "n": 1549,
       "release": true,
+      "soft": false,
+      "staged": false,
       "age_s": 0.004,
       "encoder_ms": 2,
       "estimate_ms": 2
@@ -54,6 +56,38 @@
       "mode": "local",
       "n": 1549,
       "release": true,
+      "soft": false,
+      "staged": false,
+      "age_s": 0.004,
+      "encoder_ms": 2,
+      "estimate_ms": 2
+    },
+    "smooth_drive": {
+      "mode": "drive",
+      "n": 1749,
+      "release": true,
+      "soft": true,
+      "staged": false,
+      "age_s": 0.004,
+      "encoder_ms": 2,
+      "estimate_ms": 2
+    },
+    "staged_drive": {
+      "mode": "drive",
+      "n": 1869,
+      "release": true,
+      "soft": true,
+      "staged": true,
+      "age_s": 0.004,
+      "encoder_ms": 2,
+      "estimate_ms": 2
+    },
+    "staged_local": {
+      "mode": "local",
+      "n": 1869,
+      "release": true,
+      "soft": true,
+      "staged": true,
       "age_s": 0.004,
       "encoder_ms": 2,
       "estimate_ms": 2

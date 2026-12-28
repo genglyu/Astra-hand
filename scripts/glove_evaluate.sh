@@ -13,7 +13,7 @@ function evaluate_grip {
 }
 case "${1:-all}" in
     all)
-        for phase in test tracking contact audit export packets; do "$0" "$phase"; done ;;
+        for phase in test tracking contact audit export packets report; do "$0" "$phase"; done ;;
     test) "$py" scripts/glove_test.py -v ;;
     tracking)
         evaluate_position delay 42 v2 943051
@@ -23,10 +23,11 @@ case "${1:-all}" in
         evaluate_position challenge 160 blind 91647287
         evaluate_position delay 42 blind 943051 ;;
     contact)
-        for phase in empty bench long balance paired trim powered; do evaluate_grip "$phase"; done ;;
+        for phase in empty bench long balance paired trim powered restore staged; do evaluate_grip "$phase"; done ;;
     audit) "$py" scripts/glove_audit.py ;;
     export) "$py" scripts/glove_export.py ;;
     packets) "$py" scripts/glove_bus.py --jobs "$jobs" --n 96 ;;
+    report) "$py" scripts/glove_report.py ;;
     film) ./run.sh glove-film ;;
-    *) echo "Usage: ./run.sh glove-evaluate [all|test|tracking|contact|audit|export|packets|film]" >&2; exit 2 ;;
+    *) echo "Usage: ./run.sh glove-evaluate [all|test|tracking|contact|audit|export|packets|report|film]" >&2; exit 2 ;;
 esac

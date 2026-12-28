@@ -12,7 +12,7 @@ from time import perf_counter_ns
 
 import numpy as np
 from glove_inverse import HandTree
-from glove_servo import ADAPTIVE, GUARDED, Local
+from glove_servo import ADAPTIVE, GUARDED, RESTORE_MS, THUMB_LEAD_MS, Local, authority
 
 HERE = Path(__file__).resolve().parent
 
@@ -61,7 +61,16 @@ class Servo:
             force_mask=blocked,
         )
 
-    def reopen(self, measurement, *, elapsed_ms, encoder_ms=2, estimate_ms=2):
+    def reopen(
+        self,
+        measurement,
+        *,
+        elapsed_ms,
+        encoder_ms=2,
+        estimate_ms=2,
+        soft=False,
+        staged=False,
+    ):
         """Re-energize from measured pose. Keep integral action off in contact."""
         if self.endpoint is None:
             raise ValueError("Build a release session with release=True.")
@@ -72,9 +81,15 @@ class Servo:
                 raise ValueError("Invalid encoder sample")
             self.begin = measurement.clip(self.control.lo, self.control.hi)
         span = self.endpoint - self.begin
+        if staged and not soft:
+            raise ValueError("Staged release requires a drive-local gain ramp")
+        restore = RESTORE_MS if soft else 0
+        wait = np.zeros(22)
+        if staged:
+            wait[5:] = THUMB_LEAD_MS
 
         def sample(ms):
-            f = min(1.0, max(0.0, ms / 1300.0))
+            f = ((ms - restore - wait) / 1300.0).clip(0.0, 1.0)
             x = f * f * f * (10.0 + f * (6.0 * f - 15.0))
             rate = 1.0 / 1.3
             v = 30.0 * f * f * (1.0 - f) ** 2 * rate
@@ -83,7 +98,9 @@ class Servo:
 
         past = sample(elapsed_ms - encoder_ms)[0]
         goal = sample(elapsed_ms + estimate_ms + 1)
-        blocked = (abs(measurement - past) > np.deg2rad(3.5)) | (elapsed_ms < 350)
+        blocked = (abs(measurement - past) > np.deg2rad(3.5)) | (
+            elapsed_ms < (restore if soft else 350)
+        )
         return self.tick(
             measurement,
             past,
@@ -91,6 +108,12 @@ class Servo:
             age_s=0.001 * (encoder_ms + estimate_ms),
             blocked=blocked,
         )
+
+    @staticmethod
+    def gain_scale(elapsed_ms):
+        """At the drive's application time. Scale position gain, damping and feedforward."""
+        factor = authority(elapsed_ms)
+        return factor, np.sqrt(factor), factor
 
 
 def check(folder, repeat):
@@ -102,6 +125,7 @@ def check(folder, repeat):
         release = opts.get("release", False)
         servo = Servo(folder, opts["mode"], release=release)
         n = opts["n"]
+        soft = opts.get("soft", False)
         u = np.empty((n, 22))
         ff = np.empty_like(u)
         times = np.empty((repeat, n))
@@ -124,6 +148,8 @@ def check(folder, repeat):
                         elapsed_ms=i * 2,
                         encoder_ms=opts["encoder_ms"],
                         estimate_ms=opts["estimate_ms"],
+                        soft=soft,
+                        staged=opts.get("staged", False),
                     )
                 else:
                     command, feed = servo.tick(*args, age_s=age)
@@ -138,6 +164,15 @@ def check(folder, repeat):
             )
             if not np.isfinite(errors).all() or errors.max() > 1.0e-9:
                 raise AssertionError((name, errors))
+        if soft:
+            assert (
+                np.max(
+                    abs(
+                        servo.gain_scale(np.arange(n) * 2)[0] - ref[name + "_authority"]
+                    )
+                )
+                < 1.0e-12
+            )
         result["tests"][name] = {
             "samples": int(times.size),
             "max_abs_rad": float(errors[0]),

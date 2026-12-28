@@ -38,7 +38,7 @@ from glove_rig import (
     rotation_error,
     scene,
 )
-from glove_servo import GUARDED, Local
+from glove_servo import GUARDED, RESTORE_MS, THUMB_LEAD_MS, Local, authority
 from spin import HIGH, LOW, SPEED
 
 CONTACT = PRE / "contacts"
@@ -87,11 +87,19 @@ class Test:
 
     @property
     def off(self):
-        return self.mode in ("cut", "start_off")
+        return self.mode != "powered"
+
+    @property
+    def ramp_ms(self):
+        return RESTORE_MS if self.mode.startswith(("soft_", "stage_")) else 0
+
+    @property
+    def lead_ms(self):
+        return THUMB_LEAD_MS if self.mode.startswith("stage_") else 0
 
     @property
     def dark(self):
-        return 0 if self.mode == "start_off" else CUT
+        return 0 if self.mode.endswith("start_off") else CUT
 
     @property
     def readings(self):
@@ -242,8 +250,16 @@ def prepare(c):
 def opening(c, ctl, measured, finish=None):
     begin = measured.clip(LOW, HIGH)
     goal = pose(c.interface == "drive", preloaded=True)[0] if finish is None else finish
-    t = np.arange(REOPEN + DWELL + 1)
-    f, s, a = minimum_jerk(t[:, None], REOPEN)
+    # Retraction of the thumb increases clearance at an opposing tip.
+    # Keep each stroke's duration unchanged, start the long fingers later.
+    wait = np.zeros(22, int)
+    wait[5:] = c.lead_ms
+    t = (
+        np.arange(c.ramp_ms + c.lead_ms + REOPEN + DWELL + 1)[:, None]
+        - c.ramp_ms
+        - wait
+    )
+    f, s, a = minimum_jerk(t, REOPEN)
     q = begin + f * (goal - begin)
     v = s * (goal - begin)
     acc = a * (goal - begin)
@@ -267,14 +283,22 @@ def grip_command(obs, j, ctl, drive_mode):
 
 
 def simulate(c):
-    if c.mode not in ("cut", "powered", "start_off") or c.system not in (
+    if c.mode not in (
+        "cut",
+        "powered",
+        "start_off",
+        "soft_cut",
+        "soft_start_off",
+        "stage_cut",
+        "stage_start_off",
+    ) or c.system not in (
         "stock",
         "arch",
         "preload",
         "taper",
     ):
         raise ValueError(c)
-    if c.empty and c.mode != "start_off":
+    if c.empty and not c.mode.endswith("start_off"):
         raise ValueError("No squeezing into a closed empty hand")
     tab, m, d, physical = prepare(c)
     obs = Gauge(m, c.empty)
@@ -282,7 +306,12 @@ def simulate(c):
     ctl = Local(tab, "drive" if drive_mode else "local", GUARDED, dt=0.002)
     start = CUT
     stop = CUT + round(1000 * c.duration)
-    n = stop + REOPEN + DWELL
+    n = stop + c.ramp_ms + c.lead_ms + REOPEN + DWELL
+    strength = np.ones(n)
+    if c.ramp_ms:
+        strength[stop : stop + c.ramp_ms] = authority(
+            np.arange(c.ramp_ms) // STEP * STEP
+        )
     q = np.empty((n + 1, m.nq))
     q[0] = d.qpos
     vel, tau, passive, commands, extra, stops, ref = [
@@ -328,7 +357,7 @@ def simulate(c):
                 else:
                     j = i - stop
                     k = min(len(goal) - 1, j + setup.estimate_ms + STEP // 2)
-                    blocked = np.full(22, j < 350) | (
+                    blocked = np.full(22, j < (c.ramp_ms if c.ramp_ms else 350)) | (
                         abs(y - goal[max(0, t - stop)]) > np.deg2rad(3.5)
                     )
                     u, ff = ctl.update(
@@ -349,7 +378,13 @@ def simulate(c):
                 commands[sl] = u
                 extra[sl] = ff
                 clips[sl] = count
-                drive(m, d, commands[i], extra[i], drive_mode)
+                alpha = strength[i]
+                if c.ramp_ms and stop <= i <= stop + c.ramp_ms:
+                    # Re-engage existing motors smoothly. Only reduce gains.
+                    m.actuator_gainprm[:, 0] = alpha * kp
+                    m.actuator_biasprm[:, 1] = -alpha * kp
+                    m.actuator_biasprm[:, 2] = -np.sqrt(alpha) * kv
+                drive(m, d, commands[i], extra[i] * alpha, drive_mode)
             mj.mj_step(m, d)
             q[i + 1] = d.qpos
             vel[i] = d.qvel[:22]
@@ -365,7 +400,8 @@ def simulate(c):
         if physical:
             mj.set_mjcb_passive(None)
     expected = (
-        kp * (commands - q[:-1, :22]) - kv * np.vstack([np.zeros(22), vel[:-1]]) + extra
+        strength[:, None] * (kp * (commands - q[:-1, :22]) + extra)
+        - np.sqrt(strength[:, None]) * kv * np.vstack([np.zeros(22), vel[:-1]])
     ).clip(-limit, limit)
     if c.off:
         expected[c.dark : stop] = 0.0
@@ -388,6 +424,7 @@ def simulate(c):
         "stop": stop,
         "clips": clips,
         "limit": limit,
+        "authority": strength,
     }
     info = analyze(c, m, raw)
     info.update(actuator_replay_error_Nm=err_id, external=external)
@@ -411,7 +448,7 @@ def analyze(c, m, r):
     settled = np.flatnonzero(np.max(abs(trace), axis=1) > 0.25)
     last = ASSISTED
     names = [m.joint(i).name for i in range(22)]
-    windows = [] if c.mode == "start_off" else [(0, c.dark if c.off else b)]
+    windows = [] if c.mode.endswith("start_off") else [(0, c.dark if c.off else b)]
     windows.append((b, len(q) - 1))
     violations = sum(
         check_commands(names, r["command"][i:j], q[i : j + 1, :22]) for i, j in windows
@@ -446,9 +483,33 @@ def analyze(c, m, r):
         "saturated": int((abs(motor) > peak - 1e-6).sum()),
         "clips": int(r["clips"][::2].sum()),
         "firmware_violations": violations,
-        "opened": bool(release <= b + REOPEN + DWELL - 600),
+        "opened": bool(release <= b + c.ramp_ms + c.lead_ms + REOPEN + DWELL - 600),
         "clear_ms": int(release - b),
-        "settle_ms": int(max(0, settled[-1] + 1 - REOPEN)) if len(settled) else 0,
+        "recovery_ms": c.ramp_ms,
+        "long_finger_delay_ms": c.lead_ms,
+        "powerup_peak_Nm": float(abs(motor[b : b + 400]).max()),
+        "powerup_jump_Nm": float(abs(np.diff(motor[b - 1 : b + 400], axis=0)).max()),
+        "powerup_speed_ratio": float((abs(r["vel"][b : b + 400]) / SPEED).max()),
+        "powerup_outside_command_count": int(
+            check_commands(names, q[b : b + 1, :22], q[b : b + 2, :22])
+        ),
+        "stroke_peak_assisted_deg": float(
+            abs(trace[c.ramp_ms : c.ramp_ms + c.lead_ms + REOPEN, last]).max()
+        ),
+        "stroke_peak_22_deg": float(
+            abs(trace[c.ramp_ms : c.ramp_ms + c.lead_ms + REOPEN]).max()
+        ),
+        "stroke_rms_assisted_deg": float(
+            np.sqrt(
+                np.mean(trace[c.ramp_ms : c.ramp_ms + c.lead_ms + REOPEN, last] ** 2)
+            )
+        ),
+        "stroke_rms_22_deg": float(
+            np.sqrt(np.mean(trace[c.ramp_ms : c.ramp_ms + c.lead_ms + REOPEN] ** 2))
+        ),
+        "settle_ms": int(max(0, settled[-1] + 1 - REOPEN - c.ramp_ms - c.lead_ms))
+        if len(settled)
+        else 0,
         "reopen_tail_pp_deg": float(np.ptp(last_error[:, last], axis=0).max()),
         "reopen_tail_max_abs_deg": float(abs(last_error[:, last]).max()),
         "reopen_all_max_abs_deg": float(abs(last_error).max()),
@@ -573,6 +634,33 @@ def cases(name, n, seed):
                     True,
                 )
         yield "cylinder_unpowered", Test(mode="start_off", duration=120.0), True
+    if name == "confirm":
+        # Disjoint from the 64 paired cases used for release development.
+        for label, c, _ in cases("random", n, seed):
+            for mode in ("cut", "stage_cut"):
+                yield label[:3] + "_" + mode, replace(c, mode=mode), label[:3] == "000"
+    if name == "staged":
+        for label, c, record in cases("restore", n, seed):
+            if c.mode.startswith("soft_"):
+                yield (
+                    label.replace("soft_", "stage_"),
+                    replace(c, mode=c.mode.replace("soft_", "stage_")),
+                    record,
+                )
+    if name == "restore":
+        for shape in ("cylinder", "short", "empty"):
+            for suffix in ("", "soft_"):
+                for api in ("drive", "local"):
+                    init = "flat" if shape == "empty" else "ready"
+                    mode = suffix + ("start_off" if shape == "empty" else "cut")
+                    yield (
+                        f"{shape}_{mode}_{api}",
+                        Test(shape=shape, mode=mode, init=init, interface=api),
+                        True,
+                    )
+        for label, c, _ in cases("random", n, seed):
+            for mode in ("cut", "soft_cut"):
+                yield label[:3] + "_" + mode, replace(c, mode=mode), False
     if name == "balance":
         for init in ("flat", "extended", "ready"):
             for solver in ("native", "firmer"):
@@ -674,6 +762,9 @@ if __name__ == "__main__":
             "random",
             "paired",
             "balance",
+            "restore",
+            "staged",
+            "confirm",
             "trim",
             "powered",
         ),

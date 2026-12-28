@@ -135,7 +135,15 @@ def replay(key):
     assert np.allclose(np.linalg.norm(m.opt.gravity), 9.81)
     assert all(np.all(np.isfinite(v)) for v in log.values())
     expected = m.actuator_gainprm[:, 0] * (log["command"] - q[:-1]) + log["feed"]
-    expected[1:] += m.actuator_biasprm[:, 2] * log["vel"][:-1]
+    strength = log.get("authority", np.ones(len(tau)))
+    assert np.all((0 <= strength) & (strength <= 1.0))
+    if c.ramp_ms:
+        assert strength[b] == 0.0 and np.all(np.diff(strength[b:]) >= 0.0)
+        assert (strength[b + c.ramp_ms :] == 1.0).all()
+    expected *= strength[:, None]
+    expected[1:] += (
+        np.sqrt(strength[1:, None]) * m.actuator_biasprm[:, 2] * log["vel"][:-1]
+    )
     expected = np.clip(expected, *m.actuator_forcerange.T)
     if c.off:
         for field in ("command", "feed", "tau"):
@@ -161,6 +169,8 @@ def replay(key):
             info[field], rebuilt[field], rtol=1.0e-11, atol=1.0e-10
         )
     err = np.rad2deg(q[b:-1] - log["ref"][b:])[:, ASSISTED]
+    err = err[c.ramp_ms :]
+    duration = REOPEN + c.lead_ms
     tail = err[-600:]
     fft = (
         2.0
@@ -174,9 +184,9 @@ def replay(key):
         max_motor_replay_Nm=maxdiff,
         hold_ms=b - a,
         hold_tau_2=float((tau[a:b] ** 2).sum(1).mean()),
-        opening_rms_deg=float(np.sqrt(np.mean(err[:REOPEN] ** 2))),
-        opening_peak_deg=float(abs(err[:REOPEN]).max()),
-        end_move_peak_deg=float(abs(err[REOPEN]).max()),
+        opening_rms_deg=float(np.sqrt(np.mean(err[:duration] ** 2))),
+        opening_peak_deg=float(abs(err[:duration]).max()),
+        end_move_peak_deg=float(abs(err[duration]).max()),
         tail_4_100_Hz_amplitude_deg=float(fft[(f >= 4) & (f <= 100)].max()),
         power_open_positive_J=float(np.maximum(power, 0.0).sum() / 1000.0),
         index_spring_peak_Nm=float(abs(log["passive"][:, 5:9]).max()),
@@ -192,7 +202,17 @@ def replay(key):
 def report(dest=OUT):
     dest.mkdir(exist_ok=True, parents=True)
     keys = []
-    for group in ("balance", "empty", "long", "bench", "paired", "trim", "powered"):
+    for group in (
+        "balance",
+        "empty",
+        "long",
+        "bench",
+        "paired",
+        "trim",
+        "powered",
+        "restore",
+        "staged",
+    ):
         if not (CONTACT / group / "metrics.json").is_file():
             raise FileNotFoundError(group)
         keys.extend(

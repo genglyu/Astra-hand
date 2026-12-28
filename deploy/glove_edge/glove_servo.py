@@ -15,6 +15,14 @@ CORE = np.array([1, 2, 4, 9, 10, 11, 13, 14, 15, 18, 19, 20])
 BEND = np.array([2, 4, 9, 11, 13, 15, 18, 20])
 SIDES = np.array([1, 10, 14, 19])
 MODES = ("position", "leaf", "motion", "local", "drive")
+RESTORE_MS = 400
+THUMB_LEAD_MS = 240
+
+
+def authority(elapsed_ms):
+    """Drive-local ramp after enable. The final 80 ms hold full gains."""
+    f = np.clip(np.asarray(elapsed_ms) / (RESTORE_MS - 80.0), 0.0, 1.0)
+    return f * f * f * (10.0 + f * (6.0 * f - 15.0))
 
 
 @dataclass(frozen=True)
