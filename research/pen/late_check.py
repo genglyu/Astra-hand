@@ -164,6 +164,28 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
             bool(r["turn_pass"]) for r in current
         )
         assert diag["decision"] == dict(Counter(r["decision"] for r in current))
+        active = [r for r in current if r["turn_pass"]]
+        assert diag["two_earlier_fits"] == sum(
+            r["visible_at_80"].startswith("11") for r in active
+        )
+        assert diag["two_trusted_fits"] == sum(
+            r["trusted_1"] == r["trusted_2"] == "1" for r in active
+        )
+        assert diag["third_fitted"] == sum(bool(r["rings_3"]) for r in active)
+        assert diag["third_absent_ids"] == [
+            int(r["id"]) for r in active if not r["rings_3"]
+        ]
+        assert diag["preview_errors_px"] == [
+            float(r["preview_mean_error_px"])
+            for r in active
+            if r.get("preview_mean_error_px")
+        ]
+        assert diag["changed_first_request"] == [
+            int(r["id"])
+            for r in active
+            if r["prefix_match"] == "1"
+            and float(r["vs_ontime_request_first_deg"]) > 1e-9
+        ]
         assert diag["prefix_match"] == sum(int(r["prefix_match"]) for r in current)
         for key, test in (
             ("id_unconfirmed", lambda r: r["confirmed"] == "0"),
@@ -179,6 +201,16 @@ def validate_late(folder, runs, pickup, same_initial, check_desk, check_contrast
             ]
             assert sum(x > 0 for x in estimates) == diag[str(t)]["signed_correct"]
             assert estimates.count(0) == diag[str(t)]["abstained"]
+            correct = [
+                (float(r[f"com_{t}ms_mm"] or 0) * int(r["sign"]) > 0) for r in current
+            ]
+            assert diag[str(t)]["correct_by_sign"] == [
+                sum(correct[::2]),
+                sum(correct[1::2]),
+            ]
+            assert diag[str(t)]["both_signs_correct"] == sum(
+                a and b for a, b in zip(correct[::2], correct[1::2], strict=True)
+            )
     for bundle in [pilot, *zip(*(groups[m] for m in MODES), strict=True)]:
         a, b, c = bundle
         for alt in (b, c):

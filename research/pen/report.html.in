@@ -110,13 +110,20 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 .overflow tbody th:first-child{background:var(--paper)}
 #summary tr:first-child th{background:#f0f5ef}
 }
+#responsePlot{display:block;width:100%;font:15px var(--mono);fill:var(--muted)}
+.scrubber{display:flex;align-items:center;gap:14px;font-size:14px;margin:8px 0 19px}
+.scrubber input{flex:1;accent-color:var(--teal);cursor:pointer;min-width:0}
+.scrubber output,.chartkeys b{font:bold 15px var(--mono)}
+.chartkeys{margin:0 0 10px}
+.chartkeys b{color:var(--mark)}
+@media(max-width:600px){.chartkeys{gap:5px 14px}.chartkeys span,.chartkeys b{font-size:12px}#responsePlot{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
 <div class="brand"><span class="pen" aria-hidden="true"></span>ASTRA HAND</div>
-<nav aria-label="章节"><a href="#overview">任务结果</a><a href="#pairs">逐对查验</a><a href="#motion">短时预判</a><a href="#compare">控制对照</a><a href="#data">原始证据</a></nav>
+<nav aria-label="章节"><a href="#overview">任务结果</a><a href="#pairs">逐对查验</a><a href="#motion">短时预判</a><a href="#compare">控制对照</a>@@TIMINGLINK@@<a href="#data">原始证据</a></nav>
 </header>
 <main>
 <section class="intro" aria-labelledby="headline">
@@ -198,6 +205,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 </section>
 @@FOLLOWUP@@
 @@STAGES@@
+@@TIMING@@
 </main>
 <footer id="data">
 <p>本页展示 MuJoCo 模拟结果。近景是标定外部相机，控制图像有延迟。手指角度有偏差与噪声，关节速度由模拟器直接给出。离线观察镜头和物体真值仅用于展示或评分。已重放 @@REPLAYS@@ 份代表性电机记录。完整的逐场表与评分方法可在下方核查。</p>
@@ -210,6 +218,21 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <script>
 "use strict"
 const byId = id => document.getElementById(id)
+if (byId("traceValues")) {
+    const signal = JSON.parse(byId("traceValues").textContent)
+    const input = byId("moment")
+    const setMoment = value => {
+        const t = Number(value)
+        const x = 45 + 2 * (t - 80)
+        byId("timeMark").setAttribute("x1", x)
+        byId("timeMark").setAttribute("x2", x)
+        byId("momentNow").textContent = t + " ms"
+        input.value = t
+        signal[t-80].forEach((v,j) => {byId(["requestDelta","motorDelta","angleDelta"][j]).textContent = v.toFixed(2) + "°"})
+    }
+    input.addEventListener("input", () => setMoment(input.value))
+    document.querySelectorAll("[data-moment]").forEach(b => b.addEventListener("click", () => setMoment(b.dataset.moment)))
+}
 const data = JSON.parse(byId('study-data').textContent)
 const study = byId("study"), group = byId("group"), picker = byId("pair")
 const map = byId("deskmap")

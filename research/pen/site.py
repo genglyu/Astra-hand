@@ -10,6 +10,7 @@ import re
 import shutil
 from pathlib import Path
 
+from late_chart import panel
 from validate import validate
 
 HERE = Path(__file__).resolve().parent
@@ -580,8 +581,11 @@ def build(root, publish=None, partial=False):
             f"<p>从「逐场核对」选择「已判对，未确认」查看各支笔的实际动作和违规时刻。"
             f'<a href="{data_prefix}opposite_attempts.csv">导出 {funnel["attempts"]} 次转动的分段评分</a></p></details>'
         )
+    timing = panel(root / "late", publish) if not partial else ""
     values = {
         "STAGES": stages,
+        "TIMING": timing,
+        "TIMINGLINK": '<a href="#timing">初握迟帧</a>' if timing else "",
         "WRIST": wrist,
         "WRISTLINK": wrist_link,
         "EXTRA": extra,

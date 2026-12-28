@@ -251,6 +251,18 @@ def notes(rows):
     ret = {
         "n": len(rows),
         "started": len(active),
+        "two_earlier_fits": sum(r["visible_at_80"].startswith("11") for r in active),
+        "two_trusted_fits": sum(r["trusted_1"] == r["trusted_2"] == 1 for r in active),
+        "third_fitted": sum(bool(r["rings_3"]) for r in active),
+        "third_absent_ids": [r["id"] for r in active if not r["rings_3"]],
+        "preview_errors_px": [
+            r["preview_mean_error_px"] for r in active if "preview_mean_error_px" in r
+        ],
+        "changed_first_request": [
+            r["id"]
+            for r in active
+            if r["prefix_match"] and r["vs_ontime_request_first_deg"] > 1e-9
+        ],
         "prefix_match": sum(r["prefix_match"] for r in rows),
         "decision": dict(Counter(r["decision"] for r in rows)),
         "sensor_replay_max_error": max(
@@ -273,7 +285,15 @@ def notes(rows):
     }
     for t in (80, 800):
         estimates = [(r[f"com_{t}ms_mm"], r["com_mm"]) for r in active]
+        correct = [
+            bool(r[f"com_{t}ms_mm"] and r[f"com_{t}ms_mm"] * r["sign"] > 0)
+            for r in rows
+        ]
         ret[str(t)] = {
+            "correct_by_sign": [sum(correct[::2]), sum(correct[1::2])],
+            "both_signs_correct": sum(
+                a and b for a, b in zip(correct[::2], correct[1::2], strict=True)
+            ),
             "signed_correct": sum(x * y > 0 for x, y in estimates),
             "abstained": sum(x == 0 for x, y in estimates),
             "abs_error_mean_mm": float(np.mean([abs(x - y) for x, y in estimates]))
