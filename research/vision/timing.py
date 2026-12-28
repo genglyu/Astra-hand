@@ -74,6 +74,7 @@ def main():
             eligible += int(yes["fusion"])
     result = {
         "processor": platform.machine(),
+        "clock": "20 ms updates, exposures -20..3300 ms, 20 ms transport",
         "numpy": np.__version__,
         "placements": len(seen),
         "rounds": rounds,
