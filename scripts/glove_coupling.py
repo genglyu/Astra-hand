@@ -1,6 +1,7 @@
 """Separate mechanical cross-coupling from a shared object in the hand.
 
-One commanded axis moves while the other 21 references are unchanged.
+Test a single target axis with 21 other fixed references, or explicitly
+allow a bounded supporting motion on that same finger.
 Compare to the exact same initial state with no pulse. All contact and
 object channels are strictly diagnostics.
 """
@@ -10,7 +11,7 @@ from dataclasses import replace
 from multiprocessing import get_context
 
 import numpy as np
-from glove_accuracy import minimum_jerk
+from glove_accuracy import minimum_jerk, reference_model, rne
 from glove_contact import CUT, simulate
 from glove_cycles import block
 from glove_isolation import OUT
@@ -24,6 +25,7 @@ J = 9
 RAMP = 640
 SETTLE = 1100
 TRANSFER_MS = 1500
+AFTER_TRANSFER = ("seated", "tangent")
 
 
 def counterflex(q):
@@ -42,6 +44,33 @@ def counterflex(q):
     )
     g = np.cumsum(arms[::-1])[::-1]
     return -g[0] * g[1:] / (g[1:] @ g[1:] + 1.0e-8)
+
+
+def tangent_step(ctl, axis, y, command, feed):
+    """Keep the local estimate of contact work small, using one digit only.
+
+    Approximate the direction of the constraint wrench with the quasi-static
+    residual of the unladen finger. No object, contact or measured torque.
+    Minimize (g_j + g_other @ h)^2 + (0.05 Nm)^2 * ||h||^2 over helpers h,
+    then bound the norm to one degree of helper travel per degree requested.
+    """
+    m, d = reference_model(True)
+    gravity = np.zeros(22)
+    zero = np.zeros(22)
+    rne(m, d, y, zero, zero, gravity)
+    g = ctl.kp * (command - y) + feed - gravity
+    spring = ctl.glove
+    if spring is not None:
+        # Read the mid-curve without changing the predictor's slip state.
+        g[spring.indices] += spring.value(*spring.where(y), spring.effort)
+    same = DIGIT == DIGIT[axis]
+    if np.linalg.norm(g[same]) < 0.05:
+        return zero
+    demand = g[axis]
+    g[~same] = 0.0
+    g[axis] = 0.0
+    helper = -g * demand / (g @ g + 0.05**2)
+    return helper / max(1.0, np.linalg.norm(helper))
 
 
 class Transfer:
@@ -72,7 +101,7 @@ class Probe(Sequence):
             else {}
         )
         super().__init__(False, "guard", "recover" if timing else "plan", **kwargs)
-        self.transfer = Transfer() if policy == "seated" else None
+        self.transfer = Transfer() if policy in AFTER_TRANSFER else None
         self.delay = TRANSFER_MS if self.transfer is not None else 0
         self.duration_ms = duration_ms
         self.step = step
@@ -107,6 +136,10 @@ class Probe(Sequence):
             self.pose = y.copy()
             self.command = previous.copy()
             self.balance = ff.copy()
+            if self.policy == "tangent":
+                helper = tangent_step(ctl, self.axis, y, previous, ff)
+                amount = self.nominal[:, self.axis] - self.nominal[CUT, self.axis]
+                self.nominal += amount[:, None] * helper
             if self.policy == "finger":
                 self.nominal[:, 11:13] += (self.nominal[:, J] - self.nominal[CUT, J])[
                     :, None
@@ -144,7 +177,7 @@ def run(pair):
     )
     sign = 1.0 if i % 2 == 0 else -1.0
     # Only the pulse changes. Reuse one identical quiet trial per hand.
-    timing = c if policy == "seated" else None
+    timing = c if policy in AFTER_TRANSFER else None
     if timing:
         c = replace(c, close="guard", release="recover")
     else:
@@ -162,9 +195,9 @@ def run(pair):
 
 def measure(dest, label, policy, axis, i, sign, base, b, test, t):
     other = DIGIT != DIGIT[axis]
-    still = other if policy == "finger" else np.arange(22) != axis
+    still = other if policy in ("finger", "tangent") else np.arange(22) != axis
     end = int(t["stop"])
-    start = START - 4 + (TRANSFER_MS if policy == "seated" else 0)
+    start = START - 4 + (TRANSFER_MS if policy in AFTER_TRANSFER else 0)
     np.testing.assert_array_equal(b["q"][: start + 1], t["q"][: start + 1])
     np.testing.assert_array_equal(
         b["command"][start:end, still], t["command"][start:end, still]
@@ -292,7 +325,7 @@ if __name__ == "__main__":
     p.add_argument("--model", choices=("linear", "elastic", "memory"), default="memory")
     p.add_argument(
         "--policy",
-        choices=("baseline", "anchor", "finger", "compliant", "seated"),
+        choices=("baseline", "anchor", "finger", "compliant", *AFTER_TRANSFER),
         default="baseline",
     )
     p.add_argument("--all-axes", action="store_true")
@@ -304,8 +337,8 @@ if __name__ == "__main__":
     p.add_argument("--damper", type=float, default=0.0)
     o = p.parse_args()
     if o.all_axes and o.policy in ("finger", "compliant"):
-        p.error("Only baseline, anchor and seated support all-axis measurements")
-    if o.policy == "seated" and o.dwell_ms < 1200 + TRANSFER_MS:
+        p.error("The planar middle MCP model cannot test all axes")
+    if o.policy in AFTER_TRANSFER and o.dwell_ms < 1200 + TRANSFER_MS:
         p.error("A seated pulse needs at least 2700 ms")
     if o.dwell_ms < 1200 or o.dwell_ms % 2 or o.damper < 0:
         p.error("Use an even hold of at least 1200 ms and non-negative damping.")
