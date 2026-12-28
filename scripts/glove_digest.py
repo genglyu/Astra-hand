@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from glove_results import compare, describe, load, pick, save, summarize
+from glove_settle_report import neighbors, terminal
 from glove_sizing_report import (
     THUMB_FIELDS,
     buffer,
@@ -1064,6 +1065,8 @@ def main():
         "duration": duration(src, dst),
         "end_stops": end_stops(src, dst),
         "reopen": reopen(src, dst),
+        "settle": terminal(src, dst),
+        "neighbor": neighbors(src, dst, FINGERS),
         "thumb": ablation(src, dst),
         "duty": ablation(src, dst, "duty", 32),
         "duty_tangent": ablation(src, dst, "duty_tangent", 16),

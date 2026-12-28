@@ -10,6 +10,8 @@
 
 **[带载独立性与两分钟持握](LIMITS.md)** 使用新的逐轴强度复测单指动作，并比较两套切向接触设置。128 场都没有掉落，能保持在 10 mm 和 10° 以内的时长仍对接触模型很敏感。
 
+**[松手后各关节独立修正](LIMITS.md#只在手指停到目标后修正)** 在新的 576 场试验中比较四种方法。本轴编码器闭环的末段最差误差为 0.043°，144/144 次小于 0.10°。另用 96 场区分同指和周围手指。[松手精度与代价图](../../reports/elastic/settle.png)
+
 ## 关节受力
 
 卷簧的恒定力矩、恒定刚度和可变刚度是不同设定。理想线性扭簧的力矩随转角变化，斜率固定。对于会发生圈间接触的平面卷簧，有效工作长度和摩擦也可能随卷绕变化，见 [Associated Spring 设计手册第 108 页](https://www.amft.com/docs/Associated-Springs-Spring-Guide-2025.pdf#page=108)。独立扭力杆也可作为力矩来源。跨指共用扭力梁会把相对位移变成传递力矩，本试验没有这条力路。
@@ -186,7 +188,7 @@ set -e
 export JOBS=3
 for stage in verify stability confirm balance order integrated hold matched bracing retention \
     thumb duty release release-pairs reserve size-fit size-test size-motion size-edge size-debug size-release \
-    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen \
+    buffer-pilot buffer-check size-fingers duration margin feed end-pilot end-pairs reopen settle-tune settle-test neighbor \
     fingers all-axes seated tangent pad pad-local responses generalize bench portable replay report; do
     bash research/elastic/run.sh "$stage"
 done

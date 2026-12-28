@@ -962,6 +962,116 @@ def limits(report):
     im.save(TARGET / "limits.png")
 
 
+def settle_plot(report):
+    im, d = frame(
+        "松开物体后，再修正每根手指",
+        "握持 30 秒  /  16 组物性  /  双端缓冲  /  576 场",
+        "TERMINAL PRECISION",
+        16,
+    )
+    with (TARGET / "settle_trace.csv").open() as f:
+        curves = {row["key"]: row for row in csv.DictReader(f)}
+    with (TARGET / "settle.csv").open() as f:
+        results = list(csv.DictReader(f))
+    choices = [
+        ("raw", "不补偿", TEXT),
+        ("all", "全程查表", BLUE),
+        ("late", "延后查表", AMBER),
+        ("local", "本轴反馈", TEAL),
+    ]
+    title(im, (104, 237), "张开到位后，最差关节还偏离多少  /  °")
+    for j, (_, caption, color) in enumerate(choices):
+        px = 117 + j * 210
+        point(d, px, 302, color, 7)
+        label(im, (px + 17, 302), caption, 25, color)
+    t = np.arange(20, 1201, 20)
+    for j, pct in enumerate(("80", "120")):
+        top = 402 + 283 * j
+        label(
+            im,
+            (106, top - 44),
+            f"实际缓冲 {pct}%   ·   有电松手，每 20 ms 取峰值后求 16 场中位数",
+            23,
+            MUTED,
+        )
+        xy = axes(
+            im,
+            (169, top, 935, top + 172),
+            [0, 200, 400, 600, 800, 1000, 1200],
+            [0, 0.1, 0.2, 0.3, 0.4],
+        )
+        x, y = xy
+        for method, _, color in choices:
+            median = np.median(
+                [
+                    [
+                        float(
+                            curves[f"{i:03}_powered_{pct}_{method}"][f"ms_{k - 20:04}"]
+                        )
+                        for k in t
+                    ]
+                    for i in range(16)
+                ],
+                axis=0,
+            )
+            trace(d, xy, t, median, color, 4)
+            point(d, x(t[-1]), y(median[-1]), color, 5)
+    label(im, (542, 924), "松手后 2.4 s 起，经过的时间  /  ms", 23, MUTED, anchor="mm")
+
+    title(im, (1064, 237), "精度和松手代价")
+    label(im, (1064, 300), "每种方法 144 场，含三种实际强度和三种供电方式", 23, MUTED)
+
+    def row(at, words, color=TEXT, head=False):
+        for j, (xx, word) in enumerate(
+            zip((1064, 1435, 1634, 1816), words, strict=True)
+        ):
+            label(
+                im,
+                (xx, at),
+                word,
+                23 if head else 26,
+                color,
+                anchor="rm" if j else "lm",
+                mono=not head and j > 0,
+            )
+
+    row(371, ["方法", "误差中位数", "≤ 0.10°", "积分中位数"], MUTED, True)
+    row(414, ["", "°", "场", "N²·m²·s"], MUTED, True)
+    for j, (method, name, color) in enumerate(choices):
+        a = [v for v in results if v["method"] == method]
+        err = np.array([float(v["reopen_max_abs_deg"]) for v in a])
+        cost = [float(v["reopen_Nm2s"]) for v in a]
+        yy = 484 + 72 * j
+        d.line([(1065, yy - 36), (1816, yy - 36)], fill=LINE, width=2)
+        row(
+            yy,
+            [
+                name,
+                f"{np.median(err):.4f}",
+                f"{sum(err <= 0.10)}/{len(a)}",
+                f"{np.median(cost):.3f}",
+            ],
+            color,
+        )
+    d.line([(1065, 739), (1816, 739)], fill=LINE, width=2)
+    active = [v for v in results if v["method"] == "local"]
+    latest = max(int(v["last_over_0_10_ms"]) for v in active)
+    peak = max(float(v["reopen_max_pp_deg"]) for v in active)
+    label(
+        im, (1064, 797), f"本轴反馈最迟 {latest} ms 后进入并保持在 0.10° 内。", 25, TEAL
+    )
+    label(im, (1064, 849), f"末段最差轴的峰峰值最大为 {peak:.4f}°。", 25, TEXT)
+    label(
+        im, (1064, 912), "积分覆盖整段松手，计全部 22 轴的电机力矩平方和。", 23, MUTED
+    )
+    footer(
+        im,
+        "右表误差取最后 600 ms 内全部关节的最大值。末段反馈只读本轴角度，手指离开物体前的轨迹与不补偿时相同。",
+        "仿真   /   固定腕",
+    )
+    im.save(TARGET / "settle.png")
+
+
 if __name__ == "__main__":
     result = load(TARGET / "summary.json")
     precision(result)
@@ -974,3 +1084,4 @@ if __name__ == "__main__":
     sizing(result)
     buffer_plot(result)
     limits(result)
+    settle_plot(result)
