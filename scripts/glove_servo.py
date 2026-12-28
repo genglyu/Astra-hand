@@ -41,6 +41,7 @@ class Gains:
     hold_factor: float = 1.0
     age_limit: bool = False
     adapt_speed: float = 0.0
+    bias_reserve: float = 0.0
 
 
 STEADY = Gains(
@@ -62,6 +63,7 @@ ADAPTIVE = Gains(**{**vars(GUARDED), "adapt_speed": 42.0})
 # Only the slow and direct proportional paths are reduced. Keep the same
 # integral action at rest and the local motor damping.
 TORSION = replace(ADAPTIVE, feedback=0.65, hold_factor=0.70)
+INDEPENDENT = replace(TORSION, bias_reserve=0.36)
 
 
 class Local:
@@ -182,7 +184,11 @@ class Local:
                 if weight < 1.0:
                     prop *= weight
                     step *= weight * weight
-                    self.bias *= np.exp(-self.dt * (1.0 - weight) / 0.25)
+                    # A moderate delay reduces transient gain but a static
+                    # preload still needs compensation. Only forget the bias
+                    # once the delay reserve has been exhausted.
+                    leak = max(0.0, 1.0 - weight / (1.0 - g.bias_reserve))
+                    self.bias *= np.exp(-self.dt * leak / 0.25)
             if force_mask is not None:
                 # A grasp is a compliant equilibrium, not a position error.
                 # Do not push through contact in an attempt to track a target.

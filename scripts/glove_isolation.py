@@ -16,7 +16,7 @@ from glove_model import write_json
 from glove_phase import DIGIT
 from glove_precision import compile_rows, protocol
 from glove_preload import PRE
-from glove_servo import ADAPTIVE, TORSION
+from glove_servo import ADAPTIVE, INDEPENDENT, TORSION
 
 OUT = PRE / "torsion"
 BEFORE = 1200
@@ -44,8 +44,8 @@ def measure_pair(a, b, j, sign):
     finger = DIGIT[j]
     same = (DIGIT == finger) & (idx != j)
     other = DIGIT != finger
-    # Include the 3 ms look-ahead even on a zero-delay command bus.
-    start = BEFORE - 4
+    # Include up to 7 ms of look-ahead even on a zero-delay bus.
+    start = BEFORE - 8
     q = np.rad2deg(a["q"][start:])
     steady = np.rad2deg(b["q"][start:])
     assert np.array_equal(q[0], steady[0])
@@ -69,9 +69,9 @@ def measure_pair(a, b, j, sign):
 
 def one(task):
     dest, name, c, mode, j, sign, damp, save, stable = task
-    gains = TORSION if stable else ADAPTIVE
+    gains = INDEPENDENT if stable == 2 else TORSION if stable else ADAPTIVE
     if stable:
-        c = replace(c, estimate_ms=4)
+        c = replace(c, estimate_ms=6 if stable == 2 else 4)
     path = pulse(j, sign) if j is not None else None
     info, a = simulate(c, mode, gains, damper=damp, trajectory=path)
     if j is not None:
@@ -125,7 +125,10 @@ def jobs(o):
 def main(o):
     dest = OUT / o.run / o.phase
     dest.mkdir(exist_ok=True, parents=True)
-    tasks = [(dest, *t[:-1], o.damper, t[-1], o.stable) for t in jobs(o)]
+    tasks = [
+        (dest, *t[:-1], o.damper, t[-1], 2 if o.reserve else int(o.stable))
+        for t in jobs(o)
+    ]
     start = monotonic()
     data = {}
     with get_context("spawn").Pool(o.jobs) as pool:
@@ -185,5 +188,6 @@ if __name__ == "__main__":
     p.add_argument("--n", type=int, default=12)
     p.add_argument("--run", default="dry")
     p.add_argument("--stable", action="store_true")
+    p.add_argument("--reserve", action="store_true")
     p.add_argument("--damper", type=float, default=0.0)
     main(p.parse_args())

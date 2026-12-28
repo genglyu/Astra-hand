@@ -300,11 +300,11 @@ def track(ctl, y, goal, lead, j, sample, case, warm, *, blend=0):
         force_mask=blocked,
         age_s=0.001 * (case.encoder_ms + case.estimate_ms),
     )
-    if blend and warm<=j<warm+blend:
+    if blend and warm <= j < warm + blend:
         # The inner loop has already reached most of its authority. Blend
         # in the integral/feedback path to avoid a step in the drive torque.
-        base=(lead[k]*ctl.kp).clip(-ctl.limit,ctl.limit)
-        ff=base+minimum_jerk(j-warm,blend)[0]*(ff-base)
+        base = (lead[k] * ctl.kp).clip(-ctl.limit, ctl.limit)
+        ff = base + minimum_jerk(j - warm, blend)[0] * (ff - base)
     return u, ff, int(np.count_nonzero(ctl.clips))
 
 
@@ -405,7 +405,12 @@ def simulate(c, *, sequence=None, record=None):
                 y = measure(q[t, :22], noise[i], c.quantum_deg)
                 if i < stop and sequence is not None:
                     sequence.update(y, i, close)
-                    u, ff, count = track(ctl, y, close, close_lead, i, t, setup, 0)
+                    if i >= CUT and getattr(sequence, "stabilize", False):
+                        u, ff, count = sequence.maintain(
+                            ctl, y, i, t, commands[i - 1], extra[i - 1], close_lead
+                        )
+                    else:
+                        u, ff, count = track(ctl, y, close, close_lead, i, t, setup, 0)
                     ref[i : i + STEP] = close[i : i + STEP]
                 elif i < stop:
                     u, ff, count = grip_command(y, i, ctl, drive_mode)
@@ -423,7 +428,7 @@ def simulate(c, *, sequence=None, record=None):
                         max(0, t - stop),
                         setup,
                         getattr(c, "feedback_ms", c.ramp_ms or 350),
-                        blend=getattr(c,"blend_ms",0),
+                        blend=getattr(c, "blend_ms", 0),
                     )
                     ref[i : i + STEP] = goal[j : j + STEP]
                 # Hold the first command through bus delay at power-up.
