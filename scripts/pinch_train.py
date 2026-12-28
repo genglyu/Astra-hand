@@ -6,10 +6,8 @@ from pathlib import Path
 
 import mujoco as mj
 import numpy as np
-import torch
 from hand import ROOT
 from pen_lab import WORK
-from pen_rl import Learner
 from pick_lab import Jig, path
 from pick_learn import HIST, MODEL, draw, labels
 from pick_shape import load, yaw
@@ -169,6 +167,9 @@ def step(
 
 
 def train(opt):
+    import torch
+    from pen_rl import Learner
+
     torch.manual_seed(opt.seed)
     torch.set_num_threads(1)
     rng = np.random.default_rng(opt.seed)

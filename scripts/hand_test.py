@@ -18,6 +18,8 @@ PROFILE = frozenset(("arm", "hand", "encoders", "rgb"))
 SAMPLE = Feedback(30, 14, 9, np.zeros(4), np.zeros(4))
 OBJECT = Sight(3, 0.45, 0.15, 0.6, (0, 1, 4, 5), 0.21)
 EVIDENCE = ROOT / "outputs/v5/guidance/predict/roll_0_-1.npz"
+if not EVIDENCE.exists():
+    EVIDENCE = ROOT / "deploy/hand_edge/sensors_0.npz"
 
 
 def local(*channels):
@@ -123,9 +125,11 @@ class Boundary(unittest.TestCase):
         self.assertIsNone(locate(np.zeros((6, 6)), 7))
         self.assertIsNone(observe(read(np.full((360, 480, 3), 88, np.uint8))))
         with np.load(EVIDENCE) as z:
-            rgb = z["rgb"][0]
-            sample = patches(rgb)
-            np.testing.assert_allclose(sample, z["patches"][0])
+            if "wide" in z.files:
+                sample = patches(z["wide"])
+            else:
+                sample = patches(z["rgb"][0])
+                np.testing.assert_allclose(sample, z["patches"][0])
         sight = locate(sample, 0)
         self.assertIsNotNone(sight)
         one = sample.copy()

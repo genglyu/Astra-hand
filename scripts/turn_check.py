@@ -12,6 +12,7 @@ import numpy as np
 from hand import ROOT
 from pen_protocol import checksum, dump
 from turn_bank import measured
+from turn_batch import replay, signals
 from turn_sense import (
     FORWARD,
     REVISE,
@@ -22,7 +23,6 @@ from turn_sense import (
     decode,
     summarize,
 )
-from turn_train import replay, signals
 
 
 def angles(p):
