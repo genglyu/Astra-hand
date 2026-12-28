@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import skill_coins
+import skill_cycles
 import skill_pairs
 import skill_trials
 from skill_audit import FAULTS
@@ -146,12 +147,118 @@ def check_return(root):
     )
 
 
+def check_continuation(root, name="continuation", source="return"):
+    from dual_pass import BALANCED_EMPTY_MM, aperture_ok
+    from skill_handoff import finger_ok
+
+    baseline = json.loads((root / (source + ".json")).read_text())["report"]
+    data = json.loads((root / (name + ".json")).read_text())
+    r = data["report"]
+    audit = data["audit"]
+    score = r["score"]
+    t = r["times_ms"]
+    assert r["sample"] == baseline["sample"] and score["return"] == baseline["score"]
+    assert (
+        score["steps"] == 8 * t["end"]
+        and t["demo_align"] == baseline["times_ms"]["end"]
+    )
+    assert score["frames"] == len(r["policy"]["demo"]) + baseline["score"]["frames"]
+    assert score["passed"] == (not score["failures"])
+    assert score["within_old_0.08_mm"] == (score["demo_overlap_mm"] < 0.08)
+    assert audit["demo_references"]["duration_ms"] == 4600
+    for key, label in (("qpos", "state"), ("rgb", "camera")):
+        assert audit["reconstructed"][key] == score[label + "_sha256"]
+    tests = audit["faults"]
+    if score["passed"]:
+        assert (
+            score["duration_ms"]
+            == 4600 + score["extra_fit_ms"] + score["extra_hold_ms"]
+        )
+        assert score["unsupported_steps"] == 0 and score["donor_min_n"] > 0.05
+        a, b = score["shared_window_ms"]
+        assert b - a == score["shared_ms"] > 100 and a < t["demo_open"] < b
+        assert score["left_min_n"] > 0.05 and score["right_max_n"] == 0
+        assert (
+            score["error_mm"] < 1.5
+            and score["settling_mm"] < 0.2
+            and score["translation_mm"] > 80
+        )
+        assert score["peak_digit_n"] <= 2.75 and max(score["overlap_mm"][1:]) <= 0.16
+        assert {k for k, r in tests.items() if r["last_opened"]} == {
+            "demo_open_wrist",
+            "demo_show_wrist",
+        }
+        assert all(
+            not tests[k]["last_opened"]
+            for k in ("demo_align_wrist", "demo_rim_wrist", "demo_rim_encoders")
+        )
+        assert all(row["used_ms"] - row["ms"] >= 40 for row in r["policy"]["demo"])
+    empty = json.loads((root / "empty_brake.json").read_text())
+    assert [r["step_us"] for r in empty] == [250, 125, 62.5]
+    for row in empty:
+        gap = row["gap_mm"]
+        assert not row["early_accept"] and not aperture_ok(
+            gap["520"], gap["600"], BALANCED_EMPTY_MM
+        )
+        assert not row["late_accept"] and not finger_ok([gap["700"], gap["760"]])
+    print(
+        name,
+        score["steps"],
+        "steps",
+        score["shared_ms"],
+        "ms shared",
+        len(tests),
+        "faults",
+    )
+
+
+def check_progression(root):
+    import skill_continue
+
+    rows = [
+        json.loads(line)
+        for line in (root / "continuation_development.jsonl").read_text().splitlines()
+    ]
+    assert [r["mode"] for r in rows] == ["original", "wait", "track", "hold", "brake"]
+    base = json.loads((root / "return.json").read_text())["report"]
+    for row in rows:
+        assert row["sample"] == base["sample"] and row["prefix"] == {
+            k: base["score"][k]
+            for k in ("state_sha256", "camera_sha256", "control_sha256")
+        }
+        t = row["times_ms"]
+        assert (
+            t["ready"] == base["times_ms"]["ready"]
+            and t["demo_align"] == base["times_ms"]["end"]
+        )
+        assert (
+            row["released"] == ("demo_open" in t)
+            and row["score"]["steps"] == t["end"] * 8
+        )
+        assert row["score"]["passed"] == (not row["score"]["failures"])
+    data = json.loads((root / "continuation.json").read_text())
+    assert rows[3] == skill_continue.compact(data["report"])
+    assert not rows[0]["released"] and rows[0]["outcome"] == "demo_rim_gap"
+    assert rows[1]["outcome"] == rows[2]["outcome"] == "demo_show_gap"
+
+
 def check(root):
     check_handoff(root)
     check_return(root)
+    check_continuation(root)
+    check_progression(root)
     primary = skill_trials.check(root)
     coins = skill_coins.check(root)
     pairs = skill_pairs.check(root)
+    cycles = skill_cycles.check(root)
+    random = json.loads((root / "return_random.json").read_text())
+    assert cycles[0] == skill_cycles.compact(cycles[0]["id"], random["report"])
+    for key, field in (("qpos", "state"), ("rgb", "camera")):
+        assert (
+            cycles[0]["score"][field + "_sha256"]
+            == random["audit"]["reconstructed"][key]
+        )
+    assert len(random["audit"]["faults"]) == 11
     before = [r for r in primary if r["mode"] == "predict"]
     by_id = {r["id"]: r for r in before}
     metadata = json.loads((root / "metrics.json").read_text())
@@ -202,9 +309,11 @@ def check(root):
 
     # IDs are local to each experiment. Compare the physical conditions.
     conditions = {
-        json.dumps(r["sample"], sort_keys=True) for r in before + coins + pairs
+        json.dumps(r["sample"], sort_keys=True) for r in before + coins + pairs + cycles
     }
-    assert len(conditions) == len(before) + len(coins) // 2 + len(pairs) // 2
+    assert len(conditions) == len(before) + len(coins) // 2 + len(pairs) // 2 + len(
+        cycles
+    )
     rows = [json.loads(line) for line in (root / "auto.jsonl").read_text().splitlines()]
     assert len(rows) == 12
     for seed, row in enumerate(rows):

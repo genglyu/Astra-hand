@@ -192,6 +192,8 @@ def stream(policy, execute):
                 digest.update(np.ascontiguousarray(v))
             if block.finger_target is not None:
                 digest.update(np.ascontiguousarray(block.finger_target))
+            if block.left_brake is not None:
+                digest.update(np.asarray(block.left_brake, dtype=float))
             reply = execute(block)
             tick = reply.tick
             block = task.send(reply)
@@ -236,7 +238,11 @@ def replay(policy, q, n, camera_ms, rgb, fault=None, *, commands=None, dual=Fals
         if commands is not None:
             for j, nominal in enumerate(block.path[1]):
                 step = (tick + j * 2) * n
-                commands.append(fingers.advance(q[step], nominal, block.finger_target))
+                commands.append(
+                    fingers.advance(
+                        q[step], nominal, block.finger_target, block.left_brake
+                    )
+                )
         tick += len(block.path[1]) * 2
         shown = tuple(
             Frame(t, q[n * t].copy(), frames[t])
