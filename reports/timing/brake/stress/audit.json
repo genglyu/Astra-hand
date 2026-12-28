@@ -1,0 +1,801 @@
+{
+  "version": "3.10.0",
+  "world": "21dddeaab9e3cabc7c37f163a2770444b1b647f13942953a741f453b83f9a1b4",
+  "cases": [
+    {
+      "study": "desk",
+      "archive": "mixed_60_-1.npz",
+      "sha256": "dcb1bf4ca64efc77a5b93012076f4d1bb2b072bf54c2bee155b35c02d67956a6",
+      "id": 248,
+      "turns_scored": 3,
+      "duration_ms": 24345,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "desk",
+      "archive": "mixed_60_+1.npz",
+      "sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "id": 249,
+      "turns_scored": 1,
+      "duration_ms": 21135,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "desk",
+      "archive": "hardware_32_-1.npz",
+      "sha256": "94a51b5311cd69577ae3593c43ccae5b5750d34277076564dbec452a58d498eb",
+      "id": 320,
+      "turns_scored": 3,
+      "duration_ms": 17087,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "desk",
+      "archive": "hardware_32_+1.npz",
+      "sha256": "5f7220c4deae1e11abc4f163734c94e04d4243a2f3341ac364d91b1c8ece0f19",
+      "id": 321,
+      "turns_scored": 3,
+      "duration_ms": 17087,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "opposite_23_-1.npz",
+      "sha256": "ade3ab564d8edb89035f5c086649596d30697d5976411f3fe4dec623185eca56",
+      "id": 46,
+      "turns_scored": 3,
+      "duration_ms": 17320,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "opposite_23_+1.npz",
+      "sha256": "21dd3504bd4c300231199199cacf0428c2d7d54211e8bc762b3e9d730c90b1db",
+      "id": 47,
+      "turns_scored": 3,
+      "duration_ms": 17320,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "mixed_60_-1.npz",
+      "sha256": "8a1570a3af68245bc440da128316f1f73be0d1139165eb3b3b074c375014027d",
+      "id": 248,
+      "turns_scored": 3,
+      "duration_ms": 24345,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "mixed_60_+1.npz",
+      "sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "id": 249,
+      "turns_scored": 1,
+      "duration_ms": 21135,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "hardware_24_-1.npz",
+      "sha256": "6a3309b0d429e215e5a5a4eb212204a9f0bd4e7ab69d298a3a71e9e2597aed08",
+      "id": 304,
+      "turns_scored": 0,
+      "duration_ms": 16064,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "forget",
+      "archive": "hardware_24_+1.npz",
+      "sha256": "4ea2016623295ab409806cf6c6eb2bc2de78b1f14ff5444371cb93b2131875ba",
+      "id": 305,
+      "turns_scored": 3,
+      "duration_ms": 18615,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_0_-1.npz",
+      "sha256": "274f694cddcc4d450fd2ba37b06019905a103f7f0357a527d0c992e5c249d979",
+      "id": 0,
+      "turns_scored": 3,
+      "duration_ms": 17491,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_0_+1.npz",
+      "sha256": "0c88e0075a082444466b32828f8b0258dafbeb4bffe518deb22b018bc7da3ef1",
+      "id": 1,
+      "turns_scored": 3,
+      "duration_ms": 17491,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_27_-1.npz",
+      "sha256": "ae9119e5ba31c942348ac103c552a44dfd6d2e30b4fa68e0ba26016dd8dd1865",
+      "id": 54,
+      "turns_scored": 1,
+      "duration_ms": 14058,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_27_+1.npz",
+      "sha256": "d13feee7651d56c08f133cb88ea725502ba1dac836fdc5a28035d7db079f107a",
+      "id": 55,
+      "turns_scored": 3,
+      "duration_ms": 17215,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_55_-1.npz",
+      "sha256": "c1b6da36157834bde3e6be2cf01bb0ded3c1e92226e5a4b134249f4b906f3d84",
+      "id": 110,
+      "turns_scored": 1,
+      "duration_ms": 13919,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "opposite_55_+1.npz",
+      "sha256": "ae3639062f208bd2f1a62fc7bb20f5d731f7c80d516c9394c321f54fe0c83689",
+      "id": 111,
+      "turns_scored": 3,
+      "duration_ms": 17148,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "hardware_12_-1.npz",
+      "sha256": "73f862420cffa7b8bb9daaedb8e23eda7707824e0616e54a49f592ce843a3f26",
+      "id": 280,
+      "turns_scored": 2,
+      "duration_ms": 26117,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "slow",
+      "archive": "hardware_12_+1.npz",
+      "sha256": "b75d1d78c16af2496c3bb8ffc4f71b139084dfc5531f3de4aea838dd9fcdffad",
+      "id": 281,
+      "turns_scored": 3,
+      "duration_ms": 25898,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "pulse",
+      "archive": "hardware_27_-1.npz",
+      "sha256": "851c81cc44c8cf1d5df82d3aa21be9c38a9bfe0e96cd22b09d1a5c018ea1d613",
+      "id": 310,
+      "turns_scored": 3,
+      "duration_ms": 17188,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "pulse",
+      "archive": "hardware_27_+1.npz",
+      "sha256": "c140fd575285876e5ec8afd29778b320c931915f1ef4b29dc285323daa8d5453",
+      "id": 311,
+      "turns_scored": 3,
+      "duration_ms": 17188,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "stop",
+      "archive": "mixed_60_-1.npz",
+      "sha256": "ca385e02762521d5be52ca68a167764d8d644326951f90455f70e611bf51f400",
+      "id": 248,
+      "turns_scored": 1,
+      "duration_ms": 17625,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "stop",
+      "archive": "mixed_60_+1.npz",
+      "sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "id": 249,
+      "turns_scored": 1,
+      "duration_ms": 21135,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "grips/nominal",
+      "archive": "opposite_2_-1.npz",
+      "sha256": "e01db45f4771e5082ac99fce53a3726e42660ca8e55f4724a4d7e2c1acc1642e",
+      "id": 4,
+      "turns_scored": 1,
+      "duration_ms": 10714,
+      "max_error": {
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "grips/nominal",
+      "archive": "opposite_2_+1.npz",
+      "sha256": "b4314b5f5cc6916a049d09db8b751960caea7d24e18c7592f1b87bc2a1471406",
+      "id": 5,
+      "turns_scored": 1,
+      "duration_ms": 14205,
+      "max_error": {
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "grips/nominal",
+      "archive": "opposite_22_-1.npz",
+      "sha256": "dc8af3729e5cf390fca7ef5ca81d58a2ffddd7c23890531608ef7fbf8724ac7c",
+      "id": 44,
+      "turns_scored": 1,
+      "duration_ms": 10366,
+      "max_error": {
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "grips/nominal",
+      "archive": "opposite_22_+1.npz",
+      "sha256": "84941411bf8709e10b0232dc86ceb2d7f29e891309458944f6b15d62d6df1502",
+      "id": 45,
+      "turns_scored": 2,
+      "duration_ms": 17289,
+      "max_error": {
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/adaptive",
+      "archive": "hardware_32_-1.npz",
+      "sha256": "3678476d38013adcefcd28fe64ba1b5911f6800c49eb5b8fe9cc3d09bba418cc",
+      "id": 64,
+      "turns_scored": 1,
+      "duration_ms": 14281,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/adaptive",
+      "archive": "hardware_32_+1.npz",
+      "sha256": "a375dfb2d61ecc9db3193b020b0c7e64e88c25b0ff24a96f7fb48d2aa1c4be5a",
+      "id": 65,
+      "turns_scored": 3,
+      "duration_ms": 26955,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/adaptive",
+      "archive": "hardware_78_-1.npz",
+      "sha256": "1a092e8e5db0cd70e87ee48891a10495ac85a9a28405d8694ae64e08dceb6e23",
+      "id": 156,
+      "turns_scored": 1,
+      "duration_ms": 15271,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/adaptive",
+      "archive": "hardware_78_+1.npz",
+      "sha256": "4489b214871f338c959024fe4b8a96ed3e963fedadaf7493434ae00df61f065a",
+      "id": 157,
+      "turns_scored": 3,
+      "duration_ms": 18428,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_14_-1.npz",
+      "sha256": "db6951ea727b2b765efcd66de50c195376e8e53abb5f38e9b7e10bcd229c2047",
+      "id": 28,
+      "turns_scored": 3,
+      "duration_ms": 17207,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_14_+1.npz",
+      "sha256": "20d467b6b8729b68d0dfd246d7193921fcfa78a47d1687a697a34dcf0b15237a",
+      "id": 29,
+      "turns_scored": 3,
+      "duration_ms": 38525,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_15_-1.npz",
+      "sha256": "864aa4e0fb752ffcc461a34ba483815795a8524697ed18056563c96cce26783e",
+      "id": 30,
+      "turns_scored": 3,
+      "duration_ms": 17941,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_15_+1.npz",
+      "sha256": "1e0d92c008b974f36213c144263e5c0c408361c43360f8568ca31376c4bc10ac",
+      "id": 31,
+      "turns_scored": 1,
+      "duration_ms": 14784,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_27_-1.npz",
+      "sha256": "4a506381034dc85a17dea214711d4db1c606837a41ab28a7a9ca249110c181be",
+      "id": 54,
+      "turns_scored": 1,
+      "duration_ms": 10514,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_27_+1.npz",
+      "sha256": "e1e1eb8dbaafcddb1e828b5acb38d0e42b2c9153f9e4f1040a2a77a4f3255aff",
+      "id": 55,
+      "turns_scored": 1,
+      "duration_ms": 14077,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_86_-1.npz",
+      "sha256": "e609e1d7a56c7dc1f380e1fd214b81679156b66e2e56d8c4be879dc27a8f82d3",
+      "id": 172,
+      "turns_scored": 3,
+      "duration_ms": 17359,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/calibrate",
+      "archive": "hardware_86_+1.npz",
+      "sha256": "ca3f92e80ca958dd04c5a0bd224a155c235bad459000e4c39d5fad7327aa5590",
+      "id": 173,
+      "turns_scored": 3,
+      "duration_ms": 17359,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/lead",
+      "archive": "hardware_11_-1.npz",
+      "sha256": "96a79cf66ea28c80bcd923eb27914e277f3ffcbb550fdba80d3717d360741d92",
+      "id": 22,
+      "turns_scored": 3,
+      "duration_ms": 30207,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/lead",
+      "archive": "hardware_11_+1.npz",
+      "sha256": "9546d06f5cd86b76459bf65b6f4ca7d7eea5cd4de7881a3630c408340c6093ea",
+      "id": 23,
+      "turns_scored": 2,
+      "duration_ms": 14304,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/lead",
+      "archive": "hardware_21_-1.npz",
+      "sha256": "eb08c588f6723617361541b0af287acdbe0a42d895e23332d57a1a80743e4c1e",
+      "id": 42,
+      "turns_scored": 1,
+      "duration_ms": 10288,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/lead",
+      "archive": "hardware_21_+1.npz",
+      "sha256": "53ba5df664fc5270d1b65cd2c4a344aef1bc5b441857a92877e1fc9e1abe127e",
+      "id": 43,
+      "turns_scored": 1,
+      "duration_ms": 13779,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/relieve",
+      "archive": "hardware_10_-1.npz",
+      "sha256": "f9d3f72d4abba73511ac6fa92d18fcd8404ef9e27a2ccb2e52651447e84ed404",
+      "id": 20,
+      "turns_scored": 1,
+      "duration_ms": 14124,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    },
+    {
+      "study": "response/relieve",
+      "archive": "hardware_10_+1.npz",
+      "sha256": "bbb7950929a154c2c5f985f763adb560b8b721470cbeb6f8cd439e469f348c0e",
+      "id": 21,
+      "turns_scored": 1,
+      "duration_ms": 14124,
+      "max_error": {
+        "fixture": 0.0,
+        "q": 0.0,
+        "v": 0.0,
+        "depth": 0.0,
+        "force": 0.0,
+        "tau": 0.0,
+        "support": 0.0,
+        "hits": 0.0
+      }
+    }
+  ],
+  "total_ms": 789027,
+  "gravity": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "timestep": 0.0005
+}

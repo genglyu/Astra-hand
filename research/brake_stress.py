@@ -121,6 +121,52 @@ def rerun(data, out):
             )
 
 
+def audit_selected(data, out):
+    """Re-integrate the fixed subset while keeping original scenario numbers."""
+    import mujoco as mj
+    from hand_audit import build, checksum, dump, replay
+
+    reports = []
+    for name, study in data.items():
+        folder = out / name
+        cfg = json.loads((folder / "protocol.json").read_text())
+        cases = cfg.pop("cases")
+        assert cfg == study["cfg"]
+        rows = list(
+            map(json.loads, (folder / "results.jsonl").read_text().splitlines())
+        )
+        moving = any("disturbance" in c for c in cases)
+        m = build(visual=True, moving=moving)
+        d = mj.MjData(m)
+        defaults = (m.actuator_gainprm.copy(), m.actuator_biasprm.copy())
+        for plan, row in zip(study["plans"], rows, strict=True):
+            i, c = plan["id"], plan["case"]
+            assert i == row["id"] and c == row["case"] == cases[i]
+            path = folder / f"{c['group']}_{c['pair']}_{c['sign']:+d}.npz"
+            result = replay(m, d, defaults, row, path)
+            assert result["turns_scored"] == len(spin_summary(row))
+            reports.append({"study": name, **result})
+            print(
+                name,
+                i,
+                result["duration_ms"],
+                max(result["max_error"].values()),
+                flush=True,
+            )
+    assert len(reports) == 44
+    dump(
+        out / "audit.json",
+        {
+            "version": mj.__version__,
+            "world": checksum(ROOT / "scripts/pick_world.py"),
+            "cases": reports,
+            "total_ms": sum(r["duration_ms"] for r in reports),
+            "gravity": m.opt.gravity.tolist(),
+            "timestep": m.opt.timestep,
+        },
+    )
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -145,10 +191,7 @@ def main():
     if o.run:
         rerun(data, o.out)
     if o.audit:
-        from hand_audit import audit
-
-        for kind in data:
-            audit(o.out / kind)
+        audit_selected(data, o.out)
 
 
 if __name__ == "__main__":

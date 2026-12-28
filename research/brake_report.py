@@ -255,7 +255,34 @@ def verify(destination, sources):
     return rows
 
 
+def verify_audit(destination):
+    manifest = json.loads((destination / "manifest.json").read_text())
+    audit = json.loads((destination / "audit.json").read_text())
+    assert audit["gravity"] == [0.0, 0.0, -9.81] and audit["timestep"] == 0.0005
+    assert audit["total_ms"] == sum(row["duration_ms"] for row in audit["cases"])
+    required = {"q", "v", "depth", "force", "tau", "support", "hits"}
+    for x, y in zip(manifest["episodes"], audit["cases"], strict=True):
+        assert (
+            x["source"],
+            x["episode"],
+            x["filename"],
+            x["source_sha256"],
+            x["spins"],
+        ) == (y["study"], y["id"], y["archive"], y["sha256"], y["turns_scored"])
+        err = y["max_error"]
+        assert required <= err.keys() <= required | {"fixture"}
+        assert all(0 <= v <= 1e-9 for v in err.values())
+    print(
+        "Motor replay matched",
+        len(audit["cases"]),
+        "episodes,",
+        audit["total_ms"],
+        "ms",
+    )
+
+
 def prior_match(destination, targeted, write):
+    verify_audit(destination)
     manifest = json.loads((destination / "manifest.json").read_text())
     entries = manifest["windows"]
     rows = []
@@ -384,6 +411,10 @@ if __name__ == "__main__":
         if not opts.write:
             args.error("Re-extraction requires --write")
         extract(opts.extract, opts.dir, sources, targeted)
+        if targeted is not None:
+            (opts.dir / "audit.json").write_bytes(
+                (opts.extract / "audit.json").read_bytes()
+            )
     if targeted is not None:
         prior_match(opts.dir, targeted, opts.write)
     report(verify(opts.dir, sources), opts.dir, opts.write)

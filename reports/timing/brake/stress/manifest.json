@@ -1,0 +1,2024 @@
+{
+  "episodes": [
+    {
+      "episode": 248,
+      "filename": "mixed_60_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "dcb1bf4ca64efc77a5b93012076f4d1bb2b072bf54c2bee155b35c02d67956a6",
+      "spins": 3
+    },
+    {
+      "episode": 249,
+      "filename": "mixed_60_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "spins": 1
+    },
+    {
+      "episode": 320,
+      "filename": "hardware_32_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "desk",
+      "source_sha256": "94a51b5311cd69577ae3593c43ccae5b5750d34277076564dbec452a58d498eb",
+      "spins": 3
+    },
+    {
+      "episode": 321,
+      "filename": "hardware_32_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "desk",
+      "source_sha256": "5f7220c4deae1e11abc4f163734c94e04d4243a2f3341ac364d91b1c8ece0f19",
+      "spins": 3
+    },
+    {
+      "episode": 46,
+      "filename": "opposite_23_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "ade3ab564d8edb89035f5c086649596d30697d5976411f3fe4dec623185eca56",
+      "spins": 3
+    },
+    {
+      "episode": 47,
+      "filename": "opposite_23_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "21dd3504bd4c300231199199cacf0428c2d7d54211e8bc762b3e9d730c90b1db",
+      "spins": 3
+    },
+    {
+      "episode": 248,
+      "filename": "mixed_60_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "8a1570a3af68245bc440da128316f1f73be0d1139165eb3b3b074c375014027d",
+      "spins": 3
+    },
+    {
+      "episode": 249,
+      "filename": "mixed_60_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "spins": 1
+    },
+    {
+      "episode": 304,
+      "filename": "hardware_24_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "forget",
+      "source_sha256": "6a3309b0d429e215e5a5a4eb212204a9f0bd4e7ab69d298a3a71e9e2597aed08",
+      "spins": 0
+    },
+    {
+      "episode": 305,
+      "filename": "hardware_24_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "forget",
+      "source_sha256": "4ea2016623295ab409806cf6c6eb2bc2de78b1f14ff5444371cb93b2131875ba",
+      "spins": 3
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "274f694cddcc4d450fd2ba37b06019905a103f7f0357a527d0c992e5c249d979",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "0c88e0075a082444466b32828f8b0258dafbeb4bffe518deb22b018bc7da3ef1",
+      "spins": 3
+    },
+    {
+      "episode": 54,
+      "filename": "opposite_27_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "ae9119e5ba31c942348ac103c552a44dfd6d2e30b4fa68e0ba26016dd8dd1865",
+      "spins": 1
+    },
+    {
+      "episode": 55,
+      "filename": "opposite_27_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "d13feee7651d56c08f133cb88ea725502ba1dac836fdc5a28035d7db079f107a",
+      "spins": 3
+    },
+    {
+      "episode": 110,
+      "filename": "opposite_55_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "c1b6da36157834bde3e6be2cf01bb0ded3c1e92226e5a4b134249f4b906f3d84",
+      "spins": 1
+    },
+    {
+      "episode": 111,
+      "filename": "opposite_55_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "ae3639062f208bd2f1a62fc7bb20f5d731f7c80d516c9394c321f54fe0c83689",
+      "spins": 3
+    },
+    {
+      "episode": 280,
+      "filename": "hardware_12_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "slow",
+      "source_sha256": "73f862420cffa7b8bb9daaedb8e23eda7707824e0616e54a49f592ce843a3f26",
+      "spins": 2
+    },
+    {
+      "episode": 281,
+      "filename": "hardware_12_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "slow",
+      "source_sha256": "b75d1d78c16af2496c3bb8ffc4f71b139084dfc5531f3de4aea838dd9fcdffad",
+      "spins": 3
+    },
+    {
+      "episode": 310,
+      "filename": "hardware_27_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "pulse",
+      "source_sha256": "851c81cc44c8cf1d5df82d3aa21be9c38a9bfe0e96cd22b09d1a5c018ea1d613",
+      "spins": 3
+    },
+    {
+      "episode": 311,
+      "filename": "hardware_27_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "pulse",
+      "source_sha256": "c140fd575285876e5ec8afd29778b320c931915f1ef4b29dc285323daa8d5453",
+      "spins": 3
+    },
+    {
+      "episode": 248,
+      "filename": "mixed_60_-1.npz",
+      "group": "mixed",
+      "sign": -1,
+      "source": "stop",
+      "source_sha256": "ca385e02762521d5be52ca68a167764d8d644326951f90455f70e611bf51f400",
+      "spins": 1
+    },
+    {
+      "episode": 249,
+      "filename": "mixed_60_+1.npz",
+      "group": "mixed",
+      "sign": 1,
+      "source": "stop",
+      "source_sha256": "63c7ad457e14948479dd9e8f9a2f2a662913ea744954745de77212724b38e060",
+      "spins": 1
+    },
+    {
+      "episode": 4,
+      "filename": "opposite_2_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "grips/nominal",
+      "source_sha256": "e01db45f4771e5082ac99fce53a3726e42660ca8e55f4724a4d7e2c1acc1642e",
+      "spins": 1
+    },
+    {
+      "episode": 5,
+      "filename": "opposite_2_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "grips/nominal",
+      "source_sha256": "b4314b5f5cc6916a049d09db8b751960caea7d24e18c7592f1b87bc2a1471406",
+      "spins": 1
+    },
+    {
+      "episode": 44,
+      "filename": "opposite_22_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "grips/nominal",
+      "source_sha256": "dc8af3729e5cf390fca7ef5ca81d58a2ffddd7c23890531608ef7fbf8724ac7c",
+      "spins": 1
+    },
+    {
+      "episode": 45,
+      "filename": "opposite_22_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "grips/nominal",
+      "source_sha256": "84941411bf8709e10b0232dc86ceb2d7f29e891309458944f6b15d62d6df1502",
+      "spins": 2
+    },
+    {
+      "episode": 64,
+      "filename": "hardware_32_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "3678476d38013adcefcd28fe64ba1b5911f6800c49eb5b8fe9cc3d09bba418cc",
+      "spins": 1
+    },
+    {
+      "episode": 65,
+      "filename": "hardware_32_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "a375dfb2d61ecc9db3193b020b0c7e64e88c25b0ff24a96f7fb48d2aa1c4be5a",
+      "spins": 3
+    },
+    {
+      "episode": 156,
+      "filename": "hardware_78_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/adaptive",
+      "source_sha256": "1a092e8e5db0cd70e87ee48891a10495ac85a9a28405d8694ae64e08dceb6e23",
+      "spins": 1
+    },
+    {
+      "episode": 157,
+      "filename": "hardware_78_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/adaptive",
+      "source_sha256": "4489b214871f338c959024fe4b8a96ed3e963fedadaf7493434ae00df61f065a",
+      "spins": 3
+    },
+    {
+      "episode": 28,
+      "filename": "hardware_14_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "db6951ea727b2b765efcd66de50c195376e8e53abb5f38e9b7e10bcd229c2047",
+      "spins": 3
+    },
+    {
+      "episode": 29,
+      "filename": "hardware_14_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "20d467b6b8729b68d0dfd246d7193921fcfa78a47d1687a697a34dcf0b15237a",
+      "spins": 3
+    },
+    {
+      "episode": 30,
+      "filename": "hardware_15_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "864aa4e0fb752ffcc461a34ba483815795a8524697ed18056563c96cce26783e",
+      "spins": 3
+    },
+    {
+      "episode": 31,
+      "filename": "hardware_15_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "1e0d92c008b974f36213c144263e5c0c408361c43360f8568ca31376c4bc10ac",
+      "spins": 1
+    },
+    {
+      "episode": 54,
+      "filename": "hardware_27_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "4a506381034dc85a17dea214711d4db1c606837a41ab28a7a9ca249110c181be",
+      "spins": 1
+    },
+    {
+      "episode": 55,
+      "filename": "hardware_27_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "e1e1eb8dbaafcddb1e828b5acb38d0e42b2c9153f9e4f1040a2a77a4f3255aff",
+      "spins": 1
+    },
+    {
+      "episode": 172,
+      "filename": "hardware_86_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/calibrate",
+      "source_sha256": "e609e1d7a56c7dc1f380e1fd214b81679156b66e2e56d8c4be879dc27a8f82d3",
+      "spins": 3
+    },
+    {
+      "episode": 173,
+      "filename": "hardware_86_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/calibrate",
+      "source_sha256": "ca3f92e80ca958dd04c5a0bd224a155c235bad459000e4c39d5fad7327aa5590",
+      "spins": 3
+    },
+    {
+      "episode": 22,
+      "filename": "hardware_11_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "96a79cf66ea28c80bcd923eb27914e277f3ffcbb550fdba80d3717d360741d92",
+      "spins": 3
+    },
+    {
+      "episode": 23,
+      "filename": "hardware_11_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "9546d06f5cd86b76459bf65b6f4ca7d7eea5cd4de7881a3630c408340c6093ea",
+      "spins": 2
+    },
+    {
+      "episode": 42,
+      "filename": "hardware_21_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/lead",
+      "source_sha256": "eb08c588f6723617361541b0af287acdbe0a42d895e23332d57a1a80743e4c1e",
+      "spins": 1
+    },
+    {
+      "episode": 43,
+      "filename": "hardware_21_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/lead",
+      "source_sha256": "53ba5df664fc5270d1b65cd2c4a344aef1bc5b441857a92877e1fc9e1abe127e",
+      "spins": 1
+    },
+    {
+      "episode": 20,
+      "filename": "hardware_10_-1.npz",
+      "group": "hardware",
+      "sign": -1,
+      "source": "response/relieve",
+      "source_sha256": "f9d3f72d4abba73511ac6fa92d18fcd8404ef9e27a2ccb2e52651447e84ed404",
+      "spins": 1
+    },
+    {
+      "episode": 21,
+      "filename": "hardware_10_+1.npz",
+      "group": "hardware",
+      "sign": 1,
+      "source": "response/relieve",
+      "source_sha256": "bbb7950929a154c2c5f985f763adb560b8b721470cbeb6f8cd439e469f348c0e",
+      "spins": 1
+    }
+  ],
+  "reference": "578efbc7289982546dee666aa7190cea0daa77588ba03e69f3a78c64d55890a8",
+  "samples": "29134bff5d23e0b51138d4d903d7c37f9c598b0583ba823670d86a92b14e65dc",
+  "windows": [
+    {
+      "brake_load_mrad": [
+        59.71131444088419,
+        75.58524692792848
+      ],
+      "brake_speed": 0.030921401971987908,
+      "end_ms": 17625,
+      "episode": 248,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "t": 14185,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.16688681908567,
+        74.70819651451217
+      ],
+      "brake_speed": 0.03163471352717009,
+      "end_ms": 20985,
+      "episode": 248,
+      "group": "mixed",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "t": 17625,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        3.821854228663695,
+        4.299349055101712
+      ],
+      "brake_speed": 0.010586582896594351,
+      "end_ms": 24345,
+      "episode": 248,
+      "group": "mixed",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "desk",
+      "t": 20985,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.606046663035706,
+        76.49117402213129
+      ],
+      "brake_speed": 0.49446940799251077,
+      "end_ms": 17572,
+      "episode": 249,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "desk",
+      "t": 14132,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.11307889379677,
+        71.65697530498285
+      ],
+      "brake_speed": 0.028523807725232615,
+      "end_ms": 10367,
+      "episode": 320,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "t": 6927,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.42258128809185,
+        80.16891032830145
+      ],
+      "brake_speed": 0.03887862513684173,
+      "end_ms": 13727,
+      "episode": 320,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "t": 10367,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.01827405294672,
+        81.74552648890035
+      ],
+      "brake_speed": 0.03879848139295611,
+      "end_ms": 17087,
+      "episode": 320,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "desk",
+      "t": 13727,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.78782128972272,
+        67.6366385319443
+      ],
+      "brake_speed": 0.02795970358197626,
+      "end_ms": 10367,
+      "episode": 321,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "t": 6927,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.960064821690445,
+        72.12052848921388
+      ],
+      "brake_speed": 0.03802738269515235,
+      "end_ms": 13727,
+      "episode": 321,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "t": 10367,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -2.7669848573620306,
+        3.8312935913556116
+      ],
+      "brake_speed": 0.013272146852540249,
+      "end_ms": 17087,
+      "episode": 321,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "desk",
+      "t": 13727,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.97355564406008,
+        75.37421052747904
+      ],
+      "brake_speed": 0.03447807770340359,
+      "end_ms": 10600,
+      "episode": 46,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "t": 7160,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.54659250817951,
+        75.35710545631945
+      ],
+      "brake_speed": 0.033211540538765155,
+      "end_ms": 13960,
+      "episode": 46,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "t": 10600,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.75920492207406,
+        69.97819499811834
+      ],
+      "brake_speed": 0.49711780970055897,
+      "end_ms": 17320,
+      "episode": 46,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "forget",
+      "t": 13960,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.67785710818594,
+        84.63454632185716
+      ],
+      "brake_speed": 0.03486969548895582,
+      "end_ms": 10600,
+      "episode": 47,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "t": 7160,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.786888645566044,
+        84.64125616446458
+      ],
+      "brake_speed": 0.03574274131867081,
+      "end_ms": 13960,
+      "episode": 47,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "t": 10600,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.04997294203492,
+        86.31425689940889
+      ],
+      "brake_speed": 0.03411606439651313,
+      "end_ms": 17320,
+      "episode": 47,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "forget",
+      "t": 13960,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.71131444088419,
+        75.58524692792848
+      ],
+      "brake_speed": 0.030921401971987908,
+      "end_ms": 17625,
+      "episode": 248,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "t": 14185,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.28551561643808,
+        74.25587181637603
+      ],
+      "brake_speed": 0.030908906622527633,
+      "end_ms": 20985,
+      "episode": 248,
+      "group": "mixed",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "t": 17625,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        3.134638353084165,
+        4.546786159312426
+      ],
+      "brake_speed": 0.011194885814994096,
+      "end_ms": 24345,
+      "episode": 248,
+      "group": "mixed",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "forget",
+      "t": 20985,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.606046663035706,
+        76.49117402213129
+      ],
+      "brake_speed": 0.49446940799251077,
+      "end_ms": 17572,
+      "episode": 249,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "t": 14132,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.77229521890257,
+        67.07096483511448
+      ],
+      "brake_speed": 0.05109284824139506,
+      "end_ms": 11895,
+      "episode": 305,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "t": 8455,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.88568759061899,
+        67.84300272574016
+      ],
+      "brake_speed": 0.06961811564682036,
+      "end_ms": 15255,
+      "episode": 305,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "t": 11895,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.89227889119064,
+        67.5059493148725
+      ],
+      "brake_speed": 0.07411130457880917,
+      "end_ms": 18615,
+      "episode": 305,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "forget",
+      "t": 15255,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.73260654013503,
+        73.18617769401182
+      ],
+      "brake_speed": 0.07886951995500385,
+      "end_ms": 10771,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "t": 7331,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.02768613499904,
+        73.24934563399238
+      ],
+      "brake_speed": 0.02523898128238328,
+      "end_ms": 14131,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "t": 10771,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        49.6431194520007,
+        53.43737431168911
+      ],
+      "brake_speed": 0.2934811844029663,
+      "end_ms": 17491,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "slow",
+      "t": 14131,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.54831432967212,
+        83.79995265606946
+      ],
+      "brake_speed": 0.034840980810545784,
+      "end_ms": 10771,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "t": 7331,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.92881741332113,
+        84.90043295911313
+      ],
+      "brake_speed": 0.03646190589743314,
+      "end_ms": 14131,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "t": 10771,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.3623776717564,
+        84.86531956091316
+      ],
+      "brake_speed": 0.03264883627908661,
+      "end_ms": 17491,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "slow",
+      "t": 14131,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        65.51067263481741,
+        81.37463267194225
+      ],
+      "brake_speed": 0.35464008436082206,
+      "end_ms": 10495,
+      "episode": 54,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "t": 7055,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.24893711238103,
+        75.18278486689503
+      ],
+      "brake_speed": 0.028530288718364445,
+      "end_ms": 10495,
+      "episode": 55,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 7055,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.91362141278732,
+        72.29208469160231
+      ],
+      "brake_speed": 0.028807493076378202,
+      "end_ms": 13855,
+      "episode": 55,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 10495,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.82178400675656,
+        74.29201610999483
+      ],
+      "brake_speed": 0.03569722380264462,
+      "end_ms": 17215,
+      "episode": 55,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 13855,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        66.10425644117593,
+        83.37398438607832
+      ],
+      "brake_speed": 0.39136740476845844,
+      "end_ms": 10428,
+      "episode": 110,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "t": 6988,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.31123908605316,
+        71.45138157401088
+      ],
+      "brake_speed": 0.025183795059050697,
+      "end_ms": 10428,
+      "episode": 111,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 6988,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.510155592242555,
+        75.16748952336324
+      ],
+      "brake_speed": 0.027452957269460457,
+      "end_ms": 13788,
+      "episode": 111,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 10428,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.56816455433631,
+        72.30087566273542
+      ],
+      "brake_speed": 0.03983292692374333,
+      "end_ms": 17148,
+      "episode": 111,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 13788,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.19633460786169,
+        72.72249672580537
+      ],
+      "brake_speed": 0.027737419569358972,
+      "end_ms": 19194,
+      "episode": 280,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "t": 15754,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.617519252595,
+        72.29995476540127
+      ],
+      "brake_speed": 0.48997070968012885,
+      "end_ms": 22554,
+      "episode": 280,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "slow",
+      "t": 19194,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.25892104844074,
+        72.40038937018333
+      ],
+      "brake_speed": 0.028740766465508244,
+      "end_ms": 19178,
+      "episode": 281,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 15738,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        65.26799901099969,
+        76.365628197538
+      ],
+      "brake_speed": 0.027549968567849355,
+      "end_ms": 22538,
+      "episode": 281,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 19178,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.58240891113013,
+        77.53736987223832
+      ],
+      "brake_speed": 0.03566645432857211,
+      "end_ms": 25898,
+      "episode": 281,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "slow",
+      "t": 22538,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.06841135628635,
+        76.70023477116355
+      ],
+      "brake_speed": 0.034219726362217755,
+      "end_ms": 10468,
+      "episode": 310,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "t": 7028,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.66512016328844,
+        76.30520519717314
+      ],
+      "brake_speed": 0.028917171445721198,
+      "end_ms": 13828,
+      "episode": 310,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "t": 10468,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        44.49174310766701,
+        51.5777914222609
+      ],
+      "brake_speed": 0.014849611948756185,
+      "end_ms": 17188,
+      "episode": 310,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "pulse",
+      "t": 13828,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.8552454842217,
+        74.57578257310712
+      ],
+      "brake_speed": 0.030268044423957398,
+      "end_ms": 10468,
+      "episode": 311,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "t": 7028,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.5946551812447,
+        74.28081187970182
+      ],
+      "brake_speed": 0.03194059173218379,
+      "end_ms": 13828,
+      "episode": 311,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "t": 10468,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.81180997720385,
+        77.76313860605488
+      ],
+      "brake_speed": 0.04441538529157425,
+      "end_ms": 17188,
+      "episode": 311,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "pulse",
+      "t": 13828,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.71131444088419,
+        75.58524692792848
+      ],
+      "brake_speed": 0.030921401971987908,
+      "end_ms": 17625,
+      "episode": 248,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "stop",
+      "t": 14185,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.606046663035706,
+        76.49117402213129
+      ],
+      "brake_speed": 0.49446940799251077,
+      "end_ms": 17572,
+      "episode": 249,
+      "group": "mixed",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "stop",
+      "t": 14132,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.06757432605714,
+        84.34726801057965
+      ],
+      "brake_speed": 0.036150107050594966,
+      "end_ms": 10714,
+      "episode": 4,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "grips/nominal",
+      "t": 7274,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.378956646617524,
+        75.9302964293613
+      ],
+      "brake_speed": 0.282521616369698,
+      "end_ms": 10714,
+      "episode": 5,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "grips/nominal",
+      "t": 7274,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.9582243934725,
+        76.80089118531377
+      ],
+      "brake_speed": 0.05980998484500541,
+      "end_ms": 10366,
+      "episode": 44,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "grips/nominal",
+      "t": 6926,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.987806646641054,
+        75.37605196138263
+      ],
+      "brake_speed": 0.03167833936514393,
+      "end_ms": 10366,
+      "episode": 45,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "grips/nominal",
+      "t": 6926,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.98338164881906,
+        76.80610266498003
+      ],
+      "brake_speed": 0.28750865956726335,
+      "end_ms": 13726,
+      "episode": 45,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "grips/nominal",
+      "t": 10366,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.215554508948344,
+        71.51337394700766
+      ],
+      "brake_speed": 0.39361350905257164,
+      "end_ms": 10790,
+      "episode": 64,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "t": 7350,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        38.10120955318909,
+        46.76299009229687
+      ],
+      "brake_speed": 0.01798201520039837,
+      "end_ms": 10790,
+      "episode": 65,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 7350,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -2.2342322669244954,
+        4.399032331060848
+      ],
+      "brake_speed": 0.011377858870651517,
+      "end_ms": 14150,
+      "episode": 65,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 10790,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.80190675521983,
+        68.8560892045432
+      ],
+      "brake_speed": 0.025344173811917926,
+      "end_ms": 26955,
+      "episode": 65,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 23515,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.34179013560602,
+        70.94575440453002
+      ],
+      "brake_speed": 0.2841479266001795,
+      "end_ms": 11708,
+      "episode": 156,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/adaptive",
+      "t": 8268,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.913294219625165,
+        70.53228394365796
+      ],
+      "brake_speed": 0.039056659357168524,
+      "end_ms": 11708,
+      "episode": 157,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 8268,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.160762769034804,
+        70.23486675316303
+      ],
+      "brake_speed": 0.031907808401742906,
+      "end_ms": 15068,
+      "episode": 157,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 11708,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.28434279103828,
+        67.17475164753485
+      ],
+      "brake_speed": 0.03880026294055922,
+      "end_ms": 18428,
+      "episode": 157,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/adaptive",
+      "t": 15068,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.418836377881405,
+        67.89685223061055
+      ],
+      "brake_speed": 0.02772717069326858,
+      "end_ms": 10487,
+      "episode": 28,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 7047,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        38.530315338239184,
+        41.69111798050216
+      ],
+      "brake_speed": 0.017125684164598056,
+      "end_ms": 13847,
+      "episode": 28,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 10487,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -3.9392363524351492,
+        4.11941745079171
+      ],
+      "brake_speed": 0.010784895069012142,
+      "end_ms": 17207,
+      "episode": 28,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 13847,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -4.230468770214898,
+        4.424815048683542
+      ],
+      "brake_speed": 0.012525218631941542,
+      "end_ms": 10487,
+      "episode": 29,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 7047,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.4779757596162,
+        66.94878813758748
+      ],
+      "brake_speed": 0.01809814781932771,
+      "end_ms": 35165,
+      "episode": 29,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 31725,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -3.363167296268682,
+        4.7119221563382325
+      ],
+      "brake_speed": 0.011082454230920413,
+      "end_ms": 38525,
+      "episode": 29,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 35165,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.95952473120144,
+        73.39742272700379
+      ],
+      "brake_speed": 0.03840824180592443,
+      "end_ms": 11221,
+      "episode": 30,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.57054830370999,
+        72.76450366757662
+      ],
+      "brake_speed": 0.0333025393877452,
+      "end_ms": 14581,
+      "episode": 30,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 11221,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        40.59781381601166,
+        46.438655402995394
+      ],
+      "brake_speed": 0.016973983059058773,
+      "end_ms": 17941,
+      "episode": 30,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 14581,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.669917329381505,
+        72.1335042908538
+      ],
+      "brake_speed": 0.290048797816501,
+      "end_ms": 11221,
+      "episode": 31,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.074607648254464,
+        74.85962038095415
+      ],
+      "brake_speed": 0.03416861798290658,
+      "end_ms": 10514,
+      "episode": 54,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 7074,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        65.02501582437607,
+        75.01917417072247
+      ],
+      "brake_speed": 0.5156159586772991,
+      "end_ms": 10514,
+      "episode": 55,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 7074,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.63845596591736,
+        76.18015046007424
+      ],
+      "brake_speed": 0.05232393602646905,
+      "end_ms": 10639,
+      "episode": 172,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 7199,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        61.072498298282795,
+        73.49591767546241
+      ],
+      "brake_speed": 0.04353103480454491,
+      "end_ms": 13999,
+      "episode": 172,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 10639,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.808324971741825,
+        73.93602244048645
+      ],
+      "brake_speed": 0.044718752102925266,
+      "end_ms": 17359,
+      "episode": 172,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/calibrate",
+      "t": 13999,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.124186574918646,
+        74.39161055034967
+      ],
+      "brake_speed": 0.06426966271854764,
+      "end_ms": 10639,
+      "episode": 173,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 7199,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.21472104389674,
+        74.57558210516495
+      ],
+      "brake_speed": 0.03463075313059784,
+      "end_ms": 13999,
+      "episode": 173,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 10639,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.98917965328139,
+        74.45681170105918
+      ],
+      "brake_speed": 0.6817313721723764,
+      "end_ms": 17359,
+      "episode": 173,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/calibrate",
+      "t": 13999,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.85088027739399,
+        74.04531757933411
+      ],
+      "brake_speed": 0.041555335204934526,
+      "end_ms": 23487,
+      "episode": 22,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "t": 20047,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.0472663823266,
+        74.54405614010228
+      ],
+      "brake_speed": 0.028996781884466007,
+      "end_ms": 26847,
+      "episode": 22,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "t": 23487,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.91977432598593,
+        75.94783669944687
+      ],
+      "brake_speed": 0.6156961518142069,
+      "end_ms": 30207,
+      "episode": 22,
+      "group": "hardware",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/lead",
+      "t": 26847,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.44347160820714,
+        75.9614357213928
+      ],
+      "brake_speed": 0.031671088956972876,
+      "end_ms": 10944,
+      "episode": 23,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "t": 7504,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.50911741016386,
+        76.1304809064273
+      ],
+      "brake_speed": 0.031609249842061114,
+      "end_ms": 14304,
+      "episode": 23,
+      "group": "hardware",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "t": 10944,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.60823162724543,
+        69.74256339388363
+      ],
+      "brake_speed": 0.023171211474145692,
+      "end_ms": 10288,
+      "episode": 42,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "response/lead",
+      "t": 6848,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.65477933366593,
+        71.87632049942621
+      ],
+      "brake_speed": 0.2813796227861027,
+      "end_ms": 10288,
+      "episode": 43,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "response/lead",
+      "t": 6848,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        3.7480474870660205,
+        3.8962656505465225
+      ],
+      "brake_speed": 0.01046637777365842,
+      "end_ms": 10633,
+      "episode": 20,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "response/relieve",
+      "t": 7193,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.339894560980476,
+        65.0494861128792
+      ],
+      "brake_speed": 0.5105886655623302,
+      "end_ms": 10633,
+      "episode": 21,
+      "group": "hardware",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": 1,
+      "source": "response/relieve",
+      "t": 7193,
+      "visual": false
+    }
+  ]
+}
