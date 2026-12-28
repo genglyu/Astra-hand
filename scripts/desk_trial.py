@@ -90,6 +90,10 @@ def run(args, rows, index, moving):
                 guidance=args.guidance,
             )
             evaluate(io, r)
+            if getattr(args, "landing_audit", False):
+                from desk_landing import logged_score
+
+                r["landing_audit"] = logged_score(r, io.audit)
             r["id"] = k
             if args.samples:
                 from pass_samples import export
@@ -201,6 +205,11 @@ def main():
         action="store_true",
         help="Build a fresh IK workspace at each new scene, preserving all retries.",
     )
+    ap.add_argument(
+        "--landing-audit",
+        action="store_true",
+        help="Record drops, fresh holds and matched decision prefixes after the episode",
+    )
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT / "desk")
     args = ap.parse_args()
@@ -235,6 +244,7 @@ def main():
             "cases": data,
             **({"case_file": checksum(args.cases)} if args.cases else {}),
             **({"edge_guard": True} if args.edge_guard else {}),
+            **({"landing_audit": True} if args.landing_audit else {}),
             "seed": args.seed,
             "moving": moving,
             "pick": checksum(args.pick),
