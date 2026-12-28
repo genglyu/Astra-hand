@@ -30,6 +30,22 @@ case "${1:-smoke}" in
         precision_trial verify_memory memory edge 96 936160226 --project
         precision_trial verify_memory memory dwell 1 936160227 --project
         ;;
+    stability)
+        ./run.sh glove-modes
+        precision_trial capped_memory memory challenge 512 936160224 --cap
+        ;;
+    confirm)
+        for model in memory elastic linear; do
+            precision_trial repeat_"$model" "$model" challenge 512 57184307 --cap
+        done
+        precision_trial repeat_memory memory isolate 16 57184308 --cap
+        precision_trial repeat_memory memory edge 96 57184309 --cap
+        precision_trial repeat_memory memory dwell 1 57184310 --cap
+        ;;
+    portable)
+        ./run.sh glove-compact
+        ./run.sh glove-bus --spiral --n 96 --seed 108700632 --jobs "$workers"
+        ;;
     develop)
         for method in margin split project; do
             short=fluid_memory
@@ -64,6 +80,8 @@ case "${1:-smoke}" in
     hold)
         ./run.sh glove-support --run grip --n 32 --seconds 30 --jobs "$workers"
         ./run.sh glove-support --run nominal --n 0 --seconds 120 --jobs "$workers"
+        ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
+            --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|develop|order|fingers|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|portable|develop|order|fingers|hold' >&2; exit 2 ;;
 esac

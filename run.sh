@@ -20,7 +20,7 @@ case "$cmd" in
     hand-runtime) run_simulation_script --folder deploy/hand_edge "$@" ;;
     hand-test|hand-audit|hand-stats|hand-export|turn-check) run_simulation_script "$@" ;;
     glove-evaluate) exec scripts/glove_evaluate.sh "$@" ;;
-    glove-test|glove-cycles|glove-coupling|glove-support|glove-isolation|glove-contact|glove-precision|glove-bus|glove-audit|glove-film|glove-export) run_simulation_script "$@" ;;
+    glove-test|glove-modes|glove-compact|glove-cycles|glove-coupling|glove-support|glove-isolation|glove-contact|glove-precision|glove-bus|glove-audit|glove-film|glove-export) run_simulation_script "$@" ;;
     card-sheet) exec /usr/bin/python3 scripts/card_sheet.py "$@" ;;
     chop-trial|chopsticks) exec .venv/bin/python scripts/chop_record.py "$@" ;;
     chop-demo)

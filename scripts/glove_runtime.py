@@ -12,7 +12,15 @@ from time import perf_counter_ns
 
 import numpy as np
 from glove_inverse import HandTree
-from glove_servo import ADAPTIVE, GUARDED, RESTORE_MS, THUMB_LEAD_MS, Local, authority
+from glove_servo import (
+    ADAPTIVE,
+    CAPPED,
+    GUARDED,
+    RESTORE_MS,
+    THUMB_LEAD_MS,
+    Local,
+    authority,
+)
 
 HERE = Path(__file__).resolve().parent
 
@@ -24,12 +32,22 @@ class Servo:
         tab = {k: x for k, x in data.items() if not k.startswith("law_")}
         tab["law"] = {k[4:]: x for k, x in data.items() if k.startswith("law_")}
         self.hand = HandTree(data)
-        self.control = Local(tab, mode, GUARDED if release else ADAPTIVE, dt=0.002)
+        profile = str(tab.get("profile", "preload"))
+        if profile not in ("preload", "spiral"):
+            raise ValueError("Unknown fixed-wrist calibration")
+        if profile == "spiral" and release:
+            raise ValueError(
+                "This package needs an external collision-aware release plan"
+            )
+        gains = CAPPED if profile == "spiral" else (GUARDED if release else ADAPTIVE)
+        self.control = Local(tab, mode, gains, dt=0.002)
         self.endpoint = tab.get("open_" + mode) if release else None
         self.begin = None
 
     def reset(self):
         self.control.reset()
+        if self.control.glove:
+            self.control.glove.reset_memory()
         self.begin = None
 
     def tick(
@@ -117,6 +135,8 @@ class Servo:
 
 
 def check(folder, repeat):
+    if repeat < 1:
+        raise ValueError("A replay needs at least one pass")
     info = json.loads((folder / "manifest.json").read_text())
     inputs = dict(np.load(folder / "inputs.npz", allow_pickle=False))
     ref = dict(np.load(folder / "reference.npz", allow_pickle=False))

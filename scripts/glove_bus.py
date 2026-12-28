@@ -32,7 +32,7 @@ from glove_precision import protocol, reduce
 from glove_preload import ASSISTED
 from glove_rig import scene
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE
+from glove_servo import ADAPTIVE, CAPPED
 
 OUT = ROOT / "bus"
 
@@ -72,12 +72,21 @@ def schedule(c, n, windows, kind):
     return sense, apply
 
 
-def run(c, kind):
-    servo = Servo(DEST, mode="local")
+def run(c, kind, spiral=False):
+    if spiral:
+        from glove_compact import DEST as SPIRAL_DIR
+        from glove_hysteresis import Spiral, plant
+
+        c = replace(c, bare=True, loaded=True)
+        servo = Servo(SPIRAL_DIR, mode="drive")
+    else:
+        servo = Servo(DEST, mode="local")
     m = scene(setting(c), empty=True)
     assert m.nq == 22 and not m.neq and m.opt.timestep == 0.001
     d = mj.MjData(m)
     g = vary(m, c)
+    if spiral:
+        g = plant(c, Spiral(), damper=1.0)
     q, v, a, windows = program(c)
     n = len(q) - 1
     sense, apply = schedule(c, n, windows, kind)
@@ -86,7 +95,7 @@ def run(c, kind):
     x = np.empty_like(q)
     x[0] = d.qpos
     tx = np.empty((n, 22))
-    speed, torque = [np.empty_like(tx) for _ in range(2)]
+    speed, torque, feed = [np.empty_like(tx) for _ in range(3)]
     clip = np.zeros_like(tx, bool)
     depth = np.empty(n)
     mj.mj_forward(m, d)
@@ -102,11 +111,12 @@ def run(c, kind):
                 u, ff = servo.tick(
                     y, q[t], q[k], v[k], a[k], age_s=0.001 * (i - t + c.estimate_ms)
                 )
-                assert not ff.any()
-                tx[i] = u
+                if not spiral:
+                    assert not ff.any()
+                tx[i], feed[i] = u, ff
                 clip[i] = servo.control.clips
             assert apply[i] <= i and apply[i] % STEP == 0
-            drive(m, d, tx[apply[i]], None, False)
+            drive(m, d, tx[apply[i]], feed[apply[i]] if spiral else None, spiral)
             mj.mj_step(m, d)
             x[i + 1] = d.qpos
             speed[i] = d.qvel
@@ -128,7 +138,14 @@ def run(c, kind):
         "clips": clip[apply],
         "depth": depth,
     }
-    score = evaluate(r, windows, [m.joint(i).name for i in range(22)], ASSISTED)
+    if spiral:
+        r["feed"] = feed[apply]
+    score = evaluate(
+        r,
+        windows,
+        [m.joint(i).name for i in range(22)],
+        np.arange(22) if spiral else ASSISTED,
+    )
     score["max_effort_ratio"] = float((abs(torque) / m.actuator_forcerange[:, 1]).max())
     result = reduce(score)
     result.update(
@@ -139,28 +156,45 @@ def run(c, kind):
         kind=kind,
     )
     if kind == "fixed":
-        _, canonical = simulate(c, "local", ADAPTIVE)
+        if spiral:
+            _, canonical = simulate(c, "drive", CAPPED, damper=1.0, spiral=Spiral())
+        else:
+            _, canonical = simulate(c, "local", ADAPTIVE)
         result["diff_rad"] = float(np.max(abs(x - canonical["q"])))
         np.testing.assert_allclose(x, canonical["q"], atol=1.0e-10, rtol=0.0)
     return result, r, sense, apply
 
 
 def worker(args):
-    name, c, kind, save = args
-    row, r, sense, apply = run(c, kind)
+    name, c, kind, save, spiral, out = args
+    row, r, sense, apply = run(c, kind, spiral)
     if save:
-        np.savez_compressed(OUT / (name + ".npz"), **r, arrival=sense, drive=apply)
+        np.savez_compressed(out / (name + ".npz"), **r, arrival=sense, drive=apply)
     return name, row
 
 
-def main(n, seed, jobs):
-    OUT.mkdir(exist_ok=True, parents=True)
-    initial = run(Case(), "fixed")[0]
+def main(n, seed, jobs, spiral=False):
+    out = OUT
+    if spiral:
+        from glove_isolation import OUT as STUDY
+
+        out = STUDY / "portable/bus"
+    out.mkdir(exist_ok=True, parents=True)
+    initial = run(Case(), "fixed", spiral)[0]
     print("simulator-free vs RNE", initial["diff_rad"], flush=True)
     tasks = []
     for name, c, _, keep in protocol(n, seed, "short"):
         for kind in ("jitter", "burst"):
-            tasks.append((name[:3] + "_" + kind, replace(c, estimate_ms=2), kind, keep))
+            tasks.append(
+                (
+                    name[:3] + "_" + kind,
+                    replace(c, estimate_ms=2),
+                    kind,
+                    keep,
+                    spiral,
+                    out,
+                )
+            )
     rows = {}
     start = monotonic()
     with get_context("spawn").Pool(jobs) as pool:
@@ -168,7 +202,7 @@ def main(n, seed, jobs):
             rows[k] = v
             if len(rows) % 20 == 0:
                 print(len(rows), round(monotonic() - start, 1), flush=True)
-    write_json(OUT / "metrics.json", dict(sorted(rows.items())))
+    write_json(out / "metrics.json", dict(sorted(rows.items())))
     summary = {"fixed": initial}
     for tag in ("jitter", "burst"):
         data = [v for v in rows.values() if v["kind"] == tag]
@@ -194,7 +228,7 @@ def main(n, seed, jobs):
                 [v[k] for v in data], [50, 95, 100]
             ).tolist()
         print(tag, json.dumps(summary[tag]), flush=True)
-    write_json(OUT / "summary.json", summary)
+    write_json(out / "summary.json", summary)
 
 
 if __name__ == "__main__":
@@ -202,5 +236,6 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--n", type=int, default=96)
     p.add_argument("--seed", type=int, default=94273083)
+    p.add_argument("--spiral", action="store_true")
     args = p.parse_args()
-    main(args.n, args.seed, args.jobs)
+    main(args.n, args.seed, args.jobs, args.spiral)

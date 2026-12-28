@@ -1,0 +1,48 @@
+{
+  "profile": "spiral",
+  "control": "CAPPED",
+  "rne_examples": 1024,
+  "rne_max_abs_Nm": 2.7755575615628914e-16,
+  "gravity_m_s2": [
+    0.0,
+    -9.81,
+    0.0
+  ],
+  "period_ms": 2,
+  "joints": [
+    "right_thumb_CMC_FE",
+    "right_thumb_CMC_AA",
+    "right_thumb_MCP_FE",
+    "right_thumb_MCP_AA",
+    "right_thumb_IP",
+    "right_index_MCP_FE",
+    "right_index_MCP_AA",
+    "right_index_PIP",
+    "right_index_DIP",
+    "right_middle_MCP_FE",
+    "right_middle_MCP_AA",
+    "right_middle_PIP",
+    "right_middle_DIP",
+    "right_ring_MCP_FE",
+    "right_ring_MCP_AA",
+    "right_ring_PIP",
+    "right_ring_DIP",
+    "right_pinky_CMC",
+    "right_pinky_MCP_FE",
+    "right_pinky_MCP_AA",
+    "right_pinky_PIP",
+    "right_pinky_DIP"
+  ],
+  "tests": {
+    "extend": {
+      "mode": "drive",
+      "n": 2496,
+      "age_s": 0.02
+    },
+    "reverse": {
+      "mode": "drive",
+      "n": 1978,
+      "age_s": 0.01
+    }
+  }
+}

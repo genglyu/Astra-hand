@@ -198,10 +198,14 @@ def export(dest):
             "encoder_ms": c.encoder_ms,
             "estimate_ms": case.estimate_ms,
         }
+    save_package(dest, manifest, inputs, refs, ROOT / "blind/runtime.json")
+
+
+def save_package(dest, manifest, inputs, refs, out):
     np.savez_compressed(dest / "inputs.npz", **inputs)
     np.savez_compressed(dest / "reference.npz", **refs)
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print("Inverse dynamics error", err, flush=True)
+    print("Inverse dynamics error", manifest["rne_max_abs_Nm"], flush=True)
     proc = subprocess.run(
         [
             sys.executable,
@@ -220,7 +224,9 @@ def export(dest):
         raise RuntimeError(proc.stderr)
     print(proc.stdout)
     metrics = json.loads(proc.stdout)
-    out = ROOT / "blind/runtime.json"
+    if not metrics["numpy_only"]:
+        raise AssertionError("Portable controller imported a simulation or ML library")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(metrics, indent=2) + "\n")
     with zipfile.ZipFile(
         dest.with_suffix(".zip"), "w", compression=zipfile.ZIP_DEFLATED
