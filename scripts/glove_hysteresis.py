@@ -19,6 +19,7 @@ class Spiral:
     hysteresis: float = 1.0
     initial: float = 0.0
     scatter: bool = True
+    ratios: tuple[float, ...] | None = None
 
 
 WIDTH = np.deg2rad([0.8, 5.0])
@@ -112,6 +113,10 @@ def size_elements(law, ratios):
     return result
 
 
+def reference(config, damper=0.0):
+    return size_elements(nominal(config.model, damper), config.ratios)
+
+
 def damping_only(law):
     """Remove stored spring and slider torque but preserve viscous effort."""
     zeros = {k: np.zeros_like(law[k]) for k in ("Nm", "J", "plateau") if k in law}
@@ -119,6 +124,10 @@ def damping_only(law):
 
 
 def plant(c, config, damper=0.0, *, thumb=1.0, springs=True, ratios=None):
+    if config.ratios is not None:
+        if ratios is not None or thumb != 1.0:
+            raise ValueError("Apply element ratios once only")
+        ratios = config.ratios
     # Parameters are randomized once per physical unit. None are passed
     # to the nominal controller, including the initial static friction state.
     rng = np.random.default_rng(c.seed + 8473)

@@ -119,6 +119,14 @@ def weights(file=FIT):
     return tuple(u.tolist())
 
 
+def absolute(file=FIT):
+    """Include the original thumb scaling exactly once in the design."""
+    return tuple(
+        a * (0.5 if j < 5 else 1.0)
+        for j, a in zip(ASSISTED, weights(file), strict=True)
+    )
+
+
 @dataclass(frozen=True)
 class Sized(Spec):
     ratios: tuple[float, ...] | None = None

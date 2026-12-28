@@ -288,7 +288,8 @@ def simulate(
         if damper is None:
             raise ValueError("Custom curves need the bare hand and independent damping")
     if spiral is not None:
-        from glove_hysteresis import nominal, plant
+        from glove_hysteresis import plant
+        from glove_hysteresis import reference as spiral_profile
 
         damper = 0.0 if damper is None else damper
     if damper is not None:
@@ -298,7 +299,7 @@ def simulate(
     tab = calibration(c.bare, c.loaded)
     if damper is not None:
         tab["law"] = (
-            profile(damper) if spiral is None else nominal(spiral.model, damper)
+            profile(damper) if spiral is None else spiral_profile(spiral, damper)
         )
     if reference_law is not None:
         tab["law"] = reference_law
@@ -388,6 +389,8 @@ def simulate(
         summary["damper"] = damper
     if spiral is not None:
         summary["spiral"] = asdict(spiral)
+        if spiral.ratios is None:
+            del summary["spiral"]["ratios"]
     summary.update(
         mode=mode,
         case=asdict(c),

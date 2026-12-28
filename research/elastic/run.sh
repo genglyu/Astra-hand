@@ -191,6 +191,15 @@ case "${1:-smoke}" in
     size-fit)
         .venv/bin/python -B scripts/glove_balance.py train --jobs "$workers"
         ;;
+    size-motion)
+        sizing=(--sizing models/glove/reserve.json --cap)
+        for model in linear elastic memory; do
+            precision_trial sized_"$model" "$model" challenge 512 34257931 "${sizing[@]}"
+        done
+        precision_trial sized_memory memory isolate 16 34257932 "${sizing[@]}"
+        precision_trial sized_memory memory edge 96 34257933 "${sizing[@]}"
+        precision_trial sized_memory memory dwell 1 34257934 "${sizing[@]}"
+        ;;
     size-test)
         .venv/bin/python -B scripts/glove_balance.py verify --n 64 --jobs "$workers"
         for phase in tangent long off; do
@@ -221,5 +230,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|replay|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|release-pairs|reserve|size-fit|size-test|size-motion|hold' >&2; exit 2 ;;
 esac
