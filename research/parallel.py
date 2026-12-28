@@ -40,7 +40,7 @@ def locate(separate, tracks):
     return roots
 
 
-def commands(track, out):
+def commands(track, root, out):
     if track == "elastic":
         return [
             ["bash", "research/elastic/run.sh", "check"],
@@ -48,11 +48,20 @@ def commands(track, out):
             [PY, "-B", "deploy/spiral_edge/glove_runtime.py", "--repeat", "1"],
         ]
     if track == "pen":
-        return [
+        checks = [
             ["bash", "research/pen/run.sh", "validate"],
             ["bash", "research/pen/run.sh", "test"],
             [PY, "-B", "deploy/hand_edge/hand_runtime.py", "--repeat", "1"],
         ]
+        # These host-load records join pen, vision and scheduling data in main.
+        if root == ROOT:
+            checks.extend(
+                [
+                    [PY, "-B", "research/clock_report.py"],
+                    [PY, "-B", "research/camera_deadline.py"],
+                ]
+            )
+        return checks
     if track == "vision":
         return [
             ["bash", "research/vision/run.sh", "check"],
@@ -95,7 +104,7 @@ def check(track, root, out):
     }
     start = time.monotonic()
     with (out / "check.log").open("w") as log:
-        for cmd in commands(track, out):
+        for cmd in commands(track, root, out):
             print("$", *cmd, file=log, flush=True)
             try:
                 status = subprocess.run(
@@ -143,6 +152,11 @@ def main():
         default=TRACKS,
         help="Check only the selected research projects",
     )
+    p.add_argument(
+        "--strict",
+        action="store_true",
+        help="Also fail when a source tree is dirty or changes commit or branch",
+    )
     opts = p.parse_args()
     roots = locate(opts.trees, list(dict.fromkeys(opts.tracks)))
     for k, root in roots.items():
@@ -181,6 +195,11 @@ def main():
             print(key, "changed branch or commit during the check")
         if record.get("dirty") or record.get("dirty_after"):
             print(key, "had local changes at start or finish")
+    if opts.strict and any(
+        not item.get("same_commit") or item.get("dirty") or item.get("dirty_after")
+        for item in result.values()
+    ):
+        raise SystemExit("At least one source was not a stable clean checkout")
     if not all(r["success"] for r in result.values()):
         raise SystemExit(1)
 
