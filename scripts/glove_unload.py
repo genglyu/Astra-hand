@@ -1,0 +1,263 @@
+"""Bumpless release after a powered grip. No contact or object feedback."""
+
+import argparse
+import hashlib
+from dataclasses import asdict, replace
+from multiprocessing import get_context
+
+import numpy as np
+from glove_accuracy import minimum_jerk, reference_model
+from glove_contact import CUT, simulate
+from glove_cycles import Monitor, block
+from glove_isolation import OUT
+from glove_model import write_json
+from glove_phase import DIGIT
+from glove_support import Support
+from glove_thumb import Sample, summarize
+from spin import SPEED
+
+
+class Relax(Support):
+    def __init__(self, c, policy, method):
+        super().__init__(round(1000 * c.duration), timing=c, policy=policy)
+        self.method = method
+        self.travel = reference_model(True)[0].jnt_range[:22].copy()
+        self.correction = np.zeros(22)
+        self.advance = np.zeros(22)
+
+    def opening(self, measured):
+        q, v, a = super().opening(measured)
+        if self.method not in ("advance", "early", "short"):
+            return q, v, a
+        # Restore motion away from an end stop early, during unloading, using
+        # only the measured position and the same joint's requested travel.
+        # The remainder of its original curve stays synchronized.
+        m = np.deg2rad(2.0)
+        delta = q[-1] - q[0]
+        near = ((measured < self.travel[:, 0] + m) & (delta > 0.0)) | (
+            (measured > self.travel[:, 1] - m) & (delta < 0.0)
+        )
+        distance = delta.clip(-np.deg2rad(4.0), np.deg2rad(4.0))
+        self.advance[near] = distance[near]
+        frac = distance[near] / delta[near]
+        time = np.arange(len(q))[:, None]
+        s, d, dd = minimum_jerk(time, 280.0)
+        q[:, near] = (
+            q[0, near] + (q[:, near] - q[0, near]) * (1 - frac) + s * distance[near]
+        )
+        v[:, near] = v[:, near] * (1 - frac) + d * distance[near]
+        a[:, near] = a[:, near] * (1 - frac) + dd * distance[near]
+        return q, v, a
+
+    def on_release(self, ctl, angle, j, previous, bias, target, torque):
+        if self.method in ("step", "early"):
+            return target, torque
+        if j == 0:
+            self.before = previous.copy()
+            self.offset = bias.copy()
+        # Blend the old equilibrium and new reference independently.
+        # Avoid sudden loss of load-induced motor torque on the first tick.
+        blend = {"advance": 140, "ramp": 140, "short": 40}.get(self.method, 320)
+        if j < blend:
+            t = minimum_jerk(j, blend)[0]
+            target = self.before * (1 - t) + target * t
+            torque = self.offset * (1 - t) + torque * t
+        if self.method == "margin" and j < 800:
+            # Near a physical stop, use only this encoder's filtered distance.
+            # The margin decays before the fingers approach full extension.
+            if j == 0:
+                self.measured = angle.copy()
+            self.measured += 0.20 * (angle - self.measured)
+            gap = np.deg2rad(1.25)
+            low = self.travel[:, 0] + gap
+            high = self.travel[:, 1] - gap
+            error = self.measured.clip(low, high) - self.measured
+            correction = (2.0 * ctl.kp * error).clip(
+                -0.08 * ctl.limit, 0.08 * ctl.limit
+            )
+            fraction = 1.0 - minimum_jerk(max(j - 400, 0), 400)[0]
+            if j < 64:
+                fraction *= minimum_jerk(j, 64)[0]
+            self.correction = np.maximum(self.correction, abs(fraction * correction))
+            torque = torque + fraction * correction
+        return target, torque.clip(-ctl.limit, ctl.limit)
+
+
+def trial(c, p, method):
+    seq = Relax(c, p, method)
+    x, r = simulate(c, sequence=seq, record=Monitor)
+    a = CUT + 1500
+    detail = summarize(
+        {
+            "static_cost_Nm2": float(
+                np.sum(r["tau"][a : r["stop"]] ** 2, axis=1).mean()
+            ),
+            "motor_rms_Nm": np.sqrt(
+                np.mean(r["tau"][a : r["stop"]] ** 2, axis=0)
+            ).tolist(),
+        },
+        r,
+    )
+    b = int(r["stop"])
+    q = r["q"][:, :22]
+    low, high = seq.travel.T
+    excess = np.rad2deg(np.maximum(low - q, q - high)).clip(min=0)
+    effort = np.diff(r["tau"][b - 1 : b + 800], axis=0)
+    f = r["inter"][b:].sum(1)
+    costs = (r["tau"][a:b] ** 2).sum(1)
+
+    def signature(data):
+        return hashlib.sha256(np.ascontiguousarray(data)).hexdigest()
+
+    out = {
+        "start_sha256": signature(r["q"][: b + 1]),
+        "angle_command_sha256": [
+            signature(r["command"][b:, DIGIT == i]) for i in range(5)
+        ],
+        "method": method,
+        "policy": p,
+        "test": x["test"],
+        "static_cost_Nm2": float(np.mean(costs)),
+        "pre_excess_deg": float(excess[: b + 1].max()),
+        "release_excess_deg": float(excess[b + 1 :].max()),
+        "first_excess_ms": int(np.argmax(excess[b:].max(1) > 0.0))
+        if excess[b + 1 :].max() > 0.0
+        else None,
+        "release_axis": int(np.argmax(excess[b + 1 :].max(0)))
+        if excess[b + 1 :].max() > 0.0
+        else -1,
+        "release_stop_Nm": float(r["stops"][b:].max()),
+        "jump_Nm": float(np.max(np.abs(effort[0]))),
+        "peak_step_Nm": float(np.max(np.abs(effort))),
+        "release_angle_change_peak_deg": float(
+            np.rad2deg(np.max(np.abs(q[b : b + 400] - q[b])))
+        ),
+        "inter_peak_N": float(f.max()),
+        "inter_after_400ms_N": float(f[400:].max()),
+        "inter_impulse_Ns": float(0.001 * np.sum(f)),
+        "release_speed_ratio": float((abs(r["vel"][b:]) / SPEED).max()),
+        "correction_Nm": seq.correction.tolist(),
+        "advance_deg": np.rad2deg(seq.advance).tolist(),
+        **detail,
+        **{
+            k: x[k]
+            for k in (
+                "retained",
+                "aligned",
+                "opened",
+                "depth_after_release_mm",
+                "rotation_deg",
+                "drift_mm",
+                "clear_ms",
+                "firmware_violations",
+                "actuator_replay_error_Nm",
+                "external",
+                "saturated",
+            )
+        },
+    }
+    return out, r
+
+
+def run(args):
+    root, i, seed, percent, seconds, method, policy = args
+    spec = dict(block("cylinder", i + 1, seed))[i]
+    c = Sample(
+        **asdict(
+            replace(
+                spec,
+                control="balanced",
+                duration=seconds,
+                system="spiral",
+                close="guard",
+                release="recover",
+                damper=1.0,
+                feedback_ms=230,
+                blend_ms=150,
+                mode="powered",
+                fade_ms=0,
+            )
+        ),
+        thumb=percent / 100,
+    )
+    x, r = trial(c, policy, method)
+    name = f"{i:03}_{policy}{percent:03}_{method}"
+    write_json(root / (name + ".json"), x)
+    if i == 0:
+        b = int(r["stop"])
+        w = slice(b - 200, b + 1700)
+        np.savez_compressed(
+            root / (name + ".npz"),
+            q=r["q"][w, :22],
+            tau=r["tau"][w],
+            u=r["command"][w],
+            ff=r["feed"][w],
+            stops=r["stops"][w],
+            normal=r["contacts"][w, :6].sum(1),
+            inter=r["inter"][w].sum(1),
+        )
+    return name, x
+
+
+def main(o):
+    root = OUT / o.run / "release"
+    root.mkdir(parents=True, exist_ok=True)
+    tasks = [
+        (root, i, o.seed, percent, o.seconds, method, p)
+        for i in range(o.n)
+        for percent in o.thumb
+        for method in o.methods
+        for p in o.policies
+    ]
+    results = {}
+    with get_context("spawn").Pool(o.jobs) as pool:
+        for name, x in pool.imap_unordered(run, tasks):
+            results[name] = x
+            print(
+                len(results),
+                len(tasks),
+                name,
+                *[
+                    round(x[k], 4)
+                    for k in (
+                        "pre_excess_deg",
+                        "release_excess_deg",
+                        "jump_Nm",
+                        "peak_step_Nm",
+                        "inter_peak_N",
+                        "clear_ms",
+                        "reopen_max_abs_deg",
+                    )
+                ],
+                flush=True,
+            )
+    write_json(root / "metrics.json", dict(sorted(results.items())))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--seed", type=int, default=8717308)
+    p.add_argument("--run", default="approach")
+    p.add_argument("--n", type=int, default=4)
+    p.add_argument("--seconds", type=int, default=30)
+    p.add_argument("--jobs", type=int, default=3)
+    p.add_argument("--thumb", type=int, nargs="+", default=(50,))
+    p.add_argument(
+        "--methods",
+        choices=("step", "smooth", "margin", "advance", "early", "ramp", "short"),
+        nargs="+",
+        default=("step", "smooth", "margin"),
+    )
+    p.add_argument(
+        "--policies", choices=("transfer", "brace"), nargs="+", default=("transfer",)
+    )
+    options = p.parse_args()
+    if (
+        options.n < 1
+        or options.seconds < 3
+        or not all(0 <= x <= 100 for x in options.thumb)
+    ):
+        p.error(
+            "Expected positive sample count, duration >= 3 and percentage within 0..100."
+        )
+    main(options)

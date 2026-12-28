@@ -440,6 +440,12 @@ def simulate(c, *, sequence=None, record=None):
                         getattr(c, "feedback_ms", c.ramp_ms or 350),
                         blend=getattr(c, "blend_ms", 0),
                     )
+                    if not c.off and hasattr(sequence, "on_release"):
+                        # Only actual prior setpoints, the new command and local
+                        # encoders are visible at the powered handover.
+                        u, ff = sequence.on_release(
+                            ctl, y, j, commands[i - 1], extra[i - 1], u, ff
+                        )
                     ref[i : i + STEP] = goal[j : j + STEP]
                 # Hold the first command through bus delay at power-up.
                 sl = slice(

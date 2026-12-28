@@ -163,6 +163,16 @@ case "${1:-smoke}" in
                 --seed 8717308 --thumb 0 50 100 --jobs "$workers"
         done
         ;;
+    release-dev)
+        .venv/bin/python -B scripts/glove_unload.py --jobs "$workers" --n 4 --run approach
+        .venv/bin/python -B scripts/glove_unload.py --jobs "$workers" --n 4 --run advance --methods advance
+        ;;
+    release)
+        .venv/bin/python -B scripts/glove_unload.py --jobs "$workers" --n 32 --run release \
+            --seed 16571093 --methods step early ramp advance short --thumb 50
+        .venv/bin/python -B scripts/glove_unload.py --jobs "$workers" --n 12 --run release_sides \
+            --seed 16571093 --methods step advance short --thumb 0 100
+        ;;
     retention)
         for spec in validation validation_tangent extended; do
             count=64
@@ -187,5 +197,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|release-dev|release|hold' >&2; exit 2 ;;
 esac
