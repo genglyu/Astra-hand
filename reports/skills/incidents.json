@@ -1,0 +1,144 @@
+[
+  {
+    "id": "random_coin_09",
+    "state_sha256": "edc64b8c7db08310674c386a7e4b3728ff56c56533fdd24b7bac5313e18e6c1f",
+    "control_sha256": "5eb6000d83a14a3629779a0c37cf47d33c7cb76f4946877971bf60b4fa494f94",
+    "force_sha256": "0f7b056c8b4453d475ea9843cd3ee05eb7a74a29058a5c3c5d3733a9efb2a100",
+    "depth_sha256": "25bd158ee9ed7b813c5dc6b448663b03cbc498a24145592dc0781f24c7b69c43",
+    "min_support_n": 0.40667021446528756,
+    "unsupported_steps": 0,
+    "wrist": [
+      {
+        "stage": "align_left",
+        "ms": 12040,
+        "used_ms": 12140
+      },
+      {
+        "stage": "align_left",
+        "ms": 12100,
+        "used_ms": 12140
+      }
+    ],
+    "events": [
+      {
+        "channel": 6,
+        "contact": [
+          {
+            "body": "left_index_DP",
+            "geom": "piece_055_left_index_elastomer_elastomer_000"
+          },
+          {
+            "body": "token",
+            "geom": "token"
+          }
+        ],
+        "windows_ms": [
+          [
+            11673.375,
+            12140.0
+          ]
+        ],
+        "steps": 3733,
+        "peak_n": 2.2516437666073763,
+        "peak_ms": 11682.75,
+        "peak_depth_mm": 0.11178138014749008,
+        "deepest_ms": 11680.625
+      },
+      {
+        "channel": 3,
+        "contact": [
+          {
+            "body": "right_index_DP",
+            "geom": "piece_019_right_index_DP_hull_000"
+          },
+          {
+            "body": "token",
+            "geom": "token"
+          }
+        ],
+        "windows_ms": [
+          [
+            11763.375,
+            12140.0
+          ]
+        ],
+        "steps": 3013,
+        "peak_n": 0.43146773667006305,
+        "peak_ms": 11816.75,
+        "peak_depth_mm": 0.05321280461695792,
+        "deepest_ms": 11872.75
+      }
+    ]
+  },
+  {
+    "id": "random_coin_10",
+    "state_sha256": "ce69855eefe4afda71c52bbe602851c2fb398e3c2d367deafcb72b5f0717229d",
+    "control_sha256": "c9b6ac810977c134e3093d2cd4e968dfe407598cff3f7941afa14c680e7086dd",
+    "force_sha256": "cec6d82e05c1d96cd3293cdbada6b94e194d022dad3efa93eb3fef8545de991c",
+    "depth_sha256": "b441e93d6c7532e36cb094f4992a0ee355bc57a50404cec279503384aacdbbd8",
+    "min_support_n": 0.3543505477349895,
+    "unsupported_steps": 0,
+    "wrist": [
+      {
+        "stage": "align_left",
+        "ms": 12040,
+        "used_ms": 12140
+      },
+      {
+        "stage": "align_left",
+        "ms": 12100,
+        "used_ms": 12140
+      }
+    ],
+    "events": [
+      {
+        "channel": 6,
+        "contact": [
+          {
+            "body": "left_index_DP",
+            "geom": "piece_055_left_index_elastomer_elastomer_000"
+          },
+          {
+            "body": "token",
+            "geom": "token"
+          }
+        ],
+        "windows_ms": [
+          [
+            11681.0,
+            12140.0
+          ]
+        ],
+        "steps": 3672,
+        "peak_n": 1.4165359140936995,
+        "peak_ms": 11689.625,
+        "peak_depth_mm": 0.1163426570463363,
+        "deepest_ms": 11690.75
+      },
+      {
+        "channel": 3,
+        "contact": [
+          {
+            "body": "right_index_DP",
+            "geom": "piece_019_right_index_DP_hull_000"
+          },
+          {
+            "body": "token",
+            "geom": "token"
+          }
+        ],
+        "windows_ms": [
+          [
+            11776.875,
+            12140.0
+          ]
+        ],
+        "steps": 2905,
+        "peak_n": 0.32016092867458595,
+        "peak_ms": 11935.75,
+        "peak_depth_mm": 0.045849519305571754,
+        "deepest_ms": 11890.625
+      }
+    ]
+  }
+]

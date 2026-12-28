@@ -156,6 +156,9 @@ def stage(rec, ms):
         return "右手接近", "用双腕同一时刻的画面估计右手夹点偏移"
     if ms < t.get("ret_rim", np.inf):
         shift = np.linalg.norm(log["return_shift_mm"])
+        tilt = log.get("tilt", {}).get("applied_deg", 0)
+        if tilt:
+            return "双目校正", f"移动夹点 {shift:.2f} mm，绕估计币心转腕 {tilt:+.2f}°"
         return "双目校正", f"右臂按估计的 {shift:.2f} mm 偏移调整，再看两帧"
     if ms < t.get("ret_open", np.inf):
         return "右手夹边", "检查双腕图像和右手指距，左手继续承重"
@@ -175,6 +178,9 @@ def stage(rec, ms):
     if ms < t.get("demo_open", np.inf):
         if ms >= t.get("demo_settle", np.inf):
             return "复查指距", "保持四指夹紧，等待 150 ms 并重拍"
+        if "left_brake" in log:
+            lead = log["left_brake"]["lead_ms"]
+            return "左手再夹", f"用关节读数预估 {lead:g} ms 后的指距，临近币缘时减力"
         return "左手再夹", "双腕分别观察，左手沿币缘合拢"
     if ms < t.get("demo_show", np.inf):
         return "右手松开", "左手接稳后，再次松开右手"
@@ -191,6 +197,8 @@ def frame(view, ms):
         title = "从桌面取币再回传" if "demo" not in rec.policy else "取币与三次交接"
     put(36, 54, title, 39, face="bold")
     subject = "从桌面取币" if "demo" in rec.policy else "一枚自由硬币"
+    if "left_brake" in rec.policy and rec.policy.get("orient"):
+        subject = "转腕与闭合制动"
     put(404, 60, subject + "    /    连续动力学    /    实速", 24, MUTED)
     put(1564, 58, "T800 PRO   /   2 × WAVE 01    ·    MuJoCo", 22, MUTED, "mono", "rm")
     im.paste(view.image(ms, *angle(rec, ms)), (36, 110))
@@ -333,7 +341,11 @@ def main():
         type=Path,
         help="require a matching physical replay and contact digest",
     )
-    parser.add_argument("--preview", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true")
+    mode.add_argument(
+        "--still-ms", type=int, help="save one exact simulation time as a PNG"
+    )
     args = parser.parse_args()
     if args.out is None:
         name = "handoff" if args.record.stem == "nominal_servo" else args.record.stem
@@ -342,10 +354,15 @@ def main():
     rec = Record(args.record)
     if args.audit:
         rec.verify_audit(args.audit)
+    if args.still_ms is not None and not 0 <= args.still_ms <= rec.times["end"]:
+        parser.error("--still-ms must fall within the recorded trajectory")
     view = Studio(rec)
     view.m.vis.map.znear = 0.013
     view.m.vis.headlight.ambient[:] = [0.40, 0.435, 0.475]
     try:
+        if args.still_ms is not None:
+            frame(view, args.still_ms).save(args.out.with_suffix(".png"))
+            return
         if args.preview:
             samples = sorted(
                 set(
