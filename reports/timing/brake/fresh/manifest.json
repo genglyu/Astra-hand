@@ -1,0 +1,3014 @@
+{
+  "episodes": [
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "5c122ca0f7f3184253c37511b45e2f6232b3baaa6f4a5dfe7ad7ec40eb1fc81d",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "96c0db5b19607e490de17045b4ea4e7bfba5a43e630bc7b973177909bd8fdb30",
+      "spins": 3
+    },
+    {
+      "episode": 2,
+      "filename": "opposite_1_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "019ee09db89817a251e58484aa5db24f3fb57dae15ff5dd38472538086419205",
+      "spins": 1
+    },
+    {
+      "episode": 3,
+      "filename": "opposite_1_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "8be5cd1261917f0b94a4face973dab0c8d66350bce72b7757517ffd8a01ed835",
+      "spins": 1
+    },
+    {
+      "episode": 4,
+      "filename": "opposite_2_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "c4e2fd4b6423cfaf45bc1e415f50fd21a05fbd920f77ede90fc452153e351d69",
+      "spins": 1
+    },
+    {
+      "episode": 5,
+      "filename": "opposite_2_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "d37a779fab5bdf7813c708d3c3afb46c892ecee0d99f54899d705c66ba1cba1f",
+      "spins": 2
+    },
+    {
+      "episode": 6,
+      "filename": "opposite_3_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "993e2bed39a2c4d2dc1e9f75b381961ef0fe443c9a349a5612836e1dff8c8b9a",
+      "spins": 1
+    },
+    {
+      "episode": 7,
+      "filename": "opposite_3_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "0dfbeb949ee46fd4d1e89580e73733a173bd6e9745827ae021a4ee71f046add0",
+      "spins": 2
+    },
+    {
+      "episode": 8,
+      "filename": "opposite_4_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "abd378434c85a7f55a4bb93b8335ede3ecf74c45a0896f0aae238ed0a8276218",
+      "spins": 1
+    },
+    {
+      "episode": 9,
+      "filename": "opposite_4_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "21d7ef96f296ffc1a03ee299111edcb3df58a7b11b0bf01204a0361cc0257542",
+      "spins": 1
+    },
+    {
+      "episode": 10,
+      "filename": "opposite_5_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "02137250b2453c9d83bc9d0aa71ca703ba2611d4a85dcc6e3a1bd1d08b3657b0",
+      "spins": 1
+    },
+    {
+      "episode": 11,
+      "filename": "opposite_5_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "42f439d31f3e5bb4591df8c587f9291b327444e53fcae9e8495b1fce52bdf975",
+      "spins": 2
+    },
+    {
+      "episode": 12,
+      "filename": "opposite_6_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "c603761105d8ea322710250ef8c077db3ded96a7f7412874d12ec207bffc63ae",
+      "spins": 3
+    },
+    {
+      "episode": 13,
+      "filename": "opposite_6_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "290252ec240b5a508559a343a38c703a4944598f4ab59b8762e7941841a22758",
+      "spins": 1
+    },
+    {
+      "episode": 14,
+      "filename": "opposite_7_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "7ed08a852eef6538603cb2a50a45602e317df033062407cb94ba3cdee5770395",
+      "spins": 1
+    },
+    {
+      "episode": 15,
+      "filename": "opposite_7_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "c2abdb57d14516ff40d97190c26e731326e556f2a5e91feac87bc61a6f6649e3",
+      "spins": 1
+    },
+    {
+      "episode": 16,
+      "filename": "opposite_8_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "3d1ba1be90eef2f7ca4a9dd4c937619cfa5d79747f661fed9cec41f10eaf5c01",
+      "spins": 3
+    },
+    {
+      "episode": 17,
+      "filename": "opposite_8_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "45ba6b5bd660a93c7a08331f8501c1e91537d484d614ab54dc3f38a89cb38ab2",
+      "spins": 1
+    },
+    {
+      "episode": 18,
+      "filename": "opposite_9_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "9a86d7b49a227b51bfe9bd10dd40df721e3b98cef967d819da0830e94d8b2e08",
+      "spins": 2
+    },
+    {
+      "episode": 19,
+      "filename": "opposite_9_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "d429216c933517bfba8da7ae089c09631aab6028b9299ea735d4ad9894074b55",
+      "spins": 2
+    },
+    {
+      "episode": 20,
+      "filename": "opposite_10_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "3ac0d50fa62b80ec2a0b19972dd973eff1522bec499159d4a2275df94c7e7728",
+      "spins": 3
+    },
+    {
+      "episode": 21,
+      "filename": "opposite_10_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "fe99a1d693f81fdbecb8b22c4192b686a1aaf31df58d28c47916be8e37b8146b",
+      "spins": 1
+    },
+    {
+      "episode": 22,
+      "filename": "opposite_11_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "7755c8023c39200e8070029e534599beb118842665af37dc1d77ade10949b542",
+      "spins": 1
+    },
+    {
+      "episode": 23,
+      "filename": "opposite_11_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "source_sha256": "d197f306acf6acc22277e9e842790ac074c157f0803469e5282bbada51ca5967",
+      "spins": 1
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "0e28346548705ef6fa57f17aa942b272247cb63c5417336cf78c452105870707",
+      "spins": 3
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "36f31cabcfe82003d4875f7ce02d94eff0bedd782e01e5ff8d2c3d3f333cb92a",
+      "spins": 2
+    },
+    {
+      "episode": 2,
+      "filename": "opposite_1_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "019ee09db89817a251e58484aa5db24f3fb57dae15ff5dd38472538086419205",
+      "spins": 1
+    },
+    {
+      "episode": 3,
+      "filename": "opposite_1_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "67b3274fe2caf974980d51f7462e1a2c309fc629c7e5b0c4d1b21d6bdfad5240",
+      "spins": 2
+    },
+    {
+      "episode": 4,
+      "filename": "opposite_2_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "778c478b9b9a762401d1f64e0ac7fc9b97cb7c63e8403f0166d80ebc35f68ec1",
+      "spins": 2
+    },
+    {
+      "episode": 5,
+      "filename": "opposite_2_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "d37a779fab5bdf7813c708d3c3afb46c892ecee0d99f54899d705c66ba1cba1f",
+      "spins": 2
+    },
+    {
+      "episode": 6,
+      "filename": "opposite_3_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "40bcc84d7bc56e48498c2a6ed44693ddb5f00d83265e85fa46c74642a61391eb",
+      "spins": 3
+    },
+    {
+      "episode": 7,
+      "filename": "opposite_3_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "c076e4fb5adc8f07cbc7b1df992b6988f4a4fa484196d32aaf66cd144b2c4324",
+      "spins": 1
+    },
+    {
+      "episode": 8,
+      "filename": "opposite_4_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "abd378434c85a7f55a4bb93b8335ede3ecf74c45a0896f0aae238ed0a8276218",
+      "spins": 1
+    },
+    {
+      "episode": 9,
+      "filename": "opposite_4_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "a6b79d3e7f1f076a713597b4b1d6a76a5c2989510e26b3a41c296d8dca95f19b",
+      "spins": 2
+    },
+    {
+      "episode": 10,
+      "filename": "opposite_5_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "ba81f0932a6bfc7f71fca62ff804b1ecad5a27bd034b03f32b645baa146ef62a",
+      "spins": 3
+    },
+    {
+      "episode": 11,
+      "filename": "opposite_5_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "2412bfa58ba3178391b98d09d43758090a895852c58847e72af13ece49ff43e6",
+      "spins": 1
+    },
+    {
+      "episode": 12,
+      "filename": "opposite_6_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "d71560c27670395feb998c6a5c8f5b227a5d03a8291fa8a41a5b206f780ef102",
+      "spins": 2
+    },
+    {
+      "episode": 13,
+      "filename": "opposite_6_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "290252ec240b5a508559a343a38c703a4944598f4ab59b8762e7941841a22758",
+      "spins": 1
+    },
+    {
+      "episode": 14,
+      "filename": "opposite_7_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "7ed08a852eef6538603cb2a50a45602e317df033062407cb94ba3cdee5770395",
+      "spins": 1
+    },
+    {
+      "episode": 15,
+      "filename": "opposite_7_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "e7f37bacd987f5ab1000a4ce39ac3b2065b35a508009da9267ac41ac109797af",
+      "spins": 3
+    },
+    {
+      "episode": 16,
+      "filename": "opposite_8_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "2bfe34bcde1741f7760d938c350f7adb30e4dd9d1ea8fa506532f740a9d686e9",
+      "spins": 1
+    },
+    {
+      "episode": 17,
+      "filename": "opposite_8_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "e76b723779f4aaac24714a019fd039e558ad49466dfc79bc13d5ad7d90c0f72f",
+      "spins": 3
+    },
+    {
+      "episode": 18,
+      "filename": "opposite_9_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "ba9bac1b808eca88cb51cc872c9810b61211ab866f4c4a815d2c4941737c956f",
+      "spins": 1
+    },
+    {
+      "episode": 19,
+      "filename": "opposite_9_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "abd05868213f360261fe5dd16c346ca1e32b761265e23f8ec9162f085c60f215",
+      "spins": 3
+    },
+    {
+      "episode": 20,
+      "filename": "opposite_10_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "5856a18aff3d9806f2fe90e7a3d5757d9f5195d38a12c55caa8d1ecc85b5c5a2",
+      "spins": 1
+    },
+    {
+      "episode": 21,
+      "filename": "opposite_10_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "747de69d8095d9a6047c0061328951b82a2fe9f8b3baa16bffa65477eab725e7",
+      "spins": 3
+    },
+    {
+      "episode": 22,
+      "filename": "opposite_11_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/late",
+      "source_sha256": "7755c8023c39200e8070029e534599beb118842665af37dc1d77ade10949b542",
+      "spins": 1
+    },
+    {
+      "episode": 23,
+      "filename": "opposite_11_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/late",
+      "source_sha256": "540db8568a7dc8299a27e890075660a42688910c9358171e138adf475c814147",
+      "spins": 2
+    },
+    {
+      "episode": 0,
+      "filename": "opposite_0_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "b0429651a0cb9a6caef8f6641444b10c0571826c5f9fc35abc6c019443a9f118",
+      "spins": 1
+    },
+    {
+      "episode": 1,
+      "filename": "opposite_0_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "461d728efc90ca1fbc53dbbcbc3ed4dca73971692ee7d3a31ff72de407b08064",
+      "spins": 3
+    },
+    {
+      "episode": 2,
+      "filename": "opposite_1_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "1058739f13cc9695cc546a39589ee67f91e7be800c810dad52e7e2f13d811ab3",
+      "spins": 3
+    },
+    {
+      "episode": 3,
+      "filename": "opposite_1_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "5c3c9c4cd5f0f837a39b3d8d8409687e5ffe57c473a9c31fe8e4fc8ad32c58cb",
+      "spins": 1
+    },
+    {
+      "episode": 4,
+      "filename": "opposite_2_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "51f139acab5cc2bb12aca5a4f74c5006d72150b629161e9763387e6172c32a7d",
+      "spins": 2
+    },
+    {
+      "episode": 5,
+      "filename": "opposite_2_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "79260c2cd39e915bc641b8f40ef0fa672667efb7437577e568ff12aaa903e302",
+      "spins": 3
+    },
+    {
+      "episode": 6,
+      "filename": "opposite_3_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "9027b79a1abfaa9bf15b152f7998812d887b1b1912d2e89902748c07a083c7e0",
+      "spins": 3
+    },
+    {
+      "episode": 7,
+      "filename": "opposite_3_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "8fb2a1148ab104b10370b37bd0a61de8760fd6cb7f8a4cde32f9cb418211d96d",
+      "spins": 3
+    },
+    {
+      "episode": 8,
+      "filename": "opposite_4_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "3c081309856f11ca4b6394b655558db6a6658ee93cc94e690b6170e8ce88657a",
+      "spins": 3
+    },
+    {
+      "episode": 9,
+      "filename": "opposite_4_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "e09cb87c50ca752de4482341b5ce45bd0b8a92015882c2a682af577d382c2e87",
+      "spins": 1
+    },
+    {
+      "episode": 10,
+      "filename": "opposite_5_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "806caa3a948a1d66009e7ff6e9003073561ee230e80648a662c39bad8c8bc74b",
+      "spins": 2
+    },
+    {
+      "episode": 11,
+      "filename": "opposite_5_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "631e8c88ca888ec6635ed0050e95301b2bc24ed7f4490b266af17395d94d091e",
+      "spins": 2
+    },
+    {
+      "episode": 12,
+      "filename": "opposite_6_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "eafaa77bced5a8fe706b9648ddb4fa6205709d52886f80ad27f506d4ca5d6072",
+      "spins": 1
+    },
+    {
+      "episode": 13,
+      "filename": "opposite_6_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "7e9d35c62befad45bc94e00c5e687738a02daac897f34c6ad94fdf6955ebb058",
+      "spins": 2
+    },
+    {
+      "episode": 14,
+      "filename": "opposite_7_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "a573db857645535d0ecbade13db34c1c74a2e4fb52143cf623a47ef3816a1c79",
+      "spins": 3
+    },
+    {
+      "episode": 15,
+      "filename": "opposite_7_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "4fb1d8c3539038fed63f76a9794585df696f7767075ca667c6055bff01ec94ad",
+      "spins": 1
+    },
+    {
+      "episode": 16,
+      "filename": "opposite_8_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "6f77ae398b0dc1d3e98a850740da841eeb8927064d513ba96378fc8d77517903",
+      "spins": 2
+    },
+    {
+      "episode": 17,
+      "filename": "opposite_8_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "2a75fb09cde44d2a64f7b4e91db6576a6d9859af215502d96c44158df9cfa24f",
+      "spins": 1
+    },
+    {
+      "episode": 18,
+      "filename": "opposite_9_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "8594a5960d518b045d964e5153374b24bbeb682d13e9b88ec0dbb7316826fda6",
+      "spins": 2
+    },
+    {
+      "episode": 19,
+      "filename": "opposite_9_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "1e4390cc3e0628b88e2a8221283c0376b84e3362b5f938364f491f8799019b95",
+      "spins": 1
+    },
+    {
+      "episode": 20,
+      "filename": "opposite_10_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "704637dc536d9f4af8591bdcf9e58f2a845b4a87b1b962fca657cb09849574af",
+      "spins": 2
+    },
+    {
+      "episode": 21,
+      "filename": "opposite_10_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "964d8d5cc2cea04566ae9ac910dfe5f44d26e7eb48eb7b8390e54d1476b6e8a1",
+      "spins": 2
+    },
+    {
+      "episode": 22,
+      "filename": "opposite_11_-1.npz",
+      "group": "opposite",
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "source_sha256": "989e31c4e7aef2f97437e771c46f8413d20225ce89253f968c795ef717df2999",
+      "spins": 3
+    },
+    {
+      "episode": 23,
+      "filename": "opposite_11_+1.npz",
+      "group": "opposite",
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "source_sha256": "c3409d422fd6678471cf43ad0b43af95dbcd2073b15615fe5b17de6d98600960",
+      "spins": 2
+    }
+  ],
+  "reference": "287f1d84467e85738bef081a891ed380d693493cae07add66dce28e1b25a652b",
+  "samples": "29f122091bb7cb7d456b9becd5ae13b8b9e57f7735f0e128eaf830c02f07aca1",
+  "windows": [
+    {
+      "brake_load_mrad": [
+        60.92945897204289,
+        75.86017418225522
+      ],
+      "brake_speed": 0.03345020982014313,
+      "end_ms": 10397,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 6957,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        67.992838821945,
+        84.08433415413904
+      ],
+      "brake_speed": 0.03583331334039298,
+      "end_ms": 10397,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 6957,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.133679843891805,
+        77.03116940453168
+      ],
+      "brake_speed": 0.03739037220066373,
+      "end_ms": 13757,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 10397,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.21063791866582,
+        83.80446166361
+      ],
+      "brake_speed": 0.03587897285675202,
+      "end_ms": 17117,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 13757,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.81448525476838,
+        84.36536169188777
+      ],
+      "brake_speed": 0.03611663338810161,
+      "end_ms": 10316,
+      "episode": 2,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 6876,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.30545935915884,
+        71.02589960730387
+      ],
+      "brake_speed": 0.028347019428021248,
+      "end_ms": 10316,
+      "episode": 3,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 6876,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.51571535501234,
+        70.63003064863668
+      ],
+      "brake_speed": 0.025103293391501007,
+      "end_ms": 10314,
+      "episode": 4,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 6874,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.36475540373471,
+        83.37262054769076
+      ],
+      "brake_speed": 0.03550511188632561,
+      "end_ms": 10314,
+      "episode": 5,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 6874,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.474158539003426,
+        84.84391547119323
+      ],
+      "brake_speed": 0.03517972752836111,
+      "end_ms": 13674,
+      "episode": 5,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 10314,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.95677051448135,
+        75.27745290894048
+      ],
+      "brake_speed": 0.02637878647447327,
+      "end_ms": 10411,
+      "episode": 6,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 6971,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.01596290475423,
+        84.76018368850208
+      ],
+      "brake_speed": 0.030197661176526027,
+      "end_ms": 10411,
+      "episode": 7,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 6971,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.09401513466903,
+        84.98372623835873
+      ],
+      "brake_speed": 0.03286728315447344,
+      "end_ms": 13771,
+      "episode": 7,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 10411,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.249077193789056,
+        84.55938965513803
+      ],
+      "brake_speed": 0.03259950212351553,
+      "end_ms": 10654,
+      "episode": 8,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 7214,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        57.74185554492801,
+        72.14111440762905
+      ],
+      "brake_speed": 0.026850634773583956,
+      "end_ms": 10654,
+      "episode": 9,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 7214,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.54425981191432,
+        70.99812757005134
+      ],
+      "brake_speed": 0.03186268657825692,
+      "end_ms": 11221,
+      "episode": 10,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 7781,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.28629146573653,
+        84.65392205528063
+      ],
+      "brake_speed": 0.03215390323477633,
+      "end_ms": 11221,
+      "episode": 11,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.65011642395428,
+        84.78125228162354
+      ],
+      "brake_speed": 0.03457905649450211,
+      "end_ms": 14581,
+      "episode": 11,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 11221,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.690853461849606,
+        74.77051003797239
+      ],
+      "brake_speed": 0.03316080737504121,
+      "end_ms": 10650,
+      "episode": 12,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 7210,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.7440317506694,
+        75.17701670599699
+      ],
+      "brake_speed": 0.029643124709250925,
+      "end_ms": 14010,
+      "episode": 12,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 10650,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.72154261103359,
+        73.56624995213636
+      ],
+      "brake_speed": 0.029464005107604996,
+      "end_ms": 17370,
+      "episode": 12,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 14010,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.79401873335003,
+        84.57980330015751
+      ],
+      "brake_speed": 0.03636742261258798,
+      "end_ms": 10650,
+      "episode": 13,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 7210,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.56359421190091,
+        84.74150261238401
+      ],
+      "brake_speed": 0.03602272667351731,
+      "end_ms": 10644,
+      "episode": 14,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 7204,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.937837983371736,
+        70.40973264428537
+      ],
+      "brake_speed": 0.02506531228845547,
+      "end_ms": 10644,
+      "episode": 15,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 7204,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        67.5492090035682,
+        84.26624069645771
+      ],
+      "brake_speed": 0.04054756381207587,
+      "end_ms": 18451,
+      "episode": 16,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 15011,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.7468520747787,
+        77.27169455182518
+      ],
+      "brake_speed": 0.03584447262999821,
+      "end_ms": 21811,
+      "episode": 16,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 18451,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.07262352515792,
+        81.25746450773197
+      ],
+      "brake_speed": 0.03703098423505307,
+      "end_ms": 25171,
+      "episode": 16,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 21811,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.167513867353335,
+        76.32970844506787
+      ],
+      "brake_speed": 0.033167523127636316,
+      "end_ms": 18474,
+      "episode": 17,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 15034,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.3300769449449,
+        84.32726453029865
+      ],
+      "brake_speed": 0.031783575318981926,
+      "end_ms": 11720,
+      "episode": 18,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 8280,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.02082301228774,
+        85.32081714704567
+      ],
+      "brake_speed": 0.03174617605733335,
+      "end_ms": 15080,
+      "episode": 18,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 11720,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.72039307092204,
+        76.8589624427058
+      ],
+      "brake_speed": 0.03230299347281615,
+      "end_ms": 11720,
+      "episode": 19,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 8280,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.561378456310564,
+        75.28411679296366
+      ],
+      "brake_speed": 0.03116161585739912,
+      "end_ms": 15080,
+      "episode": 19,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 11720,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.24568702809882,
+        82.2845337446073
+      ],
+      "brake_speed": 0.029369895731444665,
+      "end_ms": 18518,
+      "episode": 20,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 15078,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        70.73976366804146,
+        83.60084755734728
+      ],
+      "brake_speed": 0.04707818873645654,
+      "end_ms": 21878,
+      "episode": 20,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 18518,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.99942829747621,
+        84.81927843795508
+      ],
+      "brake_speed": 0.03444528590865875,
+      "end_ms": 25238,
+      "episode": 20,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 21878,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.01321265982563,
+        75.2271316366451
+      ],
+      "brake_speed": 0.03134442935857991,
+      "end_ms": 18533,
+      "episode": 21,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 15093,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.590349968871514,
+        84.21922548519159
+      ],
+      "brake_speed": 0.03578541683930977,
+      "end_ms": 10655,
+      "episode": 22,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/ontime",
+      "t": 7215,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.25207499811817,
+        74.60586365138336
+      ],
+      "brake_speed": 0.02657005351599565,
+      "end_ms": 10655,
+      "episode": 23,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/ontime",
+      "t": 7215,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        -3.3457053805093784,
+        4.051950346690458
+      ],
+      "brake_speed": 0.010777843187357534,
+      "end_ms": 10397,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 0,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 6957,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        67.94558304678289,
+        84.03268161866164
+      ],
+      "brake_speed": 0.034033810404765046,
+      "end_ms": 30270,
+      "episode": 0,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 26830,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.73001293772477,
+        84.42644674422353
+      ],
+      "brake_speed": 0.036774822359931826,
+      "end_ms": 33630,
+      "episode": 0,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 30270,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.595233825703865,
+        84.2789520075698
+      ],
+      "brake_speed": 0.03595931008845504,
+      "end_ms": 10397,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 6957,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.99037050375428,
+        85.64171600430912
+      ],
+      "brake_speed": 0.02985239791050086,
+      "end_ms": 13757,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 10397,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.81448525476838,
+        84.36536169188777
+      ],
+      "brake_speed": 0.03611663338810161,
+      "end_ms": 10316,
+      "episode": 2,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 6876,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        -3.0586717106566765,
+        4.151613064248164
+      ],
+      "brake_speed": 0.010971642770009189,
+      "end_ms": 10316,
+      "episode": 3,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 6876,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.04770816476756,
+        84.46165715333748
+      ],
+      "brake_speed": 0.03530117486650609,
+      "end_ms": 23054,
+      "episode": 3,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 19614,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        -3.2078190141933294,
+        4.115886457029311
+      ],
+      "brake_speed": 0.010746070172556663,
+      "end_ms": 10314,
+      "episode": 4,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 6874,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.59206566300317,
+        84.45028853275853
+      ],
+      "brake_speed": 0.035937446721867376,
+      "end_ms": 23033,
+      "episode": 4,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 19593,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.36475540373471,
+        83.37262054769076
+      ],
+      "brake_speed": 0.03550511188632561,
+      "end_ms": 10314,
+      "episode": 5,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 6874,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.474158539003426,
+        84.84391547119323
+      ],
+      "brake_speed": 0.03517972752836111,
+      "end_ms": 13674,
+      "episode": 5,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 10314,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        -3.0889706598656965,
+        4.639604339547465
+      ],
+      "brake_speed": 0.010791532426185803,
+      "end_ms": 10411,
+      "episode": 6,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 6971,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        68.2799237835004,
+        83.66028401474394
+      ],
+      "brake_speed": 0.03648282313857947,
+      "end_ms": 23246,
+      "episode": 6,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 19806,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.086297029454784,
+        81.5876459843059
+      ],
+      "brake_speed": 0.030672616736976868,
+      "end_ms": 26606,
+      "episode": 6,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 23246,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.79959561357032,
+        85.11870416241752
+      ],
+      "brake_speed": 0.035790878378423575,
+      "end_ms": 10411,
+      "episode": 7,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 6971,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.249077193789056,
+        84.55938965513803
+      ],
+      "brake_speed": 0.03259950212351553,
+      "end_ms": 10654,
+      "episode": 8,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 7214,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        40.528271632132686,
+        46.59772609914715
+      ],
+      "brake_speed": 0.020102733427003236,
+      "end_ms": 10654,
+      "episode": 9,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 7214,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        20.588162426912163,
+        25.720728131145385
+      ],
+      "brake_speed": 0.013032888125188635,
+      "end_ms": 14014,
+      "episode": 9,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 10654,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.62025903103028,
+        81.45247502252245
+      ],
+      "brake_speed": 0.02666172107298996,
+      "end_ms": 11221,
+      "episode": 10,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.254735197220256,
+        85.36281143529185
+      ],
+      "brake_speed": 0.04171934270298512,
+      "end_ms": 14581,
+      "episode": 10,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 11221,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.78198927344314,
+        85.9671413614895
+      ],
+      "brake_speed": 0.03218614226150829,
+      "end_ms": 17941,
+      "episode": 10,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 14581,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.973841516213994,
+        84.95602451613668
+      ],
+      "brake_speed": 0.03622681855252779,
+      "end_ms": 11221,
+      "episode": 11,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 7781,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.67856945576178,
+        76.50663240754575
+      ],
+      "brake_speed": 0.032598345574748916,
+      "end_ms": 10650,
+      "episode": 12,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 7210,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.36294980737713,
+        75.04081069624148
+      ],
+      "brake_speed": 0.027994927271583762,
+      "end_ms": 14010,
+      "episode": 12,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 10650,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.79401873335003,
+        84.57980330015751
+      ],
+      "brake_speed": 0.03636742261258798,
+      "end_ms": 10650,
+      "episode": 13,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 7210,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.56359421190091,
+        84.74150261238401
+      ],
+      "brake_speed": 0.03602272667351731,
+      "end_ms": 10644,
+      "episode": 14,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 7204,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.507491603248624,
+        82.97331785787377
+      ],
+      "brake_speed": 0.03421804192510676,
+      "end_ms": 10644,
+      "episode": 15,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 7204,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.456032838506594,
+        85.48235630246533
+      ],
+      "brake_speed": 0.03011900457997027,
+      "end_ms": 14004,
+      "episode": 15,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 10644,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.73458953877505,
+        86.28567846039495
+      ],
+      "brake_speed": 0.03225580254851911,
+      "end_ms": 17364,
+      "episode": 15,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 14004,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.4126748882331,
+        84.72677124662462
+      ],
+      "brake_speed": 0.03603855098965854,
+      "end_ms": 18451,
+      "episode": 16,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 15011,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        50.601654476600324,
+        63.83430091894518
+      ],
+      "brake_speed": 0.1095797730053892,
+      "end_ms": 18474,
+      "episode": 17,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 15034,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        52.298344272468064,
+        60.718228935460694
+      ],
+      "brake_speed": 0.03114952429465815,
+      "end_ms": 21834,
+      "episode": 17,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 18474,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.49523649612789,
+        63.61414822272589
+      ],
+      "brake_speed": 0.021149304200142067,
+      "end_ms": 25194,
+      "episode": 17,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 21834,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.1393171328401,
+        84.42840347072736
+      ],
+      "brake_speed": 0.03542404327686242,
+      "end_ms": 11720,
+      "episode": 18,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 8280,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.09880621701196,
+        70.81880185510569
+      ],
+      "brake_speed": 0.024937757401181405,
+      "end_ms": 11720,
+      "episode": 19,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 8280,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        54.99124182016798,
+        70.10931715407207
+      ],
+      "brake_speed": 0.04649235609699151,
+      "end_ms": 15080,
+      "episode": 19,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 11720,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        56.37942011546554,
+        70.54372836842417
+      ],
+      "brake_speed": 0.026834453894127898,
+      "end_ms": 18440,
+      "episode": 19,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 15080,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.8148880195272,
+        84.4076502426534
+      ],
+      "brake_speed": 0.035058935634502734,
+      "end_ms": 18518,
+      "episode": 20,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 15078,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        40.52997765304214,
+        51.73369870267361
+      ],
+      "brake_speed": 0.05978884437575402,
+      "end_ms": 18533,
+      "episode": 21,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 15093,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        -2.9069499126676868,
+        4.2513146838632325
+      ],
+      "brake_speed": 0.010782002309721433,
+      "end_ms": 21893,
+      "episode": 21,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 18533,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.79675469532105,
+        84.90224841159436
+      ],
+      "brake_speed": 0.03564893889073588,
+      "end_ms": 34696,
+      "episode": 21,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 31256,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.590349968871514,
+        84.21922548519159
+      ],
+      "brake_speed": 0.03578541683930977,
+      "end_ms": 10655,
+      "episode": 22,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/late",
+      "t": 7215,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        -3.3162770335455494,
+        4.0017018530942545
+      ],
+      "brake_speed": 0.010698402671576809,
+      "end_ms": 10655,
+      "episode": 23,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 80,
+      "retained": false,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 7215,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        58.96903446060929,
+        75.0280971981682
+      ],
+      "brake_speed": 0.028172444076354292,
+      "end_ms": 24213,
+      "episode": 23,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 80,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/late",
+      "t": 20773,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.360563876694215,
+        74.33060875766927
+      ],
+      "brake_speed": 0.026985708962770957,
+      "end_ms": 10437,
+      "episode": 0,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 0,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 6957,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.20625931780319,
+        82.16089268438078
+      ],
+      "brake_speed": 0.03604070663870017,
+      "end_ms": 10437,
+      "episode": 1,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 6957,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.877372152191484,
+        85.20945178837655
+      ],
+      "brake_speed": 0.037255822498185175,
+      "end_ms": 13797,
+      "episode": 1,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 10437,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.424497829282444,
+        85.27774174926317
+      ],
+      "brake_speed": 0.04495146785465882,
+      "end_ms": 17157,
+      "episode": 1,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 0,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 13797,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        65.52956787658573,
+        80.72329023498546
+      ],
+      "brake_speed": 0.06765390964828423,
+      "end_ms": 10356,
+      "episode": 2,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 6876,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        64.09866882842589,
+        84.28009096615574
+      ],
+      "brake_speed": 0.03629826045452802,
+      "end_ms": 13716,
+      "episode": 2,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10356,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.80446754895966,
+        84.55953396427654
+      ],
+      "brake_speed": 0.03447238136485826,
+      "end_ms": 17076,
+      "episode": 2,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 13716,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        55.7470780030466,
+        69.90676035823031
+      ],
+      "brake_speed": 0.02573081246609401,
+      "end_ms": 10356,
+      "episode": 3,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 6876,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        56.53138705093377,
+        70.99718104042954
+      ],
+      "brake_speed": 0.025525484386609495,
+      "end_ms": 10354,
+      "episode": 4,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 6874,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.38877344194874,
+        75.75958360948881
+      ],
+      "brake_speed": 0.05257584348939934,
+      "end_ms": 13714,
+      "episode": 4,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10354,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        68.62512783910454,
+        82.42682880474317
+      ],
+      "brake_speed": 0.03430943345320439,
+      "end_ms": 10354,
+      "episode": 5,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 6874,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        67.02703270172735,
+        81.65904841234894
+      ],
+      "brake_speed": 0.03347599635973831,
+      "end_ms": 13714,
+      "episode": 5,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 10354,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.71545028528994,
+        85.43860921380012
+      ],
+      "brake_speed": 0.03162126839885449,
+      "end_ms": 17074,
+      "episode": 5,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 13714,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.76961185651304,
+        71.39704850007398
+      ],
+      "brake_speed": 0.02426733613358039,
+      "end_ms": 10451,
+      "episode": 6,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 6971,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        55.928567220599746,
+        71.43831033657158
+      ],
+      "brake_speed": 0.02790166614530449,
+      "end_ms": 13811,
+      "episode": 6,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10451,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.47759120627386,
+        76.63460195998779
+      ],
+      "brake_speed": 0.035410974230590246,
+      "end_ms": 17171,
+      "episode": 6,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 13811,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.83066056804484,
+        83.68186877034967
+      ],
+      "brake_speed": 0.03458802495344212,
+      "end_ms": 10451,
+      "episode": 7,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 6971,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.655211695443555,
+        85.36138444513345
+      ],
+      "brake_speed": 0.03761208596372627,
+      "end_ms": 13811,
+      "episode": 7,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 10451,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.54759782713751,
+        86.21511189374236
+      ],
+      "brake_speed": 0.031232695421066856,
+      "end_ms": 17171,
+      "episode": 7,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 13811,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        67.77831135396131,
+        82.95361355298189
+      ],
+      "brake_speed": 0.12894121023505478,
+      "end_ms": 10694,
+      "episode": 8,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 7214,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        66.48781629884554,
+        76.09479462013807
+      ],
+      "brake_speed": 0.03539245575456589,
+      "end_ms": 14054,
+      "episode": 8,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10694,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.584984639092845,
+        81.6319939052005
+      ],
+      "brake_speed": 0.03731168112312447,
+      "end_ms": 17414,
+      "episode": 8,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 14054,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        59.624715699522426,
+        75.45788250026395
+      ],
+      "brake_speed": 0.029490834227298812,
+      "end_ms": 10694,
+      "episode": 9,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 7214,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        58.42153776772158,
+        71.29564016357793
+      ],
+      "brake_speed": 0.034750964281530614,
+      "end_ms": 11261,
+      "episode": 10,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.24826411753457,
+        72.88057315748789
+      ],
+      "brake_speed": 0.03067190765736393,
+      "end_ms": 14621,
+      "episode": 10,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 11261,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.25612134765333,
+        83.88763002704962
+      ],
+      "brake_speed": 0.03469138814725961,
+      "end_ms": 11261,
+      "episode": 11,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 7781,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.36034899914259,
+        86.27228016469493
+      ],
+      "brake_speed": 0.02920248480327192,
+      "end_ms": 14621,
+      "episode": 11,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 11261,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        62.677889339797396,
+        75.7989779498248
+      ],
+      "brake_speed": 0.045771385911676704,
+      "end_ms": 10690,
+      "episode": 12,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 7210,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.37821949478989,
+        74.40612275985292
+      ],
+      "brake_speed": 0.03821234274569526,
+      "end_ms": 10690,
+      "episode": 13,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 7210,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.59416227590552,
+        75.93401416280405
+      ],
+      "brake_speed": 0.0338371976477075,
+      "end_ms": 14050,
+      "episode": 13,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 10690,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.43654806880248,
+        83.51181797195173
+      ],
+      "brake_speed": 0.03505731593149357,
+      "end_ms": 10684,
+      "episode": 14,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 7204,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.95565935903838,
+        85.80563477117724
+      ],
+      "brake_speed": 0.03058475176107039,
+      "end_ms": 14044,
+      "episode": 14,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10684,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.079244463448624,
+        87.20226104813102
+      ],
+      "brake_speed": 0.029700394959928402,
+      "end_ms": 17404,
+      "episode": 14,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 14044,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        57.78639345347707,
+        72.57837048555251
+      ],
+      "brake_speed": 0.027928911414571655,
+      "end_ms": 10684,
+      "episode": 15,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 7204,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.11607933321697,
+        84.8078579054246
+      ],
+      "brake_speed": 0.03273975114910872,
+      "end_ms": 18491,
+      "episode": 16,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 15011,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.94622884153811,
+        85.77034722001115
+      ],
+      "brake_speed": 0.03802437711489017,
+      "end_ms": 21851,
+      "episode": 16,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 18491,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        61.31068487759857,
+        76.1816220306472
+      ],
+      "brake_speed": 0.034282756341317666,
+      "end_ms": 18514,
+      "episode": 17,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 15034,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.55982933986141,
+        81.6396505817093
+      ],
+      "brake_speed": 0.03483650782761368,
+      "end_ms": 11760,
+      "episode": 18,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 8280,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.728653851164275,
+        85.24730533080266
+      ],
+      "brake_speed": 0.038126983173084814,
+      "end_ms": 15120,
+      "episode": 18,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 11760,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        60.48335870193891,
+        75.40905265972924
+      ],
+      "brake_speed": 0.03278205234917315,
+      "end_ms": 11760,
+      "episode": 19,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 8280,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.09789845639014,
+        84.41856674642968
+      ],
+      "brake_speed": 0.030094012808238202,
+      "end_ms": 18558,
+      "episode": 20,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 15078,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.071596482610154,
+        85.802936174835
+      ],
+      "brake_speed": 0.03138489824145611,
+      "end_ms": 21918,
+      "episode": 20,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 18558,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        64.32341214956233,
+        74.47915280952417
+      ],
+      "brake_speed": 0.0589233735540222,
+      "end_ms": 18573,
+      "episode": 21,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 15093,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        60.703409676933994,
+        76.16446277883021
+      ],
+      "brake_speed": 0.034317589682912694,
+      "end_ms": 21933,
+      "episode": 21,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 18573,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        63.82218344539009,
+        81.9271168598072
+      ],
+      "brake_speed": 0.032343409761536365,
+      "end_ms": 10695,
+      "episode": 22,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 7215,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.89084935246078,
+        84.7184801204032
+      ],
+      "brake_speed": 0.028931819050420672,
+      "end_ms": 14055,
+      "episode": 22,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 10695,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        63.0520727386794,
+        85.93241262045761
+      ],
+      "brake_speed": 0.03303642262272248,
+      "end_ms": 17415,
+      "episode": 22,
+      "group": "opposite",
+      "number": 3,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": -1,
+      "source": "hold/independent/hold",
+      "t": 14055,
+      "visual": true
+    },
+    {
+      "brake_load_mrad": [
+        59.315950329804025,
+        75.1805411589588
+      ],
+      "brake_speed": 0.030105920604527936,
+      "end_ms": 10695,
+      "episode": 23,
+      "group": "opposite",
+      "number": 1,
+      "probe_ms": 120,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 7215,
+      "visual": false
+    },
+    {
+      "brake_load_mrad": [
+        62.844388614825235,
+        73.19829477539544
+      ],
+      "brake_speed": 0.04528146287724644,
+      "end_ms": 14055,
+      "episode": 23,
+      "group": "opposite",
+      "number": 2,
+      "probe_ms": 0,
+      "retained": true,
+      "side": 1,
+      "sign": 1,
+      "source": "hold/independent/hold",
+      "t": 10695,
+      "visual": true
+    }
+  ]
+}

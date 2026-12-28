@@ -59,6 +59,13 @@ def commands(track, root, out):
                 [
                     [PY, "-B", "research/clock_report.py"],
                     [PY, "-B", "research/camera_deadline.py"],
+                    [PY, "-B", "research/brake_test.py"],
+                    [PY, "-B", "research/brake_report.py"],
+                    [PY, "-B", "research/brake_report.py", "--others"],
+                    [PY, "-B", "research/brake_report.py", "--stress"],
+                    [PY, "-B", "research/brake_tail.py"],
+                    [PY, "-B", "research/brake_outcomes.py"],
+                    [PY, "-B", "research/brake_outcomes.py", "--fresh"],
                 ]
             )
         return checks

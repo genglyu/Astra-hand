@@ -24,3 +24,58 @@
 - 保留夹持要求、11 点窗口、0.28 rad/s 和上文的三倍噪声缓冲区。在原本由缓冲区判为通过时，再取**最后一拍**九轴 11 点拟合速度的绝对最大值。该值若加上相同缓冲后达到速限，降为暂缓。不会因最后一拍较慢而撤销此前的超限。和原判据比较，记录每个追加暂缓及剩下的误判。全程不提前读帧，也不等待新数据。
 - 44 场针对性复跑和之前的 24、118 场只用于查因和代价比较。另取同外观反配重的新 12 对、共 24 场桌面出发的独立起姿，各比较准时、迟到立即行动和迟到后继续保持 40 ms。共 72 场，场景文件和选取方式同[保持实验](pen/HOLD.md)。这些场景没有故意放大制动速度。若没有高速制动，结果只能估计额外暂缓，不能给出漏检率。
 - 另做独立的短促加速探针。仅合成一根末端关节的角度序列，其余八轴静止。先保持，再从静止匀加速，前 3 ms 达到设定速率后匀速至窗口终点。持续 3、5、7、9、12、20、40 ms，峰值 0.18、0.28、0.32、0.50 rad/s，另测完全静止。角度取连续速度的积分。时长从开始加速到最后一个采样点计，每格 512 组独立高斯测角误差，每轴每拍 0.00036 rad，种子 6281493。逐次报告真实 40 ms 速度统计、两种门槛的通过、暂缓和拒绝数。使用与实测制动相同的程序复核选定噪声样本。该试验只检查观测极限，不表示物体运动或抓持成功。
+
+## 结果
+
+**仅用角度估速会漏掉末尾几毫秒的突变。速度门槛本身也不能替代对笔的观测。** 原控制器未被替换。下表的对照是原始无噪声关节速度和原有夹持判据。各段都在同一条真实执行过的仿真轨迹上比较，不能由这些读数推出新控制器能完成多少场。各列分别为段数。
+
+| 样本 | 运动段 | 真实速度超限 | 11 点估速误放行 | 三倍噪声缓冲后暂缓 / 漏判 | 再看末拍后暂缓 / 漏判 |
+|---|---:|---:|---:|---:|---:|
+| [原 24 场](../reports/timing/brake/decisions.csv) | 49 | 0 | 0 | 1 / 0 | 1 / 0 |
+| [其余 118 场](../reports/timing/brake/others/decisions.csv) | 291 | 1 | 1 | 2 / 0 | 2 / 0 |
+| [针对性复跑 44 场](../reports/timing/brake/stress/decisions.csv) | 90 | 18 | 7 | 10 / 2 | 11 / 1 |
+| [另 12 对起姿，各三种时序](../reports/timing/brake/fresh/terminal.csv) | 131 | 0 | 0 | 0 / 0 | 0 / 0 |
+
+在原 49 段中，相邻两点差分全部误拒，5 点拟合误拒 27 段。21 点窗口虽然进一步降噪，针对性复跑时却漏判了 14 次超限，11 点漏判 7 次。其中 3 次原有视觉评估也给出许可。加上缓冲后，剩余两个高速误判都没有获得视觉许可。最初两批各有 1 段原本两项都通过的结束意见被暂缓。新 72 场三组各有 37、45、49 段，没有一段速度超限，因此无从估算灵敏度。
+
+[针对性复跑的完整对照](../reports/timing/brake/stress/replication.csv)中，原有速度拒绝的 22 场里 18 场重现了超限，10 场的每一段制动信号都相同。相反配重的 22 场无一超限，17 场信号都相同。新采的 44 场含 1 场没有转笔。逐场从初态按电机指令重新积分共 789,027 ms，已记录广义位置、速度、力矩、支撑、接触等的最大绝对差为零。[原始记录的散列和重放结果](../reports/timing/brake/stress/audit.json)
+
+### 两段未被缓冲拦住的加速
+
+从[末拍记录](../reports/timing/brake/stress/terminal.csv)可核对 `slow` 的第 280 场第二次和 `response/adaptive` 的第 156 场第一次。两次小指第 17 轴的目标角在最后 20 ms 都未改变。90 分位真实值为 0.490、0.284 rad/s，11 点估速得到 0.132、0.091。最后一拍的单次估速提高到 0.326、0.153，后者仍未达到追加暂缓线。两段的实际末拍绝对峰值分别为 0.504、0.303。
+
+[独立短加速试验](../reports/timing/brake/acceleration.csv)中，按真实速度 90 分位判断应当拒绝的 7,680 条，追加末拍检查前后仍被放行的有 3,088 条和 619 条。加速持续 7 ms、峰值正好 0.28 rad/s 的 512 条里仍漏掉 361 条，持续 9 ms 时漏掉 29 条。完全静止的 512 条均通过。真实峰值 0.18、持续 12 ms 时，暂缓从 9 条升至 264 条。提高警惕也会拖慢响应，合成条件的比例不代表在任务中出现的概率。
+
+### 物体有没有稳住
+
+[事后对照](../reports/timing/brake/stress/outcomes.csv)按原评分规则单列笔的制动半径、终点圈数、末 500 ms 质心变化范围、角度漂移和支撑。18 段超限时速度绝对峰值都出现在第 17 轴，其中笔的制动合格 12 段，连同五圈动作一起合格 5 段，截至该刻未违规的有 4 段。原持笔判据通过的 64 段中，笔的制动合格 41 段，动作也合格 30 段，截至当时未违规 23 段。第 156 场违反的是第三圈半径等条件，笔末 500 ms 质心跨度只有 0.654 mm。新[72 场物体记录](../reports/timing/brake/fresh/outcomes.csv)也保留所有先前失败。这里单段的统计不扣除之前已分叉的影子决策，不据此声称额外成功。
+
+## 复核
+
+以下步骤只需项目的 Python 与 NumPy。估速程序只使用 `samples.npz` 中的带噪角度和先前电机请求，速度真值单列为 `reference.npz`。两组采样使用 `manifest.json` 逐项对应原始包和时刻。停止条件只用于复算，没有改动原评测。完整归档和电机重放需额外的 MuJoCo、整机模型和采集文件。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -B research/brake_test.py
+.venv/bin/python -B research/brake_report.py
+.venv/bin/python -B research/brake_report.py --others
+.venv/bin/python -B research/brake_report.py --stress
+.venv/bin/python -B research/brake_tail.py
+.venv/bin/python -B research/brake_outcomes.py
+.venv/bin/python -B research/brake_outcomes.py --fresh
+```
+
+重新采集时把 `--out` 指向独立目录。冻结的 44 场使用 NVIDIA EGL。换渲染器可能改变联动的物理轨迹和结果。下列命令把采集及新生成的表单独保留。
+
+```bash
+set -e
+dst=$(mktemp -d)
+mkdir -p "$dst/published"
+cp reports/timing/brake/stress.json "$dst/published/"
+MUJOCO_GL=egl __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
+  .venv/bin/python -B research/brake_stress.py --run --audit --out "$dst/replay"
+.venv/bin/python -B research/brake_report.py --extract "$dst/replay" --dir "$dst/published" --stress --write
+.venv/bin/python -B research/brake_outcomes.py --extract "$dst/replay" --dir "$dst/published"
+```
+
+保留了 `outputs/v5` 的归档时，可分别给 `brake_report.py` 传入 `--extract outputs/v5 --write --dir "$dst/published"` 和同样参数加 `--others`。再用 `brake_tail.py --extract-fresh outputs/v5 --write --dir "$dst/published"` 与 `brake_outcomes.py --fresh --extract outputs/v5 --dir "$dst/published"` 生成独立组。
