@@ -6,6 +6,14 @@ import json
 from pathlib import Path
 
 BACKENDS = ("mesa", "nvidia")
+TURN = (
+    "grips/nominal",
+    "grips/random",
+    "corner_spin/base",
+    "corner_spin/guard",
+    "probe/default",
+    "probe/fused",
+)
 RUNS = (
     "desk",
     "stop",
@@ -23,11 +31,13 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def compare(root):
+def compare(root, turn=False):
     if not __debug__:
         raise RuntimeError("Pixel checks require assertions")
-    doc = {k: read(root / "pixels" / (k + ".json")) for k in BACKENDS}
-    assert all(set(item["cases"]) == set(RUNS) for item in doc.values())
+    folder = root / "pixels/turn" if turn else root / "pixels"
+    studies = TURN if turn else RUNS
+    doc = {k: read(folder / (k + ".json")) for k in BACKENDS}
+    assert all(set(item["cases"]) == set(studies) for item in doc.values())
     assert "Mesa" in doc["mesa"]["opengl"][0]
     assert "NVIDIA" in doc["nvidia"]["opengl"][0]
     result = {
@@ -36,20 +46,18 @@ def compare(root):
         "nonidentical_after_counterweight_reversal": 0,
         "opengl": {k: v["opengl"] for k, v in doc.items()},
         "source_sha256": {
-            k: hashlib.sha256(
-                (root / "pixels" / (k + ".json")).read_bytes()
-            ).hexdigest()
+            k: hashlib.sha256((folder / (k + ".json")).read_bytes()).hexdigest()
             for k in BACKENDS
         },
         "runs": {},
     }
-    for name in RUNS:
+    for name in studies:
         audit = read(root / name / "audit.json")
         hashes = {r["archive"]: r["sha256"] for r in audit["cases"]}
         result["archives"] += len(hashes)
         arms = {k: v["cases"][name] for k, v in doc.items()}
         assert all(set(arm) == set(hashes) for arm in arms.values())
-        views = ["table"] + (["near"] if name in ("desk", "stop") else [])
+        views = ["table"] + (["near"] if turn or name in ("desk", "stop") else [])
         out = {}
         for view in views:
             exact = {k: 0 for k in BACKENDS}
@@ -91,9 +99,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path("outputs/v5"))
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--turn", action="store_true")
     a = ap.parse_args()
-    result = compare(a.root)
-    path = a.out or a.root / "pixels" / "summary.json"
+    result = compare(a.root, a.turn)
+    folder = a.root / "pixels/turn" if a.turn else a.root / "pixels"
+    path = a.out or folder / "summary.json"
     path.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     for run, views in result["runs"].items():
         for camera, m in views.items():

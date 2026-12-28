@@ -1,0 +1,191 @@
+{
+  "archives": 24,
+  "exposures_per_renderer": 48,
+  "nonidentical_after_counterweight_reversal": 0,
+  "opengl": {
+    "mesa": [
+      "Mesa",
+      "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3"
+    ],
+    "nvidia": [
+      "NVIDIA Corporation",
+      "NVIDIA GeForce RTX 5090/PCIe/SSE2",
+      "4.6.0 NVIDIA 595.112.07"
+    ]
+  },
+  "source_sha256": {
+    "mesa": "69805615565c9ef1fbadbf5853c3d5bae05a158dabeac6205b2d54efa31e9417",
+    "nvidia": "7a26dd982ea54ff28e623c829a0f0223f91671c3fbe6082db9a69fcd9ff5c2d0"
+  },
+  "runs": {
+    "grips/nominal": {
+      "table": {
+        "n": 4,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 4
+        },
+        "matches_one_renderer": 4,
+        "max_channel_mae": {
+          "mesa": 0.2859781053331163,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 8
+      },
+      "near": {
+        "n": 4,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 4
+        },
+        "matches_one_renderer": 4,
+        "max_channel_mae": {
+          "mesa": 0.6834490740740741,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 8
+      }
+    },
+    "grips/random": {
+      "table": {
+        "n": 4,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 4
+        },
+        "matches_one_renderer": 4,
+        "max_channel_mae": {
+          "mesa": 0.2859781053331163,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 8
+      },
+      "near": {
+        "n": 4,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 4
+        },
+        "matches_one_renderer": 4,
+        "max_channel_mae": {
+          "mesa": 0.7000443672839506,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 8
+      }
+    },
+    "corner_spin/base": {
+      "table": {
+        "n": 2,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 2
+        },
+        "matches_one_renderer": 2,
+        "max_channel_mae": {
+          "mesa": 0.2855040232340495,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 4
+      },
+      "near": {
+        "n": 2,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 2
+        },
+        "matches_one_renderer": 2,
+        "max_channel_mae": {
+          "mesa": 0.6705787037037036,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 4
+      }
+    },
+    "corner_spin/guard": {
+      "table": {
+        "n": 2,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 2
+        },
+        "matches_one_renderer": 2,
+        "max_channel_mae": {
+          "mesa": 0.2855040232340495,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 4
+      },
+      "near": {
+        "n": 2,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 2
+        },
+        "matches_one_renderer": 2,
+        "max_channel_mae": {
+          "mesa": 0.6650405092592593,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 4
+      }
+    },
+    "probe/default": {
+      "table": {
+        "n": 6,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 6
+        },
+        "matches_one_renderer": 6,
+        "max_channel_mae": {
+          "mesa": 0.2875393761528863,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 12
+      },
+      "near": {
+        "n": 6,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 6
+        },
+        "matches_one_renderer": 6,
+        "max_channel_mae": {
+          "mesa": 0.6835532407407408,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 12
+      }
+    },
+    "probe/fused": {
+      "table": {
+        "n": 6,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 6
+        },
+        "matches_one_renderer": 6,
+        "max_channel_mae": {
+          "mesa": 0.2875393761528863,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 12
+      },
+      "near": {
+        "n": 6,
+        "exact_archived_rgb": {
+          "mesa": 0,
+          "nvidia": 6
+        },
+        "matches_one_renderer": 6,
+        "max_channel_mae": {
+          "mesa": 0.6835532407407408,
+          "nvidia": 0.0
+        },
+        "same_pose_ballast_tests": 12
+      }
+    }
+  }
+}
