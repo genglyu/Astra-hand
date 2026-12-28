@@ -1,0 +1,20 @@
+{
+  "block": "concurrent",
+  "increments": [
+    5,
+    20,
+    20,
+    5,
+    5,
+    20
+  ],
+  "initial_nice": -20,
+  "cpus": [
+    2,
+    4
+  ],
+  "cores": 24,
+  "manifest": "bba92dbc4dc7d75127ee909df6f28637078c2df7cb04c9366e4596fb26539338",
+  "replay": "c15d624c4172fbe7a9d39bd075963f86a5991e8e54bfd203b4adca1a95102031",
+  "commit": "63efde28c6e615c04e7c9ac07ca73b00a1b10944"
+}
