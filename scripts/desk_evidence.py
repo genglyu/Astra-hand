@@ -932,6 +932,27 @@ def pickup(root, sources, out, partial, core=False):
     return result
 
 
+def first_decisions(rows):
+    """Describe first-attempt permit coverage before retry counts can diverge."""
+    started = [r for r in rows if r["spin"]]
+    first = [
+        (r["spin"][0], next(e for e in r["events"] if e["state"] == "spin"))
+        for r in started
+    ]
+    valid = [(s, e) for s, e in first if s["success"] and s["prefix_safe"]]
+    return {
+        "started": len(first),
+        "local_pass": sum(s["success"] for s, e in first),
+        "first_vote": sum(voted(e) for s, e in first),
+        "prefix_pass": len(valid),
+        "voted_prefix_pass": sum(voted(e) for s, e in valid),
+        "min_radius_prefix_pass": dist([s["min_radius"] for s, e in valid]),
+        "predicted_radius_prefix_pass": dist(
+            [e["forecast"]["min_radius"] for s, e in valid]
+        ),
+    }
+
+
 def intervention(rows):
     packets = [
         [e["calibration"] for e in r["events"] if "calibration" in e] for r in rows
@@ -970,6 +991,10 @@ def response(study):
             "adaptive": counts(two),
             "contrast": comparison(one, two),
             "applied": intervention(one),
+            "first_decisions": {
+                "adaptive": first_decisions(two),
+                "calibrate": first_decisions(one),
+            },
             "measured_ms": dist([e["response_ms"] for e in first]),
             "excess_ms": dict(Counter(str(e["excess_ms"]) for e in first)),
         }
@@ -983,6 +1008,7 @@ def response(study):
             component[name] = {
                 "counts": counts(trial),
                 "applied": intervention(trial),
+                "first_decisions": first_decisions(trial),
                 "contrast_vs_original": comparison(trial, reference(b, subset)),
             }
         result["factorial_" + part] = component

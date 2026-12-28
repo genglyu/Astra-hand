@@ -178,6 +178,12 @@ def comparisons(summary):
                 summary["response"]["fault"]["contrast"]["success"],
             )
         )
+        parts = summary["response"]["factorial_fault"]
+        for name, title in (
+            ("lead", "探索 · 仅提前动作"),
+            ("relieve", "探索 · 仅减小夹持"),
+        ):
+            rows.append(contrast(title, parts[name]["contrast_vs_original"]["success"]))
     if "corner_spin" in summary:
         rows.append(
             contrast(

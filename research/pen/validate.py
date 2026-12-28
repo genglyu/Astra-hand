@@ -295,6 +295,18 @@ def check_probe(runs, scores):
                     assert abs(mae - s["mae_mm"]) < 6e-6
 
 
+def check_first_decisions(rows, scores):
+    first = [r for r in rows if r["turn_pass"]]
+    valid = [r for r in first if r["turn_pass"][0] == r["prefix_safe"][0] == "1"]
+    assert len(first) == scores["started"]
+    assert sum(r["turn_pass"][0] == "1" for r in first) == scores["local_pass"]
+    assert sum(r["sensor_votes"][0] == "1" for r in first) == scores["first_vote"]
+    assert len(valid) == scores["prefix_pass"]
+    assert (
+        sum(r["sensor_votes"][0] == "1" for r in valid) == scores["voted_prefix_pass"]
+    )
+
+
 def check_intervention(rows, result):
     assert result["logged"] == sum(bool(r["max_advance_ms"]) for r in rows)
     assert result["advance_scenes"] == sum(
@@ -316,6 +328,8 @@ def check_response(runs, result):
         count(both, stats["calibrate"])
         count(old, stats["adaptive"])
         check_intervention(both, stats["applied"])
+        check_first_decisions(both, stats["first_decisions"]["calibrate"])
+        check_first_decisions(old, stats["first_decisions"]["adaptive"])
         if group == "all":
             continue
         keys = {
@@ -332,6 +346,7 @@ def check_response(runs, result):
             assert len(rows) == len(keys)
             count(rows, arm["counts"])
             check_intervention(rows, arm["applied"])
+            check_first_decisions(rows, arm["first_decisions"])
 
 
 def check_diagnostics(folder, meta):
