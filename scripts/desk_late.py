@@ -197,14 +197,15 @@ def acquire(cfg, opt):
     records(folder, cfg)
 
 
-def replay_all(folder, cfg):
+def replay_all(folder, cfg, verify_again=False):
     rows = records(folder, cfg)
     lookup = {r["id"]: r for r in rows}
     audit = folder / "audit.json"
     if audit.exists():
         checked_audit(folder, lookup)
-        print("Already replayed", folder, flush=True)
-        return
+        if not verify_again:
+            print("Already replayed", folder, flush=True)
+            return
     model = build(visual=True, moving=cfg["moving"])
     d = mj.MjData(model)
     base = (model.actuator_gainprm.copy(), model.actuator_biasprm.copy())
@@ -230,6 +231,10 @@ def replay_all(folder, cfg):
         "timestep": model.opt.timestep,
         "cases": results,
     }
+    if audit.exists():
+        assert doc == read(audit), "Replay differs from the saved audit"
+        print("Independent replay matched the saved audit", folder, flush=True)
+        return
     temp = folder / "audit.tmp"
     dump(temp, doc)
     temp.replace(audit)
@@ -244,7 +249,18 @@ def main():
     p.add_argument("shard", nargs="?", choices=(*SHARDS, "all"), default="all")
     p.add_argument("mode", nargs="?", choices=(*MODES, "all"), default="all")
     p.add_argument("--root", type=Path, default=OUT)
+    p.add_argument(
+        "--verify-again",
+        action="store_true",
+        help="Re-integrate and compare with the saved audit without replacing it",
+    )
     opt = p.parse_args()
+    if opt.verify_again and opt.operation != "audit":
+        p.error("--verify-again requires audit")
+    if opt.operation == "report" and (
+        opt.shard not in ("all", "original") or opt.mode != "all"
+    ):
+        p.error("Report the pilot or all three complete timing conditions")
     if opt.operation == "prepare":
         prepare(opt.root)
         return
@@ -261,7 +277,7 @@ def main():
                 if opt.operation == "collect":
                     acquire(cfg, args)
                 else:
-                    replay_all(args.out, cfg)
+                    replay_all(args.out, cfg, opt.verify_again)
 
 
 if __name__ == "__main__":

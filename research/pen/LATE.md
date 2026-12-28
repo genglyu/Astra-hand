@@ -42,7 +42,7 @@ research/pen/run.sh late audit
 research/pen/run.sh late report
 ```
 
-[运行程序](../../scripts/desk_late.py)按整对编号的奇偶分片，两个分片可独立运行。在 `collect` 和 `audit` 的分片名后可指定单项 `ontime`、`late` 或 `preview`。每次 `audit` 从电机流和初态独立积分。已完成且摘要匹配的核验默认复用。[评分程序](../../scripts/desk_late_scores.py)另用 RGB 与带噪角度重算首轮 3,440 次请求、张手标定、物性与结束预判。原制动持笔判断仍使用仿真关节速度。若同一 `OUT` 已有 `response/relieve` 和 `evidence`，报告额外核对历史参考场和桌面姿态去重。冻结的三种时序均可直接运行，无需重跑该旧批次。
+[运行程序](../../scripts/desk_late.py)按整对编号的奇偶分片，两个分片可独立运行。在 `collect` 和 `audit` 的分片名后可指定单项 `ontime`、`late` 或 `preview`。每次 `audit` 从电机流和初态独立积分。已完成且摘要匹配的核验默认复用。若要独立重复积分并与存档核对，运行 `research/pen/run.sh late audit --verify-again`。这一操作保留原始审计文件。[评分程序](../../scripts/desk_late_scores.py)另用 RGB 与带噪角度重算首轮 3,440 次请求、张手标定、物性与结束预判。原制动持笔判断仍使用仿真关节速度。若同一 `OUT` 已有 `response/relieve` 和 `evidence`，报告额外核对历史参考场和桌面姿态去重。冻结的三种时序均可直接运行，无需重跑该旧批次。
 
 ### 样本与阶段定义
 
