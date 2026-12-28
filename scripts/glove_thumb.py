@@ -11,6 +11,7 @@ from multiprocessing import get_context
 from time import monotonic
 
 import numpy as np
+from glove_accuracy import reference_model
 from glove_contact import CUT
 from glove_cycles import Cycle, block
 from glove_isolation import OUT
@@ -34,6 +35,10 @@ def summarize(result, r):
     hold = slice(a + 1500, b)
     tail = slice(-600, None)
     model_delta = np.maximum(LOW - q, q - HIGH)
+    # The conservative command window can be narrower than joint travel.
+    # Check both independently without changing any simulated constraints.
+    limits = reference_model(True)[0].jnt_range[:22]
+    travel = np.maximum(limits[:, 0] - q, q - limits[:, 1])
     err = np.rad2deg(q[:-1][tail] - r["ref"][tail])
     normal = r["contacts"][:, :6].sum(axis=1)
     np.testing.assert_allclose(
@@ -56,6 +61,8 @@ def summarize(result, r):
         "peak_speed_ratio": float((abs(r["vel"]) / SPEED).max()),
         "peak_effort_ratio": float((abs(tau) / r["limit"]).max()),
         "joint_stop_Nm": float(r["stops"].max()),
+        "travel_excess_deg": float(np.rad2deg(travel.max(initial=0))),
+        "travel_axis": int(travel.max(0).argmax()) if travel.max() > 0 else -1,
         "excess_angle_deg": float(np.rad2deg(model_delta.max(initial=0))),
         "released": bool(normal[tail].max() <= 0.02),
         "reopen_max_abs_deg": float(abs(err).max()),

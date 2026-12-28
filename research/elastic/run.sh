@@ -57,8 +57,18 @@ case "${1:-smoke}" in
     bench)
         .venv/bin/python -B scripts/glove_bench.py --jobs "$workers" --units 6 --n 32 --seed 20174401
         ;;
+    check)
+        .venv/bin/python -B research/elastic/check.py
+        ;;
     report)
         .venv/bin/python -B scripts/glove_digest.py
+        .venv/bin/python -B scripts/glove_charts.py
+        .venv/bin/python -B research/elastic/check.py
+        ;;
+    film)
+        export MUJOCO_GL=egl LP_NUM_THREADS=1 LIBGL_ALWAYS_SOFTWARE=1
+        export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+        .venv/bin/python -B scripts/glove_story.py --movie
         ;;
     portable)
         ./run.sh glove-compact
@@ -140,6 +150,19 @@ case "${1:-smoke}" in
         .venv/bin/python -B scripts/glove_thumb.py --run thumb --n 12 --seconds 30 \
             --seed 25130672 --thumb 0 50 100 --jobs "$workers"
         ;;
+    duty)
+        for spec in duty duty_tangent duty_long; do
+            count=32
+            duration=30
+            solver=native
+            conditions=(transfer brace off)
+            if [[ $spec == duty_tangent ]]; then count=16; solver=tangent; fi
+            if [[ $spec == duty_long ]]; then count=6; duration=90; conditions=(transfer); fi
+            .venv/bin/python -B scripts/glove_thumb.py --run "$spec" --n "$count" \
+                --seconds "$duration" --solver "$solver" --policies "${conditions[@]}" \
+                --seed 8717308 --thumb 0 50 100 --jobs "$workers"
+        done
+        ;;
     retention)
         for spec in validation validation_tangent extended; do
             count=64
@@ -164,5 +187,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|check|report|film|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|duty|hold' >&2; exit 2 ;;
 esac

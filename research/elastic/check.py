@@ -1,0 +1,266 @@
+"""Cross-check compact Wave results. Only NumPy and the Git checkout are needed."""
+
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "reports/elastic"
+sys.path.insert(0, str(ROOT / "scripts"))
+from glove_digest import FINGERS, FLAGS, RMS, describe, paired
+from glove_response import WEIGHTS, read_weights
+
+
+def data(name, n):
+    with (BASE / f"{name}.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == n, (name, len(rows), n)
+    return rows
+
+
+def check_stats(batch, key, stats):
+    values = [float(v[key]) for v in batch]
+    calc = describe(values)
+    for k in calc:
+        np.testing.assert_allclose(calc[k], stats[key][k], rtol=1e-11, atol=1e-12)
+
+
+def grouped(rows, *keys):
+    groups = defaultdict(list)
+    for v in rows:
+        groups[tuple(v[k] for k in keys)].append(v)
+    return groups
+
+
+def check_pair(first, second, key, target):
+    def index(items):
+        a = {int(row["seed"]): float(row[key]) for row in items}
+        assert len(a) == len(items)
+        return a
+
+    x, y = index(first), index(second)
+    assert x.keys() == y.keys()
+    ids = sorted(x)
+    stats = paired([x[k] for k in ids], [y[k] for k in ids], reduction=True)
+    assert stats.keys() == target.keys()
+    for k, v in stats.items():
+        np.testing.assert_allclose(v, target[k], rtol=1e-10, atol=1e-10)
+
+
+def check_tracking(report):
+    batches = grouped(data("tracking", 9 * 512), "run")
+    assert len(batches) == 9
+    for (name,), cases in batches.items():
+        stats = report["tracking"][name]
+        assert len(cases) == stats["n"] == 512
+        assert len({v["seed"] for v in cases}) == 512
+        check_stats(cases, RMS, stats)
+        for v in cases:
+            valid = (
+                not int(v["firmware_violations"])
+                and float(v["depth_mm"]) <= 0.01
+                and float(v["max_effort_ratio"]) < 1
+                and float(v["max_velocity_ratio"]) < 1
+            )
+            quiet = (
+                float(v["peak_amp_deg"]) < 0.025
+                and float(v["worst_tail_pp_deg"]) < 0.10
+            )
+            precise = (
+                float(v[RMS]) <= 0.5
+                and float(v["overshoot_deg"]) <= 0.5
+                and float(v["worst_tail_abs_deg"]) <= 0.25
+            )
+            assert [v[k] for k in FLAGS] == [
+                str(k) for k in (quiet and precise and valid, quiet, precise, valid)
+            ]
+        for key in FLAGS:
+            assert sum(v[key] == "True" for v in cases) == stats[key]
+        assert {v["case"] for v in cases if v["pass"] == "False"} == set(
+            stats["failures"]
+        )
+    for key, p in report["comparisons"].items():
+        a, b = key.split("_to_")
+        check_pair(batches[a,], batches[b,], RMS, p["rms_reduction_percent"])
+    s = grouped(data("oscillation", 3600), "controller", "movement")
+    sweep = grouped(data("modes", 1122), "controller")
+    for (k,), scan in sweep.items():
+        assert len({(u["axis"], u["encoder_ms"]) for u in scan}) == 374
+        assert (
+            max(float(row["gain"]) for row in scan)
+            == report["stability"][k]["worst"]["gain"]
+        )
+        for p in ("curl", "extend"):
+            assert [int(v["ms"]) for v in s[k, p]] == list(range(600))
+    signal = [float(v["pip_error_deg"]) for v in s["project", "curl"]]
+    assert np.isclose(
+        np.ptp(signal), report["stability"]["project"]["trial"]["worst_tail_pp_deg"]
+    )
+
+
+def check_load(v):
+    motor = np.array([float(v[f"rms_{i:02}_Nm"]) for i in range(22)])
+    assert min(motor) >= 0 and np.isclose(
+        motor @ motor, float(v["static_cost_Nm2"]), rtol=1e-10, atol=1e-10
+    )
+    retained = (
+        float(v["support_peak_N"]) <= 0.01
+        and float(v["min_normal_N"]) > 1.0
+        and float(v["drift_mm"]) < 35
+    )
+    assert str(retained) == v["retained"]
+    assert (
+        str(retained and float(v["drift_mm"]) <= 10 and float(v["rotation_deg"]) <= 10)
+        == v["aligned"]
+    )
+    if v["policy"] == "off":
+        assert not motor.any() and float(v["terminal_motor_ratio"]) == 0
+
+
+def check_holds(report):
+    rows = data("hold", 484 + 64 + 256 + 128 + 4)
+    holds = grouped(rows, "run", "policy")
+    for (run, method), batch in holds.items():
+        s = report["hold"][run][method]
+        assert len(batch) == s["n"]
+        for v in batch:
+            check_load(v)
+            if run not in ("grip", "integrated", "nominal", "traction"):
+                assert v["schedule"] == "timed"
+        for key in ("retained", "aligned"):
+            assert s[key] == sum(v[key] == "True" for v in batch)
+        check_stats(batch, "static_cost_Nm2", s)
+        check_stats(batch, "rotation_deg", s)
+        if (
+            method in ("transfer", "brace")
+            and "stock" in report["hold"][run]
+            and s["n"] > 1
+        ):
+            key = "static_cost_Nm2"
+            metric = (
+                ("brace_" if method == "brace" else "") + "reduction_percent_" + key
+            )
+            check_pair(holds[run, "stock"], batch, key, report["hold"][run][metric])
+    for k in ("stock", "transfer", "brace", "off"):
+        params = lambda v: (v["seed"], v["radius"], v["mass"], v["mu"])
+        assert {params(v) for v in holds["validation_tangent", k]} == {
+            params(v) for v in holds["validation", k] if int(v["case"][:3]) < 32
+        }
+    variants = defaultdict(list)
+    for v in data("thumb", 120):
+        check_load(v)
+        variants[v["case"].split("_")[1]].append(v)
+        assert np.isclose(
+            sum(float(v[k + "_Nm2s"]) for k in ("close", "hold", "reopen")),
+            float(v["cycle_Nm2s"]),
+            rtol=1e-12,
+        )
+    assert len(variants) == 10
+    for name, trial in variants.items():
+        assert len(trial) == 12
+        s = report["thumb"][name]
+        for k in ("thumb_static_Nm2", "cycle_Nm2s"):
+            check_stats(trial, k, s)
+            check_pair(variants["stock"], trial, k, s["reduction_percent_" + k])
+
+
+def check_digits(report):
+    read_weights()
+    with np.load(WEIGHTS, allow_pickle=False) as m:
+        training = set(m["seeds"])
+    assert len(training) == 8
+    free = grouped(data("isolation", 1056), "run")
+    for (name,), items in free.items():
+        assert len({(v["seed"], v["axis"]) for v in items}) == 352
+        for v in items:
+            assert int(v["digit"]) == FINGERS[int(v["axis"])]
+        for k, summary in report["exercises"][name]["isolate"]["pulse"].items():
+            check_stats(
+                items,
+                k,
+                {k: dict(zip(("min", "median", "p95", "max"), summary, strict=True))},
+            )
+    loaded = grouped(data("coupling", 128 + 5 * 176 + 3 * 528), "run")
+    for (name,), items in loaded.items():
+        s = report["coupling"][name]
+        assert len(items) == s["n"] and len({v["case"] for v in items}) == len(items)
+        check_stats(items, "peak_other_deg", s)
+        for row in items:
+            axis = int(row["axis"])
+            assert FINGERS[axis] == int(row["digit"])
+            peak = max(
+                float(row[f"response_{j:02}_deg"])
+                for j in range(22)
+                if FINGERS[axis] != FINGERS[j]
+            )
+            assert peak == float(row["peak_other_deg"])
+            assert float(row["helper_deg"]) <= 2.50001
+        if not name.startswith("unseen_"):
+            continue
+        assert len(items) == 528
+        assert not training.intersection(int(v["seed"]) for v in items)
+        for block in grouped(items, "seed", "axis").values():
+            assert len(block) == 2 and {float(v["sign"]) for v in block} == {-1.0, 1.0}
+            assert block[0]["target_before_N"] == block[1]["target_before_N"]
+        for contact, part in ((True, "contact"), (False, "idle")):
+            subset = [
+                v for v in items if (float(v["target_before_N"]) > 0.1) == contact
+            ]
+            assert len(subset) == s[part]["n"]
+            check_stats(subset, "peak_other_deg", s[part])
+            check_stats(subset, "raw_peak_other_deg", s[part])
+            check_stats(subset, "helper_deg", s[part])
+            assert (
+                sum(0.8 <= float(v["actual_deg"]) <= 1.2 for v in subset)
+                == s[part]["response_between_0.8_and_1.2_deg"]
+            )
+            assert (
+                sum(v["both_retained"] == "True" for v in subset) == s[part]["retained"]
+            )
+
+
+def check_cycles(report):
+    phases = grouped(data("cycle", 1568), "run", "group", "policy")
+    for labels, rows in phases.items():
+        s = report["cycles"]["/".join(labels)]
+        assert len(rows) == s["n"] and all(
+            not float(v["motor_peak_all_dark_Nm"]) for v in rows
+        )
+        for k in ("closing", "dark", "enable", "stroke"):
+            assert (
+                sum(float(v[k + "_peak_N"]) > 0.1 for v in rows) == s[k + "_over_0.1N"]
+            )
+        check_stats(rows, "reopen_all_max_abs_deg", s)
+        check_stats(rows, "stroke_rms_22_deg", s)
+
+
+def check_bench(report):
+    bench = grouped(data("bench", 288), "model")
+    for (name,), items in bench.items():
+        assert len({(r["unit"], r["axis"]) for r in items}) == 96
+        check_stats(items, "rms_mNm", report["bench"][name]["held_out"])
+    for (name,), items in grouped(data("calibrated", 768), "model").items():
+        s = report["bench"][name]
+        assert len(items) == 192
+        assert sum(r["pass"] == "True" for r in items) == s["accepted"]
+        check_stats(items, RMS, s)
+        for unit, m in enumerate(s["per_hand_rms_median_deg"]):
+            batch = [float(v[RMS]) for v in items if int(v["unit"]) == unit]
+            assert len(batch) == 32 and np.isclose(np.median(batch), m)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Disable Python optimization for these checks")
+    report = json.loads((BASE / "summary.json").read_text())
+    for fn in (check_tracking, check_digits, check_bench, check_cycles, check_holds):
+        fn(report)
+        print(fn.__name__, "ok")
+
+
+if __name__ == "__main__":
+    main()
