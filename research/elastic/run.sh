@@ -54,6 +54,9 @@ case "${1:-smoke}" in
         cycle_trial integrated 1 64 10971544 --modes guard-recover --control balanced --reuse
         ./run.sh glove-support --run integrated --n 32 --seconds 30 --jobs "$workers" --control balanced
         ;;
+    report)
+        .venv/bin/python -B scripts/glove_digest.py
+        ;;
     portable)
         ./run.sh glove-compact
         ./run.sh glove-bus --spiral --n 96 --seed 108700632 --jobs "$workers"
@@ -115,5 +118,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|portable|develop|order|fingers|all-axes|seated|tangent|matched|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|report|portable|develop|order|fingers|all-axes|seated|tangent|matched|hold' >&2; exit 2 ;;
 esac
