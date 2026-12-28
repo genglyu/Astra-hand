@@ -29,6 +29,21 @@ NAMES = {
     "slow": "关闭快速修正",
     "pulse": "附加 20 ms 关节修正",
 }
+MATCHES = {
+    "desk": ("stop", "forget", "slow", "pulse"),
+    "stop": ("desk",),
+    "forget": ("desk",),
+    "slow": ("desk",),
+    "pulse": ("desk",),
+    "grips/random": ("grips/nominal",),
+    "grips/nominal": ("grips/random",),
+    "probe/default": ("probe/fused",),
+    "probe/fused": ("probe/default",),
+    "response/adaptive": ("response/calibrate", "response/lead", "response/relieve"),
+    "response/calibrate": ("response/adaptive", "response/lead", "response/relieve"),
+    "response/lead": ("response/adaptive", "response/calibrate", "response/relieve"),
+    "response/relieve": ("response/adaptive", "response/calibrate", "response/lead"),
+}
 GROUPS = {
     "opposite": "固定参数反配重",
     "mixed": "未知参数",
@@ -56,6 +71,7 @@ NUMBERS = (
     "nudges",
     "placements",
     "probe_frames",
+    "final_height_mm",
     "com_80ms_mm",
     "com_800ms_mm",
     "first_violation_ms",
@@ -168,6 +184,71 @@ def movement(pickup):
     return "".join(parts)
 
 
+def conditions(meta, key):
+    source = meta["sources"][key]
+    group = meta["groups"][key]["all"]
+    sensor = key == "stop" or "/" in key
+    stop = (
+        f"按传感许可提前结束，{group['confirmed']} 场得到确认且整场合规。"
+        if sensor
+        else "只要持稳且预算允许，继续下一次尝试。"
+    )
+    return f"场景种子 {source['seed']}。首次进入转动 {group['attempts_started'][0]} / {group['n']} 场。{stop}"
+
+
+def followup(meta):
+    if "grips" not in meta:
+        return ""
+    rows = []
+    for source, label in (("grips/nominal", "标准目标"), ("grips/random", "随机目标")):
+        group = meta["groups"][source]["all"]
+        grip = group["initial_grip"]
+        xyz = grip["distance_mm_p50_p95"][1]
+        axis = grip["direction_deg_p50_p95"][1]
+        rows.append(
+            f'<tr><th scope="row">{label}</th><td>{grip["n"]} / {group["n"]}</td><td>{xyz:.2f} mm</td><td>{axis:.2f}°</td><td>{group["success"]}</td><td>{group["confirmed"]}</td></tr>'
+        )
+    description = "实际起转时的笔心到组内中位位置的距离、笔轴到组内平均方向的夹角，均取第 95 百分位。试验从桌面开始，没进入转动也计入任务分母。"
+    block = (
+        """
+    <section class="chapter" id="adapt">
+    <div class="heading"><div><div class="kicker">05 / 初握姿与配重</div><h2>随机交接还能转稳吗？</h2></div></div>
+    <p class="lead">交接目标沿三个方向分别偏移最多 4、1 和 1.5 mm，另外两个方向最多偏转 3° 和 2°。两支反配重笔共用同一个随机目标。实际握姿由双臂运动和接触自然形成。</p>
+    <div class="overflow" tabindex="0" aria-label="交接起姿，可横向滚动"><table><thead><tr><th>双手交接</th><th>实际开转</th><th>笔心偏离</th><th>轴向偏离</th><th>整场通过</th><th>确认并通过</th></tr></thead><tbody>
+    """
+        + "".join(rows)
+        + f'</tbody></table></div><p class="note emplace">{description}</p>'
+    )
+    random = meta["groups"]["grips/random"]["all"]
+    if "success_no_placement" in random:
+        block += (
+            f'<p class="note">随机组中有 {random["with_reposition"]} 场由机器人放回重取。'
+            f"把这类动作也记作失败，仍有 {random['success_no_placement']} / {random['n']} 场通过。"
+            f"再要求只取一次且不拨回，则有 {random['success_first_pick_no_nudge']} / {random['n']} 场通过。</p>"
+        )
+    if "probe" in meta:
+        trial = meta["probe"]
+        overall = trial["fused"]["missing"]["both_signs"]
+        parts = []
+        for name, label in (("default", "缺帧回零"), ("fused", "关节补估")):
+            result = trial[name]["missing"]["both_signs"]
+            group = meta["groups"]["probe/" + name]["all"]
+            err = f"{result['mae_mm']:.2f} mm" if result["n"] else "—"
+            parts.append(
+                f'<tr><th scope="row">{label}</th><td>{result["correct"]}</td><td>{result["wrong"]}</td><td>{result["abstained"]}</td><td>{err}</td><td>{group["success"]} / {group["n"]}</td></tr>'
+            )
+        block += (
+            f"""
+        <h3 class="emplace">三帧里只有一帧或没有画面能用</h3>
+        <p class="lead">另抽取 {trial["n"]} 场随机交接，用八个关节的角度历史补估重心。在首次探测的 {trial["paired_samples"]} 场中，{overall["n"]} 场没有两帧完整的笔端观测。方向和误差仅统计这些缺帧场景。最后一列仍按所有场景统计。</p>
+        <div class="overflow" tabindex="0" aria-label="缺帧回退，可横向滚动"><table><thead><tr><th>探测策略</th><th>方向正确</th><th>方向错误</th><th>未判断</th><th>重心绝对误差均值</th><th>整场通过</th></tr></thead><tbody>
+        """
+            + "".join(parts)
+            + "</tbody></table></div>"
+        )
+    return block + "</section>"
+
+
 def build(root, publish=None, partial=False):
     if not __debug__:
         raise RuntimeError("Report checks were disabled")
@@ -182,8 +263,13 @@ def build(root, publish=None, partial=False):
         for name in ("episodes.csv", "pickup.csv", "summary.json"):
             shutil.copyfile(base / name, folder / name)
     files = []
-    for key in ("mixed", "drop"):
+    for key in ("random", "mixed", "drop"):
         if key == "drop" and publish:
+            continue
+        study = "grips/random" if key == "random" else "desk"
+        if key == "random" and (
+            study not in meta["sources"] or not (root / "desk_random.json").exists()
+        ):
             continue
         film = f"desk_{key}"
         if partial and not (root / f"{film}.json").is_file():
@@ -193,12 +279,16 @@ def build(root, publish=None, partial=False):
         assert hashlib.sha256(movie.read_bytes()).hexdigest() == doc["sha256"]
         for src in doc["sources"]:
             assert (
-                src["sha256"]
-                == meta["sources"]["desk"]["motor_replays"][src["archive"]]
+                src["sha256"] == meta["sources"][study]["motor_replays"][src["archive"]]
             )
         if publish:
-            for ext in (".jpg", ".mp4", ".json"):
-                shutil.copyfile(root / (film + ext), folder / (film + ext))
+            if key == "random":
+                from media import compact
+
+                compact(root, folder)
+            else:
+                for ext in (".jpg", ".mp4", ".json"):
+                    shutil.copyfile(root / (film + ext), folder / (film + ext))
         end_ms = max(v["end_ms"] for v in doc["sources"])
         info = []
         for label, case in zip(("A", "B"), doc["sources"], strict=True):
@@ -206,16 +296,31 @@ def build(root, publish=None, partial=False):
             info.append(
                 label + (" 第 " + which + " 次通过" if which else " 三次均未通过")
             )
+        if key == "random":
+            note = "随机交接组首对固定物性笔，" + "，".join(info) + "。"
+            note += (
+                "两场分别在 "
+                + "、".join(f"{v['end_ms'] / 1000:g}" for v in doc["sources"])
+                + " s 定格。末帧另停 3 s。"
+            )
+        else:
+            note = (
+                f"{key} 第 0 对，"
+                + "，".join(info)
+                + f"。连续仿真 {end_ms / 1000:g} s，末帧定格 3 s。"
+            )
         files.append(
             {
                 "name": film,
-                "caption": "同外观反配重" if key == "mixed" else "松指后重取",
-                "note": f"{key} 第 0 对，"
-                + "，".join(info)
-                + f"。连续仿真 {end_ms / 1000:g} s，末帧定格 3 s。",
+                "caption": {
+                    "mixed": "混合笔反配重",
+                    "random": "随机交接",
+                    "drop": "松指后重取",
+                }[key],
+                "note": note,
             }
         )
-    assert files and files[0]["name"] == "desk_mixed"
+    assert any(f["name"] == "desk_mixed" for f in files)
     desk = meta["groups"]["desk"]
     nominal = desk["all"]
     stop = meta["groups"].get("stop", {}).get("all")
@@ -223,11 +328,25 @@ def build(root, publish=None, partial=False):
     runs = grid(base)
     selected = {k: v for k, v in NAMES.items() if k in runs}
     tables = {k: sample_table(meta["groups"][k]) for k in selected}
+    assert set(runs) == set(selected)
+    for key in selected:
+        linked = [m for m in MATCHES[key] if m in selected]
+        for m in linked:
+            assert meta["sources"][key]["seed"] == meta["sources"][m]["seed"]
+            points = {(row[0], row[1]): row[:8] for row in runs[m]}
+            for row in runs[key]:
+                point = points.get((row[0], row[1]))
+                assert point is None or point == row[:8]
     details = {
         "runs": runs,
         "names": selected,
         "groups": GROUPS,
         "fields": FIELDS,
+        "conditions": {key: conditions(meta, key) for key in selected},
+        "matches": {
+            key: [other for other in MATCHES[key] if other in selected]
+            for key in selected
+        },
         "films": files,
         "tables": tables,
     }
@@ -236,7 +355,14 @@ def build(root, publish=None, partial=False):
     def rel(target):
         return html.escape(os.path.relpath(target, folder))
 
+    extra = ""
+    if "grips" in meta:
+        g = meta["groups"]["grips/random"]["all"]
+        extra = f'<p class="note"><a href="#adapt">独立随机交接试验</a>通过 <strong>{g["success"]} / {g["n"]}</strong> 场。</p>'
     values = {
+        "EXTRA": extra,
+        "CONDITION": conditions(meta, "desk"),
+        "FOLLOWUP": followup(meta),
         "JSON": json.dumps(details, ensure_ascii=False, separators=(",", ":")).replace(
             "<", "\\u003c"
         ),
@@ -251,6 +377,10 @@ def build(root, publish=None, partial=False):
             for i, f in enumerate(files)
         ),
         "FILMNOTE": files[0]["note"],
+        "FILM": files[0]["name"],
+        "TIMELINES": "".join(
+            f'<a href="{doc["name"]}.json">{doc["caption"]}时标</a>' for doc in files
+        ),
         "GUIDANCE": movement(pick),
         "COMPARE": comparisons(meta),
         "EVIDENCE": data_prefix,
