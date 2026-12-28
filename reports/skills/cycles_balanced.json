@@ -1,0 +1,108 @@
+{
+  "seed": 5270281,
+  "count": 16,
+  "mujoco": "3.10.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "rows_sha256": "14731b86e9b19297cd164cc3bd2e035eedac97894d26198dd0ce9c6910e44a08",
+  "summary": {
+    "random": {
+      "pickup_passed": 16,
+      "handoff_passed": 14,
+      "right_released": 15,
+      "left_released": 10,
+      "n": 16,
+      "passed": 5,
+      "ready": 5,
+      "confirmed": 5,
+      "failures": {
+        "outside_receiver": 1,
+        "ret_rim_rgb": 1,
+        "handoff_off_target": 1,
+        "ret_align_stereo": 2,
+        "ret_open_rgb": 3,
+        "ret_back_gap": 1,
+        "ret_rim_gap": 2,
+        "ret_open_gap": 1
+      },
+      "error_mm": {
+        "min": 0.49826559130499454,
+        "median": 0.513868584183315,
+        "max": 0.5368492256227093
+      },
+      "shared_ms": {
+        "min": 393.875,
+        "median": 399.125,
+        "max": 402.0
+      },
+      "peak_digit_n": {
+        "min": 1.000917124870975,
+        "median": 1.0284681637589976,
+        "max": 1.337076081275381
+      },
+      "normal_deg": {
+        "min": 1.4776149675239196,
+        "median": 2.0641335057271126,
+        "max": 5.140872549816663
+      },
+      "right_min_n": {
+        "min": 0.183650534335333,
+        "median": 0.254500885439616,
+        "max": 0.25630050889263606
+      },
+      "body_error_rad": {
+        "min": 2.8931682257968272e-05,
+        "median": 3.2081277813067466e-05,
+        "max": 3.296242079371681e-05
+      }
+    },
+    "slippery": {
+      "pickup_passed": 16,
+      "handoff_passed": 15,
+      "right_released": 16,
+      "left_released": 12,
+      "n": 16,
+      "passed": 9,
+      "ready": 10,
+      "confirmed": 10,
+      "failures": {
+        "ret_away_rgb": 1,
+        "return_off_target": 1,
+        "ret_rim_gap": 1,
+        "ret_rim_rgb": 2,
+        "restore_rgb": 1,
+        "ret_away_gap": 1
+      },
+      "error_mm": {
+        "min": 0.49649990823531714,
+        "median": 0.5268964948754681,
+        "max": 0.5661294930880456
+      },
+      "shared_ms": {
+        "min": 396.25,
+        "median": 400.75,
+        "max": 404.25
+      },
+      "peak_digit_n": {
+        "min": 1.0011722512972856,
+        "median": 1.0115114564475942,
+        "max": 1.5261553946081916
+      },
+      "normal_deg": {
+        "min": 0.30059525501087886,
+        "median": 3.8854261303031303,
+        "max": 6.0450174105882155
+      },
+      "right_min_n": {
+        "min": 0.18042723866351407,
+        "median": 0.23206654681111694,
+        "max": 0.25942370814650395
+      },
+      "body_error_rad": {
+        "min": 2.5984208895352134e-05,
+        "median": 2.860546516575413e-05,
+        "max": 3.375538128047584e-05
+      }
+    }
+  }
+}

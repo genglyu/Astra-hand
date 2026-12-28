@@ -2,17 +2,19 @@
 
 import argparse
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 from scipy.spatial.transform import Rotation
-from skill_drive import Frame
+from skill_drive import Frame, Reply
 from skill_entry import sha
 from skill_exchange import target
 from skill_fusion import angle, clear, infer
 from skill_handoff import finger_ok
+from skill_policy import Stop
 from skill_receive import kinematic
-from skill_return import unpack
+from skill_return import Return, unpack
 from skill_world import OUT
 
 
@@ -37,7 +39,30 @@ def observations(images):
     return evidence, valid
 
 
-def inspect(path, entry):
+def negatives(policy, reply, stage):
+    """Re-run the decision on clean packets, then corrupt one wrist at a time."""
+
+    def decision(packet):
+        policy.log["return"] = []
+        try:
+            policy.observe(packet, stage)
+        except Stop as exc:
+            return str(exc)
+        return "accepted"
+
+    result = {"clean": decision(reply)}
+    first, last = reply.frames
+    for side in ("left", "right"):
+        for fault in ("black", "frozen"):
+            changed = replace(last, rgb=last.rgb.copy())
+            view = unpack(changed)[side]
+            view[:] = 0 if fault == "black" else unpack(first)[side]
+            modified = replace(reply, frames=(first, changed))
+            result[side + "_" + fault] = decision(modified)
+    return result
+
+
+def inspect(path, entry, policy):
     r = json.loads(path.with_suffix(".json").read_text())
     assert r["sample"] == entry["sample"] and r["score"] == entry["score"]
     with np.load(path.with_suffix(".npz")) as src:
@@ -62,6 +87,9 @@ def inspect(path, entry):
     width_ok = (
         min(widths) > 35 if stage in ("ret_align", "ret_aim") else finger_ok(widths)
     )
+    tick = history[-1]["used_ms"]
+    reply = Reply(tick, tuple(packets), q[(tick - 2) * n, :73].copy())
+    trials = negatives(policy, reply, stage)
     residual = []
     if valid:
         residual = np.mean(
@@ -85,6 +113,7 @@ def inspect(path, entry):
         "state_sha256": entry["score"]["state_sha256"],
         "handoff_tilt_deg": entry["score"]["handoff"]["normal_deg"],
         "optical": valid,
+        "sensor_trials": trials,
         "gap_ok": width_ok,
         "gaps_mm": widths,
         "residual_mm": residual,
@@ -103,6 +132,13 @@ def check(rows, cycles):
         assert row["handoff_tilt_deg"] == old["score"]["handoff"]["normal_deg"]
         assert len(row["views"]) == 2
         assert row["optical"] == clear(row["views"])
+        trials = row["sensor_trials"]
+        assert (trials["clean"] == "accepted") == (row["optical"] and row["gap_ok"])
+        key = row["stopped"].rsplit("_", 1)[0]
+        for side in ("left", "right"):
+            for fault in ("black", "frozen"):
+                assert trials[side + "_" + fault] == key + "_rgb"
+    print("single-wrist failures rejected", len(rows) * 4)
     first = [w for r in rows for w in r["views"]]
     print(
         "return probe",
@@ -131,7 +167,11 @@ def main():
     ]
     path = root / "fusion_probe.jsonl"
     if not args.check:
-        rows = [inspect(args.source / r["id"], r) for r in cycles if selected(r)]
+        policy = Return(correct=True)
+        policy.log["fusion"] = True
+        rows = [
+            inspect(args.source / r["id"], r, policy) for r in cycles if selected(r)
+        ]
         path.write_text(
             "".join(
                 json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n"
