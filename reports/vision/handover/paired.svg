@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img">
+<title>随机交接时，单视觉在首圈更新前报错</title><desc>Mesa 同起姿握姿对照 · 48 对起姿，每种握姿 96 场。误判按一场中任意一拍报告了错误偏心方向计。</desc>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="1200.00" height="860.00" rx="12" fill="#0a1017"/>
+<text x="42.00" y="43.00" fill="#5de3c5" font-size="15" text-anchor="start" font-weight="600">ASTRA HAND    /    RGB + 关节角    /    MUJOCO</text>
+<text x="42.00" y="96.00" fill="#f2f6f9" font-size="32" text-anchor="start" font-weight="650">随机交接时，单视觉在首圈更新前报错</text>
+<text x="42.00" y="133.00" fill="#abc1d0" font-size="18" text-anchor="start" font-weight="400">Mesa 同起姿握姿对照 · 48 对起姿，每种握姿 96 场。误判按一场中任意一拍报告了错误偏心方向计。</text>
+<rect x="661.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#5de3c5"/>
+<text x="683.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">曾报且全程正确</text>
+<rect x="876.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#ff8579"/>
+<text x="898.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">曾经错向</text>
+<rect x="1034.00" y="31.00" width="14.00" height="14.00" rx="3" fill="#304250"/>
+<text x="1056.00" y="43.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">未报</text>
+<text x="44.00" y="182.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">握姿与判断方法</text>
+<text x="291.00" y="182.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">每场只计一次，未报数含 1 场未转笔</text>
+<text x="907.00" y="182.00" fill="#abc1d0" font-size="16" text-anchor="start" font-weight="400">全对   /   曾错   /   未报</text>
+<text x="44.00" y="222.00" fill="#f2f6f9" font-size="19" text-anchor="start" font-weight="400">标准 · 单视觉</text>
+<rect x="291.00" y="206.00" width="541.46" height="20.00" rx="0" fill="#5de3c5"/>
+<text x="928.00" y="222.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">92</text>
+<text x="1000.00" y="222.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">0</text>
+<rect x="832.46" y="206.00" width="23.54" height="20.00" rx="0" fill="#304250"/>
+<text x="1072.00" y="222.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">4</text>
+<text x="44.00" y="269.00" fill="#f2f6f9" font-size="19" text-anchor="start" font-weight="400">随机 · 单视觉</text>
+<rect x="291.00" y="253.00" width="512.03" height="20.00" rx="0" fill="#5de3c5"/>
+<text x="928.00" y="269.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">87</text>
+<rect x="803.03" y="253.00" width="23.54" height="20.00" rx="0" fill="#ff8579"/>
+<text x="1000.00" y="269.00" fill="#ff8579" font-size="19" text-anchor="middle" font-weight="400">4</text>
+<rect x="826.57" y="253.00" width="29.43" height="20.00" rx="0" fill="#304250"/>
+<text x="1072.00" y="269.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">5</text>
+<text x="44.00" y="316.00" fill="#f2f6f9" font-size="19" text-anchor="start" font-weight="400">标准 · 组合记忆</text>
+<rect x="291.00" y="300.00" width="359.01" height="20.00" rx="0" fill="#5de3c5"/>
+<text x="928.00" y="316.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">61</text>
+<text x="1000.00" y="316.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">0</text>
+<rect x="650.01" y="300.00" width="205.99" height="20.00" rx="0" fill="#304250"/>
+<text x="1072.00" y="316.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">35</text>
+<text x="44.00" y="363.00" fill="#f2f6f9" font-size="19" text-anchor="start" font-weight="400">随机 · 组合记忆</text>
+<rect x="291.00" y="347.00" width="335.47" height="20.00" rx="0" fill="#5de3c5"/>
+<text x="928.00" y="363.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">57</text>
+<text x="1000.00" y="363.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">0</text>
+<rect x="626.47" y="347.00" width="229.53" height="20.00" rx="0" fill="#304250"/>
+<text x="1072.00" y="363.00" fill="#f2f6f9" font-size="19" text-anchor="middle" font-weight="400">39</text>
+<rect x="44.00" y="397.00" width="1112.00" height="1.00" rx="0" fill="#304250"/>
+<text x="44.00" y="439.00" fill="#f2f6f9" font-size="18" text-anchor="start" font-weight="400">下图单列随机组曾错的 4 场。每个红点代表一次 20 ms 采样，空白也可能表示没有读数。</text>
+<rect x="265.00" y="502.00" width="1.00" height="187.00" rx="0" fill="#263d50"/>
+<text x="265.00" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<rect x="406.67" y="502.00" width="1.00" height="187.00" rx="0" fill="#263d50"/>
+<text x="406.67" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">120</text>
+<rect x="548.33" y="502.00" width="1.00" height="187.00" rx="0" fill="#96b6e3"/>
+<text x="548.33" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">240</text>
+<rect x="690.00" y="502.00" width="1.00" height="187.00" rx="0" fill="#263d50"/>
+<text x="690.00" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">360</text>
+<rect x="831.67" y="502.00" width="1.00" height="187.00" rx="0" fill="#263d50"/>
+<text x="831.67" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">480</text>
+<rect x="973.33" y="502.00" width="1.00" height="187.00" rx="0" fill="#263d50"/>
+<text x="973.33" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">600</text>
+<rect x="1115.00" y="502.00" width="1.00" height="187.00" rx="0" fill="#96b6e3"/>
+<text x="1115.00" y="490.00" fill="#abc1d0" font-size="15" text-anchor="middle" font-weight="400">720</text>
+<text x="1143.00" y="490.00" fill="#abc1d0" font-size="15" text-anchor="start" font-weight="400">ms</text>
+<text x="44.00" y="530.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">编号 49   +4.29 mm</text>
+<rect x="265.00" y="525.00" width="850.00" height="1.00" rx="0" fill="#263d50"/>
+<circle cx="335.83" cy="525" r="5.8" fill="#ff8579"><title>60 ms</title></circle>
+<circle cx="359.44" cy="525" r="5.8" fill="#ff8579"><title>80 ms</title></circle>
+<circle cx="383.06" cy="525" r="5.8" fill="#ff8579"><title>100 ms</title></circle>
+<circle cx="453.89" cy="525" r="5.8" fill="#ff8579"><title>160 ms</title></circle>
+<circle cx="477.50" cy="525" r="5.8" fill="#ff8579"><title>180 ms</title></circle>
+<circle cx="501.11" cy="525" r="5.8" fill="#ff8579"><title>200 ms</title></circle>
+<circle cx="524.72" cy="525" r="5.8" fill="#ff8579"><title>220 ms</title></circle>
+<circle cx="548.33" cy="525" r="5.8" fill="#ff8579"><title>240 ms</title></circle>
+<circle cx="571.94" cy="525" r="5.8" fill="#ff8579"><title>260 ms</title></circle>
+<circle cx="595.56" cy="525" r="5.8" fill="#ff8579"><title>280 ms</title></circle>
+<circle cx="619.17" cy="525" r="5.8" fill="#ff8579"><title>300 ms</title></circle>
+<circle cx="642.78" cy="525" r="5.8" fill="#ff8579"><title>320 ms</title></circle>
+<circle cx="666.39" cy="525" r="5.8" fill="#ff8579"><title>340 ms</title></circle>
+<circle cx="690.00" cy="525" r="5.8" fill="#ff8579"><title>360 ms</title></circle>
+<circle cx="713.61" cy="525" r="5.8" fill="#ff8579"><title>380 ms</title></circle>
+<circle cx="737.22" cy="525" r="5.8" fill="#ff8579"><title>400 ms</title></circle>
+<circle cx="760.83" cy="525" r="5.8" fill="#ff8579"><title>420 ms</title></circle>
+<text x="44.00" y="577.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">编号 58   -8.35 mm</text>
+<rect x="265.00" y="572.00" width="850.00" height="1.00" rx="0" fill="#263d50"/>
+<circle cx="477.50" cy="572" r="5.8" fill="#ff8579"><title>180 ms</title></circle>
+<circle cx="501.11" cy="572" r="5.8" fill="#ff8579"><title>200 ms</title></circle>
+<circle cx="524.72" cy="572" r="5.8" fill="#ff8579"><title>220 ms</title></circle>
+<circle cx="548.33" cy="572" r="5.8" fill="#ff8579"><title>240 ms</title></circle>
+<circle cx="571.94" cy="572" r="5.8" fill="#ff8579"><title>260 ms</title></circle>
+<text x="44.00" y="624.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">编号 68   -9.19 mm</text>
+<rect x="265.00" y="619.00" width="850.00" height="1.00" rx="0" fill="#263d50"/>
+<circle cx="406.67" cy="619" r="5.8" fill="#ff8579"><title>120 ms</title></circle>
+<circle cx="430.28" cy="619" r="5.8" fill="#ff8579"><title>140 ms</title></circle>
+<circle cx="453.89" cy="619" r="5.8" fill="#ff8579"><title>160 ms</title></circle>
+<circle cx="477.50" cy="619" r="5.8" fill="#ff8579"><title>180 ms</title></circle>
+<circle cx="501.11" cy="619" r="5.8" fill="#ff8579"><title>200 ms</title></circle>
+<circle cx="524.72" cy="619" r="5.8" fill="#ff8579"><title>220 ms</title></circle>
+<circle cx="548.33" cy="619" r="5.8" fill="#ff8579"><title>240 ms</title></circle>
+<circle cx="571.94" cy="619" r="5.8" fill="#ff8579"><title>260 ms</title></circle>
+<circle cx="595.56" cy="619" r="5.8" fill="#ff8579"><title>280 ms</title></circle>
+<circle cx="619.17" cy="619" r="5.8" fill="#ff8579"><title>300 ms</title></circle>
+<circle cx="642.78" cy="619" r="5.8" fill="#ff8579"><title>320 ms</title></circle>
+<circle cx="666.39" cy="619" r="5.8" fill="#ff8579"><title>340 ms</title></circle>
+<circle cx="690.00" cy="619" r="5.8" fill="#ff8579"><title>360 ms</title></circle>
+<circle cx="713.61" cy="619" r="5.8" fill="#ff8579"><title>380 ms</title></circle>
+<circle cx="737.22" cy="619" r="5.8" fill="#ff8579"><title>400 ms</title></circle>
+<circle cx="760.83" cy="619" r="5.8" fill="#ff8579"><title>420 ms</title></circle>
+<circle cx="784.44" cy="619" r="5.8" fill="#ff8579"><title>440 ms</title></circle>
+<circle cx="808.06" cy="619" r="5.8" fill="#ff8579"><title>460 ms</title></circle>
+<circle cx="831.67" cy="619" r="5.8" fill="#ff8579"><title>480 ms</title></circle>
+<circle cx="855.28" cy="619" r="5.8" fill="#ff8579"><title>500 ms</title></circle>
+<circle cx="878.89" cy="619" r="5.8" fill="#ff8579"><title>520 ms</title></circle>
+<text x="44.00" y="671.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">编号 83   +9.14 mm</text>
+<rect x="265.00" y="666.00" width="850.00" height="1.00" rx="0" fill="#263d50"/>
+<circle cx="335.83" cy="666" r="5.8" fill="#ff8579"><title>60 ms</title></circle>
+<circle cx="359.44" cy="666" r="5.8" fill="#ff8579"><title>80 ms</title></circle>
+<circle cx="383.06" cy="666" r="5.8" fill="#ff8579"><title>100 ms</title></circle>
+<circle cx="406.67" cy="666" r="5.8" fill="#ff8579"><title>120 ms</title></circle>
+<circle cx="430.28" cy="666" r="5.8" fill="#ff8579"><title>140 ms</title></circle>
+<circle cx="453.89" cy="666" r="5.8" fill="#ff8579"><title>160 ms</title></circle>
+<circle cx="477.50" cy="666" r="5.8" fill="#ff8579"><title>180 ms</title></circle>
+<circle cx="501.11" cy="666" r="5.8" fill="#ff8579"><title>200 ms</title></circle>
+<rect x="44.00" y="729.00" width="1112.00" height="91.00" rx="8" fill="#263d50"/>
+<text x="65.00" y="765.00" fill="#f2f6f9" font-size="17" text-anchor="start" font-weight="400">4 场都在 240 ms 前首次报错。第 68 场从 120 到 520 ms 连错 21 拍，重抓换手后才有正确的组合方向。</text>
+<text x="65.00" y="797.00" fill="#abc1d0" font-size="17" text-anchor="start" font-weight="400">另 3 场组合记忆始终拒报。这批错向未在 720 ms 后继续出现，其他场景仍可能出现后段错误。</text>
+</svg>

@@ -223,5 +223,7 @@ if __name__ == "__main__":
             cameras(scope)
         calibration = read(OUT / "fixed_pose.json")["mesa_control"]
         assert calibration["n"] == calibration["exact"] > 0
+        ElementTree.parse(OUT / "rim_detail.svg")
+        ElementTree.parse(OUT / "paired.svg")
         recovery("holdout")
         ElementTree.parse(EXTRA / "coverage.svg")

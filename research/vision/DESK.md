@@ -49,7 +49,7 @@ research/vision/run.sh desk-check
 
 `JOBS` 是仿真并行数，可取 1 至 6。记录存放在 `.cache/vision/transfer/` 下的 `sweep/planned`、`grips/nominal`、`grips/random` 和 `recovery/frozen`。全程只用软件 EGL。原始 NVIDIA 存档与这些输出逐场比较。保留集只运行冻结控制器，独立旁路在完成后按时钟回放。若已有上述缓存，只需运行分析、制图和检查，勿重复提交同一初态。
 
-已停止的整桌和两组握姿可用 `JOBS=6 research/vision/replay_desk.sh planned resume` 接续，握姿将 `planned` 换为 `nominal` 或 `random`。每次接续保留已有分片和未完成的存档，检查原协议与已完成的每一场，按完整场次编号排除重复。两组握姿使用原始协议及空任务清单按相同调度运行。新留出集采用控制器自带的静态分片，不与这三批共享输入。
+已停止的整桌和两组握姿可用 `JOBS=6 research/vision/replay_desk.sh planned resume` 接续，握姿将 `planned` 换为 `nominal` 或 `random`。每次接续保留已有分片和未完成的存档，检查原协议与已完成的每一场，按完整场次编号排除重复。两组握姿各用三进程，初次按原始协议与空清单运行。14:14 UTC 标准组进程收到终止信号，续跑时保留 72 场，另行计算剩余 24 场。最终逐行比较旧分片和新结果，校验续跑前的分片摘要。新留出集采用控制器自带的静态分片，不与这三批共享输入。
 
 ## 记录含义
 
