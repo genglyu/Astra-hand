@@ -136,6 +136,10 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run bracing --n 32 --seconds 30 --jobs "$workers" \
             --seed 25130672 --control balanced --timed --conditions reserve brace
         ;;
+    thumb)
+        .venv/bin/python -B scripts/glove_thumb.py --run thumb --n 12 --seconds 30 \
+            --seed 25130672 --thumb 0 50 100 --jobs "$workers"
+        ;;
     retention)
         for spec in validation validation_tangent extended; do
             count=64
@@ -160,5 +164,5 @@ case "${1:-smoke}" in
         ./run.sh glove-support --run traction --n 32 --seconds 30 --jobs "$workers" \
             --conditions stock transfer off --solver tangent
         ;;
-    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|hold' >&2; exit 2 ;;
+    *) echo 'Usage: bash research/elastic/run.sh smoke|verify|stability|confirm|balance|integrated|bench|report|portable|develop|order|fingers|all-axes|seated|tangent|pad|pad-local|responses|generalize|matched|bracing|retention|thumb|hold' >&2; exit 2 ;;
 esac

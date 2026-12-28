@@ -81,7 +81,25 @@ def nominal(model, damper=0.0):
     return table(slip=float(model == "memory"), damper=damper)
 
 
-def plant(c, config, damper=0.0):
+def thumb_variant(law, fraction):
+    """Change spring and slider strengths of the four thumb axes only.
+
+    The velocity damper is a separate element. Keep its coefficients and
+    each slider's angular width even in the zero-preload control.
+    """
+    if not np.isfinite(fraction) or not 0.0 <= fraction <= 1.0:
+        raise ValueError("The thumb fraction must be between zero and one")
+    if fraction == 1.0:
+        return law
+    thumb = law["joints"] < 5
+    scale = np.where(thumb, fraction, 1.0)
+    result = {**law, "Nm": law["Nm"] * scale[:, None], "J": law["J"] * scale[:, None]}
+    if "plateau" in law:
+        result["plateau"] = law["plateau"] * scale[None, :]
+    return result
+
+
+def plant(c, config, damper=0.0, *, thumb=1.0):
     # Parameters are randomized once per physical unit. None are passed
     # to the nominal controller, including the initial static friction state.
     rng = np.random.default_rng(c.seed + 8473)
@@ -103,4 +121,4 @@ def plant(c, config, damper=0.0):
         damper * (1.0 + c.damping),
         init,
     )
-    return Glove(spec, viscous=1.0)
+    return Glove(thumb_variant(spec, thumb), viscous=1.0)
