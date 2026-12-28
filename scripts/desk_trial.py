@@ -40,9 +40,16 @@ def run(args, rows, index, moving):
         stop=args.stop,
     )
     output = []
+    variations = getattr(args, "grip_delta_mm_deg", None)
+    prior_pair = None
     start = monotonic()
     try:
         for k, c in rows:
+            if variations is not None and k // 2 != prior_pair:
+                from pass_variation import VariedRoutes
+
+                skill.routes = VariedRoutes(io.model, variations[k // 2])
+                prior_pair = k // 2
             target = None
             if c["pair"] < args.record:
                 target = args.out / (c["group"] + f"_{c['pair']}_{c['sign']:+d}.npz")
@@ -153,6 +160,11 @@ def main():
         action="store_true",
         help="Permit a retained, sensor-confirmed sequence to end the trial",
     )
+    ap.add_argument(
+        "--grip-seed",
+        type=int,
+        help="Vary the handover target physically. Pairs receive identical variations.",
+    )
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--out", type=Path, default=OUT / "desk")
     args = ap.parse_args()
@@ -167,6 +179,15 @@ def main():
         )
     )
     moving = any("disturbance" in c for c in data)
+    variation = {}
+    if args.grip_seed is not None:
+        from pass_variation import perturbations
+
+        args.grip_delta_mm_deg = perturbations(args.grip_seed, data)
+        variation = {
+            "grip_seed": args.grip_seed,
+            "grip_delta_mm_deg": args.grip_delta_mm_deg,
+        }
     args.out.mkdir(parents=True, exist_ok=True)
     if args.samples:
         (args.out / "samples").mkdir(exist_ok=True)
@@ -189,6 +210,7 @@ def main():
             "observer": checksum(args.sense) if args.sense else None,
             "stop_on_confidence": args.stop,
             "carry_prior": None if args.no_prior else checksum(PRIOR),
+            **variation,
         },
     )
     parts = [
