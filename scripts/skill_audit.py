@@ -23,7 +23,7 @@ def reconstruct(report, tape, eyes):
     d = initial(m, sample, tape["qpos"][0, :58])
     assert tape["dt"] == m.opt.timestep
     n = round(0.001 / tape["dt"])
-    classes = Trace(m, sample).lookup
+    classes = Trace(m, sample, middle=report["policy"]["mode"] == "push").lookup
     check = {key: np.empty_like(tape[key]) for key in ("qpos", "qvel", "rgb")}
     for key in ("force", "depth_mm"):
         check[key] = np.zeros_like(tape[key])

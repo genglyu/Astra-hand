@@ -27,10 +27,10 @@ def on_desk(s):
     )
 
 
-def grip_point(s):
+def grip_point(s, lateral=15):
     x, y = s.xy
     if s.kind == "coin":
-        require(1.55 < x < 4.95 and abs(y) < 15, "coin_outside_pinch")
+        require(1.55 < x < 4.95 and abs(y) < lateral, "coin_outside_pinch")
         return np.r_[x - 10.85, y]
     require(4 < x < 19 and abs(y) < 20, "card_outside_pinch")
     tip = np.r_[np.clip(x - 20, -13, -7), y]
@@ -49,9 +49,14 @@ def motion(arm, hand, start, end):
 
 class Policy:
     def __init__(self, mode="predict"):
-        if mode not in ("fixed", "predict", "guard"):
+        if mode not in ("fixed", "predict", "guard", "push"):
             raise ValueError("Unknown tabletop policy")
-        self.plan = Plan()
+        if mode == "push":
+            from skill_push import PushPlan
+
+            self.plan = PushPlan()
+        else:
+            self.plan = Plan()
         self.mode = mode
         self.log = {"mode": mode, "images": [], "updates": [], "gaps": []}
 
@@ -110,7 +115,7 @@ class Policy:
         arm, hand = plan.stroke(goal)
         duration = len(hand) * 2
         start = 0
-        if self.mode == "guard":
+        if self.mode in ("guard", "push"):
             start = plan.probe_cut(duration)
             r = yield Block("probe", motion(arm, hand, 0, start), EXPOSURES)
             refusal = self.traction(r, s, goal)
@@ -166,18 +171,24 @@ class Policy:
         self.log["start_mm"] = s.xy.tolist()
         goal = np.array([3.50 if s.kind == "coin" else 10.0, 0.0])
         self.log["goal_mm"] = goal.tolist()
-        r = yield Block("reach", p.reach(s.xy, h))
-        residual = p.press - r.q[HAND] - (pull().cmd - pull().q)
-        load = -np.linalg.lstsq(pull().load.T, residual, rcond=None)[0][2]
-        self.log["index_proxy"] = float(load)
-        require(0.045 < load < 1.8, "no_pressure_signature")
-        yield from self.drag(s, goal)
-        yield Block("withdraw", p.withdraw())
+        use_rim = self.mode == "push" and s.kind == "coin"
+        if use_rim:
+            from skill_push import push
+
+            yield from push(self, s)
+        else:
+            r = yield Block("reach", p.reach(s.xy, h))
+            residual = p.press - r.q[HAND] - (pull().cmd - pull().q)
+            load = -np.linalg.lstsq(pull().load.T, residual, rcond=None)[0][2]
+            self.log["index_proxy"] = float(load)
+            require(0.045 < load < 1.8, "no_pressure_signature")
+            yield from self.drag(s, goal)
+            yield Block("withdraw", p.withdraw())
         r = yield Block("turn", p.flip(h), EXPOSURES)
         edge = self.stable(r, "no_clean_edge")
         require(s.kind == edge.kind, "target_changed")
         self.log["edge_mm"] = edge.xy.tolist()
-        tip = grip_point(edge)
+        tip = grip_point(edge, lateral=98 if use_rim else 15)
         self.log["tip_mm"] = tip.tolist()
         r = yield Block("pinch", p.close(tip, h))
         self.gap(r, s)
@@ -185,10 +196,19 @@ class Policy:
         self.gap(r, s)
         lifted = self.stable(r, "no_visible_proof", edge, 12)
         require(np.linalg.norm(lifted.xy - edge.xy + [12, 0]) < 3, "failed_proof")
-        r = yield Block("present", p.carry([-33.0, 0.0, 63.0], 600, 600), EXPOSURES)
+        lateral = -edge.xy[1] if use_rim else 0.0
+        if use_rim:
+            self.log["recenter_mm"] = float(lateral)
+        r = yield Block(
+            "present",
+            p.carry([-33.0, lateral, 63.0], 960 if use_rim else 600, 600),
+            EXPOSURES,
+        )
         self.gap(r, s)
         final = self.stable(r, "unconfirmed", edge, 75)
-        require(np.linalg.norm(final.xy - edge.xy + [45, 0]) < 3.5, "visual_drift")
+        require(
+            np.linalg.norm(final.xy - edge.xy + [45, -lateral]) < 3.5, "visual_drift"
+        )
 
     def run(self):
         try:
