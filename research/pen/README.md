@@ -102,6 +102,7 @@ research/pen/run.sh pixels-turn-check
 | [relief](RELIEF.md) | 39103561 | 80 对受扰笔，单独验证减夹，比较实际通过与传感确认，核对修正前的指令和位姿 |
 | [relief-first](RELIEF.md) | 独立减夹复核的 160 个场景 | 仅比较两种策略的首次判断，按实际开始、当时通过、许可同时发生的次数交叉核验 |
 | [relief-edge](RESPONSE.md#用带噪角度与近景图像复算首轮) | 已归档的 response 或 relief | NumPy 验证首轮减夹指令和视觉结束预判。仅导出六类输入，生成逐场误差及实测耗时 |
+| [late](LATE.md) | 39103913 | 初握第三帧迟到 31 ms，独立 16 对比较原时序、原缺测处理及受门槛限制的 40 ms 外推。旧场 81 单列 |
 | [relief-clock](CLOCK.md) | 复用 response 输入 | 以 1 kHz 实时时钟复算，逐次记录图像完成和命令迟发。需要两个 Linux CPU 核 |
 | [grips](GRIPS.md) | 39102853、39102854 | 48 对自然交接和随机交接目标对照。通过双手实际运动产生起转姿态 |
 | [fit、probe](PROBE.md) | 39102913、39102914 | 48 对新桌面任务，多处关节角补估重心。总分母保留全部场景 |

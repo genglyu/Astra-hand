@@ -23,6 +23,7 @@ case "${1:-help}" in
     test)
         "$py" scripts/hand_test.py --world --capture deploy/hand_edge/sensors_0.npz
         "$py" scripts/desk_test.py
+        "$py" scripts/desk_late_test.py
         "$py" research/pen/relief_test.py
         ;;
     validate)
@@ -87,6 +88,10 @@ case "${1:-help}" in
         ;;
     grips)
         exec research/pen/grips.sh "${2:-all}"
+        ;;
+    late)
+        shift
+        exec "$py" scripts/desk_late.py "$@"
         ;;
     relief-clock)
         shift
@@ -195,6 +200,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   validate [FOLDER]   check the published paired CSVs using standard Python
   setup               provision the frozen models and simulation dependencies
   edge | test | smoke replay the NumPy kit, run tests or simulate four desk trials
+  late prepare|collect|audit|report [original|even|odd] [ontime|late|preview]
   relief-first        compare first-turn sensor permission on matched valid starts
   relief-clock [--out FOLDER]    pace the response replay at 1 kHz on two Linux CPU cores
   relief-edge [response|relief]    check the optional relief correction from saved RGB and angles
