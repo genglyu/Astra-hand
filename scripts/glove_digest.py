@@ -197,7 +197,12 @@ def tracking(src, dst):
                     ),
                 )
                 rows.append(
-                    dict(run=run, case=case, **physical, **pick(s, FLAGS + TRACK))
+                    dict(
+                        run=run,
+                        case=case,
+                        **physical,
+                        **pick(s, FLAGS + TRACK + ("firmware_violations",)),
+                    )
                 )
         pairs = (
             [(runs[0], runs[1])]
@@ -348,6 +353,10 @@ def hold(src, dst):
         ("nominal", 1, ("stock", "cancel", "transfer", "off")),
         ("integrated", 32, ("stock", "cancel", "transfer", "off")),
         ("matched", 32, ("stock", "cancel", "transfer", "off")),
+        ("bracing", 32, ("reserve", "brace")),
+        ("validation", 64, ("stock", "transfer", "brace", "off")),
+        ("validation_tangent", 32, ("stock", "transfer", "brace", "off")),
+        ("extended", 1, ("stock", "transfer", "brace", "off")),
     ]:
         data = load(src / run / "support/metrics.json", n * len(methods))
         group = {method: {} for method in methods}
@@ -361,14 +370,35 @@ def hold(src, dst):
             ):
                 raise ValueError(f"Invalid trial {run} {case}")
             exceptions = {"system", "mode", "fade_ms", "control", "solver"}
-            schedule = "timed" if policy == "off" or run == "matched" else "nominal"
-            if run != "matched":
+            paired_timing = run in (
+                "bracing",
+                "matched",
+                "validation",
+                "validation_tangent",
+                "extended",
+            )
+            schedule = "timed" if policy == "off" or paired_timing else "nominal"
+            if not paired_timing:
                 exceptions.update(("jitter_ms", "rate", "release"))
             elif v.get("schedule") != "timed":
                 raise ValueError(f"Missing random timing {run} {case}")
             physics = {k: x for k, x in trial.items() if k not in exceptions}
-            if common.setdefault((run == "matched", n, i), physics) != physics:
+            # The solver sensitivity run is the prefix of the same 64-hand block.
+            pair = (
+                ("validation", i)
+                if run.startswith("validation")
+                else (paired_timing, n, i)
+            )
+            if common.setdefault(pair, physics) != physics:
                 raise ValueError(f"Different physical setting for {run} {case}")
+            if policy == "off" and (v["terminal_motor_ratio"] or v["static_cost_Nm2"]):
+                raise ValueError("Dark phase contains active motor effort")
+            motors = np.asarray(v["motor_rms_Nm"])
+            if motors.shape != (22,) or np.any(motors < 0.0):
+                raise ValueError("Invalid per-axis RMS torque")
+            np.testing.assert_allclose(
+                motors @ motors, v["static_cost_Nm2"], atol=1e-12
+            )
             group[policy][i] = v
             rows.append(
                 dict(
@@ -381,6 +411,11 @@ def hold(src, dst):
                         trial, ("seed", "duration", "mass", "mu", "radius", "solver")
                     ),
                     **pick(v, HOLD),
+                    **{f"rms_{j:02}_Nm": x for j, x in enumerate(motors)},
+                    **{
+                        f"last_{k}_N": v.get("normal_by_digit_N", {}).get(k)
+                        for k in ("palm", "thumb", "index", "middle", "ring", "pinky")
+                    },
                 )
             )
         metrics = {}
@@ -393,14 +428,104 @@ def hold(src, dst):
                 **{k: sum(x[k] for x in records) for k in ("retained", "aligned")},
                 "all_aligned": all(x["aligned"] for x in records),
             }
-        if n > 1:
+        if n > 1 and "stock" in group:
             for key in ("static_cost_Nm2", "torque_cost_Nm2"):
                 metrics[f"reduction_percent_{key}"] = compare(
                     group["stock"], group["transfer"], key, reduction=True
                 )
+                if "brace" in group:
+                    metrics[f"brace_reduction_percent_{key}"] = compare(
+                        group["stock"], group["brace"], key, reduction=True
+                    )
         out[run] = metrics
     save(dst, "hold", rows)
     return out
+
+
+THUMB_FIELDS = (
+    "thumb_static_Nm2",
+    "largest_rms_Nm",
+    "close_Nm2s",
+    "hold_Nm2s",
+    "reopen_Nm2s",
+    "cycle_Nm2s",
+    "thumb_cycle_Nm2s",
+    "active_work_J",
+    "duration_s",
+    "peak_speed_ratio",
+    "peak_effort_ratio",
+    "joint_stop_Nm",
+    "excess_angle_deg",
+    "reopen_max_abs_deg",
+    "reopen_max_pp_deg",
+)
+
+
+def ablation(src, dst):
+    """Compare single-digit assistance under a complete pick/hold/release schedule."""
+    records = load(src / "thumb/support/metrics.json", 120)
+    previous = {
+        **load(src / "matched/support/metrics.json", 128),
+        **load(src / "bracing/support/metrics.json", 64),
+    }
+    rows, groups = [], {}
+    for key, v in records.items():
+        case, level = key.split("_")
+        trial = v["test"]
+        scale = trial["thumb"]
+        p = v["policy"]
+        control = previous[f"{case}_{p}"]
+        if control["test"] != {k: z for k, z in trial.items() if k != "thumb"}:
+            raise ValueError(f"Changed condition in {key}")
+        if level != ("stock" if p == "stock" else f"{p}{round(100 * scale):03}"):
+            raise ValueError(f"Wrong spring strength label in {key}")
+        if scale == 1.0 and any(v[k] != z for k, z in control.items() if k != "test"):
+            raise ValueError(f"Nonreproducible reference arm {key}")
+        np.testing.assert_allclose(
+            sum(v[k] for k in ("close_Nm2s", "hold_Nm2s", "reopen_Nm2s")),
+            v["cycle_Nm2s"],
+            atol=1e-10,
+        )
+        if v["external"] or v["actuator_replay_error_Nm"] > 1e-10:
+            raise ValueError(f"Motor reconstruction failed in {key}")
+        if v["duration_s"] != (36.72 if p == "off" else 36.32):
+            raise ValueError(f"Unexpected cycle duration {key}")
+        rows.append(
+            dict(
+                case=key,
+                seed=trial["seed"],
+                policy=p,
+                scale=scale,
+                **pick(
+                    v, HOLD + THUMB_FIELDS + ("max_joint", "released", "final_normal_N")
+                ),
+                **{f"rms_{j:02}_Nm": x for j, x in enumerate(v["motor_rms_Nm"])},
+            )
+        )
+        groups.setdefault(level, {})[case] = v
+    if len(groups) != 10 or any(len(g) != 12 for g in groups.values()):
+        raise ValueError("Incomplete thumb ablation")
+    save(dst, "thumb", rows)
+    output = {}
+    for name, block in groups.items():
+        data = list(block.values())
+        output[name] = {
+            **summarize(data, HOLD[2:] + THUMB_FIELDS + ("final_normal_N",)),
+            **{k: sum(v[k] for v in data) for k in ("retained", "aligned", "released")},
+            **{
+                f"reduction_percent_{k}": compare(
+                    groups["stock"], block, k, reduction=True
+                )
+                for k in (
+                    "static_cost_Nm2",
+                    "thumb_static_Nm2",
+                    "cycle_Nm2s",
+                    "thumb_cycle_Nm2s",
+                    "largest_rms_Nm",
+                )
+            },
+        }
+    return output
 
 
 def loaded(src, dst):
@@ -411,14 +536,20 @@ def loaded(src, dst):
         ("all_axes", 176),
         ("seated", 176),
         ("tangent", 176),
+        ("pad", 176),
+        ("pad_local", 176),
+        ("unseen_seated", 528),
+        ("unseen_pad", 528),
+        ("unseen_learned", 528),
     ):
         group = load(src / run / "coupling/metrics.json", n)
         for key, v in group.items():
             trial = v["trial"]
             j = v.get("axis", 9)
-            if run in ("seated", "tangent"):
+            if n == 528 or run in ("seated", "tangent", "pad", "pad_local"):
                 value = (trial, v["target_before_N"], v["sign"], v["idle_600ms_pp_deg"])
-                if matched.setdefault(("after", key), value) != value:
+                comparison = (n, run == "pad_local", key)
+                if matched.setdefault(comparison, value) != value:
                     raise ValueError(f"Unpaired contact state {key}")
             if n == 64 and matched.setdefault(key, trial) != trial:
                 raise ValueError(f"Unpaired loaded controls {key}")
@@ -426,7 +557,11 @@ def loaded(src, dst):
             helper[j] = 0.0
             other = np.array(FINGERS) != FINGERS[j]
             if np.any(abs(helper[other]) > 1e-10) or np.linalg.norm(helper) > (
-                1.0000001 if run == "tangent" else 1e-10
+                1.0000001
+                if run == "tangent"
+                else 2.500001
+                if v["policy"] in ("pad", "pad_local", "learned")
+                else 1e-10
             ):
                 raise ValueError(f"Unexpected helper movement {run}/{key}")
             rows.append(
@@ -471,9 +606,20 @@ def loaded(src, dst):
                 0.8 <= v["actual_deg"] <= 1.2 for v in group.values()
             ),
         }
-        if n == 176:
+        if n == 528:
+            for i in range(12):
+                for j in range(22):
+                    a, b = [group[f"{2 * i + offset:03}_{j:02}"] for offset in (0, 1)]
+                    if (
+                        a["trial"] != b["trial"]
+                        or a["trial"]["seed"] != 74136905 + 101 * i
+                        or a["sign"] != -b["sign"]
+                        or a["target_before_N"] != b["target_before_N"]
+                    ):
+                        raise ValueError("Direction pair changed initial conditions")
+        if n in (176, 528):
             if {k for k in group} != {
-                f"{i:03}_{j:02}" for i in range(8) for j in range(22)
+                f"{i:03}_{j:02}" for i in range(n // 22) for j in range(22)
             }:
                 raise ValueError(f"Incomplete pulse grid {run}")
             for state in (True, False):
@@ -488,6 +634,8 @@ def loaded(src, dst):
                             "peak_other_deg",
                             "raw_peak_other_deg",
                             "delta_object_mm",
+                            "final_600ms_pp_deg",
+                            "peak_motor_ratio",
                         ),
                     ),
                     "response_between_0.8_and_1.2_deg": sum(
@@ -497,9 +645,56 @@ def loaded(src, dst):
                         sum(v["digit"] == j for v in active) for j in range(5)
                     ],
                     "retained": sum(v["both_retained"] for v in active),
+                    "full_command": sum(
+                        abs(v["commanded_deg"] - 1.0) < 1e-6 for v in active
+                    ),
+                    "violations": sum(bool(v["command_violations"]) for v in active),
+                    "helper_deg": describe(
+                        [
+                            np.linalg.norm(np.delete(v["command_delta_deg"], v["axis"]))
+                            for v in active
+                        ]
+                    ),
                 }
     save(dst, "coupling", rows)
     return summary
+
+
+def bench(src, dst):
+    scans = load(src / "bench/residuals.json", 6 * 16 * 3)
+    trials = load(src / "bench/tracking.json", 6 * 32 * 4)
+    save(dst, "bench", scans)
+    save(dst, "calibrated", trials)
+    result = {}
+    seeds = set()
+    for k in ("linear", "curve", "memory", "nominal"):
+        sample = [x for x in trials if x["model"] == k]
+        keys = {(x["unit"], x["seed"]) for x in sample}
+        if len(keys) != 192 or (seeds and keys != seeds):
+            raise ValueError("Unmatched calibration experiments")
+        seeds = keys
+        result[k] = {
+            **summarize(sample, (RMS, "worst_tail_pp_deg", "overshoot_deg")),
+            "accepted": sum(x["pass"] for x in sample),
+            "per_hand_rms_median_deg": [
+                float(np.median([r[RMS] for r in sample if r["unit"] == j]))
+                for j in range(6)
+            ],
+        }
+        residuals = [v for v in scans if v["model"] == k]
+        if residuals:
+            if len({(v["axis"], v["unit"]) for v in residuals}) != 96:
+                raise ValueError("Missing bench sweeps")
+            result[k]["held_out"] = summarize(residuals, ("rms_mNm", "max_abs_mNm"))
+            for key in (
+                "outside_range",
+                "fit_samples",
+                "test_samples",
+                "excluded_fit",
+                "excluded_test",
+            ):
+                result[k][key] = sum(x[key] for x in residuals)
+    return result
 
 
 def modes(src, dst):
@@ -510,6 +705,23 @@ def modes(src, dst):
         for x in info["sweep"]
     ]
     save(dst, "modes", rows)
+    traces = []
+    for name, info in records.items():
+        with np.load(src / f"modes/{name}.npz", allow_pickle=False) as data:
+            error = data["error_deg"]
+            for phase in info["trial"]["windows"]:
+                stop = phase["stop"]
+                for i in range(stop - 600, stop):
+                    traces.append(
+                        {
+                            "controller": name,
+                            "movement": phase["name"],
+                            "ms": i + 600 - stop,
+                            "pip_error_deg": error[i],
+                            "motor_Nm": data["torque"][i],
+                        }
+                    )
+    save(dst, "oscillation", traces)
     return {
         k: {"trial": v["score"], **pick(v, ("index_model", "worst"))}
         for k, v in records.items()
@@ -532,7 +744,9 @@ def main():
         "cycles": cycles(opt.source / "cycles", dst),
         "hold": hold(src, dst),
         "coupling": loaded(src, dst),
+        "thumb": ablation(src, dst),
         "stability": modes(src, dst),
+        "bench": bench(src, dst),
         "communication": load(src / "portable/bus/summary.json"),
         "communication_balanced": load(src / "portable/bus_balanced/summary.json"),
         "runtime": load(src / "portable/runtime.json"),

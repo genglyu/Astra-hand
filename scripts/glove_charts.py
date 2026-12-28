@@ -1,0 +1,497 @@
+"""Read signed, paired experimental results and draw the offline evidence figures."""
+
+import csv
+
+import numpy as np
+from glove_digest import REPO, RMS, TARGET, load
+from hand_film import (
+    AMBER,
+    BLUE,
+    LINE,
+    MUTED,
+    RED,
+    TEAL,
+    TEXT,
+    footer,
+    label,
+    page,
+    panel,
+)
+from PIL import ImageDraw
+
+
+def samples(name, run):
+    with (TARGET / f"{name}.csv").open() as f:
+        return {v["case"]: v for v in csv.DictReader(f) if v["run"] == run}
+
+
+def frame(title, note, kicker, number):
+    im = page(title, kicker, note, number)
+    panel(im, (60, 175), 935, 785)
+    panel(im, (1025, 175), 835, 785)
+    return im, ImageDraw.Draw(im)
+
+
+def title(img, xy, text):
+    label(img, xy, text, 33, TEXT, "Bold")
+
+
+def axes(img, box, xs, ys, *, xformat=str, yformat=str):
+    x1, y1, x2, y2 = box
+    draw = ImageDraw.Draw(img)
+
+    def x(u):
+        return x1 + (float(u) - xs[0]) * (x2 - x1) / (xs[-1] - xs[0])
+
+    def y(u):
+        return y2 - (float(u) - ys[0]) * (y2 - y1) / (ys[-1] - ys[0])
+
+    for k in xs:
+        draw.line([(x(k), y1), (x(k), y2)], fill=LINE, width=2)
+        label(img, (x(k), y2 + 31), xformat(k), 22, MUTED, anchor="mm", mono=True)
+    for k in ys:
+        draw.line([(x1, y(k)), (x2, y(k))], fill=LINE, width=2)
+        label(img, (x1 - 15, y(k)), yformat(k), 22, MUTED, anchor="rm", mono=True)
+    return x, y
+
+
+def point(draw, x, y, color, r=5):
+    draw.ellipse((x - r, y - r, x + r, y + r), fill=color)
+
+
+def precision(report):
+    im, d = frame(
+        "换向历史如何影响关节跟踪",
+        "固定右腕   /   22 轴   /   512 组独立复核",
+        "TRACKING",
+        6,
+    )
+    title(im, (103, 237), "同一只虚拟手，配对比较两种补偿")
+    label(im, (112, 305), "纵轴    含滞回的补偿误差  /  °", 25, TEAL)
+    v = np.arange(7) * 0.05
+    x, y = axes(
+        im,
+        (210, 350, 890, 795),
+        v,
+        v,
+        xformat=lambda z: f"{z:.2f}",
+        yformat=lambda z: f"{z:.2f}",
+    )
+    d.line([(x(0), y(0)), (x(0.30), y(0.30))], fill=MUTED, width=2)
+    linear = samples("tracking", "repeat_linear")
+    memory = samples("tracking", "repeat_memory")
+    for k in linear:
+        a, b = float(linear[k][RMS]), float(memory[k][RMS])
+        point(d, x(a), y(b), TEAL if a > b else AMBER, 4)
+    n = report["comparisons"]["repeat_linear_to_repeat_memory"][
+        "rms_reduction_percent"
+    ]["lower_in_second"]
+    label(im, (243, 396), f"{n} 点在等误差线下方", 26, TEAL, "Medium")
+    label(im, (243, 437), f"另 {len(linear) - n} 点未改善", 24, AMBER)
+    label(im, (550, 898), "横轴    线性补偿误差  /  °", 25, MUTED, anchor="mm")
+    title(im, (1065, 237), "开合误差与全项通过数")
+    for pos, word in zip(
+        [1065, 1475, 1640, 1810], ["补偿模型", "中位数", "95 分位", "通过"], strict=True
+    ):
+        label(im, (pos, 317), word, 24, MUTED, anchor="lm" if pos == 1065 else "rm")
+    for i, (key, name, col) in enumerate(
+        [
+            ("linear", "线性", TEXT),
+            ("elastic", "非线性曲线", BLUE),
+            ("memory", "曲线和滞回", TEAL),
+        ]
+    ):
+        r = report["tracking"]["repeat_" + key]
+        yy = 379 + i * 72
+        d.line([(1065, yy - 33), (1810, yy - 33)], fill=LINE, width=2)
+        label(im, (1065, yy), name, 28, col, "Medium")
+        for xx, s in zip(
+            [1475, 1640, 1810],
+            (f"{r[RMS]['median']:.4f}°", f"{r[RMS]['p95']:.4f}°", f"{r['pass']}/512"),
+            strict=True,
+        ):
+            label(im, (xx, yy), s, 27, col, anchor="rm", mono=True)
+    pair = report["comparisons"]["repeat_linear_to_repeat_memory"][
+        "rms_reduction_percent"
+    ]
+    d.line([(1065, 585), (1810, 585)], fill=LINE, width=2)
+    label(im, (1065, 645), "相对线性补偿的配对误差降幅中位数", 26, MUTED)
+    label(im, (1060, 730), f"{pair['median']:.1f}%", 70, TEAL, "Bold")
+    a, b = pair["median_ci95"]
+    label(
+        im,
+        (1065, 814),
+        f"按虚拟手重抽样 10,000 次    95% 区间 {a:.1f}% 至 {b:.1f}%",
+        25,
+        TEXT,
+    )
+    label(im, (1065, 893), "单场取开与合两段中较大的运动均方根误差。", 25, MUTED)
+    footer(
+        im,
+        "三组均使用同一批非线性卷簧、噪声和延迟。补偿器只能读取名义标定和关节反馈。",
+        "仿真结果   /   无实机数据",
+    )
+    im.save(TARGET / "precision.png")
+
+
+def support(report):
+    im, d = frame(
+        "断电能抓住，姿态仍可能漂移",
+        "30 秒持握   /   32 组配对   /   同一闭合时序",
+        "STATIC HOLD",
+        7,
+    )
+    title(im, (103, 237), "圆柱在持握期间的最大转角  /  °")
+    for i, (color, word) in enumerate(
+        [(BLUE, "原手"), (TEAL, "卷簧接管"), (AMBER, "完全断电")]
+    ):
+        xx = 122 + i * 245
+        point(d, xx, 305, color, 7)
+        label(im, (xx + 18, 305), word, 25, color)
+    x, y = axes(
+        im,
+        (184, 355, 907, 786),
+        np.arange(5) * 0.04,
+        np.arange(6) * 5,
+        xformat=lambda z: f"{z:.2f}",
+    )
+    d.line([(x(0), y(10)), (x(0.16), y(10))], fill="#dcabb2", width=3)
+    label(im, (x(0.16) - 9, y(10) - 24), "10° 上限", 23, RED, anchor="rm")
+    data = samples("hold", "matched")
+    for v in data.values():
+        if v["policy"] == "cancel":
+            continue
+        color = {"off": AMBER, "stock": BLUE, "transfer": TEAL}[v["policy"]]
+        point(d, x(v["static_cost_Nm2"]), y(v["rotation_deg"]), color, 6)
+    label(
+        im,
+        (550, 872),
+        "稳定阶段 22 轴电机力矩平方和的时间均值  /  N²·m²",
+        24,
+        TEXT,
+        anchor="mm",
+    )
+    label(im, (550, 917), "抵消卷簧一组超出横轴范围，见右表。", 22, MUTED, anchor="mm")
+    title(im, (1065, 237), "所有条件均未掉落")
+    data = report["hold"]["matched"]
+    for pos, word in zip(
+        [1065, 1500, 1649, 1815],
+        ["方式", "出力中位数", "转角中位数", "姿态合格"],
+        strict=True,
+    ):
+        label(im, (pos, 317), word, 23, MUTED, anchor="lm" if pos == 1065 else "rm")
+    for i, (key, name, col) in enumerate(
+        [
+            ("stock", "原手", BLUE),
+            ("cancel", "持续抵消卷簧", TEXT),
+            ("transfer", "卷簧接管", TEAL),
+            ("off", "完全断电", AMBER),
+        ]
+    ):
+        r = data[key]
+        yy = 377 + i * 67
+        d.line([(1065, yy - 33), (1810, yy - 33)], fill=LINE, width=2)
+        label(im, (1065, yy), name, 27, col, "Medium")
+        values = [
+            f"{r['static_cost_Nm2']['median']:.4f}",
+            f"{r['rotation_deg']['median']:.1f}°",
+            f"{r['aligned']}/32",
+        ]
+        for xx, s in zip([1500, 1649, 1815], values, strict=True):
+            label(im, (xx, yy), s, 27, col, anchor="rm", mono=True)
+    pair = data["reduction_percent_static_cost_Nm2"]
+    d.line([(1065, 620), (1810, 620)], fill=LINE, width=2)
+    label(im, (1065, 681), "卷簧接管后，配对电机出力降幅中位数", 26, MUTED)
+    label(im, (1060, 764), f"{pair['median']:.1f}%", 70, TEAL, "Bold")
+    a, b = pair["median_ci95"]
+    label(
+        im,
+        (1065, 846),
+        f"95% 区间 {a:.1f}% 至 {b:.1f}%    {pair['lower_in_second']}/32 组降低",
+        26,
+        TEXT,
+    )
+    label(im, (1065, 908), "姿态合格要求全程位移 ≤ 10 mm，转角 ≤ 10°。", 24, MUTED)
+    footer(
+        im,
+        "横轴从第 1.5 秒计至第 30 秒。电机力矩平方和不能直接换算为电流、温升或续航。",
+        "固定腕   /   重力 9.81 m/s²",
+    )
+    im.save(TARGET / "hold.png")
+
+
+def trace(d, axes_xy, time, values, color, width=3):
+    x, y = axes_xy
+    d.line(
+        [(x(a), y(b)) for a, b in zip(time, values, strict=True)],
+        fill=color,
+        width=width,
+        joint="curve",
+    )
+
+
+def stability(report):
+    im, d = frame(
+        "屈指后静止时，为什么还在振荡",
+        "第 027 组   /   编码延迟 18 ms   /   下发延迟 12 ms",
+        "OSCILLATION",
+        8,
+    )
+    title(im, (103, 237), "食指近端指间关节的末段误差  /  °")
+    title(im, (1065, 237), "22 轴中最大的环路增益")
+    left = axes(im, (185, 369, 901, 776), np.arange(7) * 100, [-2, -1, 0, 1, 2])
+    right = axes(im, (1158, 369, 1794, 776), [8, 12, 16, 20, 24], [0, 0.5, 1, 1.5, 2])
+    x, y = right
+    d.line([(x(8), y(1)), (x(24), y(1))], fill=MUTED, width=2)
+    label(im, (x(24) - 6, y(1) - 25), "增益 1", 22, MUTED, anchor="rm")
+    with (TARGET / "oscillation.csv").open() as f:
+        signals = list(csv.DictReader(f))
+    with (TARGET / "modes.csv").open() as f:
+        gains = list(csv.DictReader(f))
+    for i, (ctrl, name, color) in enumerate(
+        [("project", "原控制器", AMBER), ("capped", "限制慢速比例增益", TEAL)]
+    ):
+        data = [
+            v for v in signals if v["controller"] == ctrl and v["movement"] == "curl"
+        ]
+        e = np.array([float(v["pip_error_deg"]) for v in data])
+        trace(d, left, [v["ms"] for v in data], e, color, 4)
+        delays = range(8, 25)
+        worst = [
+            max(
+                float(v["gain"])
+                for v in gains
+                if v["controller"] == ctrl and int(v["encoder_ms"]) == h
+            )
+            for h in delays
+        ]
+        np.testing.assert_allclose(
+            max(worst), report["stability"][ctrl]["worst"]["gain"]
+        )
+        trace(d, right, delays, worst, color, 4)
+        for a, b in zip(delays, worst, strict=True):
+            point(d, x(a), y(b), color, 6)
+        xx = 122 + i * 354
+        point(d, xx, 309, color, 7)
+        label(im, (xx + 18, 309), f"{name}   {np.ptp(e):.3f}°", 25, color, "Medium")
+        xx = 1078 + i * 360
+        point(d, xx, 309, color, 7)
+        label(im, (xx + 18, 309), f"最高 {max(worst):.3f}", 25, color, "Medium")
+    label(im, (550, 866), "屈指后静止窗口  /  ms", 25, TEXT, anchor="mm")
+    label(
+        im,
+        (550, 914),
+        "食指没有安装弹簧。曲线标注为该轴峰峰值。",
+        23,
+        MUTED,
+        anchor="mm",
+    )
+    label(im, (1470, 866), "编码反馈延迟  /  ms", 25, TEXT, anchor="mm")
+    label(
+        im,
+        (1450, 914),
+        "右图按固定电机参数扫描，取相位首次到达 −180° 处。",
+        22,
+        MUTED,
+        anchor="mm",
+    )
+    footer(
+        im,
+        "振荡出现在没有弹簧的食指。右图的单轴线性近似用于定位延迟问题，接触状态仍须单独验证。",
+        "仿真轨迹   /   采样 1 kHz",
+    )
+    im.save(TARGET / "stability.png")
+
+
+def calibration(report):
+    from glove_identify import estimate, predict, read, records
+
+    ex = read(REPO / "research/elastic/middle_mcp_synthetic.csv")[9]
+    fit, _ = records(ex["fit"])
+    test, _ = records(ex["test"])
+    seconds = 0.004 * np.arange(len(test))
+    im, d = frame(
+        "同一角度，换向之后的力矩会不同",
+        "虚拟台架   /   6 只手 × 16 根助力轴   /   留出反转轨迹",
+        "CALIBRATION",
+        9,
+    )
+    title(im, (103, 237), "未参与标定的中指指根轨迹")
+    label(im, (115, 301), "关节角  /  °", 24, TEXT)
+    coords = axes(im, (185, 349, 897, 489), range(9), [0, 45, 90])
+    trace(d, coords, seconds, np.rad2deg(test[:, 0]), BLUE, 4)
+    label(im, (115, 585), "模型力矩减去台架读数  /  mN·m", 24, TEXT)
+    coords = axes(im, (185, 634, 897, 795), range(9), [-25, 0, 25])
+    for i, (key, word, color) in enumerate(
+        [("curve", "仅曲线", AMBER), ("memory", "曲线和滞回", TEAL)]
+    ):
+        r = (predict(estimate(fit, key), test) - test[:, 2]) * 1e3
+        trace(d, coords, seconds, r, color, 2)
+        xx = 124 + i * 335
+        point(d, xx, 904, color, 7)
+        label(
+            im,
+            (xx + 18, 904),
+            f"{word}   {np.sqrt(np.mean(r**2)):.2f}",
+            25,
+            color,
+            "Medium",
+        )
+    label(im, (907, 904), "时间 / s", 22, MUTED, anchor="rm")
+    title(im, (1065, 237), "96 根轴的力矩误差与闭环表现")
+    for pos, word in zip(
+        [1065, 1442, 1625, 1810], ["模型", "中位数", "95 分位", "开合误差"], strict=True
+    ):
+        label(im, (pos, 317), word, 24, MUTED, anchor="lm" if pos == 1065 else "rm")
+    methods = [
+        ("linear", "线性", TEXT),
+        ("curve", "非线性曲线", AMBER),
+        ("memory", "曲线和滞回", TEAL),
+        ("nominal", "未逐件标定", BLUE),
+    ]
+    for i, (key, word, color) in enumerate(methods):
+        yy = 377 + i * 67
+        r = report["bench"][key]
+        d.line([(1065, yy - 33), (1810, yy - 33)], fill=LINE, width=2)
+        label(im, (1065, yy), word, 27, color, "Medium")
+        values = ["—", "—"]
+        if "held_out" in r:
+            values = [f"{r['held_out']['rms_mNm'][p]:.3f}" for p in ("median", "p95")]
+        values.append(f"{r[RMS]['median']:.4f}°")
+        for xx, v in zip([1442, 1625, 1810], values, strict=True):
+            label(im, (xx, yy), v, 27, color, anchor="rm", mono=True)
+    d.line([(1065, 624), (1810, 624)], fill=LINE, width=2)
+    label(im, (1065, 674), "每只手 32 组开合试验的误差中位数", 26, MUTED)
+    label(im, (1065, 735), "手编号", 24, MUTED)
+    for k in range(6):
+        x = 1285 + 96 * k
+        label(im, (x, 735), f"{k + 1:02d}", 23, MUTED, mono=True, anchor="mm")
+        for i, (key, word, color) in enumerate(methods[-2:][::-1]):
+            y = 795 + i * 58
+            if not k:
+                label(im, (1065, y), word, 24, color)
+            z = report["bench"][key]["per_hand_rms_median_deg"][k]
+            label(im, (x, y), f"{z:.3f}", 23, color, mono=True, anchor="mm")
+    label(
+        im,
+        (1065, 916),
+        "力矩按轴取均方根误差，单位 mN·m。开合误差单位为度。",
+        22,
+        MUTED,
+    )
+    footer(
+        im,
+        "使用快慢两次全幅扫角标定，在小幅换向和停顿上复核。六只手共享控制器，单件标定只更新力矩模型。",
+        "合成数据   /   尚无实机标定",
+    )
+    im.save(TARGET / "calibration.png")
+
+
+def isolation(report):
+    from glove_digest import FINGERS
+
+    im, d = frame(
+        "一根手指微动时，其他手指动了多少",
+        "12 组新物性   /   22 轴 × 正反向   /   每个方法 528 次",
+        "DIGIT ISOLATION",
+        10,
+    )
+    title(im, (103, 237), "同指保持指腹位置时，其他手指的响应")
+    names = ("拇指", "食指", "中指", "无名指", "小指")
+    data = list(samples("coupling", "unseen_pad").values())
+    label(
+        im,
+        (108, 304),
+        "行是发出动作的手指，列是被观察的手指。格中为峰值的 95 分位。",
+        23,
+        MUTED,
+    )
+    for i, word in enumerate(names):
+        xx = 310 + 137 * i
+        yy = 443 + 86 * i
+        label(im, (xx, 366), word, 25, TEXT, anchor="mm")
+        label(im, (205, yy), word, 26, TEXT, anchor="rm")
+        a = [row for row in data if int(row["digit"]) == i]
+        for j in range(5):
+            xx = 310 + 137 * j
+            changed = [k for k in range(22) if FINGERS[k] == j]
+            magnitudes = [
+                max(float(r[f"response_{k:02}_deg"]) for k in changed) for r in a
+            ]
+            v = float(np.percentile(magnitudes, 95))
+            ramp = min(1.0, v / 0.40)
+            base = np.array([23.0, 41.0, 55.0])
+            bg = tuple(
+                np.round(base * (1 - ramp) + ramp * np.array([17, 117, 112])).astype(
+                    int
+                )
+            )
+            cell = f"{v:.3f}°"
+            ink = TEXT
+            if i == j:
+                cell = "本指"
+                bg = "#25303a"
+                ink = MUTED
+            d.rounded_rectangle((xx - 65, yy - 39, xx + 65, yy + 39), radius=6, fill=bg)
+            label(im, (xx, yy), cell, 25, ink, anchor="mm", mono=(i != j))
+    label(
+        im,
+        (109, 874),
+        "每次用该指各关节中最大的角度变化，已扣除同条件静止漂移。",
+        24,
+        TEXT,
+    )
+    label(im, (109, 918), "食指在这些握姿下未承重，其余各指都与圆柱接触。", 23, MUTED)
+    title(im, (1065, 237), "承重指的 432 次微调")
+    label(
+        im, (1065, 302), "主轴目标 ±1°，达标范围为指令方向的 0.8° 至 1.2°。", 24, MUTED
+    )
+    for pos, word in zip(
+        [1065, 1427, 1560, 1697, 1820],
+        ["控制方式", "主轴达标", "中位数", "95 分位", "最大"],
+        strict=True,
+    ):
+        label(im, (pos, 388), word, 23, TEXT, anchor="lm" if pos == 1065 else "rm")
+    for i, (key, word, color) in enumerate(
+        [
+            ("seated", "只动主轴", TEXT),
+            ("pad", "指腹补偿", TEAL),
+            ("learned", "同指学习", AMBER),
+        ]
+    ):
+        yy = 457 + i * 80
+        r = report["coupling"]["unseen_" + key]["contact"]
+        d.line([(1065, yy - 37), (1820, yy - 37)], fill=LINE, width=2)
+        label(im, (1065, yy), word, 26, color, "Medium")
+        values = [f"{r['response_between_0.8_and_1.2_deg']}/{r['n']}"] + [
+            f"{r['peak_other_deg'][q]:.3f}°" for q in ("median", "p95", "max")
+        ]
+        for xx, v in zip([1427, 1560, 1697, 1820], values, strict=True):
+            label(im, (xx, yy), v, 25, color, anchor="rm", mono=True)
+    d.line([(1065, 660), (1820, 660)], fill=LINE, width=2)
+    label(im, (1065, 722), "后三列是其余四指中响应最大的关节。", 25, TEXT)
+    r = report["coupling"]["unseen_pad"]["contact"]
+    label(
+        im,
+        (1065, 792),
+        f"指腹补偿组未扣除漂移时，峰值中位数为 {r['raw_peak_other_deg']['median']:.3f}°。",
+        24,
+        TEAL,
+    )
+    label(im, (1065, 862), "其他手指的目标角始终与静止对照相同。", 24, MUTED)
+    label(im, (1065, 909), "握住同一物体时，接触力仍能使邻指位移。", 24, MUTED)
+    footer(
+        im,
+        "同指辅助量的向量长度最多为主指令的 2.5 倍。正反向及 22 根轴共用同一组物性，独立样本为 12 组。",
+        "固定腕   /   无触觉输入",
+    )
+    im.save(TARGET / "independence.png")
+
+
+if __name__ == "__main__":
+    result = load(TARGET / "summary.json")
+    precision(result)
+    support(result)
+    stability(result)
+    calibration(result)
+    isolation(result)
