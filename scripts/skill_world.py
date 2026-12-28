@@ -61,7 +61,7 @@ class Sample:
         return {"card": 0.2, "coin": 2.1}[self.kind]
 
 
-def build(sample, *, visual=False):
+def build(sample, *, visual=False, backdrop=False):
     root = assemble("empty", visual, dual=False)
     root.find("option").attrib.update(
         timestep=str(1e-6 * sample.step_us),
@@ -112,6 +112,19 @@ def build(sample, *, visual=False):
         from skill_camera import graphics, texture
 
         graphics(root, stock)
+    if (
+        backdrop and visual
+    ):  # Independent replay studio only, never the controller's camera.
+        ET.SubElement(
+            root.find("asset"),
+            "texture",
+            type="skybox",
+            builtin="gradient",
+            rgb1=".045 .093 .16",
+            rgb2=".22 .31 .40",
+            width="256",
+            height="256",
+        )
     m = compile_xml(root)
     if visual and sample.kind == "card":
         texture(m)
