@@ -137,3 +137,58 @@ def independent(result):
     <p class="lead">每组各 32 场，同一对只交换 ±14 mm 内部配重。方向判断只在实际开转后计算。外推只修正第一次物性估计，本批触发 {used} 场。拒判、掉落和未开转始终保留在整场分母中。</p>
     <div class="overflow" tabindex="0" aria-label="独立的初握迟帧对照，可横向滚动"><table><thead><tr><th>时序</th><th>开转</th><th>80 ms 判对</th><th>800 ms 判对</th><th>一次内通过</th><th>三次内通过</th><th>确认且合规</th><th>整对确认</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
     <p class="note emplace">{"".join(effects)} 以上原场复现及另取的 16 对样本共 {total} 份电机记录，均已从桌面初态重放，单独统计。</p>"""
+
+
+def hold_panel(source, publish=None):
+    """Separate the reused diagnostic pairs from the independent replication."""
+    sections = []
+    for split, title in (
+        ("diagnostic", "复用前面 16 对起点"),
+        ("independent", "另取 12 对新起点"),
+    ):
+        folder = source / split
+        path = folder / f"hold_{split}.json"
+        if not path.is_file():
+            continue
+        table = path.with_suffix(".csv")
+        result = json.loads(path.read_text())
+        assert result["split"] == split
+        assert hashlib.sha256(table.read_bytes()).hexdigest() == result["table_sha256"]
+        if publish:
+            for file in (path, table):
+                shutil.copyfile(file, publish / file.name)
+        url = "" if publish else f"hold/{split}/"
+        rows = []
+        n = result["arms"]["hold"]["counts"]["n"]
+        for key, caption in (
+            ("ontime", "原时序"),
+            ("late", "迟帧立即转"),
+            ("hold", "迟帧多等 40 ms"),
+        ):
+            arm = result["arms"][key]
+            counts = arm["counts"]
+            valid = counts["confirmed_budgets"]
+            rows.append(
+                f'<tr><th scope="row">{caption}</th><td>{counts["success"]}</td><td>{counts["confirmed"]}</td><td>{valid["both"]} / {n // 2}</td><td>{arm["initial"]["correct"]}</td><td>{arm["revised"]["correct"]}</td><td>{arm["drop_after_cut"]}</td><td>{valid["spin_plus_extra_pickups"]["scenes"][-1]}</td></tr>'
+            )
+        notes = []
+        for key, caption in (("success", "整场通过率"), ("confirmed", "有效确认率")):
+            effect = result["contrast"]["hold_minus_late"][key]
+            low, high = effect["ci95"]
+            notes.append(
+                f"{caption}变化 {effect['mean_difference']:+.2f} 个百分点，配对 95% 区间 {low:+.2f} 至 {high:+.2f}。"
+            )
+        arm = result["arms"]["hold"]
+        sections.append(f"""<h3 class="emplace">{title}，每种条件各 {n} 场</h3>
+    <div class="overflow" tabindex="0" aria-label="{title}的三种时序比较，可横向滚动"><table><thead><tr><th>时序</th><th>整场通过</th><th>有效确认</th><th>整对确认</th><th>初次判对</th><th>复判正确</th><th>80 ms 后掉笔</th><th>计入重取后确认</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+    <p class="note emplace">同样迟帧，多等一帧相对立即行动，{"".join(notes)}核对保持组，{arm["matching_prefixes"]} 场与原时序在 80 ms 时整机位置和此前电机指令一致，{arm["same_sensors"]} 场前三张图像和初始读数一致。</p>
+    <p class="note"><a href="{url}{table.name}">逐场动作与判断</a> · <a href="{url}{path.name}">成对统计和电机重放</a></p>""")
+    if not sections:
+        return ""
+    return f"""
+    <section class="chapter" id="hold">
+    <div class="heading"><div><div class="kicker">07 / 初握保持</div><h2>初握迟帧，多等 40 毫秒</h2></div></div>
+    <p class="lead">只在初握第三帧没按时送达时，多保持一个相机周期。手指持续伺服，笔会随接触移动。相机在第 111 毫秒送达迟帧，第 120 毫秒再送来一帧。使用最近三张真实图像和同期角度启动。所有尝试都从桌面开始，使用标准交接。每对笔的配重方向相反，重心偏移 14 mm。</p>
+    <p class="note">原时序和迟帧立即行动均在 80、800 ms 判断配重方向。保持组改为 120、840 ms。有效确认要求最后一轮获得传感许可、实际达标且整场合规。最后一列把额外取笔和转笔合计，最多三次。未开转、判断失败和掉笔均保留在分母中。</p>
+    {"".join(sections)}
+    <p class="note emplace">诊断组复用原时序和迟帧立即行动的记录。新起点独立检验，两个批次单独统计。保持既改变启动时间也更新了图像和关节窗口，无法据此分离其中一种变化的效果。</p></section>""".rstrip()
