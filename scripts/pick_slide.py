@@ -11,7 +11,7 @@ import numpy as np
 from pick_reach import JOINTS, SEED, SIGMA, UP, smooth
 from pick_shape import frame, yaw
 from pick_skill import Motion, path_time, support_rows
-from pick_world import MOTORS, parked
+from pick_world import MOTORS, X_BOUNDS, Y_BOUND, parked
 from scipy.interpolate import CubicSpline
 
 HOOK = np.r_[
@@ -40,7 +40,18 @@ HOOK = np.r_[
 ]
 
 
-def instructions(sight):
+def support_margin(p, shaft):
+    """Room for an unknown ±16 mm axial COM and 3 mm of optical/rolling error."""
+    x, y = p[:2]
+    spare = 0.016 * np.abs(shaft[:2]) + 0.003
+    return min(
+        x - X_BOUNDS[0] - spare[0],
+        X_BOUNDS[1] - x - spare[0],
+        Y_BOUND - abs(y) - spare[1],
+    )
+
+
+def instructions(sight, *, edge_guard=False):
     side = int(sight.y > 0.0)
     reflect = 1 - 2 * side
     p = sight.center() * [1.0, reflect, 1.0]
@@ -69,6 +80,26 @@ def instructions(sight):
     n = radial - (axis @ radial) * axis
     if np.linalg.norm(n) > 0.25:
         n /= np.linalg.norm(n)
+        if (
+            edge_guard
+            and axis @ radial > 0.64
+            and support_margin(p - 0.092 * n, axis) < 0
+        ):
+            # A sideways sweep can move the heavy end past the desk edge.
+            # Place the same pinch 7 mm inside the near cylindrical end.
+            # The entire approach, retreat and clearance checks still apply.
+            withdrawal = -axis * 0.096
+            if support_margin(p + withdrawal, axis) > support_margin(p, axis):
+                palm = p - 0.058 * axis + B @ np.array([-0.130, 0.0, 0.14225])
+                yield (
+                    "tip_draw",
+                    side,
+                    palm,
+                    B @ frame(55.0),
+                    withdrawal,
+                    HOOK.copy(),
+                    grip,
+                )
         B = yaw(np.rad2deg(np.arctan2(radial[1], radial[0])))
         q = HOOK.copy()
         q[10] = 0.0
@@ -77,8 +108,10 @@ def instructions(sight):
         yield "roll_in", side, palm, B @ frame(55.0), -n * 0.092, q, q
 
 
-def extension(ik, sight):
-    for name, side, p, R, delta, qopen, qgrip in instructions(sight):
+def extension(ik, sight, *, edge_guard=False):
+    for name, side, p, R, delta, qopen, qgrip in instructions(
+        sight, edge_guard=edge_guard
+    ):
         seed = SEED.copy()
         seed[:5] = [0.81, -0.24, -0.88, -1.0, -0.45]
         x, e = ik.fit(p, R, seed, weight=0.26)
@@ -142,8 +175,8 @@ def extension(ik, sight):
     return extend(ik, sight)
 
 
-def slide(io, ik, sight, run):
-    recovery = extension(ik, sight)
+def slide(io, ik, sight, run, *, edge_guard=False):
+    recovery = extension(ik, sight, edge_guard=edge_guard)
     if recovery is None:
         return False
     name, side, enter, down, draw, up, exit_path, opening, grip = recovery

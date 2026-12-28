@@ -110,7 +110,7 @@ def chunk(args):
     if opts.slide:
         from pick_slide import slide
 
-        nudge = slide
+        nudge = functools.partial(slide, edge_guard=opts.edge_guard)
     try:
         tic = time.monotonic()
         results = []
@@ -216,6 +216,7 @@ def main(o):
             "fixed": o.fixed,
             "offset": o.offset,
             "slide": o.slide,
+            **({"edge_guard": True} if o.edge_guard else {}),
             "shapes": checksum(ROOT / "models/table_grips.npz"),
             "cases": samples,
             "guidance": o.guidance,
@@ -256,6 +257,11 @@ if __name__ == "__main__":
     ap.add_argument("--period", type=int, default=32)
     ap.add_argument("--fixed", action="store_true")
     ap.add_argument("--slide", action="store_true")
+    ap.add_argument(
+        "--edge-guard",
+        action="store_true",
+        help="Try an axial end grip before a risky lateral roll",
+    )
     ap.add_argument("--cases", type=Path)
     ap.add_argument(
         "--for-transfer",
@@ -271,4 +277,7 @@ if __name__ == "__main__":
         default="opposite=64,mixed=48,hardware=48,drop=32,recovery=24,boundary=16,shifted=8",
     )
     ap.add_argument("--seed", type=int, default=6113871)
-    main(ap.parse_args())
+    opt = ap.parse_args()
+    if opt.edge_guard and not opt.slide:
+        ap.error("--edge-guard requires --slide")
+    main(opt)
