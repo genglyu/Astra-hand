@@ -72,8 +72,7 @@ def commands(track, root, out):
     if track == "vision":
         return [
             ["bash", "research/vision/run.sh", "check"],
-            ["bash", "research/vision/run.sh", "desk-test"],
-            [PY, "-B", "research/vision/desk_verify.py", "--archived"],
+            ["bash", "research/vision/run.sh", "desk-check"],
         ]
     if track == "skills":
         return [["bash", "scripts/skill_run.sh", "check"]] + [
