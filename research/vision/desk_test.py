@@ -2,9 +2,11 @@
 
 import sys
 import unittest
+from types import SimpleNamespace
 
 import numpy as np
 from desk_analysis import selected
+from desk_once import once_only
 from desk_readout import predict, variable_history
 from desk_score import per_placement
 from desk_segments import Pairs, decision, split
@@ -111,6 +113,20 @@ class TestDesk(unittest.TestCase):
         _, _, reports = variable_history([other], signals([14]), other.actor[None])
         self.assertTrue((reports[:, 12:REVISE] == 1).all())
         self.assertFalse(reports[:, REVISE:].any())
+
+    def test_duplicate_actor_source(self):
+        # Numerically equal values from an actual update are two sources.
+        p = packet(split(fresh(probe=6.5, revision=6.5), 4000)[0])
+        y = signals([2.1])
+        used, _, sign = variable_history([p], y, p.actor[None])
+        base = SimpleNamespace(report=sign, used=used, y=y)
+        result, _, duplicate, _ = once_only([p], base)
+        self.assertTrue(duplicate[0, :REVISE].all())
+        self.assertFalse(duplicate[0, REVISE:].any())
+        self.assertEqual((sign[0, 12], result[0, 12]), (1, 0))
+        p.images[:19] = np.nan
+        _, _, duplicate, _ = once_only([p], base)
+        self.assertTrue(duplicate.all())
 
     def test_no_future_actor_or_physics(self):
         a, b = [packet(split(seq, 4000)[0]) for seq in (fresh(), fresh(revision=-14.0))]

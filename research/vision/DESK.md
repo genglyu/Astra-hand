@@ -41,6 +41,8 @@ research/vision/run.sh fixed-pose
 JOBS=6 research/vision/recovery_replay.sh
 research/vision/run.sh recovery
 research/vision/run.sh desk-charts
+research/vision/run.sh desk-incident
+research/vision/run.sh desk-once
 research/vision/run.sh desk-manifest
 research/vision/run.sh desk-check
 ```
