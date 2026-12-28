@@ -1,0 +1,3 @@
+mode,id,group,pair,sign,round,issued_ms,lead_ms,near,axis_error_deg,center_error_mm,age_ms
+natural,112,stress,8,-1,1,1620,80,1,102.77074,48.30059,80
+natural,112,stress,8,-1,1,1640,80,1,120.51772,66.924,100

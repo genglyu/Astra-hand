@@ -1,0 +1,1635 @@
+{
+  "decision_sha256": "179138b54ae2d9370e9d7ada9bae3757acc9ad0c2636369c39a41353f66acbfe",
+  "px_summary": [
+    "median",
+    "p90",
+    "p99",
+    "max"
+  ],
+  "error_stats": [
+    "mean",
+    "p90"
+  ],
+  "natural": {
+    "placements": 120,
+    "pairs": 60,
+    "rounds": 360,
+    "no_complete_round": 0,
+    "successful_local_rounds": 219,
+    "any_local": 93,
+    "any_full": 93,
+    "within_full": [
+      74,
+      90,
+      93
+    ],
+    "both_full": 43,
+    "never_slip": 91,
+    "qualified_and_no_slip": 86,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 39030,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            2.79335,
+            4.78393
+          ],
+          "deg": [
+            4.20439,
+            8.50433
+          ]
+        },
+        "basic_near": {
+          "windows": 37184,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.53189,
+            4.49052
+          ],
+          "deg": [
+            3.88489,
+            7.73372
+          ]
+        },
+        "current_near": {
+          "windows": 36936,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.51535,
+            4.45752
+          ],
+          "deg": [
+            3.85495,
+            7.68362
+          ]
+        },
+        "away": {
+          "windows": 4170,
+          "errors": 2080,
+          "cases_with_error": 25,
+          "mm": [
+            65873.72656,
+            180861.0625
+          ],
+          "deg": [
+            90.34273,
+            151.37462
+          ]
+        },
+        "basic_away": {
+          "windows": 1,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            222.41917,
+            222.41917
+          ],
+          "deg": [
+            24.52219,
+            24.52219
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 38695,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            2.89636,
+            5.01848
+          ],
+          "deg": [
+            4.80009,
+            9.73934
+          ]
+        },
+        "basic_near": {
+          "windows": 36153,
+          "errors": 1,
+          "cases_with_error": 1,
+          "mm": [
+            2.6142,
+            4.63794
+          ],
+          "deg": [
+            4.40742,
+            8.74839
+          ]
+        },
+        "current_near": {
+          "windows": 35286,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.58933,
+            4.58972
+          ],
+          "deg": [
+            4.36982,
+            8.68096
+          ]
+        },
+        "away": {
+          "windows": 4145,
+          "errors": 2060,
+          "cases_with_error": 25,
+          "mm": [
+            65980.69531,
+            181048.375
+          ],
+          "deg": [
+            90.18213,
+            150.78931
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 38025,
+          "errors": 4,
+          "cases_with_error": 1,
+          "mm": [
+            3.67627,
+            6.5477
+          ],
+          "deg": [
+            6.10005,
+            12.689
+          ]
+        },
+        "basic_near": {
+          "windows": 32916,
+          "errors": 3,
+          "cases_with_error": 1,
+          "mm": [
+            3.27545,
+            5.8538
+          ],
+          "deg": [
+            5.37937,
+            10.86736
+          ]
+        },
+        "current_near": {
+          "windows": 30855,
+          "errors": 2,
+          "cases_with_error": 1,
+          "mm": [
+            3.22659,
+            5.74218
+          ],
+          "deg": [
+            5.31994,
+            10.73624
+          ]
+        },
+        "away": {
+          "windows": 4095,
+          "errors": 2057,
+          "cases_with_error": 25,
+          "mm": [
+            66185.03906,
+            181952.42188
+          ],
+          "deg": [
+            90.18623,
+            150.76372
+          ]
+        },
+        "basic_away": {
+          "windows": 4,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            386.13434,
+            451.54971
+          ],
+          "deg": [
+            25.59966,
+            26.92828
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 120,
+          "reported": 89,
+          "wrong": 1,
+          "both": 30
+        },
+        "720": {
+          "available": 120,
+          "reported": 92,
+          "wrong": 0,
+          "both": 34
+        },
+        "3340": {
+          "available": 120,
+          "reported": 67,
+          "wrong": 0,
+          "both": 17
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 48,
+          "reported": 35,
+          "wrong": 0,
+          "both": 12
+        },
+        "720": {
+          "available": 48,
+          "reported": 44,
+          "wrong": 0,
+          "both": 20
+        },
+        "3340": {
+          "available": 48,
+          "reported": 32,
+          "wrong": 0,
+          "both": 8
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 48,
+          "reported": 38,
+          "wrong": 1,
+          "both": 14
+        },
+        "720": {
+          "available": 48,
+          "reported": 35,
+          "wrong": 0,
+          "both": 12
+        },
+        "3340": {
+          "available": 48,
+          "reported": 25,
+          "wrong": 0,
+          "both": 6
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 24,
+          "reported": 16,
+          "wrong": 0,
+          "both": 4
+        },
+        "720": {
+          "available": 24,
+          "reported": 13,
+          "wrong": 0,
+          "both": 2
+        },
+        "3340": {
+          "available": 24,
+          "reported": 10,
+          "wrong": 0,
+          "both": 3
+        }
+      }
+    },
+    "stop": {
+      "frozen": {
+        "called": 88,
+        "no_call": 32,
+        "correct_local": 86,
+        "false_local": 2,
+        "failed_prefix_only": 0,
+        "correct_full": 86,
+        "false_full": 2,
+        "missed_local": 7,
+        "missed_full": 7,
+        "both_full": 38,
+        "stopped_round": [
+          65,
+          19,
+          4
+        ],
+        "rounds_executed": 211,
+        "precision_local": 0.97727,
+        "precision_full": 0.97727,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 2
+      },
+      "horizons": {
+        "called": 57,
+        "no_call": 63,
+        "correct_local": 57,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 57,
+        "false_full": 0,
+        "missed_local": 36,
+        "missed_full": 36,
+        "both_full": 12,
+        "stopped_round": [
+          44,
+          11,
+          2
+        ],
+        "rounds_executed": 261,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -24.16667,
+          -30.0,
+          -18.33333
+        ],
+        "false_local_pairs": 0
+      },
+      "rgb": {
+        "called": 46,
+        "no_call": 74,
+        "correct_local": 46,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 46,
+        "false_full": 0,
+        "missed_local": 47,
+        "missed_full": 47,
+        "both_full": 6,
+        "stopped_round": [
+          31,
+          11,
+          4
+        ],
+        "rounds_executed": 287,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -33.33333,
+          -40.0,
+          -26.66667
+        ],
+        "false_local_pairs": 0
+      },
+      "fusion": {
+        "called": 54,
+        "no_call": 66,
+        "correct_local": 54,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 54,
+        "false_full": 0,
+        "missed_local": 39,
+        "missed_full": 39,
+        "both_full": 8,
+        "stopped_round": [
+          35,
+          16,
+          3
+        ],
+        "rounds_executed": 274,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -26.66667,
+          -32.5,
+          -20.83333
+        ],
+        "false_local_pairs": 0
+      }
+    }
+  },
+  "one_side": {
+    "placements": 120,
+    "pairs": 60,
+    "rounds": 360,
+    "no_complete_round": 0,
+    "successful_local_rounds": 181,
+    "any_local": 88,
+    "any_full": 88,
+    "within_full": [
+      59,
+      84,
+      88
+    ],
+    "both_full": 39,
+    "never_slip": 95,
+    "qualified_and_no_slip": 85,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 39165,
+          "errors": 16,
+          "cases_with_error": 2,
+          "mm": [
+            2.9067,
+            5.09008
+          ],
+          "deg": [
+            5.03852,
+            10.01004
+          ]
+        },
+        "basic_near": {
+          "windows": 33887,
+          "errors": 7,
+          "cases_with_error": 2,
+          "mm": [
+            2.54747,
+            4.47511
+          ],
+          "deg": [
+            4.30131,
+            8.63134
+          ]
+        },
+        "current_near": {
+          "windows": 32397,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.48243,
+            4.37392
+          ],
+          "deg": [
+            4.18215,
+            8.44459
+          ]
+        },
+        "away": {
+          "windows": 4035,
+          "errors": 2024,
+          "cases_with_error": 22,
+          "mm": [
+            69086.82031,
+            186605.59375
+          ],
+          "deg": [
+            89.75592,
+            150.01711
+          ]
+        },
+        "basic_away": {
+          "windows": 3,
+          "errors": 3,
+          "cases_with_error": 1,
+          "mm": [
+            136.33592,
+            158.07884
+          ],
+          "deg": [
+            101.02151,
+            104.69061
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 38831,
+          "errors": 13,
+          "cases_with_error": 2,
+          "mm": [
+            2.98917,
+            5.24082
+          ],
+          "deg": [
+            5.59953,
+            11.18342
+          ]
+        },
+        "basic_near": {
+          "windows": 32771,
+          "errors": 8,
+          "cases_with_error": 2,
+          "mm": [
+            2.60799,
+            4.64687
+          ],
+          "deg": [
+            4.78854,
+            9.58205
+          ]
+        },
+        "current_near": {
+          "windows": 30273,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            2.53293,
+            4.50702
+          ],
+          "deg": [
+            4.63776,
+            9.29053
+          ]
+        },
+        "away": {
+          "windows": 4009,
+          "errors": 2005,
+          "cases_with_error": 22,
+          "mm": [
+            69229.85156,
+            186894.26562
+          ],
+          "deg": [
+            89.83514,
+            149.295
+          ]
+        },
+        "basic_away": {
+          "windows": 13,
+          "errors": 7,
+          "cases_with_error": 2,
+          "mm": [
+            252.90302,
+            370.26224
+          ],
+          "deg": [
+            95.02811,
+            138.7825
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 38163,
+          "errors": 15,
+          "cases_with_error": 2,
+          "mm": [
+            3.68092,
+            6.50784
+          ],
+          "deg": [
+            6.84799,
+            13.88534
+          ]
+        },
+        "basic_near": {
+          "windows": 30122,
+          "errors": 12,
+          "cases_with_error": 2,
+          "mm": [
+            3.24938,
+            5.76222
+          ],
+          "deg": [
+            5.82888,
+            11.67031
+          ]
+        },
+        "current_near": {
+          "windows": 25772,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.18168,
+            5.69363
+          ],
+          "deg": [
+            5.58225,
+            11.11011
+          ]
+        },
+        "away": {
+          "windows": 3957,
+          "errors": 2015,
+          "cases_with_error": 22,
+          "mm": [
+            69507.4375,
+            187560.73438
+          ],
+          "deg": [
+            90.17914,
+            148.10339
+          ]
+        },
+        "basic_away": {
+          "windows": 9,
+          "errors": 6,
+          "cases_with_error": 2,
+          "mm": [
+            280.02258,
+            362.62949
+          ],
+          "deg": [
+            94.84231,
+            113.449
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 120,
+          "reported": 83,
+          "wrong": 3,
+          "both": 21
+        },
+        "720": {
+          "available": 120,
+          "reported": 84,
+          "wrong": 1,
+          "both": 25
+        },
+        "3340": {
+          "available": 120,
+          "reported": 71,
+          "wrong": 0,
+          "both": 21
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 48,
+          "reported": 32,
+          "wrong": 0,
+          "both": 8
+        },
+        "720": {
+          "available": 48,
+          "reported": 39,
+          "wrong": 0,
+          "both": 16
+        },
+        "3340": {
+          "available": 48,
+          "reported": 30,
+          "wrong": 0,
+          "both": 7
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 48,
+          "reported": 32,
+          "wrong": 1,
+          "both": 8
+        },
+        "720": {
+          "available": 48,
+          "reported": 31,
+          "wrong": 0,
+          "both": 8
+        },
+        "3340": {
+          "available": 48,
+          "reported": 31,
+          "wrong": 0,
+          "both": 12
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 24,
+          "reported": 19,
+          "wrong": 2,
+          "both": 5
+        },
+        "720": {
+          "available": 24,
+          "reported": 14,
+          "wrong": 1,
+          "both": 1
+        },
+        "3340": {
+          "available": 24,
+          "reported": 10,
+          "wrong": 0,
+          "both": 2
+        }
+      }
+    },
+    "stop": {
+      "frozen": {
+        "called": 81,
+        "no_call": 39,
+        "correct_local": 77,
+        "false_local": 4,
+        "failed_prefix_only": 0,
+        "correct_full": 77,
+        "false_full": 4,
+        "missed_local": 11,
+        "missed_full": 11,
+        "both_full": 32,
+        "stopped_round": [
+          43,
+          32,
+          6
+        ],
+        "rounds_executed": 242,
+        "precision_local": 0.95062,
+        "precision_full": 0.95062,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 4
+      },
+      "horizons": {
+        "called": 50,
+        "no_call": 70,
+        "correct_local": 49,
+        "false_local": 1,
+        "failed_prefix_only": 0,
+        "correct_full": 49,
+        "false_full": 1,
+        "missed_local": 39,
+        "missed_full": 39,
+        "both_full": 8,
+        "stopped_round": [
+          30,
+          13,
+          7
+        ],
+        "rounds_executed": 287,
+        "precision_local": 0.98,
+        "precision_full": 0.98,
+        "delta_full_pp": [
+          -23.33333,
+          -29.16667,
+          -17.5
+        ],
+        "false_local_pairs": 1
+      },
+      "rgb": {
+        "called": 36,
+        "no_call": 84,
+        "correct_local": 36,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 36,
+        "false_full": 0,
+        "missed_local": 52,
+        "missed_full": 52,
+        "both_full": 2,
+        "stopped_round": [
+          21,
+          9,
+          6
+        ],
+        "rounds_executed": 309,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -34.16667,
+          -41.66667,
+          -26.66667
+        ],
+        "false_local_pairs": 0
+      },
+      "fusion": {
+        "called": 40,
+        "no_call": 80,
+        "correct_local": 40,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 40,
+        "false_full": 0,
+        "missed_local": 48,
+        "missed_full": 48,
+        "both_full": 3,
+        "stopped_round": [
+          15,
+          17,
+          8
+        ],
+        "rounds_executed": 313,
+        "precision_local": 1.0,
+        "precision_full": 1.0,
+        "delta_full_pp": [
+          -30.83333,
+          -38.33333,
+          -23.33333
+        ],
+        "false_local_pairs": 0
+      }
+    }
+  },
+  "no_image": {
+    "placements": 120,
+    "pairs": 60,
+    "rounds": 360,
+    "no_complete_round": 0,
+    "successful_local_rounds": 97,
+    "any_local": 51,
+    "any_full": 51,
+    "within_full": [
+      21,
+      41,
+      51
+    ],
+    "both_full": 12,
+    "never_slip": 75,
+    "qualified_and_no_slip": 51,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 37161,
+          "errors": 51,
+          "cases_with_error": 11,
+          "mm": [
+            8.08426,
+            14.96145
+          ],
+          "deg": [
+            11.91619,
+            27.48375
+          ]
+        },
+        "basic_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "away": {
+          "windows": 6039,
+          "errors": 3125,
+          "cases_with_error": 40,
+          "mm": [
+            63248.44922,
+            189719.34375
+          ],
+          "deg": [
+            91.64204,
+            151.19652
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 36835,
+          "errors": 45,
+          "cases_with_error": 10,
+          "mm": [
+            8.07707,
+            14.99603
+          ],
+          "deg": [
+            12.5451,
+            28.52555
+          ]
+        },
+        "basic_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "away": {
+          "windows": 6005,
+          "errors": 3091,
+          "cases_with_error": 40,
+          "mm": [
+            63323.84766,
+            190185.89062
+          ],
+          "deg": [
+            91.36982,
+            150.75024
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 36184,
+          "errors": 42,
+          "cases_with_error": 8,
+          "mm": [
+            8.27937,
+            15.1844
+          ],
+          "deg": [
+            14.0039,
+            32.18596
+          ]
+        },
+        "basic_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_near": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "away": {
+          "windows": 5936,
+          "errors": 3043,
+          "cases_with_error": 40,
+          "mm": [
+            63475.08984,
+            190791.17188
+          ],
+          "deg": [
+            91.18013,
+            151.07336
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 120,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "720": {
+          "available": 120,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "3340": {
+          "available": 120,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "720": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "3340": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "720": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "3340": {
+          "available": 48,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        }
+      },
+      "stress": {
+        "240": {
+          "available": 24,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "720": {
+          "available": 24,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        },
+        "3340": {
+          "available": 24,
+          "reported": 0,
+          "wrong": 0,
+          "both": 0
+        }
+      }
+    },
+    "stop": {
+      "frozen": {
+        "called": 0,
+        "no_call": 120,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 51,
+        "missed_full": 51,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 360,
+        "precision_local": null,
+        "precision_full": null,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 0
+      },
+      "horizons": {
+        "called": 0,
+        "no_call": 120,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 51,
+        "missed_full": 51,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 360,
+        "precision_local": null,
+        "precision_full": null,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 0
+      },
+      "rgb": {
+        "called": 0,
+        "no_call": 120,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 51,
+        "missed_full": 51,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 360,
+        "precision_local": null,
+        "precision_full": null,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 0
+      },
+      "fusion": {
+        "called": 0,
+        "no_call": 120,
+        "correct_local": 0,
+        "false_local": 0,
+        "failed_prefix_only": 0,
+        "correct_full": 0,
+        "false_full": 0,
+        "missed_local": 51,
+        "missed_full": 51,
+        "both_full": 0,
+        "stopped_round": [
+          0,
+          0,
+          0
+        ],
+        "rounds_executed": 360,
+        "precision_local": null,
+        "precision_full": null,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 0
+      }
+    }
+  },
+  "desk": {
+    "placements": 640,
+    "pairs": 320,
+    "rounds": 1859,
+    "no_complete_round": 8,
+    "successful_local_rounds": 1273,
+    "any_local": 585,
+    "any_full": 531,
+    "within_full": [
+      377,
+      496,
+      531
+    ],
+    "both_full": 236,
+    "pose": {
+      "20": {
+        "near": {
+          "windows": 221035,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.44528,
+            6.01589
+          ],
+          "deg": [
+            4.48558,
+            8.63658
+          ]
+        },
+        "basic_near": {
+          "windows": 212830,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.28247,
+            5.74846
+          ],
+          "deg": [
+            4.3123,
+            8.26877
+          ]
+        },
+        "current_near": {
+          "windows": 211377,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.25703,
+            5.69389
+          ],
+          "deg": [
+            4.28427,
+            8.20734
+          ]
+        },
+        "away": {
+          "windows": 2045,
+          "errors": 968,
+          "cases_with_error": 36,
+          "mm": [
+            587.3858,
+            824.02509
+          ],
+          "deg": [
+            85.50235,
+            124.85685
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "40": {
+        "near": {
+          "windows": 219176,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.46156,
+            6.18901
+          ],
+          "deg": [
+            5.062,
+            9.83381
+          ]
+        },
+        "basic_near": {
+          "windows": 208096,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.27938,
+            5.85022
+          ],
+          "deg": [
+            4.84172,
+            9.34062
+          ]
+        },
+        "current_near": {
+          "windows": 202873,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.18792,
+            5.6348
+          ],
+          "deg": [
+            4.78277,
+            9.22665
+          ]
+        },
+        "away": {
+          "windows": 2045,
+          "errors": 951,
+          "cases_with_error": 36,
+          "mm": [
+            587.68323,
+            823.63672
+          ],
+          "deg": [
+            84.90401,
+            125.27051
+          ]
+        },
+        "basic_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      },
+      "80": {
+        "near": {
+          "windows": 215458,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.86665,
+            6.98119
+          ],
+          "deg": [
+            6.30502,
+            12.4957
+          ]
+        },
+        "basic_near": {
+          "windows": 192195,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.57048,
+            6.40742
+          ],
+          "deg": [
+            5.84773,
+            11.39009
+          ]
+        },
+        "current_near": {
+          "windows": 179370,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            3.36487,
+            5.9326
+          ],
+          "deg": [
+            5.72799,
+            11.13491
+          ]
+        },
+        "away": {
+          "windows": 2045,
+          "errors": 947,
+          "cases_with_error": 36,
+          "mm": [
+            586.30298,
+            817.48523
+          ],
+          "deg": [
+            84.25347,
+            124.83801
+          ]
+        },
+        "basic_away": {
+          "windows": 1,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": [
+            161.47798,
+            161.47798
+          ],
+          "deg": [
+            61.41336,
+            61.41336
+          ]
+        },
+        "current_away": {
+          "windows": 0,
+          "errors": 0,
+          "cases_with_error": 0,
+          "mm": null,
+          "deg": null
+        }
+      }
+    },
+    "offset": {
+      "all": {
+        "240": {
+          "available": 632,
+          "reported": 487,
+          "wrong": 1,
+          "both": 203
+        },
+        "720": {
+          "available": 632,
+          "reported": 482,
+          "wrong": 0,
+          "both": 213
+        },
+        "3340": {
+          "available": 632,
+          "reported": 373,
+          "wrong": 0,
+          "both": 115
+        }
+      },
+      "opposite": {
+        "240": {
+          "available": 128,
+          "reported": 126,
+          "wrong": 0,
+          "both": 62
+        },
+        "720": {
+          "available": 128,
+          "reported": 128,
+          "wrong": 0,
+          "both": 64
+        },
+        "3340": {
+          "available": 128,
+          "reported": 89,
+          "wrong": 0,
+          "both": 25
+        }
+      },
+      "mixed": {
+        "240": {
+          "available": 128,
+          "reported": 91,
+          "wrong": 0,
+          "both": 37
+        },
+        "720": {
+          "available": 128,
+          "reported": 87,
+          "wrong": 0,
+          "both": 37
+        },
+        "3340": {
+          "available": 128,
+          "reported": 64,
+          "wrong": 0,
+          "both": 17
+        }
+      }
+    },
+    "stop": {
+      "frozen": {
+        "called": 491,
+        "no_call": 149,
+        "correct_local": 489,
+        "false_local": 2,
+        "failed_prefix_only": 34,
+        "correct_full": 455,
+        "false_full": 36,
+        "missed_local": 96,
+        "missed_full": 76,
+        "both_full": 185,
+        "stopped_round": [
+          269,
+          157,
+          65
+        ],
+        "rounds_executed": 1172,
+        "precision_local": 0.99593,
+        "precision_full": 0.92668,
+        "delta_full_pp": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "false_local_pairs": 2
+      },
+      "horizons": {
+        "called": 268,
+        "no_call": 372,
+        "correct_local": 268,
+        "false_local": 0,
+        "failed_prefix_only": 10,
+        "correct_full": 258,
+        "false_full": 10,
+        "missed_local": 317,
+        "missed_full": 273,
+        "both_full": 59,
+        "stopped_round": [
+          167,
+          74,
+          27
+        ],
+        "rounds_executed": 1455,
+        "precision_local": 1.0,
+        "precision_full": 0.96269,
+        "delta_full_pp": [
+          -30.78125,
+          -34.21875,
+          -27.34375
+        ],
+        "false_local_pairs": 0
+      },
+      "rgb": {
+        "called": 126,
+        "no_call": 514,
+        "correct_local": 126,
+        "false_local": 0,
+        "failed_prefix_only": 7,
+        "correct_full": 119,
+        "false_full": 7,
+        "missed_local": 459,
+        "missed_full": 412,
+        "both_full": 29,
+        "stopped_round": [
+          77,
+          28,
+          21
+        ],
+        "rounds_executed": 1677,
+        "precision_local": 1.0,
+        "precision_full": 0.94444,
+        "delta_full_pp": [
+          -52.5,
+          -56.41016,
+          -48.4375
+        ],
+        "false_local_pairs": 0
+      },
+      "fusion": {
+        "called": 262,
+        "no_call": 378,
+        "correct_local": 262,
+        "false_local": 0,
+        "failed_prefix_only": 16,
+        "correct_full": 246,
+        "false_full": 16,
+        "missed_local": 323,
+        "missed_full": 285,
+        "both_full": 51,
+        "stopped_round": [
+          94,
+          129,
+          39
+        ],
+        "rounds_executed": 1543,
+        "precision_local": 1.0,
+        "precision_full": 0.93893,
+        "delta_full_pp": [
+          -32.65625,
+          -36.25,
+          -29.0625
+        ],
+        "false_local_pairs": 0
+      }
+    }
+  }
+}

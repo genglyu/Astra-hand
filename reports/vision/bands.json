@@ -1,0 +1,31 @@
+{
+  "protocol_sha256": "681443d015835ec6c40af997a5ceff6cfac155d50721d74620e074dfb3acf787",
+  "placements": 216,
+  "dev_scenes": 108,
+  "cues": {
+    "opportunities": 19440,
+    "two_patches": 3020,
+    "proposals": 1273,
+    "proposed_placements": 207,
+    "applied": 0,
+    "reversed": 0,
+    "reversed_placements": 0,
+    "over_3_px": 394,
+    "over_10_px": 24,
+    "prior_max_endpoint_px": [
+      7.1607,
+      13.61186,
+      20.12223,
+      24.27613
+    ],
+    "cue_max_endpoint_px": [
+      1.85762,
+      5.90486,
+      10.8583,
+      14.96148
+    ],
+    "accepted_after_label_reversal": 0,
+    "accepted_after_triplet_swap": 0,
+    "accepted_after_local_reversal": 0
+  }
+}
