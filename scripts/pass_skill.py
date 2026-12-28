@@ -7,6 +7,7 @@ device boundary. Advisory metadata is never taken from the physical audit.
 from collections import deque
 
 import numpy as np
+from pass_delay import MODES, CalibratedStream, opening_delay
 from pass_path import FIRM, FOLD, OPEN
 from pass_policy import END, FRAME, LAG, PROBE, Release, Retention, Stream
 from pen_lab import U0
@@ -32,7 +33,7 @@ class Exchange(Motion):
         self.release = Release(FIRM, route.center, route.normal)
         self.trace = {}
 
-    def transit(self):
+    def transit(self, policy="adaptive"):
         t = self.route
         state = parked()
         state[self.v] = OPEN
@@ -50,7 +51,15 @@ class Exchange(Motion):
         self.to = q
         self.stream(q)
         self.open = interpolate(self.io.current, state, 360)
-        self.stream(self.open)
+        self.calibration = None
+        if policy in MODES:
+            samples = []
+            self.stream(self.open, sample=lambda q: samples.append(q[self.v]))
+            lag, advance = opening_delay(self.open[1:, self.v], samples)
+            self.calibration = (policy, advance)
+            self.trace.update(response_ms=lag, excess_ms=advance)
+        else:
+            self.stream(self.open)
         self.insert = support_rows(
             self.io.current, len(t.insert) - 1, self.arms, t.insert
         )
@@ -105,7 +114,11 @@ class Exchange(Motion):
         skip = PROBE if memory is not None else 0
         anchor = io.tick - skip
         monitor = Retention()
-        ctrl = Stream(net, memory, observer)
+        ctrl = (
+            Stream(net, memory, observer)
+            if self.calibration is None
+            else CalibratedStream(net, memory, observer, *self.calibration)
+        )
         duration = PROBE + END
         u = support_rows(io.current, duration)
         if takeoff:
@@ -130,6 +143,7 @@ class Exchange(Motion):
         )
         return {
             "probe_valid": pre,
+            **({"calibration": ctrl.info()} if self.calibration else {}),
             "readable": sum(int(np.isfinite(v).all()) for v in ctrl.frames.values()),
             "received": len(ctrl.frames),
             "before": ctrl.start.tolist(),
@@ -198,7 +212,7 @@ class Handoff:
             clearance=float(route.clearance_mm),
         )
         record = run.events[-1]
-        pas.transit()
+        pas.transit(self.policy)
         take = pas.exchange()
         record.update(pas.trace)
         if not take:

@@ -9,6 +9,7 @@ from time import monotonic
 
 import numpy as np
 from hand_stack import Mission
+from pass_delay import MODES
 from pass_judge import evaluate
 from pass_path import OFFSET, Routes
 from pass_skill import Handoff
@@ -142,7 +143,7 @@ def main():
     ap.add_argument("--binary", action="store_true")
     ap.add_argument(
         "--policy",
-        choices=["adaptive", "forget", "slow", "entry", "no_pulse"],
+        choices=["adaptive", "forget", "slow", "entry", "no_pulse", *MODES],
         default="adaptive",
     )
     ap.add_argument("--no-prior", action="store_true")

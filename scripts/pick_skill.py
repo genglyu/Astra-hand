@@ -57,7 +57,9 @@ class Motion:
             self.hold(16)
         return None
 
-    def stream(self, q, servo=None, monitor=False, after=0, interrupt=False):
+    def stream(
+        self, q, servo=None, monitor=False, after=0, interrupt=False, *, sample=None
+    ):
         # First row is the previous reference. A new target is consumed per ms.
         native = q[:, NATIVE]
         v = np.gradient(native, axis=0) * 1e3
@@ -87,6 +89,8 @@ class Motion:
                 if self.guide is None
                 else self.guide.update(q[k], v[k], a[k])
             )
+            if sample is not None:
+                sample(self.io.feedback().q)
             self.io.send(*block, quality)
         return slipped
 
