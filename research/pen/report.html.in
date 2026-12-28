@@ -155,7 +155,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <button type="button" id="next" aria-label="下一对">→</button>
 </div>
 <div id="detail" aria-live="polite"></div>
-<p class="note emplace">每块表示一次转动的局部物理评分。整场还要验证之前和之后有没有越界。重心估计取自第一次开转后 80 ms 和 800 ms。</p>
+<p class="note emplace">每块表示一次转动的局部物理评分。整场还要验证之前和之后有没有越界。重心估计分别取自首次探测开始后 80 ms 和 800 ms。</p>
 </div></div>
 <noscript>请启用浏览器脚本查看逐对轨迹，或直接打开文末 CSV。</noscript>
 </section>
@@ -164,7 +164,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <div class="columns">
 <div class="overflow" tabindex="0" aria-label="跟踪对照，可横向滚动"><table>
 <thead><tr><th>控制方式</th><th>跟踪误差</th><th>腕部反应</th><th>一次内</th><th>三次内</th></tr></thead><tbody>@@GUIDANCE@@</tbody></table>
-<p class="note emplace">每种策略独立运行相同的 384 个场景。误差是笔移动时规划落点和当前笔心的平均距离。反应用出现可测腕部响应的场景中位数。</p></div>
+<p class="note emplace">每种策略独立运行相同的 384 个场景。误差是笔移动时规划落点和当前笔心的平均距离。腕部反应时间为出现可测响应的场景中位数。</p></div>
 <div class="side"><h3>只比较桌面取笔</h3><p>短前瞻和只看最近观测的最终通过率接近。提前 38 ms 时，手腕更早响应，运动中的落点误差更小。过长的前瞻会放大偏差。</p>
 <p>固定落点仍可重抓，首次抓稳更能显示两类控制的差异。</p>
 <p class="accent">独立取笔组有 <strong>@@PICK@@</strong> 场通过。单独检查 2,400 个位置和朝向后，全部需要拨回或没有候选路径的难例中有 <strong>@@EXTENDED@@</strong> 场取稳。有限抽样不能证明覆盖全部可达位置。</p></div>
@@ -177,7 +177,7 @@ footer nav a{text-decoration:underline;color:var(--teal)}
 <thead><tr><th>改变</th><th>总场数</th><th>原先通过</th><th>改变后通过</th><th>差值</th><th>95% 区间</th></tr></thead><tbody>@@COMPARE@@</tbody></table></div>
 <div class="columns emplace">
 <div class="side"><h3>模型说完成了，物理评分也同意吗？</h3>
-<p>在 @@NSTOP@@ 场真实执行提前结束的仿真里，有 @@VOTES@@ 场得到许可，@@VOTEBAD@@ 场未满足整场条件。若要求模型自己确认且从桌面起全程合规，成绩为 <strong>@@CONFIRMED@@ / @@NSTOP@@</strong>。只要求三次内完成且全程合规时有 <strong>@@ACTUAL@@ / @@NSTOP@@</strong> 场通过。</p></div>
+<p>在 @@NSTOP@@ 场允许传感器提前结束的仿真里，有 @@VOTES@@ 场得到许可，@@VOTEBAD@@ 场未满足整场条件。若要求模型自己确认且从桌面起全程合规，成绩为 <strong>@@CONFIRMED@@ / @@NSTOP@@</strong>。只要求三次内完成且全程合规时有 <strong>@@ACTUAL@@ / @@NSTOP@@</strong> 场通过。</p></div>
 <div class="side"><h3>目标变化从哪里产生</h3><p>随机交接通过双臂运动改变笔进入手指时的位置和方向。执行器修正只在首次张手期间估计响应。桌角保护对照只统计取笔，保留所有无路径姿态。</p></div></div>
 </section>
 </main>
@@ -225,7 +225,9 @@ function pairInfo(a,b) {
         const vote=d.sensor_votes[j]==="1"?"，传感许可":""
         html+='<span class="'+(result==="1"?"yes":result==="0"?"no":"none")+'">'+(j+1)+(result==="1"?" 通过":result==="0"?" 失败":" 未转")+vote+'</span>'
     }
-    html+='</div><p>重心估计 &nbsp; '+fixed(d.com_80ms_mm)+' → '+fixed(d.com_800ms_mm)+' mm</p>'
+    const prior=d.com_80ms_mm===0 ? "未判断" : fixed(d.com_80ms_mm)
+    const camera=d.probe_frames===null ? "" : " · 有效图像 "+d.probe_frames+"/3"
+    html+='</div><p>重心估计 &nbsp; '+prior+' → '+fixed(d.com_800ms_mm)+' mm'+camera+'</p>'
     const failed=d.spin_reasons.split("|").map((v,i)=>{
         if(!v || v==="pass")return ""
         const name=v.split(",")[0].replace(/_[1-5]$/,"")

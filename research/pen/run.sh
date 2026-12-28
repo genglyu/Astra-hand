@@ -62,6 +62,16 @@ case "${1:-help}" in
     probe)
         research/pen/probe.sh "${2:-all}"
         ;;
+    load-check)
+        "$py" scripts/pass_load_check.py --root "$OUT" --out "$OUT/probe/load_probe.json"
+        "$py" scripts/pass_load_check.py --root "$OUT" --at-release --out "$OUT/probe/load_release.json"
+        ;;
+    pixels)
+        "$py" scripts/desk_pixels.py --root "$OUT" --out "$OUT/pixels/${PEN_GL:-mesa}.json"
+        ;;
+    pixels-check)
+        python3 research/pen/pixels.py --root "$OUT"
+        ;;
     grips)
         research/pen/grips.sh "${2:-all}"
         ;;
@@ -119,7 +129,7 @@ case "${1:-help}" in
         python3 research/pen/site.py --root "$OUT"
         ;;
     full)
-        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe film evidence site; do
+        for study in desk forget slow pulse stop score forecast export pickup coverage guidance reflex response corners grips probe load-check film evidence site; do
             research/pen/run.sh "$study"
         done
         ;;
@@ -132,7 +142,7 @@ research/pen/run.sh COMMAND                 [OUT=outputs/v5, PEN_GL=mesa|nvidia,
   desk | forget | slow | pulse | stop | score | forecast | export
   resume KIND [--preview]   recover a stopped desk, response/ARM or corners/ARM study
   pickup | coverage | guidance | reflex | response [ARM] | corners | grips [ARM] | fit | probe [ARM]
-  film | media | core | evidence | site
+  film | media | pixels | pixels-check | load-check | core | evidence | site
   full                run all studies in a fresh OUT directory
 USAGE
         ;;

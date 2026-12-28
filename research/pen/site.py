@@ -19,6 +19,8 @@ NAMES = {
     "stop": "传感许可后结束",
     "grips/random": "随机交接",
     "grips/nominal": "标准交接",
+    "probe/default": "缺帧 · 回零",
+    "probe/fused": "缺帧 · 关节补估",
     "response/adaptive": "执行器测试 · 原始",
     "response/calibrate": "执行器测试 · 两项修正",
     "response/lead": "执行器测试 · 仅提前",
@@ -53,6 +55,7 @@ NUMBERS = (
     "pickup_attempts",
     "nudges",
     "placements",
+    "probe_frames",
     "com_80ms_mm",
     "com_800ms_mm",
     "first_violation_ms",
@@ -84,7 +87,8 @@ def grid(data):
                     ]
                 )
             row = [
-                r[k] if k in STRINGS else float(r[k]) if r[k] else None for k in FIELDS
+                r[k] if k in STRINGS else float(r[k]) if r.get(k) else None
+                for k in FIELDS
             ]
             pairs[-1].append(row)
     assert all(len(p) == 10 for pairs in runs.values() for p in pairs)
@@ -125,6 +129,8 @@ def comparisons(summary):
             rows.append(contrast(NAMES[name], entry["difference"]["success"], True))
     if "grips" in summary:
         rows.append(contrast("随机交接目标", summary["grips"]["contrast"]["success"]))
+    if "probe" in summary:
+        rows.append(contrast("缺帧时补估重心", summary["probe"]["contrast"]["success"]))
     if "response" in summary:
         rows.append(
             contrast(

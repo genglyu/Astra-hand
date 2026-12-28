@@ -482,6 +482,7 @@ def compact(source, r, variations=None):
                 strict=True,
             )
         },
+        "probe_frames": spins[0].get("probe_valid") if spins else None,
         "com_80ms_mm": offset("before"),
         "com_800ms_mm": offset("after"),
         "spin_reasons": "|".join(",".join(t["reasons"]) or "pass" for t in a),
@@ -902,7 +903,13 @@ def report(root, out, partial=False, core=False):
     sources = evidence["sources"]
     study = {}
     all_rows = []
-    for name in ("desk", *COMPARE, *["response/" + x for x in RESPONSE], *GRIPS):
+    for name in (
+        "desk",
+        *COMPARE,
+        *["response/" + x for x in RESPONSE],
+        *GRIPS,
+        *PROBES,
+    ):
         if core and name not in ("desk", *COMPARE):
             continue
         path = root / name
@@ -947,6 +954,12 @@ def report(root, out, partial=False, core=False):
                 ]
             ),
         }
+    if all(name in study for name in PROBES):
+        from pass_load_scores import evaluate
+
+        default, fused = (study[name] for name in PROBES)
+        evidence["probe"] = evaluate(root / "probe", default, fused)
+        evidence["probe"]["contrast"] = comparison(fused, default)
     write_table(out / "episodes.csv", all_rows)
     evidence["forecast"] = forecast(root, study["desk"])
     evidence["pickup"] = pickup(root, sources, out, partial, core)
