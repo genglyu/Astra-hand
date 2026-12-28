@@ -5,6 +5,7 @@ import csv
 import json
 
 import numpy as np
+from calibrated import PARAMETERS, RGBTracker, calibrated_model, gain
 from dataset import DESK, FROZEN, NEW, REPORT, Trials, closed, desk
 from observer import LEADS, STEP, STEPS, TIME, Tracker, permission, replay, retained
 from pen_protocol import checksum
@@ -69,9 +70,13 @@ def frozen(model, q, u, px, again, d):
     return y, decision(model, summary)
 
 
-def verify_online(model, q, u, px, again, y, approvals):
+def verify_online(model, q, u, px, again, y, approvals, parameters=None):
     for idx in (0, len(q) // 2, len(q) - 1):
-        t = Tracker(model, bool(again[idx]))
+        t = (
+            Tracker(model, bool(again[idx]))
+            if parameters is None
+            else RGBTracker(model, parameters, bool(again[idx]))
+        )
         for i in TIME:
             kw = (
                 {}
@@ -132,24 +137,31 @@ def by_placement(data, values, mask):
     return np.divide(total, n, out=np.full_like(total, np.nan), where=n > 0)
 
 
-def observation_metrics(data, new, old, lead, detail):
+def observation_metrics(data, new, old, lead, detail, adjusted, *, brake=False):
     j = LEADS.index(lead)
     idx = TIME + lead // STEP - 1
-    good = (CLOCK + lead <= 2640) & MOTION
+    good = (
+        ((CLOCK + lead <= STEPS * STEP) & (CLOCK >= 2640))
+        if brake
+        else ((CLOCK + lead <= 2640) & MOTION)
+    )
     label = data.data["pose"][:, idx[good]]
     near = data.data["near"][:, idx[good]]
     pred = new["pose"][:, good, j]
     distance, angle = motion_error(pred, label)
     age = new["age"][:, good]
     widths = new["width"][:, good, j]
+    rgb = adjusted[:, good, j]
     # Fixed task-specific reliability limits. Frames above them remain in
     # overall error and failure counts, including all estimates after loss.
     confident = (age <= 260) & (widths[..., 0] <= 15) & (widths[..., 1] <= 20)
+    rgb_confident = (age <= 260) & (rgb[..., 0] <= 15) & (rgb[..., 1] <= 20)
     result = {}
     zones = {
         "near": near,
         "missing_3": near & (age >= 140),
         "confident": near & confident,
+        "rgb_confident": near & rgb_confident,
     }
     if detail:
         zones.update(
@@ -174,7 +186,12 @@ def observation_metrics(data, new, old, lead, detail):
                     rounded((distance[mask] <= widths[..., 0][mask]).mean()),
                     rounded((angle[mask] <= widths[..., 1][mask]).mean()),
                 ],
-                mean_width=np.round(widths[mask].mean(0), 4).tolist(),
+                mean_width=[rounded(v) for v in widths[mask].mean(0)],
+                within_rgb_width=[
+                    rounded((distance[mask] <= rgb[..., 0][mask]).mean()),
+                    rounded((angle[mask] <= rgb[..., 1][mask]).mean()),
+                ],
+                rgb_width=[rounded(v) for v in rgb[mask].mean(0)],
             )
         if lead == 20:
             r["frozen_center_mm"] = stats(old_mm[mask])
@@ -198,6 +215,8 @@ def observation_metrics(data, new, old, lead, detail):
         "placements": int(data.scatter(away.any(1)).any(1).sum()),
         "confident_windows": int((confident & away).sum()),
         "confident_reversed": int(((angle > 90) & confident & away).sum()),
+        "rgb_confident_windows": int((rgb_confident & away).sum()),
+        "rgb_confident_reversed": int(((angle > 90) & rgb_confident & away).sum()),
         "axis_deg": stats(angle[away]),
         "center_mm": stats(distance[away]),
     }
@@ -264,11 +283,21 @@ def compare(data: Trials, model, prior, name, details, trace, failures):
     old, ok = frozen(prior, q, u, v, again, d)
     new = replay(model, q, u, v, again)
     permit = permission(model, new, q, u)
+    adjusted_model, parameters = calibrated_model()
+    width = new["width"] * gain(parameters, CLOCK, new["age"])
+    calibrated = dict(new, width=width)
+    rgb_stop = permission(adjusted_model, calibrated, q, u)["approved"]
     if details:
         verify_online(model, q, u, v, again, new, permit["approved"])
+        verify_online(adjusted_model, q, u, v, again, calibrated, rgb_stop, parameters)
     old_stop = ok & retained(q, u)
     new_stop = permit["approved"]
-    rules = {"frozen": old_stop, "horizons": new_stop, "agreement": old_stop & new_stop}
+    rules = {
+        "frozen": old_stop,
+        "horizons": new_stop,
+        "agreement": old_stop & new_stop,
+        "rgb": rgb_stop,
+    }
     if data.previous is not None and name == "natural":
         np.testing.assert_allclose(old, data.previous, atol=0.0005, rtol=0.0001)
         logged = np.array([r["logged_hold"] for r in data.records]) & ok
@@ -280,10 +309,14 @@ def compare(data: Trials, model, prior, name, details, trace, failures):
         "scheduled_frames": int(v.shape[0] * v.shape[1]),
         "stop": {k: val[0] for k, val in turns.items()},
         "pose": {
-            h: observation_metrics(data, new, old, h, details)
+            h: observation_metrics(data, new, old, h, details, width)
             for h in (LEADS if details else [20])
         },
     }
+    if details or name == "blind_brake":
+        result["brake"] = observation_metrics(
+            data, new, old, 20, False, width, brake=True
+        )
     if details:
         result["balance"] = belief(data, new)
         for rule, (entry, keep, success, incorrect) in turns.items():
@@ -322,14 +355,14 @@ def compare(data: Trials, model, prior, name, details, trace, failures):
             for values in (data.local, data.qualified, *rules.values()):
                 chosen = (data.ids == idx) & values
                 record.append(int(data.index[chosen][0]) + 1 if chosen.any() else 0)
-            if len(rules) == 3:
+            if "logged_velocity" not in rules:
                 record.append("")
             trace.append(record)
     if data.previous is None:
         periods = [r for c in data.cases for r in c["rows"]]
         result["rgb_masked"] = sum(r["masked"] for r in periods)
         result["rgb_masked_and_fit"] = sum(r["accepted_masked"] for r in periods)
-    print(name, result["stop"]["horizons"], result["pose"][20]["near"], flush=True)
+    print(name, result["stop"]["rgb"], result["pose"][20]["near"], flush=True)
     return result
 
 
@@ -352,6 +385,7 @@ def measure(kind):
     result = {
         "frozen_sha256": checksum(FROZEN),
         "observer_sha256": checksum(NEW),
+        "rgb_calibration_sha256": checksum(PARAMETERS),
         "error_stats": ["mean", "p90"],
         "resampling": {"unit": "matched_scene", "replicates": 4000, "seed": 68917},
     }
@@ -360,14 +394,21 @@ def measure(kind):
         a = desk()
         result.update(initial(a))
         result["protocol_sha256"] = checksum(DESK / "protocol.json")
-        result["sample_ids_sha256"] = checksum(DESK.parent / "forecast/forecasts.npz")
+        result["forecast_sha256"] = checksum(DESK.parent / "forecast/forecasts.npz")
         for name in ALL_MASKS:
             result[name] = compare(
                 a, model, prior, name, name == "natural", trace, failures
             )
         # A masked endpoint and a full gap must leave exactly the same state.
         assert result["gap200"] == result["one_endpoint"]
+        for key in ("horizons", "rgb"):
+            assert result["gap200"]["stop"][key] == result["swapped"]["stop"][key]
+            assert result["blind"]["stop"][key]["called"] == 0
+            assert result["blind_brake"]["stop"][key]["called"] == 0
     else:
+        from dataset import CACHE
+
+        result["protocol_sha256"] = checksum(CACHE / "closed/protocol.json")
         control = None
         for name in MODES:
             a = closed(name)
@@ -393,7 +434,7 @@ def measure(kind):
     )
     write_csv(
         f"{kind}_placements.csv",
-        "mode id group pair sign local_full_round qualified_round frozen horizons agreement logged_velocity",
+        "mode id group pair sign local_round qualified_round frozen horizons agreement rgb logged_velocity",
         trace,
     )
     write_csv(
