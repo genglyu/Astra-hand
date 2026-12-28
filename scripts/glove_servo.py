@@ -43,6 +43,7 @@ class Gains:
     adapt_speed: float = 0.0
     bias_reserve: float = 0.0
     extra_trim_deg: float = 0.0
+    split_rate: bool = False
 
 
 STEADY = Gains(
@@ -68,6 +69,7 @@ INDEPENDENT = replace(TORSION, bias_reserve=0.36)
 # Additional bias authority is restricted to the low-gain joints. The full
 # actuator and position limits remain unchanged, including while in contact.
 SPIRAL = replace(INDEPENDENT, extra_trim_deg=6.5)
+DAMPED = replace(SPIRAL, split_rate=True, adapt_speed=0.0)
 
 
 class Local:
@@ -170,6 +172,31 @@ class Local:
                 prompt = (slow * self.hold_kp * e).clip(-0.024, 0.024)
                 self.slow_prop += self.slow * (prompt - self.slow_prop)
                 prop += self.slow_prop
+                if g.split_rate and self.n:
+                    # Assign the observed residual to a constant plus a
+                    # velocity term. Match the regressor to the timestamp of
+                    # the encoder, then predict at the commanded velocity.
+                    elapsed = self.dt + (self.past_age - age_s)
+                    if elapsed <= 1.0e-7 or age_s >= 0.052:
+                        observed = np.zeros_like(rate)
+                    else:
+                        observed = (
+                            (reference_when_sampled - self.past) / (2.0 * elapsed)
+                        ).clip(-1.75, 1.75)
+                    future = (rate / 2.0).clip(-1.75, 1.75)
+                    norm = 0.20 + observed**2
+                    inc = (step * observed / norm).clip(
+                        -2.0 * g.rate * self.dt, 2.0 * g.rate * self.dt
+                    )
+                    step *= 0.20 / norm
+                    if force_mask is not None:
+                        inc[force_mask] = 0.0
+                    inc[self.clips] = 0.0
+                    self.rate_bias = (self.rate_bias + inc).clip(-0.065, 0.065)
+                    prop += self.rate_bias * future
+                if g.split_rate:
+                    self.past = reference_when_sampled.copy()
+                    self.past_age = age_s
                 if g.adapt_speed > 0.0 and self.n:
                     # Use only the commanded reference rate. A bounded
                     # per-axis update decouples moving drag from static bias.

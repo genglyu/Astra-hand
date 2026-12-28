@@ -54,6 +54,43 @@ class Clearance:
             pairs[key] = (dist, g)
         return pairs
 
+    def unload(self, measured, *, buffer=1.4, cap_deg=12.0):
+        """Find a reachable first command on the measured side of contact.
+
+        The unpowered hand can leave the command range. Clipping first can
+        place a fingertip *through* the opposing pad in the planning model
+        and flip its normal. Form the half-spaces before applying limits.
+        """
+        rows = self.rows(measured, 2.0)
+        clipped = measured.clip(LOW, HIGH)
+        cap = np.deg2rad(cap_deg)
+        lo, hi = np.maximum(LOW, clipped - cap), np.minimum(HIGH, clipped + cap)
+        goal = clipped.copy()
+        for _ in range(6):
+            changed = False
+            for (a, b), (dist, normal) in rows.items():
+                if self.palm[a] or self.palm[b]:
+                    continue
+                thumb = self.thumb[a] != self.thumb[b]
+                margin = buffer if thumb else 0.35
+                gap = dist + normal @ (goal - measured)
+                if gap >= margin - 1e-5:
+                    continue
+                # Move the opposing thumb before disturbing support fingers.
+                direction = normal.copy()
+                if thumb:
+                    direction[5:] *= 0.08
+                direction[
+                    ((direction > 0) & (goal >= hi)) | ((direction < 0) & (goal <= lo))
+                ] = 0.0
+                scale = normal @ direction
+                if scale > 1.0:
+                    goal = (goal + direction * ((margin - gap) / scale)).clip(lo, hi)
+                    changed = True
+            if not changed:
+                break
+        return goal
+
     def clocks(self, begin, end):
         # Positive contributions are useful *now*. A negative contribution
         # consumes clearance, even if a neighbouring joint opens safely.

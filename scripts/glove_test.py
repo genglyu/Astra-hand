@@ -1,6 +1,7 @@
 """Fast checks for the calibrated, preloaded Wave concept. No motor interface."""
 
 import unittest
+from dataclasses import replace
 
 import glove_accuracy as tracking
 import mujoco as mj
@@ -8,16 +9,16 @@ import numpy as np
 from glove_bus import arrivals
 from glove_contact import Test, cases, prepare, simulate
 from glove_control import Glove
-from glove_cycles import Cycle, trial
+from glove_cycles import Cycle, block, trial
 from glove_export import DEST, HandTree, pack_tree, validate_tree
-from glove_hysteresis import nominal, table
+from glove_hysteresis import Spiral, nominal, table
 from glove_isolation import measure_pair, pulse
 from glove_phase import EXTENDED, FIST, Sequence
 from glove_plan import Clearance, spline
 from glove_precision import reduce
 from glove_preload import ASSISTED, FLEX, passive, preload
 from glove_runtime import Servo
-from glove_servo import ADAPTIVE, GUARDED, TORSION
+from glove_servo import ADAPTIVE, DAMPED, GUARDED, TORSION
 from glove_torsion import REST, K
 from spin import HIGH, LOW
 
@@ -191,6 +192,55 @@ class SpringTests(unittest.TestCase):
         self.assertLess(x["powerup_jump_Nm"], 0.05)
         self.assertFalse(mj.get_mjcb_passive())
         self.assertEqual(x["firmware_violations"] + x["saturated"], 0)
+
+    def test_restore_before_clipping(self):
+        # A free index can move outside the software command range. At 576
+        # ms the clipped first target crosses the opposing distal phalanx.
+        case = dict(block("blackout", 22, 84044673))[21]
+        c = replace(
+            case,
+            system="spiral",
+            damper=0.0,
+            feedback_ms=230,
+            blend_ms=150,
+            close="guard",
+            release="recover",
+        )
+        self.assertEqual(c.interruption, 576)
+        x, r = trial(c)
+        i = int(r["stop"])
+        measured = r["q"][i, :22]
+        self.assertGreater(measured[6] - HIGH[6], np.deg2rad(9.0))
+        model = Clearance()
+        old = measured.clip(LOW, HIGH)
+        safe = model.unload(measured)
+        self.assertLess(min(d for d, _ in model.rows(old).values()), -8.0)
+        self.assertTrue(np.all((safe >= LOW) & (safe <= HIGH)))
+        self.assertFalse(any(d < -0.1 for d, _ in model.rows(safe).values()))
+        self.assertEqual(x["firmware_violations"] + x["saturated"], 0)
+        self.assertEqual(x["stroke"]["peak_N"], 0.0)
+        self.assertLess(x["stroke_peak_22_deg"], 1.0)
+        self.assertLess(x["reopen_pp_all_deg"], 0.05)
+
+    def test_ordered_damping_and_split(self):
+        config = Cycle(
+            system="spiral",
+            damper=1.0,
+            interruption=0,
+            close="guard",
+            release="recover",
+            init="flat",
+            feedback_ms=230,
+            blend_ms=150,
+        )
+        x, r = trial(config)
+        self.assertLess(x["dark"]["velocity_ratio"], 1.0)
+        self.assertEqual(x["stroke"]["peak_N"], 0.0)
+        self.assertFalse(r["tau"][: int(r["stop"])].any())
+        self.assertGreater(x["min_normal_N"], 1.0)
+        c = tracking.Case(end="micro", duration=230, estimate_ms=6)
+        score, _ = tracking.simulate(c, "drive", DAMPED, damper=1.0, spiral=Spiral())
+        self.assertTrue(reduce(score)["pass"])
 
     def test_dorsal_envelope(self):
         base = Cycle()

@@ -106,7 +106,7 @@ class Sequence:
         self.stats = {}
         self.model = (
             Clearance(shell=shell)
-            if release in ("plan", "clock") or close == "guard"
+            if release in ("plan", "clock", "recover") or close == "guard"
             else None
         )
         self.offset = np.zeros(22)
@@ -122,8 +122,11 @@ class Sequence:
         key = "release" if opening else "grasp"
         kind = self.release if opening else self.close
         start = perf_counter()
-        if opening and kind in ("plan", "clock"):
-            wait = self.model.clocks(begin, end)
+        recover = opening and kind == "recover"
+        if recover:
+            begin = self.model.unload(measured)
+        if opening and kind in ("plan", "clock", "recover"):
+            wait = self.model.clocks(measured if recover else begin, end)
             duration = np.full(22, float(REOPEN))
         else:
             wait, duration = schedule(kind, opening)
@@ -138,11 +141,13 @@ class Sequence:
             "kind": kind,
         }
         t = np.arange(total + 1) - offset
-        if opening and kind == "plan":
+        if opening and kind in ("plan", "recover"):
             step = 40.0
             grid = np.arange(0, MARGIN + REOPEN + 160.0, step)
             base = stroke(begin, end, wait, duration, grid)[0]
-            path, hist = self.model.project(base, grid)
+            path, hist = self.model.project(base, grid, buffer=1.3 if recover else 0.65)
+            if recover:
+                self.stats[key]["unload_deg"] = np.rad2deg(begin - measured).tolist()
             self.stats[key].update(
                 gaps_mm=hist,
                 correction_deg=np.rad2deg(abs(path - base)).max(0).tolist(),

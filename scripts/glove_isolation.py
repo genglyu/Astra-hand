@@ -17,7 +17,7 @@ from glove_model import write_json
 from glove_phase import DIGIT
 from glove_precision import compile_rows, protocol
 from glove_preload import PRE
-from glove_servo import ADAPTIVE, INDEPENDENT, SPIRAL, TORSION
+from glove_servo import ADAPTIVE, DAMPED, INDEPENDENT, SPIRAL, TORSION
 
 OUT = PRE / "torsion"
 BEFORE = 1200
@@ -70,7 +70,7 @@ def measure_pair(a, b, j, sign):
 
 def one(task):
     dest, name, c, mode, j, sign, damp, save, stable, spiral = task
-    gains = (ADAPTIVE, TORSION, INDEPENDENT, SPIRAL)[stable]
+    gains = (ADAPTIVE, TORSION, INDEPENDENT, SPIRAL, DAMPED)[stable]
     if stable:
         c = replace(c, estimate_ms=6 if stable >= 2 else 4)
     path = pulse(j, sign) if j is not None else None
@@ -134,7 +134,7 @@ def main(o):
             *t[:-1],
             o.damper,
             t[-1],
-            3 if o.margin else 2 if o.reserve else int(o.stable),
+            4 if o.split else 3 if o.margin else 2 if o.reserve else int(o.stable),
             Spiral(o.spiral) if o.spiral else None,
         )
         for t in jobs(o)
@@ -199,6 +199,7 @@ if __name__ == "__main__":
     p.add_argument("--run", default="dry")
     p.add_argument("--stable", action="store_true")
     p.add_argument("--reserve", action="store_true")
+    p.add_argument("--split", action="store_true")
     p.add_argument("--margin", action="store_true")
     p.add_argument("--damper", type=float, default=0.0)
     p.add_argument("--spiral", choices=("linear", "elastic", "memory"))
