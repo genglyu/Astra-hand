@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_reseat","name":"拨笔前重新摆笔和按需观察","type":"仿真评估","platform":"Wave 01 · T800 Pro",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"拇指接触和可选 RGB。局部树选择微动、复看与拨笔动作。人形头部提前就位。",
+      "judge":"比较保持原位、固定微动和逐场选择。分开检查接触、转笔、运动限制和步长敏感性。",
+      "limit":"固定腕物理步长减半后，微动的收益反转。人形只测 1 ms。不能据此部署。",
+      "links":{"研究报告":"research/pen/THUMB_RESEAT.md","策略汇总":"reports/pen/thumb_reseat/summary.csv","人形在线复核":"reports/pen/thumb_reseat/body_live.csv","半步长":"reports/pen/thumb_reseat/half.csv"}
+    },
+    {
       "id":"thumb_inspect","name":"转笔后转头，视线受阻再抬手","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"先检查双指触觉，头部左眼受遮挡时抬起右手再看。固定腕另学微动和拍摄计划。",

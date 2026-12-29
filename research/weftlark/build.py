@@ -365,6 +365,22 @@ def summary(pens, rows):
         f"人形转笔 128 对。无遮挡抬手 {count(clear, 'lift')} 次，遮挡时抬手 {count(blocked, 'lift')} 次。"
         f"包括末端复核在内，分别通过 {count(clear, 'complete')} 和 {count(blocked, 'complete')} 场。"
     )
+    live = unique(
+        read("pen/thumb_reseat/body_live.csv"), lambda r: (r["seed"], r["policy"]), 128
+    )
+    hand = [r for r in live.values() if r["policy"] == "request"]
+    check(len(hand) == 64 and not count(hand, "first"), "Pre-launch camera schedule")
+    half = unique(
+        read("pen/thumb_reseat/half.csv"), lambda r: (r["seed"], r["policy"]), 640
+    )
+    fine = {
+        key: count([r for r in half.values() if r["policy"] == key], "passed")
+        for key in ("request", "still_request")
+    }
+    results["thumb_reseat"] = (
+        f"人形按需复核拍 {count(hand, 'second')} 帧，转笔通过 {count(hand, 'passed')}/64。"
+        f"固定腕 0.5 ms 时主动调整通过 {fine['request']}/160，保持原位通过 {fine['still_request']}/160。"
+    )
     return results
 
 

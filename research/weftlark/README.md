@@ -4,7 +4,7 @@
 
 **每段技能要把物体带到一个能由证据确认、也能让下一段接手的状态。** 例如，把硬币从桌面提起只解决了第一段。左手能否接过、交回来时币面是否对准、下一次交接时能否安全松手，各有独立的成功条件。用这条线索可以把取笔、转笔、筷子、纸牌、硬币、持握与腕部相机串起来。
 
-本页按[织翎体系](https://github.com/genglyu/weftlark-framework/blob/4abe98afb88d9a645226fe6050356a4a836803aa/docs/architecture.zh-CN.md)整理了 24 个专题，按 10 类能力交叉索引。[拇指尖转笔的按需视觉](../pen/THUMB_ATTENTION.md)已经通过织翎 Rust 执行端在仿真中逐拍运行。后续[轻量关节反馈可靠性模型](../pen/THUMB_RELIABLE.md)在织翎 0.2 上验证了编码器漂移时的观测选择。[自主择时](../pen/THUMB_TIMING.md)进一步让误差进入伺服位置环，检验何时值得拍摄。[拨笔试探](../pen/THUMB_PROBE.md)把校准提前到起手阶段，触觉异常时通过织翎求助、取得建议并重新观测。[人形抬手观察](../pen/THUMB_INSPECT.md)在独立的领域仿真里比较转头、抬手及等待，检验末端观察能确认哪些结果。其余历史记录保持独立，不补造协议事件。未做跨任务训练或真机验收。
+本页按[织翎体系](https://github.com/genglyu/weftlark-framework/blob/4abe98afb88d9a645226fe6050356a4a836803aa/docs/architecture.zh-CN.md)整理了 25 个专题，按 10 类能力交叉索引。[拇指尖转笔的按需视觉](../pen/THUMB_ATTENTION.md)已经通过织翎 Rust 执行端在仿真中逐拍运行。后续[轻量关节反馈可靠性模型](../pen/THUMB_RELIABLE.md)在织翎 0.2 上验证了编码器漂移时的观测选择。[自主择时](../pen/THUMB_TIMING.md)进一步让误差进入伺服位置环，检验何时值得拍摄。[拨笔试探](../pen/THUMB_PROBE.md)把校准提前到起手阶段，触觉异常时通过织翎求助、取得建议并重新观测。[人形抬手观察](../pen/THUMB_INSPECT.md)在独立的领域仿真里比较转头、抬手及等待，检验末端观察能确认哪些结果。[拨笔前重新摆笔](../pen/THUMB_RESEAT.md)中，固定腕缩短物理步长后收益反转，学习结果还不能作为默认动作。其余历史记录保持独立，不补造协议事件。未做跨任务训练或真机验收。
 
 ## 先看接触关系如何变化
 
@@ -97,4 +97,4 @@ python3 -B research/weftlark/build.py --records
 python3 -B -m unittest discover -s research/weftlark -p 'test_*.py'
 ```
 
-[结构化目录](catalog.json)保存能力定义、专题范围、原始资料和限制。图谱中 15 个专题从已存表格或统计文件读出摘要，其余 9 个摘自专题说明。核实新记录后用 `python3 -B research/weftlark/build.py --write` 只重建 [HTML 图谱](../../reports/weftlark/index.html)。直接在浏览器打开即可离线筛选，资料链接依赖仓库相对路径。原始数据、控制器和[暂停计划](../PAUSED.md)保持原位置。
+[结构化目录](catalog.json)保存能力定义、专题范围、原始资料和限制。图谱中 16 个专题从已存表格或统计文件读出摘要，其余 9 个摘自专题说明。核实新记录后用 `python3 -B research/weftlark/build.py --write` 只重建 [HTML 图谱](../../reports/weftlark/index.html)。直接在浏览器打开即可离线筛选，资料链接依赖仓库相对路径。原始数据、控制器和[暂停计划](../PAUSED.md)保持原位置。

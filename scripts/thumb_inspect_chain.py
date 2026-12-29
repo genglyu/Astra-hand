@@ -13,7 +13,7 @@ from thumb_timing_data import write_csv
 from thumb_trials import conditions, score
 
 
-def simulate(job, trace=None, online=None):
+def simulate(job, trace=None, online=None, *, preparation=None):
     group, seed, lift = job
     m = plant()
     plan = schedule(True, lift)
@@ -35,9 +35,12 @@ def simulate(job, trace=None, online=None):
         Rotation.from_euler("zy", angles, degrees=True)
         * Rotation.from_quat(local[25:], scalar_first=True)
     ).as_quat(scalar_first=True)
+    if preparation is not None:
+        # The head has already turned before the pen comes to rest on the thumb.
+        plan = np.repeat(wait[:, None, :], plan.shape[1], axis=1)
     d = setup(m, plan, local)
     bot = Body(m, d)
-    u = action(0, 1)
+    u = action(0, 1) if preparation is None else preparation.commands
     n = len(u)
     q = np.zeros((n + 1, 29))
     v = np.zeros((n, 22))
@@ -53,7 +56,9 @@ def simulate(job, trace=None, online=None):
     rng = np.random.default_rng([8271, seed])
     row = {}
     samples = {}
-    for i in range(n + 1710):
+    for i in range(n + (1710 if preparation is None else 0)):
+        if preparation is not None and i <= 110:
+            preparation.read(i, d.qpos, pad)
         if i <= n:
             q[i] = bot.relative()
             mj.mj_comPos(m, d)
@@ -72,6 +77,19 @@ def simulate(job, trace=None, online=None):
             np.max(d.qpos[:73] - m.jnt_range[:73, 1]),
             np.max(m.jnt_range[:73, 0] - d.qpos[:73]),
         )
+        if preparation is not None and d.warning.number.any():
+            if i <= 110:
+                raise RuntimeError("Invalid preparation prefix")
+            stats = preparation.audit(q, pivot, v, load, peak, over, bot.peak)
+            return {
+                **stats,
+                "warning_ms": i + 1,
+                "passed": 0,
+                "safe": 0,
+                "turn": 0,
+                "solo": 0,
+                "stable": 0,
+            }, states
         if i < n:
             v[i] = d.qvel[RH]
         for j, c in enumerate(d.contact):
@@ -84,7 +102,7 @@ def simulate(job, trace=None, online=None):
                 b = m.body(m.geom_bodyid[sum(c.geom) - pen]).name
                 k = 0 if "thumb" in b else 1 if "index" in b or "middle" in b else 2
                 load[i, k] += wrench[0]
-            if i >= n:
+            if i >= n or (preparation is not None and i < 110):
                 for k, body in enumerate((thumb, finger)):
                     if body in ids:
                         pad[i, k] += wrench[0]
@@ -120,6 +138,13 @@ def simulate(job, trace=None, online=None):
                     online.expose(d.qpos.copy(), t)
                 if t != 600 and online.done(samples, t):
                     break
+    if preparation is not None:
+        assert not d.warning.number.any()
+        q[n] = bot.relative()
+        mj.mj_comPos(m, d)
+        palm = d.body(PALM)
+        pivot[n] = palm.xmat.reshape(3, 3).T @ (d.xipos[thumb] - palm.xpos)
+        row = preparation.audit(q, pivot, v, load, peak, over, bot.peak)
     result = score(
         ("T800", group, seed, 1, -1),
         False,
