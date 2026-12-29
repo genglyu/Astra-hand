@@ -42,10 +42,12 @@ def local(pinch, seed):
     return np.r_[delta[:, idx].ravel(), np.linalg.norm(delta[:, idx], axis=1)]
 
 
-def execute(e, legs, st, case, look):
+def execute(e, legs, st, case, look, *, offset=None):
     b = e.b
-    cmd = None
+    cmd = offset
     if look:
+        if offset is not None:
+            raise ValueError("choose one source for the offset")
         # Camera capture during the last 40 ms of the same repositioning
         # trajectory. No image or camera output enters the unregistered path.
         rgb, R, o = e.camera.image(legs["reposition"]["qpos"][-81])
@@ -53,7 +55,7 @@ def execute(e, legs, st, case, look):
         if hit is None:
             return {"passed": False, "stop": "stick_view", "seen": False}
         cmd = correction(hit[0])
-    app = adjust(b, e.app, cmd + REGRASP) if look else e.seq["pickup"]
+    app = adjust(b, e.app, cmd + REGRASP) if cmd is not None else e.seq["pickup"]
     legs["pickup"] = d = advance(b.m, *app, state=st)
     row = {"step_mm_deg": None if cmd is None else cmd.tolist(), "seen": look}
     if (
@@ -64,8 +66,7 @@ def execute(e, legs, st, case, look):
     return {**row, **e.carry(st, legs, True, case["block_mm_deg"])}
 
 
-def run(job):
-    split, case, policy = job
+def prefix(case, seed):
     e = bench()
     b = e.b
     b.m = surface(b, k=case["stiffness"], mu=case["friction"])
@@ -74,13 +75,7 @@ def run(job):
     legs = {}
     for k in ("pinch", "reposition"):
         legs[k] = advance(b.m, *e.seq[k], state=st, indent=k == "pinch")
-    x = local(legs["pinch"], SPLITS[split][1] + case["id"])
-    if policy is None:
-        choices = (0, 1)
-    else:
-        from relook_policy import ask
-
-        choices = (int(ask(policy, x)),)
+    x = local(legs["pinch"], seed)
     # The independent judge can end a failed case, never repair it.
     check = measure(b, legs["pinch"])
     status = "eligible"
@@ -88,6 +83,18 @@ def run(job):
         status = "first_grasp"
     elif not all(phase(b.m, d)["physical_limits_ok"] for d in legs.values()):
         status = "initial_contact"
+    return e, legs, st, x, status
+
+
+def run(job):
+    split, case, policy = job
+    e, legs, st, x, status = prefix(case, SPLITS[split][1] + case["id"])
+    if policy is None:
+        choices = (0, 1)
+    else:
+        from relook_policy import ask
+
+        choices = (int(ask(policy, x)),)
     if status != "eligible" and policy is not None:
         choices = (0,)
     results = {}

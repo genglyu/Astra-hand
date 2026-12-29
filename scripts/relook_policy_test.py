@@ -11,6 +11,7 @@ import relook_budget as budget
 import relook_compare as compare
 import relook_policy as policy
 import relook_rotation as rotation
+import relook_stick_memory as sticks
 
 ROOT = Path(__file__).resolve().parents[1] / "reports/relook"
 
@@ -20,6 +21,38 @@ def saved(kind):
 
 
 class TransferTest(unittest.TestCase):
+    def test_regrasp_memory_and_live(self):
+        saved_gate = json.loads((ROOT / "stick_memory.json").read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            for name in ("sticks_train.jsonl", "stick_memory_practice.jsonl"):
+                (path / name).symlink_to(ROOT / name)
+            model = sticks.teach(path)
+            gate = sticks.calibrate(sticks.read_rows(path, "practice"))
+            self.assertEqual(model, saved_gate["model"])
+            self.assertEqual(gate, saved_gate["gate"])
+            self.assertEqual(
+                sticks.decide(gate, [gate["threshold"]] * 3), gate["default"]
+            )
+            for split in ("exam", "live"):
+                name = f"stick_memory_{split}.jsonl"
+                (path / name).symlink_to(ROOT / name)
+            table = sticks.report(path, gate)
+            all_cases = {r["method"]: r for r in table if r["group"] == "all"}
+            fingers = all_cases["fingers"]
+            self.assertEqual((fingers["mean_gain"], fingers["mean_loss"]), (2, 2))
+            self.assertEqual(fingers["ok"], all_cases["mean"]["ok"])
+            for r in all_cases.values():
+                for b in ("prior", "mean", "camera"):
+                    self.assertEqual(
+                        r["ok"] - all_cases[b]["ok"], r[b + "_gain"] - r[b + "_loss"]
+                    )
+                self.assertEqual(r["block"], 256)
+            self.assertEqual(
+                (ROOT / "stick_memory.csv").read_bytes(),
+                (path / "stick_memory.csv").read_bytes(),
+            )
+
     def test_fixed_gate_and_occlusion(self):
         self.assertTrue(policy.ask({"threshold": -2}, None))
         self.assertFalse(policy.ask({"threshold": 2}, None))
