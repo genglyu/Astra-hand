@@ -5,7 +5,9 @@ use weftlark::*;
 
 const MS: u64 = 1_000_000;
 const END: u32 = 1150;
+// The model and the local C ABI fix the count, independently of protocol limits.
 const N: usize = 22;
+type Wave = Inline<N, N>;
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 pub struct Joints {
@@ -26,8 +28,8 @@ struct Port {
     count: u32,
     stopped: bool,
 }
-impl Platform for Port {
-    fn try_write(&mut self, w: Write) -> bool {
+impl Platform<Wave> for Port {
+    fn try_write(&mut self, w: Write<Wave>) -> bool {
         if self.stopped || w.seq != self.count + 1 || w.starts_ns != self.count as u64 * MS {
             return false;
         }
@@ -39,12 +41,12 @@ impl Platform for Port {
     }
 }
 
-struct Spin(Skill, Values);
-impl LocalSkill for Spin {
+struct Spin(Skill, Values<N>);
+impl LocalSkill<Wave> for Spin {
     fn identity(&self) -> Skill {
         self.0
     }
-    fn decide(&mut self, f: Frame<'_>) -> Choice {
+    fn decide(&mut self, f: Frame<'_, Wave>) -> Choice<Wave> {
         match f.observation {
             Some(o) if o.clear => Choice::Propose(Proposal {
                 seq: f.last_seq + 1,
@@ -58,7 +60,7 @@ impl LocalSkill for Spin {
 }
 
 struct Run {
-    lane: Resource<Port>,
+    lane: Resource<Port, (), Wave>,
     key: Key,
     skill: Skill,
     stamp: Stamp,
@@ -85,9 +87,9 @@ impl Run {
             max_step: step.q[i],
             initial: start.q[i],
         });
-        let p = Profile {
+        let p = Profile::<Wave> {
             resource: key.resource,
-            profile: id("wave.01"),
+            profile: id("wave.01.encoder.v2"),
             epoch: 1,
             clock: id("sim"),
             context: id("mujoco.3.10.0"),
@@ -96,6 +98,10 @@ impl Run {
             skill,
             tick_ns: MS,
             ttl_ns: 2 * MS,
+            inputs: Axes::collect(axes.iter().map(|axis| Signal {
+                name: axis.name,
+                unit: axis.unit,
+            }))?,
             axes: Axes::from_slice(&axes)?,
         };
         let mut r = Self {
@@ -124,7 +130,7 @@ impl Run {
         )?;
         Ok(r)
     }
-    fn send(&mut self, now: u64, event: Event) -> Check<Option<Write>> {
+    fn send(&mut self, now: u64, event: Event<Wave>) -> Check<Option<Write<Wave>>> {
         self.lane.receive(now, event.role(), self.key, &event)
     }
     fn advance(&mut self, t: u32, obs: Joints, target: Joints) -> Check<Reply> {
@@ -264,6 +270,24 @@ mod tests {
             1,
         )
         .unwrap()
+    }
+    #[test]
+    fn check_encoder_order_and_reject_bad_final_joint() {
+        let mut r = run();
+        let p = r.lane.profile();
+        assert_eq!(p.inputs.len(), N);
+        for (i, input) in p.inputs.as_slice().iter().enumerate() {
+            assert_eq!(input.name, id(&format!("wave.{i}")));
+            assert_eq!(input.unit, id("nrad"));
+        }
+        let mut target = Joints { q: [1; N] };
+        target.q[N - 1] = 11;
+        assert!(matches!(
+            r.advance(0, Joints::default(), target),
+            Err(Error::StepLimit)
+        ));
+        assert_eq!(r.count, 0);
+        assert!(r.lane.pending().is_none());
     }
     #[test]
     fn reject() {

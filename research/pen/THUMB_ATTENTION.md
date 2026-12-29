@@ -61,6 +61,8 @@ guard 覆盖了单帧相对固定接法能挽回的全部 123 场。若在每组
 
 ## 织翎接入与轻量实现
 
+**接入更新**　当前执行端按[织翎 0.2](https://github.com/genglyu/weftlark-framework/tree/71cff9e6a1cf82ec039d0dae32e5888ee9b1c002)分别声明关节编码器和动作通道。`Inline<22,22>` 取自 Wave 01 模型与本地 C 接口，按原轴序使用 nrad。运行 `cargo test --locked --manifest-path deploy/thumb_gate/Cargo.toml` 核对末轴越界、退出和验收。这里只重测接口，未重跑转笔实验。下文成绩使用实验当时的 0.1 实现，严格复现用本仓 `1e89da9` 和下列框架提交。
+
 [执行端](../../deploy/thumb_gate/src/lib.rs)通过路径依赖使用 [Weftlark Rust 核心 5f39219](https://github.com/genglyu/weftlark-framework/tree/5f392192c3e7ba8af0b7d043858296d0ba70897f)。每次仿真建独立资源，仿真时钟从零开始。固定目标和预算由脚本给出，Python 局部技能持有学习规则和动作，Rust LocalSkill 提议，Resource 检查后唯一提交给同步仿真端。摄像机属于本地技能的可选输入，协议观测流为 22 轴关节读数。每拍一个样本和一个候选，1 ms 控制周期，寿命 2 ms，按模型轴序 wave.0–21，位置单位 nrad，限幅取模型控制范围，步差取冻结动作库的逐轴最大步差，最小为 1 nrad。动作整数化后两臂使用同一版 C，旧浮点结果不并入。
 
 每场 1,150 次提交。只有写入返回值进入 MuJoCo，下一拍确认上个模拟区间。结束后[原验收器](../../scripts/thumb_trials.py)独立核对转角与末段稳定、全程限制、惯性窗口。仿真停止且没有在途命令后报告退出，核对 Verify 结果和 Exit。拒绝、缺证、未交还或评分不一致中止批次。保存逐场判据与提交总数，未存逐拍协议日志。使用基础协议 0.1，未实施可选 Scope、Lock、Learning 版本采纳流程。没有接硬件或测量实时时限。
