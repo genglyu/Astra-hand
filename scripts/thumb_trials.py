@@ -82,7 +82,15 @@ def reset(m, group, seed, sub):
 
 
 def trial(
-    spec, keep=False, *, grip=None, camera=None, targets=None, driver=None, servo=None
+    spec,
+    keep=False,
+    *,
+    grip=None,
+    camera=None,
+    targets=None,
+    driver=None,
+    servo=None,
+    coast_delay_ms=0,
 ):
     key, group, seed, sub, cut = spec
     m = copy(template())
@@ -143,11 +151,20 @@ def trial(
     mj.mj_comPos(m, d)
     pivot[-1] = d.xipos[thumb]
     return score(
-        spec, keep, q, v, pivot, load, depth, u, [m.joint(i).name for i in range(22)]
+        spec,
+        keep,
+        q,
+        v,
+        pivot,
+        load,
+        depth,
+        u,
+        [m.joint(i).name for i in range(22)],
+        coast_delay_ms=coast_delay_ms,
     )
 
 
-def score(spec, keep, q, v, pivot, load, depth, u, names):
+def score(spec, keep, q, v, pivot, load, depth, u, names, *, coast_delay_ms=0):
     """Independent scoring in palm coordinates, also used on the moving body."""
     key, group, seed, sub, cut = spec
     n = len(v)
@@ -157,7 +174,9 @@ def score(spec, keep, q, v, pivot, load, depth, u, names):
     radii = ends - pivot[:, None, :]
     endpoint = degrees_xy(radii)
     rotation = degrees_xy(axis)
-    coast = slice(180 * sub, 400 * sub)
+    if not 0 <= coast_delay_ms <= 100:
+        raise ValueError("invalid coast delay")
+    coast = slice((180 + coast_delay_ms) * sub, (400 + coast_delay_ms) * sub)
     tail = slice(-500 * sub, None)
     share = (load[coast, 0] > 0.005).mean()
     other = load[coast, 1:].sum(1).max()

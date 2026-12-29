@@ -2,6 +2,8 @@
 
 [研究总览](../README.md) · [实验结果](../RESULTS.md) · [项目首页](../../README.md)
 
+[拨笔前容错与等待](THUMB_MARGIN.md)检查轻量模型能否判断自身容错能力，复核咨询前的支撑条件。[两个反例的交互扫描图](../../reports/pen/thumb_margin/scan.html)
+
 [拨笔前重新摆笔](THUMB_RESEAT.md)测试拇指调整、关节与触觉反馈、按需观察和人形头部预对准，发现固定腕收益随物理步长反转。
 
 [人形转笔与抬手观察](THUMB_INSPECT.md)比较接稳后转头、抬手与等待的效果，并拆解固定腕混合扰动，测试试探和拍摄选择。[双视角慢放](../../reports/pen/thumb_inspect/inspect.mp4)

@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_margin","name":"拨笔前判断容错和等待代价","type":"仿真评估","platform":"Wave 01 · 织翎 0.2 离线交付",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"109 ms 前的编码器残差、拇指压力与可选的单帧轮廓特征。预测食指目标偏差下的成功机会。",
+      "judge":"同一起点复测多个偏差、物理步长和等待时长。预判独立于实际转笔评分。另查织翎交付与恢复缺证。",
+      "limit":"1 ms 下局部模型选出的场次全部来自阵风组。端点通过不能担保中间点，实测支撑不能证明仍可完成动作。",
+      "links":{"实验说明":"research/pen/THUMB_MARGIN.md","交互扫描图":"reports/pen/thumb_margin/scan.html","预测汇总":"reports/pen/thumb_margin/summary.csv","等待对照":"reports/pen/thumb_margin/delays.csv","交付收据":"reports/pen/thumb_margin/receipt.json"}
+    },
+    {
       "id":"thumb_reseat","name":"拨笔前重新摆笔和按需观察","type":"仿真评估","platform":"Wave 01 · T800 Pro",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"拇指接触和可选 RGB。局部树选择微动、复看与拨笔动作。人形头部提前就位。",

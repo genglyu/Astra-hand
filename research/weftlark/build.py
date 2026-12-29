@@ -381,6 +381,24 @@ def summary(pens, rows):
         f"人形按需复核拍 {count(hand, 'second')} 帧，转笔通过 {count(hand, 'passed')}/64。"
         f"固定腕 0.5 ms 时主动调整通过 {fine['request']}/160，保持原位通过 {fine['still_request']}/160。"
     )
+    margins = unique(
+        read("pen/thumb_margin/forecasts.csv"),
+        lambda r: (r["seed"], r["sub"], r["variant"]),
+        960,
+    )
+    local = [r for r in margins.values() if r["sub"] == "1" and r["variant"] == "local"]
+    chosen = [r for r in local if r["decision"] == "candidate"]
+    check(
+        len(local) == 160
+        and all(
+            r["decision"] == "unknown" for r in margins.values() if r["sub"] == "4"
+        ),
+        "Margin scope",
+    )
+    results["thumb_margin"] = (
+        f"1 ms 下局部模型选出 {len(chosen)}/160 场，其中 {count(chosen, 'both200')} 场通过三个目标偏差点。"
+        f"全部 {count(local, 'both200')} 个三点通过的起点中，{sum(flag(r['both200']) and not flag(r['mid']) for r in local)} 个在中间点失败。"
+    )
     return results
 
 
