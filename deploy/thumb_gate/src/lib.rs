@@ -7,7 +7,14 @@ const MS: u64 = 1_000_000;
 const END: u32 = 1150;
 // The model and the local C ABI fix the count, independently of protocol limits.
 const N: usize = 22;
-type Wave = Inline<N, N>;
+const LIMIT: u32 = 2000;
+const CONTACT: usize = N + 3;
+type Wave = Inline<N, CONTACT>;
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct Touch {
+    mn: [i32; 3],
+}
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 pub struct Joints {
@@ -74,14 +81,30 @@ struct Run {
     count: u32,
     next: u32,
     review: Option<u32>,
+    release: bool,
+    end: Option<u32>,
 }
 impl Run {
     fn new(lo: Joints, hi: Joints, start: Joints, step: Joints, revision: u32) -> Check<Self> {
+        Self::configure(lo, hi, start, step, revision, false)
+    }
+    fn configure(
+        lo: Joints,
+        hi: Joints,
+        start: Joints,
+        step: Joints,
+        revision: u32,
+        release: bool,
+    ) -> Check<Self> {
         let skill = Skill {
             name: id("spin"),
-            revision: id(&format!("v1.{revision}")),
+            revision: id(&format!("v{}.{revision}", if release { 2 } else { 1 })),
             mode: id("position"),
-            criterion: id("thumb.1"),
+            criterion: id(if release {
+                "thumb.release.1"
+            } else {
+                "thumb.1"
+            }),
         };
         let key = Key {
             resource: id("wave.right"),
@@ -96,9 +119,26 @@ impl Run {
             max_step: step.q[i],
             initial: start.q[i],
         });
+        let mut channels = [Signal::default(); CONTACT];
+        for (a, s) in axes.iter().zip(&mut channels) {
+            *s = Signal {
+                name: a.name,
+                unit: a.unit,
+            };
+        }
+        for (s, n) in channels[N..].iter_mut().zip(["thumb", "index", "middle"]) {
+            *s = Signal {
+                name: id(n),
+                unit: id("mN"),
+            };
+        }
         let p = Profile::<Wave> {
             resource: key.resource,
-            profile: id("wave.01.encoder.v2"),
+            profile: id(if release {
+                "wave.01.release.v1"
+            } else {
+                "wave.01.encoder.v2"
+            }),
             epoch: 1,
             clock: id("sim"),
             context: id("mujoco.3.10.0"),
@@ -107,10 +147,7 @@ impl Run {
             skill,
             tick_ns: MS,
             ttl_ns: 2 * MS,
-            inputs: Axes::collect(axes.iter().map(|axis| Signal {
-                name: axis.name,
-                unit: axis.unit,
-            }))?,
+            inputs: Axes::from_slice(&channels[..if release { CONTACT } else { N }])?,
             axes: Axes::from_slice(&axes)?,
         };
         let mut r = Self {
@@ -125,6 +162,8 @@ impl Run {
             count: 0,
             next: 0,
             review: None,
+            release,
+            end: if release { None } else { Some(END) },
         };
         r.send(
             0,
@@ -134,7 +173,7 @@ impl Run {
                 context: p.context,
                 skill,
                 goal: id("turn360.hold"),
-                deadline_ns: (END as u64 + 2) * MS,
+                deadline_ns: (if release { LIMIT } else { END } as u64 + 2) * MS,
                 lower: Values::from_slice(&lo.q)?,
                 upper: Values::from_slice(&hi.q)?,
             }),
@@ -146,7 +185,8 @@ impl Run {
     }
     fn ask(&mut self, t: u32) -> Check<()> {
         // Only stationary target windows in the probe and coast may wait for a frame.
-        if self.next != t
+        if self.release
+            || self.next != t
             || self.review.is_some()
             || !matches!(t, 90 | 180 | 220 | 280 | 310 | 330 | 350 | 360)
         {
@@ -183,8 +223,35 @@ impl Run {
         Ok(())
     }
     fn advance(&mut self, t: u32, obs: Joints, target: Joints) -> Check<Reply> {
-        if t != self.next || t >= END {
+        self.tick(t, obs, None, target, false)
+    }
+    fn tick(
+        &mut self,
+        t: u32,
+        obs: Joints,
+        pads: Option<Touch>,
+        target: Joints,
+        launch: bool,
+    ) -> Check<Reply> {
+        if t != self.next || t >= self.end.unwrap_or(LIMIT) || self.release != pads.is_some() {
             return Err(Error::SequenceOrder);
+        }
+        if launch {
+            if !self.release || self.end.is_some() || !(110..=LIMIT - 1040).contains(&t) {
+                return Err(Error::InvalidWindow);
+            }
+            self.end = Some(t + 1040);
+        }
+        if self.end.is_none() && t >= LIMIT - 1040 {
+            return Err(Error::InvalidWindow);
+        }
+        let mut signals = [0; CONTACT];
+        signals[..N].copy_from_slice(&obs.q);
+        if let Some(v) = pads {
+            if v.mn.iter().any(|x| !(0..=20000).contains(x)) {
+                return Err(Error::InvalidEvent);
+            }
+            signals[N..].copy_from_slice(&v.mn);
         }
         let now = t as u64 * MS;
         // The next call acknowledges the preceding simulated actuator interval.
@@ -199,7 +266,7 @@ impl Run {
                     sampled_ns: now,
                     ..self.stamp
                 },
-                values: Values::from_slice(&obs.q)?,
+                values: Values::from_slice(&signals[..if self.release { CONTACT } else { N }])?,
                 clear: true,
             }),
         )?;
@@ -237,10 +304,10 @@ impl Run {
         history: Grade,
         exited: bool,
     ) -> Check<Outcome> {
-        if self.next != END || self.review.is_some() {
+        if Some(self.next) != self.end || self.review.is_some() {
             return Err(Error::NoDispatch);
         }
-        let now = END as u64 * MS;
+        let now = self.next as u64 * MS;
         self.send(now, Event::Ack(self.count))?;
         self.send(now, Event::Finish)?;
         self.send(
@@ -294,6 +361,56 @@ pub extern "C" fn advance(t: u32, obs: Joints, target: Joints) -> Reply {
         }
         *slot = None;
         Reply::default()
+    })
+}
+// New profile for bounded recovery. A control candidate may regrip before
+// launch. It cannot move the original two-second deadline or launch twice.
+#[no_mangle]
+pub extern "C" fn begin_release(
+    lo: Joints,
+    hi: Joints,
+    start: Joints,
+    step: Joints,
+    revision: u32,
+) -> bool {
+    RUN.with_borrow_mut(|slot| {
+        if slot.is_some() {
+            return false;
+        }
+        *slot = Run::configure(lo, hi, start, step, revision, true).ok();
+        slot.is_some()
+    })
+}
+#[no_mangle]
+pub extern "C" fn release_tick(
+    t: u32,
+    obs: Joints,
+    pads: Touch,
+    target: Joints,
+    launch: bool,
+) -> Reply {
+    RUN.with_borrow_mut(|slot| {
+        if let Some(reply) = slot
+            .as_mut()
+            .and_then(|r| r.tick(t, obs, Some(pads), target, launch).ok())
+        {
+            return reply;
+        }
+        *slot = None;
+        Reply::default()
+    })
+}
+#[no_mangle]
+pub extern "C" fn release_veto(t: u32) -> bool {
+    RUN.with_borrow_mut(|slot| {
+        if !slot.as_ref().is_some_and(|r| r.release && t == r.next) {
+            return false;
+        }
+        // End only this simulation. Do not issue an exit proof or claim a safe posture.
+        slot.take()
+            .unwrap()
+            .send(t as u64 * MS, Event::Veto(true))
+            .is_ok()
     })
 }
 #[no_mangle]
@@ -403,6 +520,135 @@ mod tests {
         let mut r = run();
         r.send(0, Event::Veto(true)).unwrap();
         assert!(r.advance(0, j, j).is_err());
+    }
+    #[test]
+    fn release_requires_contacts_and_one_launch() {
+        let j = Joints::default();
+        let p = Some(Touch::default());
+        let mut r =
+            Run::configure(j, Joints { q: [100; N] }, j, Joints { q: [10; N] }, 1, true).unwrap();
+        assert_eq!(r.lane.profile().inputs.len(), CONTACT);
+        assert!(r.advance(0, j, j).is_err());
+        assert!(r.tick(0, j, p, j, true).is_err());
+        assert!(r
+            .tick(0, j, Some(Touch { mn: [0, -1, 1] }), j, false)
+            .is_err());
+        for t in 0..520 {
+            r.tick(t, j, p, j, false).unwrap();
+        }
+        assert!(r
+            .close(Grade::Pass, Grade::Pass, Grade::Pass, true)
+            .is_err());
+        r.tick(520, j, p, j, true).unwrap();
+        assert!(r.tick(521, j, p, j, true).is_err());
+        for t in 521..1560 {
+            r.tick(t, j, p, j, false).unwrap();
+        }
+        assert!(r.tick(1560, j, p, j, false).is_err());
+        assert_eq!(
+            r.close(Grade::Pass, Grade::Pass, Grade::Fail, true),
+            Ok(Outcome::Failure)
+        );
+        assert!(begin_release(
+            j,
+            Joints { q: [100; N] },
+            j,
+            Joints { q: [10; N] },
+            2
+        ));
+        assert_eq!(release_tick(0, j, Touch::default(), j, false).seq, 1);
+        assert!(!release_veto(2));
+        assert!(release_veto(1));
+        assert_eq!(release_tick(1, j, Touch::default(), j, false).seq, 0);
+        assert_eq!(finish(1, 1, 1, true), -2);
+    }
+    #[test]
+    fn revocation_clears_the_candidate_and_sample_but_not_the_skill() {
+        // Protocol fixture only. No simulation is reset or resumed by this test.
+        #[derive(Default)]
+        struct Witness(Vec<Write<Wave>>);
+        impl Platform<Wave> for Witness {
+            fn try_write(&mut self, w: Write<Wave>) -> bool {
+                self.0.push(w);
+                true
+            }
+            fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {}
+        }
+        let j = Joints::default();
+        let r =
+            Run::configure(j, Joints { q: [100; N] }, j, Joints { q: [10; N] }, 1, true).unwrap();
+        let old = r.key;
+        let new = Key {
+            generation: 2,
+            ..old
+        };
+        let p = r.lane.profile();
+        let mut sink = Witness::default();
+        let mut lane = Resource::bind(p.clone(), &mut sink).unwrap();
+        let issue = Event::Delegate(Grant {
+            profile: p.profile,
+            epoch: p.epoch,
+            context: p.context,
+            skill: r.skill,
+            goal: id("turn360.hold"),
+            deadline_ns: 40 * MS,
+            lower: Values::from_slice(&[0; N]).unwrap(),
+            upper: Values::from_slice(&[100; N]).unwrap(),
+        });
+        let reading = |t, sample| {
+            Event::Observe(Observe {
+                sample,
+                stamp: Stamp {
+                    sampled_ns: t,
+                    ..r.stamp
+                },
+                values: Values::from_slice(&[0; CONTACT]).unwrap(),
+                clear: true,
+            })
+        };
+        let mut skill = Spin(r.skill, Values::from_slice(&[1; N]).unwrap());
+        lane.receive(0, Role::Issuer, old, &issue).unwrap();
+        lane.receive(MS, Role::Observer, old, &reading(MS, 1))
+            .unwrap();
+        lane.step(MS, old, &mut skill).unwrap();
+        assert!(lane.pending().is_some());
+        lane.receive(MS, Role::Issuer, old, &Event::Revoke).unwrap();
+        assert!(lane.pending().is_none());
+        assert!(lane
+            .receive(MS, Role::Writer, old, &Event::Commit(1))
+            .is_err());
+        assert_eq!(
+            lane.receive(MS, Role::Issuer, new, &issue),
+            Err(Error::Busy)
+        );
+        // Only the isolated witness supplies exit evidence. A veto in the
+        // actual simulator still terminates the run without this evidence.
+        let exit = Event::Effect(Effect {
+            stamp: Stamp {
+                sampled_ns: 2 * MS,
+                ..r.stamp
+            },
+            proof: 1,
+            exited: true,
+        });
+        lane.receive(2 * MS, Role::Observer, old, &exit).unwrap();
+        lane.receive(2 * MS, Role::Platform, old, &Event::Exit(1))
+            .unwrap();
+        lane.receive(2 * MS, Role::Issuer, new, &issue).unwrap();
+        assert_eq!(
+            lane.step(2 * MS, old, &mut skill),
+            Err(Error::WrongGeneration)
+        );
+        lane.step(2 * MS, new, &mut skill).unwrap();
+        assert!(lane.pending().is_none());
+        lane.receive(2 * MS, Role::Observer, new, &reading(2 * MS, 1))
+            .unwrap();
+        lane.step(2 * MS, new, &mut skill).unwrap();
+        lane.receive(2 * MS, Role::Writer, new, &Event::Commit(1))
+            .unwrap();
+        assert_eq!(sink.0.len(), 1);
+        assert_eq!(sink.0[0].key, new);
+        assert_eq!(sink.0[0].values.as_slice(), &[1; N]);
     }
     #[test]
     fn check_exit_and_evidence() {

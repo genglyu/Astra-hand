@@ -2,7 +2,9 @@
 
 **[用织翎组织灵巧手研究](weftlark/README.md)** · [离线研究图谱](../reports/weftlark/index.html)　从任务需要保持的接触关系出发，查看起手、交接、惯性操作、恢复和验收。支持逐场核对桌面转笔与硬币交接。
 
-**[阶段小结与暂停状态 · 2026-12-29](HANDOFF.md)**　快速查阅实验结果、失败条件、可复用模块与断点。
+**[基本动作、肌肉记忆和高等控制](weftlark/BOUNDARIES.md)** · [四项任务的离线对照](../reports/weftlark/control.html)　比较[松夹后的观察与恢复](pen/THUMB_RELOOK.md)、[拇指和食指如何配合](pen/THUMB_PAIR.md)及[筷子、苹果与球](weftlark/RELOOK.md)。
+
+**[阶段小结与暂停状态 · 2026-12-30](HANDOFF.md)**　快速查阅实验结果、失败条件、可复用模块与断点。
 
 [项目首页](../README.md) · [实验结果与局限](RESULTS.md) · [暂停进度与恢复](PAUSED.md) · [备份](../BACKUP.md)
 

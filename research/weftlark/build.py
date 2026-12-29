@@ -420,6 +420,44 @@ def summary(pens, rows):
         f"新起点每步长 120 场，按需选择夹持 {count(shared[0], 'hold')} 次。"
         f"1 和 0.5 ms 分别成功 {count(shared[0], 'ok')} 和 {count(shared[1], 'ok')} 场。"
     )
+    spins = unique(
+        read("pen/thumb_relook/confirmation.csv"), lambda r: (r["sub"], r["policy"]), 15
+    )
+    for (sub, method), r in spins.items():
+        n = 480 if sub == "4" else 2400
+        check(int(r["n"]) == int(r["first"]) == n, "Missing first frame")
+        for base in ("local", "previous"):
+            check(
+                int(r["ok"]) - int(spins[sub, base]["ok"])
+                == int(r[base + "_gain"]) - int(r[base + "_loss"]),
+                f"Inconsistent spin comparison at {sub}, {method}",
+            )
+    old, hand, extra = [spins["2", k] for k in ("previous", "local", "full")]
+    results["thumb_relook"] = (
+        f"0.5 ms 独立确认 {old['n']} 场，局部调整与重夹使完成数从 {old['ok']} 增至 {hand['ok']}。"
+        f"再按需补拍 {extra['extra']} 帧时完成 {extra['ok']} 场。"
+    )
+    sticks = unique(
+        read("relook/stick_memory.csv"), lambda r: (r["group"], r["method"]), 15
+    )
+    fruit = unique(
+        [r for r in read("relook/summary.csv") if r["setting"] == "all"],
+        lambda r: (r["task"], r["method"]),
+        15,
+    )
+    mean, eye = [sticks["all", k] for k in ("mean", "camera")]
+    apple, ball = [fruit[k, "policy"] for k in ("apple", "ball")]
+    check(
+        mean["n"] == eye["n"] == apple["n"] == ball["n"] == "256"
+        and int(mean["ok"]) + int(eye["mean_gain"]) - int(eye["mean_loss"])
+        == int(eye["ok"])
+        and int(ball["look"]) == int(ball["other_frame"]) == 0,
+        "Camera comparison",
+    )
+    results["relook"] = (
+        f"每项 256 场。筷子重抓用平均修正完成 {mean['ok']}，每次看图完成 {eye['ok']}。"
+        f"苹果补拍 {apple['look']} 次完成 {apple['passed']}，球不拍完成 {ball['passed']}。"
+    )
     return results
 
 

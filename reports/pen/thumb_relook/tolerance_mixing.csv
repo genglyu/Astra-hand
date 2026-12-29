@@ -1,0 +1,5 @@
+method,n,common,half_ms_higher,equal,half_ms_lower,high,high_three,mixed_three_auc_given_nominal,mixed_step_auc
+strike,312,147,65,67,15,72,16,0.4955,0.6711
+nominal,312,147,142,0,5,76,21,0.6167,0.937
+three,312,147,146,0,1,103,24,0.5739,0.9365
+conditional,312,147,145,0,2,94,20,0.5856,0.8735

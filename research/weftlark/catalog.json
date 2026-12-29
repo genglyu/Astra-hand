@@ -37,6 +37,22 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_relook","name":"松夹后直接拨、再看、调整或重夹","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
+      "skills":["hold","transfer","locate","recover","turn","flight","verify"],
+      "input":"在等待和松夹期间读取关节、触觉和首帧，决定何时重夹，是否补拍，采用哪种拨法。另测只给开始信号。",
+      "judge":"分别核对夹持、退回、实际拨出、惯性段、接稳和历史违规。固定时刻区分等图和使用图像的效果。",
+      "limit":"基本动作接续仍受余速影响。第二帧没有提高独立确认的总成绩。未验证真机或在线高层服务。",
+      "links":{"交互对照":"reports/weftlark/control.html","主实验":"research/pen/THUMB_RELOOK.md","动作交接":"research/pen/THUMB_HANDOVER.md","开始信号":"research/pen/THUMB_CUE.md","两指配合":"research/pen/THUMB_PAIR.md","两指慢放":"reports/pen/thumb_relook/pair.mp4","补拍反例":"reports/pen/thumb_relook/evidence.mp4","独立确认":"reports/pen/thumb_relook/confirmation.csv"}
+    },
+    {
+      "id":"relook","name":"筷子、苹果与球的按需观察和动作选择","type":"仿真评估","platform":"T800 Pro · Wave 01",
+      "skills":["acquire","transfer","turn","tool","locate","verify"],
+      "input":"筷子用临时握持的关节偏差和可选左眼配准。掌内转动用关节反馈及可选投影标记。上层另给做功偏好。",
+      "judge":"换握后完成夹放，或物体在掌内转两圈并停稳。各任务保留原判据和物理限制，分别计拍摄、使用和动作代价。",
+      "limit":"迁移选择方法，各任务独立练习。未验证共用参数、真实感知或硬做功上限。均为独立仿真。",
+      "links":{"职责划分":"research/weftlark/BOUNDARIES.md","实验与复现":"research/weftlark/RELOOK.md","交互对照":"reports/weftlark/control.html","筷子复测":"reports/relook/stick_memory.csv","做功偏好":"reports/relook/preferences.csv"}
+    },
+    {
       "id":"thumb_pause","name":"先夹稳、等回复再拨笔","type":"仿真评估","platform":"Wave 01 · 固定右腕",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"第 20 ms 根据预计等待、关节和触觉决定是否夹持。单帧视觉建议拨笔参数，局部触觉可否决。",

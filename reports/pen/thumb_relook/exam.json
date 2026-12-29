@@ -1,0 +1,303 @@
+{
+  "selected": {
+    "rule": "add_warning",
+    "width": 0.1,
+    "miss": 7,
+    "extra": 8,
+    "n": 13,
+    "loss": 36.26
+  },
+  "grid": [
+    {
+      "rule": "band",
+      "width": 0,
+      "miss": 16,
+      "extra": 6,
+      "n": 0,
+      "loss": 70.0
+    },
+    {
+      "rule": "band",
+      "width": 0.05,
+      "miss": 10,
+      "extra": 8,
+      "n": 13,
+      "loss": 48.26
+    },
+    {
+      "rule": "band",
+      "width": 0.1,
+      "miss": 8,
+      "extra": 8,
+      "n": 23,
+      "loss": 40.46
+    },
+    {
+      "rule": "band",
+      "width": 0.15,
+      "miss": 8,
+      "extra": 9,
+      "n": 33,
+      "loss": 41.66
+    },
+    {
+      "rule": "band",
+      "width": 0.2,
+      "miss": 8,
+      "extra": 9,
+      "n": 45,
+      "loss": 41.9
+    },
+    {
+      "rule": "band",
+      "width": 0.25,
+      "miss": 8,
+      "extra": 8,
+      "n": 70,
+      "loss": 41.4
+    },
+    {
+      "rule": "band",
+      "width": 0.3,
+      "miss": 8,
+      "extra": 8,
+      "n": 90,
+      "loss": 41.8
+    },
+    {
+      "rule": "band",
+      "width": 0.35,
+      "miss": 8,
+      "extra": 8,
+      "n": 118,
+      "loss": 42.36
+    },
+    {
+      "rule": "band",
+      "width": 0.4,
+      "miss": 8,
+      "extra": 8,
+      "n": 163,
+      "loss": 43.26
+    },
+    {
+      "rule": "band",
+      "width": 0.45,
+      "miss": 8,
+      "extra": 8,
+      "n": 261,
+      "loss": 45.22
+    },
+    {
+      "rule": "band",
+      "width": 0.5,
+      "miss": 8,
+      "extra": 8,
+      "n": 559,
+      "loss": 51.18
+    },
+    {
+      "rule": "add_warning",
+      "width": 0,
+      "miss": 16,
+      "extra": 6,
+      "n": 0,
+      "loss": 70.0
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.05,
+      "miss": 10,
+      "extra": 8,
+      "n": 8,
+      "loss": 48.16
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.1,
+      "miss": 7,
+      "extra": 8,
+      "n": 13,
+      "loss": 36.26
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.15,
+      "miss": 7,
+      "extra": 9,
+      "n": 20,
+      "loss": 37.4
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.2,
+      "miss": 7,
+      "extra": 9,
+      "n": 29,
+      "loss": 37.58
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.25,
+      "miss": 7,
+      "extra": 9,
+      "n": 41,
+      "loss": 37.82
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.3,
+      "miss": 7,
+      "extra": 9,
+      "n": 50,
+      "loss": 38.0
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.35,
+      "miss": 7,
+      "extra": 9,
+      "n": 63,
+      "loss": 38.26
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.4,
+      "miss": 7,
+      "extra": 9,
+      "n": 93,
+      "loss": 38.86
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.45,
+      "miss": 7,
+      "extra": 9,
+      "n": 139,
+      "loss": 39.78
+    },
+    {
+      "rule": "add_warning",
+      "width": 0.5,
+      "miss": 7,
+      "extra": 9,
+      "n": 247,
+      "loss": 41.94
+    },
+    {
+      "rule": "disagreement",
+      "width": 0,
+      "miss": 12,
+      "extra": 7,
+      "n": 93,
+      "loss": 56.86
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.05,
+      "miss": 11,
+      "extra": 8,
+      "n": 98,
+      "loss": 53.96
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.1,
+      "miss": 8,
+      "extra": 8,
+      "n": 103,
+      "loss": 42.06
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.15,
+      "miss": 8,
+      "extra": 9,
+      "n": 111,
+      "loss": 43.22
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.2,
+      "miss": 8,
+      "extra": 9,
+      "n": 117,
+      "loss": 43.34
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.25,
+      "miss": 8,
+      "extra": 8,
+      "n": 133,
+      "loss": 42.66
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.3,
+      "miss": 8,
+      "extra": 8,
+      "n": 146,
+      "loss": 42.92
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.35,
+      "miss": 8,
+      "extra": 8,
+      "n": 164,
+      "loss": 43.28
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.4,
+      "miss": 8,
+      "extra": 8,
+      "n": 197,
+      "loss": 43.94
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.45,
+      "miss": 8,
+      "extra": 8,
+      "n": 281,
+      "loss": 45.62
+    },
+    {
+      "rule": "disagreement",
+      "width": 0.5,
+      "miss": 8,
+      "extra": 8,
+      "n": 561,
+      "loss": 51.22
+    }
+  ],
+  "unit": "pooled training folds only",
+  "planned_splits": {
+    "confirm": [
+      6240000,
+      2400,
+      [
+        1,
+        2
+      ]
+    ],
+    "confirm_fine": [
+      6240000,
+      480,
+      [
+        4
+      ]
+    ]
+  },
+  "modes": [
+    "previous",
+    "local",
+    "full",
+    "diagnostic",
+    "always_late"
+  ],
+  "primary": "full vs local, signed complete success per matched seed, separated by substeps",
+  "secondary": "diagnostic vs full, launched but not restored, completion, camera use and extra regrips"
+}

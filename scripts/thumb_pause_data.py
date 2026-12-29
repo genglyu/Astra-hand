@@ -30,6 +30,8 @@ def expected(sub):
 
 
 class Local(Servo):
+    sense_until = 900
+
     def __init__(self, seed, mode, sub, stress):
         super().__init__(seed, mode, n=N)
         self.stress = stress
@@ -55,7 +57,7 @@ class Local(Servo):
             self.residual = self.encoder[: t + 1] - self.ref[: t + 1]
             self.trim = np.clip(self.residual[-12:].mean(0), -1000, 1000)
         m.actuator_biasprm[:, 0] += self.kp * self.trim * 1e-6
-        if t <= 900:
+        if t <= self.sense_until:
             pad = self.jitter[t].copy()
             for i, c in enumerate(d.contact):
                 if c.efc_address < 0:

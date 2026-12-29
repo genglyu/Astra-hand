@@ -2,9 +2,11 @@
 
 [打开离线研究图谱](../../reports/weftlark/index.html) · [研究总览](../README.md) · [逐专题结果](../RESULTS.md) · [暂停边界](../PAUSED.md)
 
+[基本动作、肌肉记忆和高等控制](BOUNDARIES.md)从动作交接、练习和授权三个问题划分职责。[四项任务的离线对照](../../reports/weftlark/control.html)可切换策略和物理步长，逐项查阅成功、挽回、退步和观察次数。[松夹复核](../pen/THUMB_RELOOK.md)在织翎 0.2 逐拍执行，[筷子、苹果与球](RELOOK.md)保留独立仿真。
+
 **每段技能要把物体带到一个能由证据确认、也能让下一段接手的状态。** 例如，把硬币从桌面提起只解决了第一段。左手能否接过、交回来时币面是否对准、下一次交接时能否安全松手，各有独立的成功条件。用这条线索可以把取笔、转笔、筷子、纸牌、硬币、持握与腕部相机串起来。
 
-本页按[织翎体系](https://github.com/genglyu/weftlark-framework/blob/4abe98afb88d9a645226fe6050356a4a836803aa/docs/architecture.zh-CN.md)整理了 27 个专题，按 10 类能力交叉索引。[拇指尖转笔的按需视觉](../pen/THUMB_ATTENTION.md)已经通过织翎 Rust 执行端在仿真中逐拍运行。后续[轻量关节反馈可靠性模型](../pen/THUMB_RELIABLE.md)在织翎 0.2 上验证了编码器漂移时的观测选择。[自主择时](../pen/THUMB_TIMING.md)进一步让误差进入伺服位置环，检验何时值得拍摄。[拨笔试探](../pen/THUMB_PROBE.md)把校准提前到起手阶段，触觉异常时通过织翎求助、取得建议并重新观测。[人形抬手观察](../pen/THUMB_INSPECT.md)在独立的领域仿真里比较转头、抬手及等待，检验末端观察能确认哪些结果。[拨笔前重新摆笔](../pen/THUMB_RESEAT.md)中，固定腕缩短物理步长后收益反转，学习结果还不能作为默认动作。[容错与等待实验](../pen/THUMB_MARGIN.md)在织翎 0.2 下检查局部预测模型的离线交付和缺少恢复证据时的切换。[先夹稳再拨笔](../pen/THUMB_PAUSE.md)在领域仿真中把持续支撑、恢复姿势和最终结果分别验收。其余历史记录保持独立，不补造协议事件。未做跨任务训练或真机验收。
+本页按[织翎体系](https://github.com/genglyu/weftlark-framework/blob/5d4f5a127c2b724aa7e6e1a0f73694276ad787aa/docs/architecture.zh-CN.md)整理了 29 个专题，按 10 类能力交叉索引。[拇指尖转笔的按需视觉](../pen/THUMB_ATTENTION.md)已经通过织翎 Rust 执行端在仿真中逐拍运行。后续[轻量关节反馈可靠性模型](../pen/THUMB_RELIABLE.md)在织翎 0.2 上验证了编码器漂移时的观测选择。[自主择时](../pen/THUMB_TIMING.md)进一步让误差进入伺服位置环，检验何时值得拍摄。[拨笔试探](../pen/THUMB_PROBE.md)把校准提前到起手阶段，触觉异常时通过织翎求助、取得建议并重新观测。[人形抬手观察](../pen/THUMB_INSPECT.md)在独立的领域仿真里比较转头、抬手及等待，检验末端观察能确认哪些结果。[拨笔前重新摆笔](../pen/THUMB_RESEAT.md)中，固定腕缩短物理步长后收益反转，学习结果还不能作为默认动作。[容错与等待实验](../pen/THUMB_MARGIN.md)在织翎 0.2 下检查局部预测模型的离线交付和缺少恢复证据时的切换。[先夹稳再拨笔](../pen/THUMB_PAUSE.md)在领域仿真中把持续支撑、恢复姿势和最终结果分别验收。其余历史记录保持独立，不补造协议事件。未做跨任务训练或真机验收。
 
 ## 先看接触关系如何变化
 
@@ -47,7 +49,7 @@
 
 ## 按协议检查现有证据的缺口
 
-依据[协议 0.1](https://github.com/genglyu/weftlark-protocol/blob/7938efe357ac33b02d4d4cd5c306b0e215548f0d/SPEC.md)、[可选 Scope 1](https://github.com/genglyu/weftlark-protocol/blob/7938efe357ac33b02d4d4cd5c306b0e215548f0d/SCOPE.md)和 [Rust 框架接入说明](https://github.com/genglyu/weftlark-framework/blob/4abe98afb88d9a645226fe6050356a4a836803aa/docs/framework.zh-CN.md)。下表是接入设计，历史研究没有生成这些协议事件。
+依据[协议 0.1](https://github.com/genglyu/weftlark-protocol/blob/7938efe357ac33b02d4d4cd5c306b0e215548f0d/SPEC.md)、[可选 Scope 1](https://github.com/genglyu/weftlark-protocol/blob/7938efe357ac33b02d4d4cd5c306b0e215548f0d/SCOPE.md)和 [Rust 框架接入说明](https://github.com/genglyu/weftlark-framework/blob/5d4f5a127c2b724aa7e6e1a0f73694276ad787aa/docs/framework.zh-CN.md)。下表是接入设计，历史研究没有生成这些协议事件。
 
 | 约定 | 已有领域证据 | 接入时还需证明 |
 | --- | --- | --- |
@@ -91,10 +93,11 @@
 
 ```bash
 python3 -B research/weftlark/build.py
+python3 -B research/weftlark/compare.py
 python3 -B research/weftlark/build.py --case desk/0
 python3 -B research/weftlark/build.py --case coin/slippery_coin_04
 python3 -B research/weftlark/build.py --records
 python3 -B -m unittest discover -s research/weftlark -p 'test_*.py'
 ```
 
-[结构化目录](catalog.json)保存能力定义、专题范围、原始资料和限制。图谱中 18 个专题从已存表格或统计文件读出摘要，其余 9 个摘自专题说明。核实新记录后用 `python3 -B research/weftlark/build.py --write` 只重建 [HTML 图谱](../../reports/weftlark/index.html)。直接在浏览器打开即可离线筛选，资料链接依赖仓库相对路径。原始数据、控制器和[暂停计划](../PAUSED.md)保持原位置。
+[结构化目录](catalog.json)保存能力定义、专题范围、原始资料和限制。图谱中 20 个专题从已存表格或统计文件读出摘要，其余 9 个摘自专题说明。核实新记录后用 `python3 -B research/weftlark/build.py --write` 重建 [HTML 图谱](../../reports/weftlark/index.html)，用 `python3 -B research/weftlark/compare.py --write` 重建[四项任务对照](../../reports/weftlark/control.html)。直接在浏览器打开即可离线筛选，资料链接依赖仓库相对路径。原始数据、控制器和[暂停计划](../PAUSED.md)保持原位置。

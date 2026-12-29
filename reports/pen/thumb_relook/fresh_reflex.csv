@@ -1,0 +1,7 @@
+sub,policy,n,changed,nominal_base,nominal,nominal_gain,nominal_loss,nominal_p,three_base,three,three_gain,three_loss,three_p
+1,unconditional,182,58,43,38,4,9,0.2668457,19,19,4,4,1.0
+1,selective,182,0,43,43,0,0,1.0,19,19,0,0,1.0
+2,unconditional,166,65,73,65,10,18,0.1849333,39,33,8,14,0.2862787
+2,selective,166,0,73,73,0,0,1.0,39,39,0,0,1.0
+4,unconditional,31,10,8,8,2,2,1.0,6,6,2,2,1.0
+4,selective,31,0,8,8,0,0,1.0,6,6,0,0,1.0

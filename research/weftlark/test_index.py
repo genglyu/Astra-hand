@@ -5,6 +5,7 @@ import unittest
 from collections import Counter
 
 import build
+import compare
 
 
 class ArchiveTest(unittest.TestCase):
@@ -62,12 +63,44 @@ class ArchiveTest(unittest.TestCase):
 
     def test_material_and_links(self):
         data = build.catalog()
-        self.assertEqual(sum(bool(r.get("computed")) for r in data["studies"]), 18)
+        self.assertEqual(sum(bool(r.get("computed")) for r in data["studies"]), 20)
         for link in re.findall(
             r"\]\(([^)]+)\)", (build.HERE / "README.md").read_text()
         ):
             if not link.startswith("https:"):
                 self.assertTrue((build.HERE / link).is_file(), link)
+
+    def test_decisions_are_paired(self):
+        self.assertEqual(compare.render(), compare.OUT.read_text())
+        d = compare.dataset()
+        self.assertEqual(
+            sum(len(g["pairs"]) for t in d.values() for g in t.values()), 56
+        )
+        for group in d["pen"].values():
+            p = group["pairs"]
+            for side in ("a", "b"):
+                c = p["两指配合"][side]
+                self.assertLessEqual(c["robust"], c["ok"])
+                self.assertEqual(c["n"], c["first"])
+            self.assertEqual(p["推迟开始信号"]["b"]["n"], 64)
+            self.assertLess(
+                p["按任务收益拍摄"]["b"]["extra"], p["按任务收益拍摄"]["a"]["extra"]
+            )
+            self.assertEqual(p["再看一眼"]["a"], p["只增加等待"]["a"])
+            self.assertEqual(p["只增加等待"]["b"], p["同刻给图"]["a"])
+            self.assertEqual(p["再看一眼"]["b"], p["同刻给图"]["b"])
+            self.assertEqual(
+                p["复用同一帧"]["a"]["extra"], p["复用同一帧"]["b"]["extra"]
+            )
+        q = d["sticks"]["全部起点"]["pairs"]["逐场预测"]
+        self.assertEqual((q["gain"], q["loss"]), (2, 2))
+        with self.assertRaises(ValueError):
+            compare.paired(q["a"], q["b"], 2, 1)
+        with self.assertRaises(ValueError):
+            compare.entry("invalid", 3, 2, 2, 1, 2, 0)
+        k = d["ball"]["做功偏好复测"]["pairs"]["期望 20%"]
+        self.assertEqual((k["gain"], k["loss"]), (0, 0))
+        self.assertLess(k["b"]["work"], k["a"]["work"])
 
 
 if __name__ == "__main__":

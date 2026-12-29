@@ -2,6 +2,12 @@
 
 [研究总览](../README.md) · [实验结果](../RESULTS.md) · [项目首页](../../README.md)
 
+[松夹后自己调整、重夹或复看](THUMB_RELOOK.md)用织翎逐拍复核，分别比较等待、图像和选动作的作用。[反例慢放](../../reports/pen/thumb_relook/evidence.mp4)
+
+[手把笔摆好以后](THUMB_HANDOVER.md)改变交接时的余速，检验同一姿势是否有共用拨法。[只给开始信号](THUMB_CUE.md)撤去原建议，比较图像用于重夹和选拨法的效果。
+
+[两根手指的修正能否直接组合](THUMB_PAIR.md)在重夹后让拇指调整起姿、食指调整侧摆，检验单独有用的动作合在一起能否转成。
+
 [先夹稳、等回复再拨笔](THUMB_PAUSE.md)学习何时先夹稳，检查支撑、恢复和最终接回。[双视角慢放](../../reports/pen/thumb_pause/pause.mp4)
 
 [拨笔前容错与等待](THUMB_MARGIN.md)检查轻量模型能否判断自身容错能力，复核咨询前的支撑条件。[两个反例的交互扫描图](../../reports/pen/thumb_margin/scan.html)

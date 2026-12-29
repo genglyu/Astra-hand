@@ -93,6 +93,7 @@ def trial(
     coast_delay_ms=0,
     prefix_ms=0,
     sides=None,
+    finished=None,
 ):
     key, group, seed, sub, cut = spec
     m = copy(template())
@@ -112,6 +113,8 @@ def trial(
         ):
             raise ValueError("targets require a fixed complete trajectory")
         u = targets
+    if finished is not None and (targets is None or servo is None or not prefix_ms):
+        raise ValueError("dynamic preparation needs a bounded target buffer and servo")
     n = len(u) * sub
     if sides is not None:
         if sides.shape != (n, 2):
@@ -125,6 +128,20 @@ def trial(
     wrench = np.empty(6)
     depth = 0.0
     for i in range(n):
+        if finished is not None and i % sub == 0 and finished(i // sub):
+            # A variable preparation duration must not reveal the eventual
+            # launch timing to the policy. The buffer is only an upper bound.
+            if i < 1150 * sub:
+                raise ValueError("finished before the minimum trial duration")
+            prefix_ms = i // sub - 1150
+            q, pivot, v, load, u = (
+                q[: i + 1],
+                pivot[: i + 1],
+                v[:i],
+                load[:i],
+                u[: i // sub],
+            )
+            break
         if camera is not None and i == 350 * sub:
             # One exposure, followed by 10 ms of unchanged controls.
             updated = task.commands(key, grip=camera(d.qpos.copy()))

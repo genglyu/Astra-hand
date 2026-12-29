@@ -1,8 +1,10 @@
 # Astra Hand · 灵巧手研究
 
+**[基本动作、肌肉记忆和高等控制](research/weftlark/BOUNDARIES.md)** · [四项任务的离线对照](reports/weftlark/control.html) · [两指配合慢放](reports/pen/thumb_relook/pair.mp4)　用转笔、换握筷子、转苹果和转球检验手可以独立处理什么，什么时候需要新证据或新的授权。
+
 **[织翎视角下的接触技能](research/weftlark/README.md)** · [离线研究图谱](reports/weftlark/index.html)　按能力查实验，逐场对照在线判断和仿真物理结果。另见[接入织翎的转笔按需视觉实验](research/pen/THUMB_ATTENTION.md)。
 
-**[阶段小结与暂停状态 · 2026-12-29](research/HANDOFF.md)**　快速查阅实验结果、失败条件、可复用模块与断点。
+**[阶段小结与暂停状态 · 2026-12-30](research/HANDOFF.md)**　快速查阅实验结果、失败条件、可复用模块与断点。
 
 研究一只灵巧手如何在物体属性未知、视线受阻、关节特性变化时，依靠相机和关节反馈自主操作。固定腕 Wave 01 用来检验手内控制，T800 Pro 双手平台用来检验从桌面取物到连续交接的完整过程。
 

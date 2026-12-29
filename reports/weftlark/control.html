@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灵巧手能自己决定什么 · 织翎研究</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5f0;--card:#fff;--ink:#173032;--muted:#556565;--line:#d7ded8;--light:#edf2ed;--gain:#007567;--tint:#dff5ec;--loss:#ae4520;--warm:#fff0e3;--base:#617893;--quiet:#dde3e4;--both:#35555a;--shadow:0 3px 18px #18282805}
+@media(prefers-color-scheme:dark){:root{--paper:#151b1d;--card:#1c2629;--ink:#edf4ef;--line:#39464b;--muted:#b7c5c6;--light:#273337;--gain:#63ddba;--tint:#153d37;--loss:#ffae87;--warm:#402e24;--base:#9aafce;--quiet:#39474a;--both:#879da2}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1176px;margin:auto;padding:24px 34px 50px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.6vw,42px);line-height:1.35;letter-spacing:-.035em;font-weight:700}
+h2{font-size:21px;line-height:1.45}h3{font-size:15px}a{color:var(--gain);text-underline-offset:.24em}
+button,select{color:inherit;font:inherit;cursor:pointer;border-radius:8px;border:1px solid transparent;background:transparent}
+button{padding:7px 14px}button:hover,select:hover{border-color:var(--base)}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--base);outline-offset:3px}
+.top,.chooser,.tabs,.header,.pairHead,.score,.sources,.headLinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top,.header,.pairHead,.score{justify-content:space-between}
+.top,.muted,.tip,footer,.shade{color:var(--muted);font-size:13px}
+.top{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.headLinks{gap:20px}.brand{font-weight:700;letter-spacing:.13em;display:flex;align-items:center;gap:8px}
+.brand svg{color:var(--gain)}
+.header{padding:27px 0 20px;align-items:end}.header p{margin-top:8px;font-size:14px;color:var(--muted)}
+.tabs{gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px}
+.tabs button{font-weight:600;padding:8px 15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:23px}
+.pairHead{margin-bottom:18px;align-items:flex-start}
+.eyebrow{color:var(--gain);letter-spacing:.045em;font-size:12px;font-weight:600;margin-bottom:4px}
+.chooser{gap:6px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.chooser button{background:var(--light);font-size:13px;padding:6px 10px;color:var(--muted)}
+.chooser button[aria-pressed=true]{color:var(--gain);border-color:var(--gain);background:var(--tint);font-weight:bold}
+select{background:var(--card);border-color:var(--line);padding:6px 9px}
+label{font-size:13px;color:var(--muted)}label select{margin-left:8px;color:var(--ink)}
+.score{align-items:baseline;margin:14px 0;gap:4px}.score strong{font-weight:650;font-size:30px;line-height:1.55;letter-spacing:-.02em}
+.good{color:var(--gain)}.bad{color:var(--loss)}
+.chart{display:grid;gap:14px}
+.scale{display:grid;grid-template-columns:128px 1fr 88px;align-items:center;gap:10px;font-size:14px}
+.track{border-radius:4px;background:var(--light);overflow:hidden;height:20px}.bar{height:100%;background:var(--base);border-radius:4px}
+.scale:last-child .bar{background:var(--gain)}
+.scale b{text-align:right;font-size:16px}.scale span{line-height:1.45}
+table{width:100%;margin:20px 0 0;border-collapse:collapse;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:7px 0;text-align:right}
+th+th,td+td{padding-left:9px}
+th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--muted);font-size:13px}
+.tip{margin:8px 0 0;line-height:1.65}
+.paired{margin:18px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+.strip{display:flex;border-radius:4px;height:14px;overflow:hidden;margin:11px 0}
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.key>div{font-size:13px;color:var(--muted)}
+.key div i{display:inline-block;height:9px;width:9px;border-radius:2px;margin-right:5px;background:var(--tone)}
+.key b{display:block;margin-top:2px;color:var(--ink);font-size:20px}
+.interpret{padding:13px 16px;background:var(--light);border-radius:10px;font-size:14px;line-height:1.8}
+.aside{display:grid;gap:16px}.aside h2{font-size:18px}
+.roles{list-style:none;padding:0;margin:20px 0 0}.roles li{padding:0 0 20px 28px;position:relative}
+.roles li:last-child{padding-bottom:0}.roles li:not(:last-child):after{position:absolute;content:"";height:calc(100% - 20px);width:1px;background:var(--line);top:20px;left:7px}
+.roles li:before{content:"";position:absolute;top:5px;left:0;width:12px;height:12px;border:2px solid var(--gain);border-radius:100%}
+.roles li:nth-child(2):before{background:var(--gain)}
+.roles p,.context p{font-size:14px;color:var(--muted);margin-top:5px}
+.context{padding:19px 21px}
+.sources{margin-top:13px;font-size:13px;gap:8px 16px}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;line-height:1.85}
+[hidden]{display:none!important}
+@media(max-width:930px){.layout{grid-template-columns:1fr}.aside{grid-template-columns:1fr 1fr}.header{align-items:start;flex-direction:column;gap:18px}}
+@media(max-width:620px){main{padding:16px 12px 32px}.box{padding:16px;border-radius:12px}.header{padding:20px 2px 14px}.tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.tabs button{padding:7px 0}.pairHead{gap:11px;margin-bottom:12px}h2{font-size:18px}.aside{grid-template-columns:1fr}.scale{grid-template-columns:minmax(82px,30%) 1fr 66px;font-size:13px;gap:6px}.scale b{font-size:14px}.track{height:16px}.score strong{font-size:26px}.top{font-size:12px}.headLinks{gap:12px}.key{gap:4px}.key>div{font-size:12px;white-space:nowrap}.key b{font-size:18px}.key div i{height:7px;width:7px;margin-right:3px}.chooser{gap:5px}.chooser button{padding:5px 8px}td,th{font-size:12px;line-height:1.5;max-width:9em;overflow-wrap:anywhere}.paired{margin:14px 0}.interpret{padding:12px}.roles{margin-top:13px}}
+@media(max-width:370px){.scale{grid-template-columns:96px 1fr 51px}.scale span{font-size:12px}table{table-layout:fixed}td:first-child,th:first-child{width:33%}.headLinks{gap:8px}.brand{letter-spacing:.05em}}
+@media print{.layout{display:block}.box{box-shadow:none;break-inside:avoid}.tabs,.chooser button:not([aria-pressed=true]){display:none}main{padding:0}.aside{margin-top:12px}.sources{display:none}}
+</style>
+<main>
+ <div class="top">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3M3 12l6-3 6 3 6-3M3 18l6-3 6 3 6-3M9 3v18m6-15v15"/></svg>织翎　/　灵巧手研究</div>
+  <div class="headLinks"><a href="index.html">研究图谱</a><a href="../../research/weftlark/BOUNDARIES.md">控制分工</a></div>
+ </div>
+ <div class="header">
+  <div><h1>手能自己决定什么？</h1><p>选择一个任务，在相同起点上比较两种做法。所有数据来自本机 MuJoCo 仿真。</p></div>
+  <nav class="tabs" id="tasks" aria-label="任务"></nav>
+ </div>
+ <noscript>请启用本地 JavaScript 查看离线对照。也可直接阅读研究目录中的结果表。</noscript>
+ <div class="layout">
+  <section class="box">
+   <div class="pairHead">
+    <div><div class="eyebrow" id="rig"></div><h2 id="goal"></h2></div>
+    <label><span id="settingName"></span><select id="group"></select></label>
+   </div>
+   <div class="chooser" role="group" aria-label="比较项目" id="choices"></div>
+   <div aria-live="polite" aria-atomic="true">
+    <div class="score"><strong id="change"></strong><span class="muted" id="sample"></span></div>
+    <div class="chart" id="bars"></div>
+    <table aria-label="两组结果和观测成本"><thead id="cols"></thead><tbody id="rows"></tbody></table>
+    <p class="tip" id="tip"></p>
+    <section class="paired">
+     <h3>同一个起点，换做法后的结果</h3>
+     <div class="strip" id="strip" aria-hidden="true"></div>
+     <div class="key" id="legend"></div>
+    </section>
+    <p class="interpret" id="insight"></p>
+   </div>
+  </section>
+  <aside class="aside">
+   <section class="box">
+    <h2>谁负责哪一步</h2>
+    <ol class="roles">
+     <li><h3>基本动作能交付什么</h3><p id="act"></p></li>
+     <li><h3>肌肉记忆留下什么</h3><p id="memory"></p></li>
+     <li><h3>高等控制决定什么</h3><p id="plan"></p></li>
+    </ol>
+   </section>
+   <section class="box context">
+    <h3 id="caseTitle"></h3>
+    <p id="caseText"></p>
+    <div class="sources" id="sources"></div>
+   </section>
+  </aside>
+ </div>
+ <footer>表中“都没成”含提前终止及未知结果。违规和放行错误可重叠，不能相加。照片、使用记录和向上层求助分开计数。各步长共用种子，扩大扰动组与常规组的起点不同。切换只读取已存对照，不会外发数据、控制设备或改变已选策略。</footer>
+</main>
+<script type="application/json" id="study">{"pen":{"0.5 ms":{"pairs":{"松夹后调整":{"a":{"name":"按需夹稳","n":2400,"ok":1234,"first":2400,"extra":0,"used":0,"limits":80,"invalid":110,"unknown":80},"b":{"name":"局部调整与重夹","n":2400,"ok":1420,"first":2400,"extra":0,"used":0,"limits":2,"invalid":5,"unknown":6},"gain":281,"loss":95,"both":1139,"neither":885,"interval":[6.167,9.25]},"再看一眼":{"a":{"name":"局部调整与重夹","n":2400,"ok":1420,"first":2400,"extra":0,"used":0,"limits":2,"invalid":5,"unknown":6},"b":{"name":"按需补拍","n":2400,"ok":1404,"first":2400,"extra":507,"used":507,"limits":2,"invalid":5,"unknown":6},"gain":33,"loss":49,"both":1371,"neither":947,"interval":[-1.417,0.083]},"只增加等待":{"a":{"name":"局部调整与重夹","n":2400,"ok":1420,"first":2400,"extra":0,"used":0,"limits":2,"invalid":5,"unknown":6},"b":{"name":"等同样久，无图","n":2400,"ok":1405,"first":2400,"extra":0,"used":0,"limits":2,"invalid":5,"unknown":6},"gain":10,"loss":25,"both":1395,"neither":970,"interval":[-1.125,-0.125]},"同刻给图":{"a":{"name":"等同样久，无图","n":2400,"ok":1405,"first":2400,"extra":0,"used":0,"limits":2,"invalid":5,"unknown":6},"b":{"name":"按需补拍","n":2400,"ok":1404,"first":2400,"extra":507,"used":507,"limits":2,"invalid":5,"unknown":6},"gain":31,"loss":32,"both":1373,"neither":964,"interval":[-0.708,0.583]},"改变补拍时机":{"a":{"name":"可拍时都晚拍","n":2400,"ok":1407,"first":2400,"extra":1646,"used":1646,"limits":3,"invalid":5,"unknown":6},"b":{"name":"按需补拍","n":2400,"ok":1404,"first":2400,"extra":507,"used":507,"limits":2,"invalid":5,"unknown":6},"gain":112,"loss":115,"both":1292,"neither":881,"interval":[-1.333,1.125]},"复用同一帧":{"a":{"name":"只用图判重夹","n":820,"ok":509,"first":0,"extra":818,"used":818,"limits":0,"invalid":0,"unknown":2},"b":{"name":"再用于选拨法","n":820,"ok":526,"first":0,"extra":818,"used":818,"limits":0,"invalid":0,"unknown":2},"gain":53,"loss":36,"both":473,"neither":258},"按任务收益拍摄":{"a":{"name":"能拍就拍","n":1639,"ok":1007,"first":0,"extra":1631,"used":1631,"limits":1,"invalid":5,"unknown":8},"b":{"name":"按需取像","n":1639,"ok":995,"first":0,"extra":1102,"used":1102,"limits":3,"invalid":5,"unknown":8},"gain":32,"loss":44,"both":963,"neither":600},"推迟开始信号":{"a":{"name":"按原时间","n":64,"ok":41,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0},"b":{"name":"晚 25 ms","n":64,"ok":40,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0},"gain":2,"loss":3,"both":38,"neither":21},"两指配合":{"a":{"name":"各自决定","n":167,"ok":57,"first":167,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0,"robust":28,"combined":146},"b":{"name":"联合决定","n":167,"ok":72,"first":167,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0,"robust":40,"combined":27},"gain":36,"loss":21,"both":36,"neither":74,"gained_three":25,"lost_three":13,"lost_pair":11,"only_pair":24}},"handoff":{"sub":"2","n":"179","best_single_shift":"59","per_case_nominal":"144","none_nominal":"35","one_action_for_three":"100","separate_actions_only":"15","at_least_one_unreachable":"64"}},"1 ms":{"pairs":{"松夹后调整":{"a":{"name":"按需夹稳","n":2400,"ok":862,"first":2400,"extra":0,"used":0,"limits":76,"invalid":115,"unknown":85},"b":{"name":"局部调整与重夹","n":2400,"ok":1163,"first":2400,"extra":0,"used":0,"limits":3,"invalid":6,"unknown":4},"gain":403,"loss":102,"both":760,"neither":1135,"interval":[10.875,14.208]},"再看一眼":{"a":{"name":"局部调整与重夹","n":2400,"ok":1163,"first":2400,"extra":0,"used":0,"limits":3,"invalid":6,"unknown":4},"b":{"name":"按需补拍","n":2400,"ok":1155,"first":2400,"extra":481,"used":481,"limits":2,"invalid":6,"unknown":4},"gain":32,"loss":40,"both":1123,"neither":1205,"interval":[-1.042,0.375]},"只增加等待":{"a":{"name":"局部调整与重夹","n":2400,"ok":1163,"first":2400,"extra":0,"used":0,"limits":3,"invalid":6,"unknown":4},"b":{"name":"等同样久，无图","n":2400,"ok":1154,"first":2400,"extra":0,"used":0,"limits":3,"invalid":6,"unknown":4},"gain":8,"loss":17,"both":1146,"neither":1229,"interval":[-0.792,0.042]},"同刻给图":{"a":{"name":"等同样久，无图","n":2400,"ok":1154,"first":2400,"extra":0,"used":0,"limits":3,"invalid":6,"unknown":4},"b":{"name":"按需补拍","n":2400,"ok":1155,"first":2400,"extra":481,"used":481,"limits":2,"invalid":6,"unknown":4},"gain":33,"loss":32,"both":1122,"neither":1213,"interval":[-0.625,0.708]},"改变补拍时机":{"a":{"name":"可拍时都晚拍","n":2400,"ok":1125,"first":2400,"extra":1648,"used":1648,"limits":5,"invalid":6,"unknown":4},"b":{"name":"按需补拍","n":2400,"ok":1155,"first":2400,"extra":481,"used":481,"limits":2,"invalid":6,"unknown":4},"gain":121,"loss":91,"both":1034,"neither":1154,"interval":[0.083,2.458]},"复用同一帧":{"a":{"name":"只用图判重夹","n":820,"ok":353,"first":0,"extra":819,"used":819,"limits":3,"invalid":5,"unknown":1},"b":{"name":"再用于选拨法","n":820,"ok":391,"first":0,"extra":819,"used":819,"limits":1,"invalid":5,"unknown":1},"gain":78,"loss":40,"both":313,"neither":389},"按任务收益拍摄":{"a":{"name":"能拍就拍","n":1639,"ok":781,"first":0,"extra":1634,"used":1634,"limits":0,"invalid":2,"unknown":5},"b":{"name":"按需取像","n":1639,"ok":779,"first":0,"extra":1276,"used":1276,"limits":1,"invalid":3,"unknown":5},"gain":21,"loss":23,"both":758,"neither":837},"推迟开始信号":{"a":{"name":"按原时间","n":64,"ok":28,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0},"b":{"name":"晚 25 ms","n":64,"ok":25,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0},"gain":3,"loss":6,"both":22,"neither":33},"两指配合":{"a":{"name":"各自决定","n":181,"ok":45,"first":181,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0,"robust":21,"combined":112},"b":{"name":"联合决定","n":181,"ok":45,"first":181,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0,"robust":26,"combined":87},"gain":15,"loss":15,"both":30,"neither":121,"gained_three":12,"lost_three":7,"lost_pair":3,"only_pair":10}},"handoff":{"sub":"1","n":"191","best_single_shift":"38","per_case_nominal":"128","none_nominal":"63","one_action_for_three":"55","separate_actions_only":"35","at_least_one_unreachable":"101"}},"0.25 ms":{"pairs":{"松夹后调整":{"a":{"name":"按需夹稳","n":480,"ok":173,"first":480,"extra":0,"used":0,"limits":12,"invalid":14,"unknown":12},"b":{"name":"局部调整与重夹","n":480,"ok":248,"first":480,"extra":0,"used":0,"limits":5,"invalid":2,"unknown":2},"gain":84,"loss":9,"both":164,"neither":223,"interval":[12.292,18.958]},"再看一眼":{"a":{"name":"局部调整与重夹","n":480,"ok":248,"first":480,"extra":0,"used":0,"limits":5,"invalid":2,"unknown":2},"b":{"name":"按需补拍","n":480,"ok":243,"first":480,"extra":99,"used":99,"limits":5,"invalid":2,"unknown":2},"gain":5,"loss":10,"both":238,"neither":227,"interval":[-2.708,0.417]},"只增加等待":{"a":{"name":"局部调整与重夹","n":480,"ok":248,"first":480,"extra":0,"used":0,"limits":5,"invalid":2,"unknown":2},"b":{"name":"等同样久，无图","n":480,"ok":248,"first":480,"extra":0,"used":0,"limits":5,"invalid":2,"unknown":2},"gain":0,"loss":0,"both":248,"neither":232,"interval":[0.0,0.0]},"同刻给图":{"a":{"name":"等同样久，无图","n":480,"ok":248,"first":480,"extra":0,"used":0,"limits":5,"invalid":2,"unknown":2},"b":{"name":"按需补拍","n":480,"ok":243,"first":480,"extra":99,"used":99,"limits":5,"invalid":2,"unknown":2},"gain":5,"loss":10,"both":238,"neither":227,"interval":[-2.708,0.417]},"改变补拍时机":{"a":{"name":"可拍时都晚拍","n":480,"ok":247,"first":480,"extra":320,"used":320,"limits":5,"invalid":2,"unknown":2},"b":{"name":"按需补拍","n":480,"ok":243,"first":480,"extra":99,"used":99,"limits":5,"invalid":2,"unknown":2},"gain":23,"loss":27,"both":220,"neither":210,"interval":[-3.542,1.875]},"复用同一帧":{"a":{"name":"只用图判重夹","n":206,"ok":113,"first":0,"extra":204,"used":204,"limits":0,"invalid":1,"unknown":2},"b":{"name":"再用于选拨法","n":206,"ok":117,"first":0,"extra":204,"used":204,"limits":1,"invalid":1,"unknown":2},"gain":14,"loss":10,"both":103,"neither":79},"按任务收益拍摄":{"a":{"name":"能拍就拍","n":332,"ok":208,"first":0,"extra":330,"used":330,"limits":0,"invalid":1,"unknown":2},"b":{"name":"按需取像","n":332,"ok":204,"first":0,"extra":196,"used":196,"limits":1,"invalid":1,"unknown":2},"gain":7,"loss":11,"both":197,"neither":117},"推迟开始信号":{"a":{"name":"按原时间","n":64,"ok":38,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":1},"b":{"name":"晚 25 ms","n":64,"ok":35,"first":0,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":1},"gain":2,"loss":5,"both":33,"neither":24},"两指配合":{"a":{"name":"各自决定","n":32,"ok":11,"first":32,"extra":0,"used":0,"limits":0,"invalid":0,"unknown":0,"robust":6,"combined":31},"b":{"name":"联合决定","n":32,"ok":9,"first":32,"extra":0,"used":0,"limits":1,"invalid":0,"unknown":0,"robust":5,"combined":2},"gain":5,"loss":7,"both":4,"neither":16,"gained_three":4,"lost_three":5,"lost_pair":3,"only_pair":8}},"handoff":{"sub":"4","n":"22","best_single_shift":"7","per_case_nominal":"17","none_nominal":"5","one_action_for_three":"14","separate_actions_only":"1","at_least_one_unreachable":"7"}}},"sticks":{"全部起点":{"pairs":{"记住偏移":{"a":{"name":"原位重抓","n":256,"ok":109,"first":256,"extra":0,"used":0,"limits":58},"b":{"name":"记住平均偏移","n":256,"ok":242,"first":256,"extra":0,"used":0,"limits":14},"gain":140,"loss":7,"both":102,"neither":7},"逐场预测":{"a":{"name":"记住平均偏移","n":256,"ok":242,"first":256,"extra":0,"used":0,"limits":14},"b":{"name":"依关节读数修正","n":256,"ok":242,"first":256,"extra":0,"used":0,"limits":14},"gain":2,"loss":2,"both":240,"neither":12},"补看筷子":{"a":{"name":"记住平均偏移","n":256,"ok":242,"first":256,"extra":0,"used":0,"limits":14},"b":{"name":"每次看筷子","n":256,"ok":255,"first":256,"extra":256,"used":256,"limits":1},"gain":14,"loss":1,"both":241,"neither":0},"按需取像":{"a":{"name":"每次看筷子","n":256,"ok":255,"first":256,"extra":256,"used":256,"limits":1},"b":{"name":"按需看筷子","n":256,"ok":250,"first":256,"extra":227,"used":227,"limits":6},"gain":0,"loss":5,"both":250,"neither":1}}},"常规扰动":{"pairs":{"记住偏移":{"a":{"name":"原位重抓","n":128,"ok":59,"first":128,"extra":0,"used":0,"limits":25},"b":{"name":"记住平均偏移","n":128,"ok":125,"first":128,"extra":0,"used":0,"limits":3},"gain":67,"loss":1,"both":58,"neither":2},"逐场预测":{"a":{"name":"记住平均偏移","n":128,"ok":125,"first":128,"extra":0,"used":0,"limits":3},"b":{"name":"依关节读数修正","n":128,"ok":126,"first":128,"extra":0,"used":0,"limits":2},"gain":1,"loss":0,"both":125,"neither":2},"补看筷子":{"a":{"name":"记住平均偏移","n":128,"ok":125,"first":128,"extra":0,"used":0,"limits":3},"b":{"name":"每次看筷子","n":128,"ok":128,"first":128,"extra":128,"used":128,"limits":0},"gain":3,"loss":0,"both":125,"neither":0},"按需取像":{"a":{"name":"每次看筷子","n":128,"ok":128,"first":128,"extra":128,"used":128,"limits":0},"b":{"name":"按需看筷子","n":128,"ok":127,"first":128,"extra":111,"used":111,"limits":1},"gain":0,"loss":1,"both":127,"neither":0}}},"扩大扰动":{"pairs":{"记住偏移":{"a":{"name":"原位重抓","n":128,"ok":50,"first":128,"extra":0,"used":0,"limits":33},"b":{"name":"记住平均偏移","n":128,"ok":117,"first":128,"extra":0,"used":0,"limits":11},"gain":73,"loss":6,"both":44,"neither":5},"逐场预测":{"a":{"name":"记住平均偏移","n":128,"ok":117,"first":128,"extra":0,"used":0,"limits":11},"b":{"name":"依关节读数修正","n":128,"ok":116,"first":128,"extra":0,"used":0,"limits":12},"gain":1,"loss":2,"both":115,"neither":10},"补看筷子":{"a":{"name":"记住平均偏移","n":128,"ok":117,"first":128,"extra":0,"used":0,"limits":11},"b":{"name":"每次看筷子","n":128,"ok":127,"first":128,"extra":128,"used":128,"limits":1},"gain":11,"loss":1,"both":116,"neither":0},"按需取像":{"a":{"name":"每次看筷子","n":128,"ok":127,"first":128,"extra":128,"used":128,"limits":1},"b":{"name":"按需看筷子","n":128,"ok":123,"first":128,"extra":116,"used":116,"limits":5},"gain":0,"loss":4,"both":123,"neither":1}}}},"apple":{"全部起点":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":256,"ok":108,"first":0,"extra":0,"used":0,"limits":0,"work":5.68408,"ms":5660.0},"b":{"name":"学会按需补拍","n":256,"ok":146,"first":256,"extra":176,"used":167,"limits":0,"work":5.96014,"ms":6035.70312},"gain":41,"loss":3,"both":105,"neither":107},"与关节反馈比":{"a":{"name":"只用关节读数","n":256,"ok":122,"first":0,"extra":0,"used":0,"limits":0,"work":5.9933,"ms":5929.0625},"b":{"name":"学会按需补拍","n":256,"ok":146,"first":256,"extra":176,"used":167,"limits":0,"work":5.96014,"ms":6035.70312},"gain":27,"loss":3,"both":119,"neither":107},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":256,"ok":152,"first":256,"extra":242,"used":225,"limits":0,"work":6.00136,"ms":6061.95312},"b":{"name":"学会按需补拍","n":256,"ok":146,"first":256,"extra":176,"used":167,"limits":0,"work":5.96014,"ms":6035.70312},"gain":1,"loss":7,"both":145,"neither":103}}},"常规扰动":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":128,"ok":72,"first":0,"extra":0,"used":0,"limits":0,"work":5.72238,"ms":5660.0},"b":{"name":"学会按需补拍","n":128,"ok":91,"first":128,"extra":109,"used":104,"limits":0,"work":5.88842,"ms":5945.46875},"gain":22,"loss":3,"both":69,"neither":34},"与关节反馈比":{"a":{"name":"只用关节读数","n":128,"ok":75,"first":0,"extra":0,"used":0,"limits":0,"work":5.96347,"ms":5810.9375},"b":{"name":"学会按需补拍","n":128,"ok":91,"first":128,"extra":109,"used":104,"limits":0,"work":5.88842,"ms":5945.46875},"gain":18,"loss":2,"both":73,"neither":35},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":128,"ok":92,"first":128,"extra":122,"used":116,"limits":0,"work":5.88284,"ms":5935.625},"b":{"name":"学会按需补拍","n":128,"ok":91,"first":128,"extra":109,"used":104,"limits":0,"work":5.88842,"ms":5945.46875},"gain":0,"loss":1,"both":91,"neither":36}}},"扩大扰动":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":128,"ok":36,"first":0,"extra":0,"used":0,"limits":0,"work":5.64578,"ms":5660.0},"b":{"name":"学会按需补拍","n":128,"ok":55,"first":128,"extra":67,"used":63,"limits":0,"work":6.03185,"ms":6125.9375},"gain":19,"loss":0,"both":36,"neither":73},"与关节反馈比":{"a":{"name":"只用关节读数","n":128,"ok":47,"first":0,"extra":0,"used":0,"limits":0,"work":6.02314,"ms":6047.1875},"b":{"name":"学会按需补拍","n":128,"ok":55,"first":128,"extra":67,"used":63,"limits":0,"work":6.03185,"ms":6125.9375},"gain":9,"loss":1,"both":46,"neither":72},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":128,"ok":60,"first":128,"extra":120,"used":109,"limits":0,"work":6.11989,"ms":6188.28125},"b":{"name":"学会按需补拍","n":128,"ok":55,"first":128,"extra":67,"used":63,"limits":0,"work":6.03185,"ms":6125.9375},"gain":1,"loss":6,"both":54,"neither":67}}}},"ball":{"全部起点":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":256,"ok":179,"first":0,"extra":0,"used":0,"limits":0,"work":5.15607,"ms":4820.0},"b":{"name":"局部选指，不拍","n":256,"ok":189,"first":0,"extra":0,"used":0,"limits":0,"work":7.16778,"ms":4820.0},"gain":11,"loss":1,"both":178,"neither":66},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":256,"ok":187,"first":256,"extra":183,"used":161,"limits":0,"work":7.4061,"ms":4820.0},"b":{"name":"局部选指，不拍","n":256,"ok":189,"first":0,"extra":0,"used":0,"limits":0,"work":7.16778,"ms":4820.0},"gain":4,"loss":2,"both":185,"neither":65}}},"常规扰动":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":128,"ok":128,"first":0,"extra":0,"used":0,"limits":0,"work":5.20237,"ms":4820.0},"b":{"name":"局部选指，不拍","n":128,"ok":128,"first":0,"extra":0,"used":0,"limits":0,"work":7.40615,"ms":4820.0},"gain":0,"loss":0,"both":128,"neither":0},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":128,"ok":128,"first":128,"extra":95,"used":83,"limits":0,"work":7.6153,"ms":4820.0},"b":{"name":"局部选指，不拍","n":128,"ok":128,"first":0,"extra":0,"used":0,"limits":0,"work":7.40615,"ms":4820.0},"gain":0,"loss":0,"both":128,"neither":0}}},"扩大扰动":{"pairs":{"与原指法比":{"a":{"name":"原指法","n":128,"ok":51,"first":0,"extra":0,"used":0,"limits":0,"work":5.10977,"ms":4820.0},"b":{"name":"局部选指，不拍","n":128,"ok":61,"first":0,"extra":0,"used":0,"limits":0,"work":6.9294,"ms":4820.0},"gain":11,"loss":1,"both":50,"neither":66},"与可拍就拍比":{"a":{"name":"首帧可用就补拍","n":128,"ok":59,"first":128,"extra":88,"used":78,"limits":0,"work":7.19691,"ms":4820.0},"b":{"name":"局部选指，不拍","n":128,"ok":61,"first":0,"extra":0,"used":0,"limits":0,"work":6.9294,"ms":4820.0},"gain":4,"loss":2,"both":57,"neither":65}}},"做功偏好复测":{"pairs":{"期望 20%":{"a":{"name":"成功优先","n":256,"ok":199,"first":0,"extra":0,"used":0,"limits":0,"work":7.199263,"change":39.415},"b":{"name":"期望增幅 ≤ 20%","n":256,"ok":199,"first":0,"extra":0,"used":0,"limits":0,"work":6.020518,"change":16.589},"gain":0,"loss":0,"both":199,"neither":57},"期望 5%":{"a":{"name":"成功优先","n":256,"ok":199,"first":0,"extra":0,"used":0,"limits":0,"work":7.199263,"change":39.415},"b":{"name":"期望增幅 ≤ 5%","n":256,"ok":192,"first":0,"extra":0,"used":0,"limits":0,"work":5.449243,"change":5.526},"gain":1,"loss":8,"both":191,"neither":56}}}}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), text=(id,s)=>{el(id).textContent=s};
+const data=JSON.parse(el("study").textContent);
+const role={
+ pen:["转笔","Wave 01　·　固定右腕","等到信号，拨笔一圈再接稳","食指和中指先夹稳。退回时由拇指承载，给下一次拨笔留下可用的姿势和余速。","从感觉判断要不要重夹、要不要拍，以及选哪种拨法。运动中还要按时接笔。","决定何时可开始、最多重试几次，是否允许借另一只手或改成放回重取。"],
+ sticks:["筷子","T800 Pro　·　软垫换握","重抓两根筷子，再夹放方块","临时握持、松开、重抓，再抛接转腕。最后检查方块交付时的姿态。","可以记住两项平移和一个偏航修正。手还可凭关节读数判断何时值得看筷子。","决定能否占用左眼、能否打断其他动作，以及夹放失败后是否可以重新取筷。"],
+ apple:["苹果","Wave 01　·　掌内转动","转满两圈，在掌中停稳","保持接触，逐周期转动苹果，末段停稳。全程都要守住运动限制。","根据关节反馈和标记变化，决定是否补拍，以及是否调整动作幅度或增加周期。","规定圈数、允许的时间和观察成本。需要更长时间或改变目标时重新规划。"],
+ ball:["球","Wave 01　·　掌内转动","选用指法，转两圈后停稳","保持球在掌内，选一套指法完成转动和停稳。每个方案有不同的做功代价。","练习后，手能凭关节反馈自己选指法。选择时可按给定的每焦耳扣分计算。","决定成功和做功的取舍。若上限必须遵守，还要有独立的可行性检查和监督。"]
+};
+const notes={
+ "松夹后调整":"两组都有首帧。新策略加入局部选拨法和再夹一次的机会。挽回数包括没有重夹、只改变拨法的起点。",
+ "再看一眼":"补拍会同时改变收到的信息和还能执行的动作。继续比较“只增加等待”和“同刻给图”，可以拆开这两种影响。",
+ "只增加等待":"保持原定拨笔时刻。第二种方法按补拍流程等待，却不给新读数。等到决定时，部分拇指调整已来不及启动。",
+ "同刻给图":"两边等同样久，能选的动作相同。只有第二组得到新图。看“挽回”和“损失”可以发现平均值掩盖的相反结果。",
+ "改变补拍时机":"第一组在可拍时都晚拍。第二组根据局部评分决定是否拍、何时拍。两种方法的取像和干预时刻都可能不同。",
+ "复用同一帧":"独立的开始信号组，没有首帧建议。两边在松开后 18 ms 按同样规则取像并决定重夹，第二组把这张图也用于选择食指拨法。",
+ "按任务收益拍摄":"两组都在松开后 18 ms 决定是否拍摄。第二组用关节和触觉估计，一帧图能否提高转笔成功率或减少不合格拨出与物理违规。",
+ "推迟开始信号":"手只知道预计要等多久，信号到来前看不到实际开始时间。两边都不用相机或外部动作建议。推迟 25 ms 后，有些原本会失败的转笔也转成了。",
+ "两指配合":"两种方法都在第二次松开后 40 ms 作决定。第一种根据拇指和食指各自的预测收益决定是否合用。第二种还直接预测两者配合的效果。",
+ "记住偏移":"把过去左眼建议的平均修正加到原动作上。运行时仅用三个数字就能纠正常见偏差，尚未证明手能识别例外。",
+ "逐场预测":"两种做法都不再看筷子。第二组根据临时握持时的八次关节读数预测偏移。成功总数可能掩盖不同的失败起点。",
+ "补看筷子":"拍摄发生在重抓前。两组都还要用相机定位方块，完整任务的视觉成本要把这一帧算进去。",
+ "按需取像":"各棵树对修正量的估计分歧较大时，手会看筷子，否则直接采用平均修正。节省多少帧、损失多少场须一起检查。",
+ "与原指法比":"第二组可以用练习得到的局部判断换指法或调整周期。还要比较做功和耗时，单看成功率会漏掉代价。",
+ "与关节反馈比":"第一组只读关节。第二组先拍基准，再判断是否值得取得第二个标记角。遮挡、丢失或标记太近都可能使补图无效。",
+ "与可拍就拍比":"第一组在首帧可用时补拍。第二组自行决定观察。若减少拍数的同时也损失了成功，尚不能说明可靠性不变。",
+ "期望 20%":"只调整每焦耳扣分，局部模型保持不变。相对原动作的期望做功增幅最多 20%。这里的正机械功是动作代价，不能直接换算成耗电。",
+ "期望 5%":"期望增幅以原动作为参照。校准时满足的均值目标，在新起点上仍可能被超过。偏好无法担保硬上限。"
+};
+const sourceRoot="../pen/thumb_relook/", other="../relook/";
+let task="pen", setting="", mode="";
+function buttons(id, names, active, action) {
+ const box=el(id);box.replaceChildren();
+ for(const [key,name] of Object.entries(names)){
+  const b=document.createElement("button");b.type="button";b.textContent=name;
+  b.setAttribute("aria-pressed",String(key===active));b.onclick=()=>{
+   for(const c of box.children)c.setAttribute("aria-pressed",String(c===b));
+   action(key);
+  };box.append(b);
+ }
+}
+function updateGroup(next) {
+ setting=next;
+ const opts=Object.keys(data[task][setting].pairs);
+ if(!opts.includes(mode))mode=opts[0];
+ buttons("choices",Object.fromEntries(opts.map(k=>[k,k])),mode,key=>{mode=key;draw()});
+ draw();
+}
+function selectTask(key){
+ task=key;mode="";
+ const [name,rig,goal,act,memory,plan]=role[task];
+ for(const [id,s] of Object.entries({rig,goal,act,memory,plan}))text(id,s);
+ text("settingName",key==="pen"?"物理步长":"测试组");
+ const groups=Object.keys(data[task]);
+ el("group").replaceChildren(...groups.map(k=>new Option(k,k)));
+ updateGroup(groups[0]);
+}
+const signed=(n,d=0)=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(d);
+function draw(){
+ const group=data[task][setting], s=group.pairs[mode], a=s.a, b=s.b;
+ const delta=b.ok-a.ok;
+ const work=setting==="做功偏好复测", cue=mode==="复用同一帧", value=mode==="按任务收益拍摄", edge=mode==="推迟开始信号", joint=mode==="两指配合";
+ text("change",delta===0?"完成数相同":(delta>0?"多完成 ":"少完成 ")+Math.abs(delta)+" 场");
+ el("change").className=delta>0?"good":delta<0?"bad":"";
+ text("sample",b.n+" 对起点　"+signed(100*delta/b.n,2)+" 个百分点");
+ el("bars").replaceChildren();
+ for(const x of [a,b]){
+  const line=document.createElement("div");line.className="scale";
+  const label=document.createElement("span");label.textContent=x.name;
+  const track=document.createElement("div");track.className="track";
+  const bar=document.createElement("div");bar.className="bar";bar.style.width=100*x.ok/x.n+"%";track.append(bar);
+  const value=document.createElement("b");value.textContent=(100*x.ok/x.n).toFixed(1)+"%";
+  line.append(label,track,value);el("bars").append(line);
+ }
+ let metrics=[["完成场数",x=>x.ok+" / "+x.n]];
+ if(joint)metrics.push(["三点全过",x=>x.robust],["两指都修正",x=>x.combined]);
+ if(!work)metrics.push(["拍摄总帧数",x=>x.first+x.extra],["其中有效补拍 / 补拍",x=>x.used+" / "+x.extra]);
+ if(task==="pen")metrics.push(["起姿错误仍拨出",x=>x.invalid],["未知结果",x=>x.unknown]);
+ if(b.work!==undefined)metrics.push(["平均正机械功",x=>x.work.toFixed(3)+" J"]);
+ if(work)metrics.push(["相对原动作增幅",x=>signed(x.change,2)+"%"]);
+ if(b.ms!==undefined)metrics.push(["平均耗时",x=>(x.ms/1000).toFixed(3)+" s"]);
+ metrics.push(["物理约束失败",x=>x.limits]);
+ const tr=(items,cell)=>{const r=document.createElement("tr");for(const value of items){const c=document.createElement(cell);c.textContent=value;r.append(c)}return r};
+ el("cols").replaceChildren(tr(["逐项核对",a.name,b.name],"th"));
+ el("rows").replaceChildren(...metrics.map(([label,fn])=>tr([label,fn(a),fn(b)],"td")));
+ const tip = work?"独立 256 场复测。两种方法均不拍摄。":task==="sticks"?"每场含一次方块定位。补拍指重抓前看筷子。":task==="pen"?
+ (joint?"只计重夹后到达选择时刻的起点。条形图按原速计。另测原速和 ±1 mm/s 三点全过，联合决定挽回 "+s.gained_three+" 场、损失 "+s.lost_three+" 场。":edge?"各步长复用 64 个起点。未知结果也留在分母。":cue||value?"这里没有首帧。表中的补拍指松开后的单帧图。":"每场先拍一帧。净差的 95% 配对区间为 "+s.interval.map(v=>signed(v,2)).join(" 至 ")+" 个百分点。"):
+ "总帧数含拍摄过的基准帧。视觉采用带遮挡和丢失的标记投影。";
+ text("tip",tip);
+ el("strip").replaceChildren();el("legend").replaceChildren();
+ for(const [field,label,tone] of [["both","都完成","both"],["gain","挽回","gain"],["loss","损失","loss"],["neither","都没成","quiet"]]){
+   const block=document.createElement("div"), color="var(--"+tone+")";
+   block.style.width=(100*s[field]/b.n)+"%";block.style.background=color;el("strip").append(block);
+   const k=document.createElement("div"),dot=document.createElement("i"),v=document.createElement("b");
+   dot.style.background=color;v.textContent=s[field];k.append(dot,label,v);el("legend").append(k);
+ }
+ text("insight",notes[mode]);
+ let title,msg,links;
+ if(joint){
+  title="两项有效修正能够相加吗？";msg="在相同起点做四路对照。原样失败，两指各自修正都成功，合用又失败的有 "+s.lost_pair+" 场。反过来，只有合用才能成功的有 "+s.only_pair+" 场。慢放选取 0.5 ms 组的两个例子。";
+  links=[["四路慢放",sourceRoot+"pair.mp4"],["组合效果",sourceRoot+"pair_effects.csv"],["配对统计",sourceRoot+"pair_summary.csv"]];
+ }else if(edge){
+  title="一直等不到信号怎么办？";msg="每个步长另有 64 场始终不发信号。全部没有拨出。超时或夹持检查失败后仿真终止，实际能否安全放回仍待验证。";
+  links=[["信号对照",sourceRoot+"signal.csv"],["逐对记录",sourceRoot+"signal_pairs.csv"]];
+ }else if(value){
+  title="省下的观察足以换版吗？";msg="节省 "+(a.extra-b.extra)+" 帧，损失 "+s.loss+" 个原有成功。按不丢掉任何原有成功的试验要求，织翎离线检查拒绝了这个候选。这个要求由本次试验指定。";
+  links=[["逐对损益",sourceRoot+"value.csv"],["学习复核",sourceRoot+"learning.json"]];
+ }else if(task==="pen"&&!cue){
+  const z=group.handoff;
+  title="摆回原位，还能接着拨吗？";
+  msg="另查局部策略实际重夹的 "+z.n+" 场。改变横向余速 0、±1 mm/s，在七种拨法中，"+z.one_action_for_three+" 场有共同解，"+z.separate_actions_only+" 场必须区分状态，"+z.at_least_one_unreachable+" 场有至少一点无解。只检查了这三个点。";
+  links=[["逐对损益",sourceRoot+"effect.csv"],["交接分解",sourceRoot+"options_summary.csv"],["反例慢放",sourceRoot+"evidence.mp4"]];
+ }else if(cue){
+  title="谁发出开始信号？";msg="合成延迟只决定何时松开。手自己判断接触、安排一帧观察和选择拨法。这里只取预计等待超过 89 ms 的起点。";
+  links=[["重夹",sourceRoot+"cue.csv"],["拨法",sourceRoot+"motor.csv"]];
+ }else if(task==="sticks"){
+  title="练习时相机教会了什么？";msg="从 160 个起点学到的平均修正为 −0.087 mm、+0.266 mm、−0.165°。扩大组把初始位置和偏航扰动加倍。";
+  links=[["配对统计",other+"stick_memory.csv"],["单分支复跑",other+"stick_memory_live.jsonl"]];
+ }else if(work){
+  title="目标改变后，谁要重新训练？";msg="两组共用局部模型和指法。每焦耳扣分从 0 调至 "+(mode==="期望 20%"?"0.01":"0.06")+"。平均正机械功相比成功优先降低 "+(100*(a.work-b.work)/a.work).toFixed(1)+"%。";
+  links=[["做功复测",other+"preferences.csv"]];
+ }else{
+  title=task==="ball"?"少看，会不会更费力？":"两张图能数清圈数吗？";
+  msg=task==="ball"?"局部策略可以改变指法。将测试组切换到“做功偏好复测”，查看上层调整代价之后的结果。":"两个时刻的投影只约束角度差，整圈数仍要靠过程记录核对。扩大组另外改变了质量和摩擦的取值范围。";
+  links=[["配对统计",other+"paired.csv"],["动作代价",other+"summary.csv"]];
+ }
+ text("caseTitle",title);text("caseText",msg);
+ el("sources").replaceChildren(...links.map(([label,url])=>{const a=document.createElement("a");a.textContent=label;a.href=url;return a}));
+}
+el("group").onchange=e=>updateGroup(e.target.value);
+buttons("tasks",Object.fromEntries(Object.entries(role).map(([k,v])=>[k,v[0]])),task,selectTask);
+selectTask(task);
+</script>
+</html>

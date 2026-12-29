@@ -1,0 +1,180 @@
+{
+  "use": "offline audit only",
+  "release": "2e3c1042b4c5c66c7e32622ee00e6e4aea290f694002a5082db854149217873d",
+  "counts": {
+    "opportunities": 983,
+    "requested": 281,
+    "help_links": 0,
+    "exposures": 281,
+    "arrivals": 281,
+    "ready": 281,
+    "skipped": 702,
+    "pending": 0,
+    "available": 0,
+    "fallback": 0,
+    "used": 281
+  },
+  "python_rust_rows": 991,
+  "examples": {
+    "0": {
+      "intent": {
+        "sampling": "1",
+        "pin": "0a6465e474ae129cbe3e36af9b386d8d24cabb67e56fa152da955de7e52643fd",
+        "run": "offline.6230001.1",
+        "task": "turn",
+        "generation": 1,
+        "opportunity": "release",
+        "opened_ns": "386000000",
+        "decide_by_ns": "396000000",
+        "response_ns": "2000000",
+        "effect_by_ns": "398000000",
+        "ttl_ns": "11000000",
+        "request": false,
+        "reason": "local",
+        "help": null,
+        "estimate": {
+          "quality": "unknown",
+          "arrival": "unknown",
+          "useful": "unknown",
+          "risks": null
+        },
+        "stream": "pen.rgb.features",
+        "clock": "sim",
+        "calibration": "0014c3300895eac0bf91561f2d1913dbe0fe9db205921db1ce8618433ae19d32"
+      },
+      "current": "878df99dd272bb968bc7dab028b40e2682e928c78c0eac48a734b6828603fddb",
+      "frame": null,
+      "now_ns": "386000000",
+      "used": false
+    },
+    "40": {
+      "intent": {
+        "sampling": "1",
+        "pin": "6441c0243f425d21d83566864422e5ffdbcf789936812217e768b3f20dedcc06",
+        "run": "offline.6230002.1",
+        "task": "turn",
+        "generation": 1,
+        "opportunity": "release",
+        "opened_ns": "701000000",
+        "decide_by_ns": "711000000",
+        "response_ns": "2000000",
+        "effect_by_ns": "713000000",
+        "ttl_ns": "11000000",
+        "request": true,
+        "reason": "low_score",
+        "help": null,
+        "estimate": {
+          "quality": "unknown",
+          "arrival": "unknown",
+          "useful": "unknown",
+          "risks": null
+        },
+        "stream": "pen.rgb.features",
+        "clock": "sim",
+        "calibration": "0014c3300895eac0bf91561f2d1913dbe0fe9db205921db1ce8618433ae19d32"
+      },
+      "current": "9de7fc780cd2010ca382567829dc09ab67f89fcdf9d03fd46685b28e486fe9ec",
+      "frame": {
+        "intent": "9de7fc780cd2010ca382567829dc09ab67f89fcdf9d03fd46685b28e486fe9ec",
+        "id": "supplement",
+        "sampled_ns": "701000000",
+        "error_ns": "0",
+        "arrived_ns": "711000000",
+        "ready_ns": "711000000",
+        "quality": "pass",
+        "evidence": "953ae684a0da815e23e4c08b322883d61dbc15d76e7b301d4ad66fb76a393335",
+        "stream": "pen.rgb.features",
+        "clock": "sim",
+        "calibration": "0014c3300895eac0bf91561f2d1913dbe0fe9db205921db1ce8618433ae19d32"
+      },
+      "now_ns": "711000000",
+      "used": true
+    },
+    "100": {
+      "intent": {
+        "sampling": "1",
+        "pin": "9232aa584382e787acdbca5c358f15df0a87de7e378e71eca0a13b188f9d16e7",
+        "run": "offline.6230009.1",
+        "task": "turn",
+        "generation": 1,
+        "opportunity": "release",
+        "opened_ns": "396000000",
+        "decide_by_ns": "466000000",
+        "response_ns": "11000000",
+        "effect_by_ns": "477000000",
+        "ttl_ns": "11000000",
+        "request": true,
+        "reason": "low_score",
+        "help": null,
+        "estimate": {
+          "quality": "unknown",
+          "arrival": "unknown",
+          "useful": "unknown",
+          "risks": null
+        },
+        "stream": "pen.rgb.features",
+        "clock": "sim",
+        "calibration": "0014c3300895eac0bf91561f2d1913dbe0fe9db205921db1ce8618433ae19d32"
+      },
+      "current": "ecb53cdeff81d186bb6826f7501f9c6c13d87b08159ee4f6315072db9fb529eb",
+      "frame": {
+        "intent": "ecb53cdeff81d186bb6826f7501f9c6c13d87b08159ee4f6315072db9fb529eb",
+        "id": "supplement",
+        "sampled_ns": "456000000",
+        "error_ns": "0",
+        "arrived_ns": "466000000",
+        "ready_ns": "466000000",
+        "quality": "pass",
+        "evidence": "096b866c75225d9269695261ae3f37246ae079137b02d7a18497c31a08457f32",
+        "stream": "pen.rgb.features",
+        "clock": "sim",
+        "calibration": "0014c3300895eac0bf91561f2d1913dbe0fe9db205921db1ce8618433ae19d32"
+      },
+      "now_ns": "466000000",
+      "used": true
+    }
+  },
+  "controls": {
+    "duplicate_log": "closed_opportunity",
+    "decision_late": {
+      "state": "fallback",
+      "reason": "decision_late",
+      "error": null
+    },
+    "effect_late": {
+      "state": "fallback",
+      "reason": "effect_late",
+      "error": null
+    },
+    "stale": {
+      "state": "fallback",
+      "reason": "stale",
+      "error": null
+    },
+    "quality": {
+      "state": "fallback",
+      "reason": "quality",
+      "error": null
+    },
+    "missing": {
+      "state": "fallback",
+      "reason": "missing",
+      "error": null
+    },
+    "wrong_source": {
+      "error": "wrong_source",
+      "state": null,
+      "reason": null
+    },
+    "obsolete_intent": {
+      "error": "obsolete_intent",
+      "state": null,
+      "reason": null
+    },
+    "ineligible_use": {
+      "error": "ineligible_use",
+      "state": null,
+      "reason": null
+    }
+  }
+}

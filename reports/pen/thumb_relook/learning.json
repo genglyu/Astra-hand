@@ -1,0 +1,71 @@
+{
+  "plan": {
+    "use": "offline checker exercise only, one independent history per integration setting",
+    "group": "seed, independent of substeps and program",
+    "pair": [
+      "early_motor",
+      "value_motor"
+    ],
+    "scope": "6260000 series, predicted wait above 89 ms before any intervention",
+    "fail": "lose a completed spin, add an invalid release or add a constraint failure",
+    "unknown": "either a veto or an unverified result, unless a failure already applies",
+    "pass": "all other paired comparisons",
+    "selection": "never install, check proposal and leave the original isolated history unchanged"
+  },
+  "checks": [
+    {
+      "sub": 1,
+      "study_only": true,
+      "practice_runs": 3274,
+      "paired": 1639,
+      "base": "b8592dfdbd0126822d65a519569933ad577f32c047a0ceb1ed9522a53c38bd2b",
+      "candidate": "e52a773dcba1498e4900e3d0f670ddb0f77dcedb7b6c66092dab762939105f89",
+      "change": "0dbf49e502854a17da51092f0910a8d4d2d28f30399ba04d8e6783d03ae23736",
+      "review": "5143cdd5b231c8fc6aae495aa093eb8c740819545692dc79c50792ba22be2313",
+      "findings": {
+        "pass": 1610,
+        "fail": 24,
+        "unknown": 5
+      },
+      "rust": "regression",
+      "selected": "d0c59f9123c8b42b11ca0b2c9f776e7c0fd71b3b815d45440e14e9ae8b15a195",
+      "installed": false
+    },
+    {
+      "sub": 2,
+      "study_only": true,
+      "practice_runs": 3274,
+      "paired": 1639,
+      "base": "b8592dfdbd0126822d65a519569933ad577f32c047a0ceb1ed9522a53c38bd2b",
+      "candidate": "e52a773dcba1498e4900e3d0f670ddb0f77dcedb7b6c66092dab762939105f89",
+      "change": "1c1f7edc6df7f2cfb30252b44b392c96dd56fba3b103a68d37165ec6dd46eb8e",
+      "review": "cd6c260e853975e5809c79edc1d0b2762a4e37cc54bd22f3459ed19afe2a5506",
+      "findings": {
+        "pass": 1584,
+        "fail": 47,
+        "unknown": 8
+      },
+      "rust": "regression",
+      "selected": "de599137d3dbc5edc11b78448b51030a41381aa0990cc5bfed55704adcf4abb9",
+      "installed": false
+    },
+    {
+      "sub": 4,
+      "study_only": true,
+      "practice_runs": 3274,
+      "paired": 332,
+      "base": "b8592dfdbd0126822d65a519569933ad577f32c047a0ceb1ed9522a53c38bd2b",
+      "candidate": "e52a773dcba1498e4900e3d0f670ddb0f77dcedb7b6c66092dab762939105f89",
+      "change": "b04aca99d1d95596d3f2687fe8a1a271bb79ad35a37420175f2855f4a789150a",
+      "review": "6705c73da71f57d163048e7e780ce22e50f7a0a13001a2bbe23f1a14b77bbe2e",
+      "findings": {
+        "pass": 319,
+        "fail": 11,
+        "unknown": 2
+      },
+      "rust": "regression",
+      "selected": "8a87b9f382b34c4047d3d30440317094530fc9fcef789efe46d0d3799704d9c6",
+      "installed": false
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import os
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 import argparse
+import atexit
 import csv
 import ctypes as ct
 from concurrent.futures import ProcessPoolExecutor
@@ -56,7 +57,10 @@ def platform():
 
 @lru_cache
 def camera():
-    return Camera()
+    shared = Camera()
+    # Release the cached renderer before EGL and its context are torn down.
+    atexit.register(shared.renderer.close)
+    return shared
 
 
 def local_skill(name):
