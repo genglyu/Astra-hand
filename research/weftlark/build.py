@@ -329,6 +329,22 @@ def summary(pens, rows):
         f"成功 {count(timed.values(), 'passed')} 场。每场 350 ms 都看成功 {count(arms['fixed350'].values(), 'passed')} 场，"
         f"只读关节成功 {count(arms['blind'].values(), 'passed')} 场。"
     )
+    probe = unique(
+        [r for r in read("pen/thumb_probe/shifted.csv") if r["stress"] == "normal"],
+        lambda r: r["seed"],
+        768,
+    )
+    check(
+        all(
+            int(r["writes"]) + int(r["held_ms"]) == 1150 and r["closed"] == "1"
+            for r in probe.values()
+        ),
+        "Probe execution",
+    )
+    results["thumb_probe"] = (
+        f"位置伺服带误差的 768 场仿真。试探、校准和调整拨笔后成功 {count(probe.values(), 'passed')} 场，"
+        f"拍 {count(probe.values(), 'frames')} 帧。{sum(r['ask'] != '-1' for r in probe.values())} 场由触觉异常触发上层复核。"
+    )
     return results
 
 

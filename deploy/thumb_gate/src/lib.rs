@@ -26,18 +26,25 @@ fn id(s: &str) -> Id {
 #[derive(Default)]
 struct Port {
     count: u32,
+    next_ns: u64,
     stopped: bool,
 }
 impl Platform<Wave> for Port {
     fn try_write(&mut self, w: Write<Wave>) -> bool {
-        if self.stopped || w.seq != self.count + 1 || w.starts_ns != self.count as u64 * MS {
+        if self.stopped || w.seq != self.count + 1 || w.starts_ns != self.next_ns {
             return false;
         }
         self.count += 1;
+        self.next_ns += MS;
         true
     }
-    fn barrier(&mut self, _: Key, _: u64, _: Phase, _: Cause) {
-        self.stopped = true;
+    fn barrier(&mut self, _: Key, now: u64, phase: Phase, _: Cause) {
+        // A waiting lane cannot commit. The simulated actuator holds its last target.
+        if phase == Phase::Waiting && now == self.next_ns {
+            self.next_ns += 11 * MS;
+        } else {
+            self.stopped = true;
+        }
     }
 }
 
@@ -65,6 +72,8 @@ struct Run {
     skill: Skill,
     stamp: Stamp,
     count: u32,
+    next: u32,
+    review: Option<u32>,
 }
 impl Run {
     fn new(lo: Joints, hi: Joints, start: Joints, step: Joints, revision: u32) -> Check<Self> {
@@ -114,6 +123,8 @@ impl Run {
                 ..Stamp::default()
             },
             count: 0,
+            next: 0,
+            review: None,
         };
         r.send(
             0,
@@ -133,14 +144,52 @@ impl Run {
     fn send(&mut self, now: u64, event: Event<Wave>) -> Check<Option<Write<Wave>>> {
         self.lane.receive(now, event.role(), self.key, &event)
     }
+    fn ask(&mut self, t: u32) -> Check<()> {
+        // Only stationary target windows in the probe and coast may wait for a frame.
+        if self.next != t
+            || self.review.is_some()
+            || !matches!(t, 90 | 180 | 220 | 280 | 310 | 330 | 350 | 360)
+        {
+            return Err(Error::SequenceOrder);
+        }
+        let now = t as u64 * MS;
+        self.send(now, Event::Ack(self.count))?;
+        self.send(
+            now,
+            Event::Ask(Ask {
+                request: t,
+                reason: id("contact.mismatch"),
+                until_ns: now + 12 * MS,
+            }),
+        )?;
+        self.review = Some(t);
+        self.next = t + 11;
+        Ok(())
+    }
+    fn advise(&mut self, t: u32, hint: &str) -> Check<()> {
+        let request = self.review.ok_or(Error::WrongPhase)?;
+        if t != request + 10 {
+            return Err(Error::InvalidWindow);
+        }
+        self.send(
+            t as u64 * MS,
+            Event::Advise(Advice {
+                request,
+                context: self.stamp.context,
+                goal: id("turn360.hold"),
+                hint: id(hint),
+            }),
+        )?;
+        Ok(())
+    }
     fn advance(&mut self, t: u32, obs: Joints, target: Joints) -> Check<Reply> {
-        if t != self.count || t >= END {
+        if t != self.next || t >= END {
             return Err(Error::SequenceOrder);
         }
         let now = t as u64 * MS;
         // The next call acknowledges the preceding simulated actuator interval.
-        if t > 0 {
-            self.send(now, Event::Ack(t))?;
+        if t > 0 && self.review.is_none() {
+            self.send(now, Event::Ack(self.count))?;
         }
         self.send(
             now,
@@ -154,15 +203,26 @@ impl Run {
                 clear: true,
             }),
         )?;
+        if let Some(request) = self.review {
+            self.send(
+                now,
+                Event::Resume(Resume {
+                    request,
+                    sample: t + 1,
+                }),
+            )?;
+            self.review = None;
+        }
         self.lane.step(
             now,
             self.key,
             &mut Spin(self.skill, Values::from_slice(&target.q)?),
         )?;
         let w = self
-            .send(now, Event::Commit(t + 1))?
+            .send(now, Event::Commit(self.count + 1))?
             .ok_or(Error::NoDispatch)?;
         self.count = w.seq;
+        self.next = t + 1;
         let mut command = Joints::default();
         command.q.copy_from_slice(w.values.as_slice());
         Ok(Reply {
@@ -177,11 +237,11 @@ impl Run {
         history: Grade,
         exited: bool,
     ) -> Check<Outcome> {
-        if self.count != END {
+        if self.next != END || self.review.is_some() {
             return Err(Error::NoDispatch);
         }
         let now = END as u64 * MS;
-        self.send(now, Event::Ack(END))?;
+        self.send(now, Event::Ack(self.count))?;
         self.send(now, Event::Finish)?;
         self.send(
             now,
@@ -236,6 +296,22 @@ pub extern "C" fn advance(t: u32, obs: Joints, target: Joints) -> Reply {
         Reply::default()
     })
 }
+#[no_mangle]
+pub extern "C" fn ask_contact(t: u32) -> bool {
+    RUN.with_borrow_mut(|s| s.as_mut().is_some_and(|r| r.ask(t).is_ok()))
+}
+#[no_mangle]
+pub extern "C" fn advise_contact(t: u32, code: u32) -> bool {
+    let hint = match code {
+        0 => "hold.replan",
+        1 => "launch.checked",
+        2 => "catch.visual",
+        3 => "catch.fallback",
+        4 => "support.recheck",
+        _ => return false,
+    };
+    RUN.with_borrow_mut(|s| s.as_mut().is_some_and(|r| r.advise(t, hint).is_ok()))
+}
 fn grade(x: i32) -> Grade {
     match x {
         0 => Grade::Fail,
@@ -288,6 +364,33 @@ mod tests {
         ));
         assert_eq!(r.count, 0);
         assert!(r.lane.pending().is_none());
+    }
+    #[test]
+    fn contact_review_requires_advice_and_fresh_encoders() {
+        let j = Joints::default();
+        for valid in [false, true] {
+            let mut r = run();
+            for t in 0..90 {
+                r.advance(t, j, j).unwrap();
+            }
+            assert!(r.ask(89).is_err());
+            r.ask(90).unwrap();
+            assert!(r.advance(91, j, j).is_err());
+            assert!(r.advise(99, "hold.replan").is_err());
+            if !valid {
+                assert!(r.advance(101, j, j).is_err());
+                continue;
+            }
+            r.advise(100, "hold.replan").unwrap();
+            assert_eq!(r.advance(101, j, j).unwrap().seq, 91);
+            for t in 102..END {
+                r.advance(t, j, j).unwrap();
+            }
+            assert_eq!(
+                r.close(Grade::Fail, Grade::Pass, Grade::Fail, true),
+                Ok(Outcome::Failure)
+            );
+        }
     }
     #[test]
     fn reject() {

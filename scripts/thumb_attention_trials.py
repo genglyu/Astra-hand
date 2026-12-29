@@ -105,6 +105,18 @@ class Driver:
                 "timed",
                 "fixed350",
                 "blind",
+                "retuned",
+                "calibrate",
+                "probe_fixed",
+                "probe_local",
+                "probe_gate",
+                "probe_full",
+                "probe350",
+                "raw_probe",
+                "passive",
+                "passive_full",
+                "shifted",
+                "recheck",
             ).index(name),
         ):
             raise RuntimeError("delegate rejected")
@@ -124,7 +136,7 @@ class Driver:
     def dispatch(self, t, enc, command):
         target = Joints.from_buffer_copy(command)
         report = self.lib.advance(t, Joints.from_buffer_copy(enc * 1000), target)
-        if report.seq != t + 1:
+        if report.seq != self.seq + 1:
             raise RuntimeError(("command rejected", t))
         self.seq = report.seq
         return np.frombuffer(report.command, dtype=np.int32) / SCALE
@@ -137,13 +149,13 @@ def run(case, name, *, thumb_error=None):
     return driver, assess(driver, result)
 
 
-def assess(driver, result):
+def assess(driver, result, *, held=0):
     # trial has returned, physics is stopped, no queue or live device remains.
     verdict = driver.lib.finish(
         result["turn"] and result["stable"],
         result["safe"],
         result["solo"],
-        driver.seq == 1150,
+        driver.seq + held == 1150,
     )
     if verdict != result["passed"]:
         raise RuntimeError(("assessment", result, verdict))

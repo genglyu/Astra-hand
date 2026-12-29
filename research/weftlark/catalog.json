@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_probe","name":"拨笔前试探和校准，触觉异常时求助","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"拇指微动、关节角度和模拟触觉。学习拨笔幅度、回撤和延时。接触异常时请求图像与上层建议。",
+      "judge":"用同一组起点比较标称校准、试探、动作选择及异常复核。记录织翎等待和恢复，按旋转、接触、停稳和运动限制独立验收。",
+      "limit":"依赖已知起手。混合扰动仅成功 31/128。试探本身收益不确定，复核只处理首个异常。没有真机验证。",
+      "links":{"研究报告":"research/pen/THUMB_PROBE.md","完整策略":"reports/pen/thumb_probe/shifted.csv","对照":"reports/pen/thumb_probe/summary.csv","中断复核":"reports/pen/thumb_probe/fresh.csv","监督逻辑":"scripts/thumb_probe.py"}
+    },
+    {
       "id":"thumb_timing","name":"位置伺服有偏差时，转笔该什么时候看","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"22 轴位置伺服与技能共享带误差的读数。局部树模型根据关节历史在八个时刻选择最多一帧。",

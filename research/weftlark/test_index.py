@@ -62,7 +62,7 @@ class ArchiveTest(unittest.TestCase):
 
     def test_material_and_links(self):
         data = build.catalog()
-        self.assertEqual(sum(bool(r.get("computed")) for r in data["studies"]), 13)
+        self.assertEqual(sum(bool(r.get("computed")) for r in data["studies"]), 14)
         for link in re.findall(
             r"\]\(([^)]+)\)", (build.HERE / "README.md").read_text()
         ):
