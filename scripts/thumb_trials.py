@@ -47,16 +47,13 @@ def degrees_xy(v):
     return np.degrees(raw - raw[0])
 
 
-def trial(spec, keep=False, *, grip=None):
-    key, group, seed, sub, cut = spec
-    m = copy(template())
+def reset(m, group, seed, sub):
     m.opt.timestep = 0.001 / sub
     if group == "vacuum":
         m.opt.density = m.opt.viscosity = 0
     flow, delta, angles, mass, mu = conditions(seed, group)
     d = mj.MjData(m)
     pen = m.geom("barrel").id
-    thumb = m.body("right_thumb_DP").id
     if mass:
         m.body_mass[-1] *= 1 + mass
         m.body_inertia[-1] *= 1 + mass
@@ -70,6 +67,15 @@ def trial(spec, keep=False, *, grip=None):
             Rotation.from_euler("zy", angles, degrees=True)
             * Rotation.from_quat(d.qpos[25:], scalar_first=True)
         ).as_quat(scalar_first=True)
+    return d, flow
+
+
+def trial(spec, keep=False, *, grip=None, camera=None):
+    key, group, seed, sub, cut = spec
+    m = copy(template())
+    d, flow = reset(m, group, seed, sub)
+    pen = m.geom("barrel").id
+    thumb = m.body("right_thumb_DP").id
     u = task.commands(key, grip=grip)
     n = len(u) * sub
     q = np.empty((n + 1, 29))
@@ -80,6 +86,11 @@ def trial(spec, keep=False, *, grip=None):
     wrench = np.empty(6)
     depth = 0.0
     for i in range(n):
+        if camera is not None and i == 350 * sub:
+            # One exposure, followed by 10 ms of unchanged controls.
+            updated = task.commands(key, grip=camera(d.qpos.copy()))
+            np.testing.assert_array_equal(updated[:360], u[:360])
+            u[360:] = updated[360:]
         # Counterfactual only. Free-joint angular velocities use local body axes.
         if i == cut * sub:
             d.qvel[25:27] = 0

@@ -6,6 +6,8 @@
 
 [拇指尖惯性转笔与接回](THUMB_SPIN.md)记录单圈动作、角速度干预和空气扰动复验。
 
+[转笔中只看一次](THUMB_ONCE.md)对比原开环、重新优化的固定接法与单帧视觉接笔。
+
 在 T800 Pro 机身和两只 Wave 01 手的 MuJoCo 模型上，从桌面拿起外观相同、内部配重相反的笔。模型看到六个色环和关节反馈，重量、摩擦、重心与接触标签由评测程序保留。每场最多三次转笔，成功要求一次连续五圈并停稳，且从开场到实际结束全程满足物理限制。
 
 [实验与限制](../../HAND_STACK.md) · [离线报告](../../reports/pen/index.html) · [随机交接视频](../../reports/pen/desk_random.mp4) · [同外观反配重视频](../../reports/pen/desk_mixed.mp4) · [端侧 NumPy 包](../../deploy/hand_edge/README.md)
