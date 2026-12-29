@@ -70,13 +70,19 @@ def reset(m, group, seed, sub):
     return d, flow
 
 
-def trial(spec, keep=False, *, grip=None, camera=None):
+def trial(spec, keep=False, *, grip=None, camera=None, targets=None, driver=None):
     key, group, seed, sub, cut = spec
     m = copy(template())
     d, flow = reset(m, group, seed, sub)
     pen = m.geom("barrel").id
     thumb = m.body("right_thumb_DP").id
     u = task.commands(key, grip=grip)
+    if driver is not None and camera is not None:
+        raise ValueError("select one source of commands")
+    if targets is not None:
+        if camera is not None or driver is not None or targets.shape != u.shape:
+            raise ValueError("targets require a fixed complete trajectory")
+        u = targets
     n = len(u) * sub
     q = np.empty((n + 1, 29))
     q[0] = d.qpos
@@ -95,6 +101,8 @@ def trial(spec, keep=False, *, grip=None, camera=None):
         if i == cut * sub:
             d.qvel[25:27] = 0
         m.opt.wind[:] = flow[int(i >= 220 * sub)]
+        if driver is not None and i % sub == 0:
+            u[i // sub] = driver(i // sub, d.qpos.copy())
         d.ctrl[:] = u[i // sub]
         mj.mj_step(m, d)
         if d.warning.number.any() or not np.isfinite(d.qpos).all():

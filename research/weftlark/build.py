@@ -262,6 +262,35 @@ def summary(pens, rows):
     results["once"] = (
         f"较强气流、1 ms 步长，每组 128 场。原开环、重搜固定、单帧、错配图像分别通过 {rates}。"
     )
+    trials = read("pen/thumb_attention/pairs.csv")
+    before, after = [
+        unique([r for r in trials if r["policy"] == name], lambda r: r["seed"], 1536)
+        for name in ("C", "band")
+    ]
+    check(
+        len(trials) == 3072 and before.keys() == after.keys(),
+        "Unmatched visual policies",
+    )
+    check(
+        all(r["closed"] == "1" and r["writes"] == "1150" for r in trials),
+        "Missing exit or write",
+    )
+    check(
+        all(
+            before[k]["frames"] == "1"
+            and all(
+                before[k][col] == after[k][col]
+                for col in ("group", "substeps", "sum_ip")
+            )
+            for k in before
+        ),
+        "Different starting evidence",
+    )
+    frames = count(after.values(), "frames")
+    results["attention"] = (
+        f"1,536 对仿真。每场拍一帧成功 {count(before.values(), 'passed')} 场。按需拍 {frames} 帧，"
+        f"成功 {count(after.values(), 'passed')} 场，视觉观测减少 {1 - frames / len(after):.1%}。"
+    )
     return results
 
 

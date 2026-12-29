@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"attention","name":"转笔时是否需要看一眼","type":"仿真评估","platform":"Wave 01 · 织翎 Rust 执行端",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"311–350 ms 拇指末节角度之和。局部技能选择接法 1、接法 3 或请求一帧。相机只有 350 ms 一次机会。",
+      "judge":"第二批两个策略分别执行，核对拍摄前状态、动作提交、整圈与惯性段、末段持稳、全程限制和退出。",
+      "limit":"固定机位，关节零点偏移 0.1 mrad 就会明显退化。未验证实机，不代表任意曝光时刻已学会。",
+      "links":{"实验与限制":"research/pen/THUMB_ATTENTION.md","逐场对照":"reports/pen/thumb_attention/pairs.csv","关节规则":"controls/thumb_attention.json","执行端":"deploy/thumb_gate/src/lib.rs"}
+    },
+    {
       "id":"once","name":"转笔中只看一帧","type":"仿真评估","platform":"Wave 01 · 固定腕",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"笔预置于拇指尖。350 ms 拍一张俯视 RGB，假设延迟 10 ms。按像素重心选择优化接法或延后 4 ms 接笔。",

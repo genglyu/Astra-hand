@@ -1,6 +1,6 @@
 # Astra Hand · 灵巧手研究
 
-**[织翎视角下的接触技能](research/weftlark/README.md)** · [离线研究图谱](reports/weftlark/index.html)　按能力查实验，逐场对照在线判断和仿真物理结果。
+**[织翎视角下的接触技能](research/weftlark/README.md)** · [离线研究图谱](reports/weftlark/index.html)　按能力查实验，逐场对照在线判断和仿真物理结果。另见[接入织翎的转笔按需视觉实验](research/pen/THUMB_ATTENTION.md)。
 
 **[阶段小结与暂停状态 · 2026-12-29](research/HANDOFF.md)**　快速查阅实验结果、失败条件、可复用模块与断点。
 
