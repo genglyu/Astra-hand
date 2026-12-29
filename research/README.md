@@ -1,50 +1,42 @@
-# 灵巧手并行研究
+# Astra Hand 灵巧手研究
 
-**[持握和转笔已暂停，查看断点及核验情况](PAUSED.md)** · [固定腕三路回放](../reports/spiral/pen.mp4) · [同尺度实心配重件](../reports/elastic/silhouettes.png)
+[项目首页](../README.md) · [实验结果与局限](RESULTS.md) · [暂停进度与恢复](PAUSED.md) · [备份](../BACKUP.md)
 
-**[四项研究的主要结果与当前限制](RESULTS.md)** · [关节力矩](../reports/elastic/curves.html) · [转笔逐场记录](../reports/pen/index.html) · [视觉逐拍记录](../reports/vision/trace.html) · [双手交接](../reports/skills/follow.mp4)
+**换一支笔、换一个起姿、换一套关节机构，手还能靠自己的观测完成动作吗？** 我们在同一个 Wave 01 平台上研究这个问题。先用固定腕隔离手内操作，再用 T800 双臂检验从桌面起手、交接和失误恢复。所有专题在 `main` 中维护，共用机器人资源、控制代码和实验记录。
 
-项目共用一份 Git 历史。主目录 `Astra-hand` 的 `main` 用于交叉核验和整合，实验各有分支、代码目录和独立的输出目录。可以在四个终端同时改代码、跑实验、提交和回滚。不同工作树不会互相切换分支。训练和评测都在本机完成。
+## 从问题找实验
 
-| 研究 | 要验证的问题 | 本机同级工作目录和分支 | 复现入口 |
-|---|---|---|---|
-| [关节弹性与控制](elastic/README.md) | 预紧卷簧能否省力，开合时会不会振荡，是否牵动邻指 | `Astra-hand-elastic` · `research/elastic` | `bash research/elastic/run.sh smoke` |
-| [转笔与取笔](pen/README.md) | 从桌上自主取笔，配重相反时三次内能否完成五圈 | `Astra-hand-pen` · `research/pen` | `bash research/pen/run.sh test` |
-| [单目视觉与预判](vision/README.md) | 缺测、遮挡和误认对短时预测及停机的影响 | `Astra-hand-vision` · `research/vision` | `bash research/vision/run.sh check` |
-| [近景操作与起手](skills/README.md) | 只用相机和关节角，能否把平放的牌和硬币拿到指尖 | `Astra-hand-skills` · `research/skills` | `bash scripts/skill_run.sh card` 或 `coin` |
+| 问题 | 方法与复现实验 | 可检查的证据 |
+|---|---|---|
+| 关节本身有屈曲力时，手怎样精确张开、减少维持出力？ | [独立弹性元件与低层控制](elastic/README.md) · [标定和滞回](elastic/MODELS.md) | [往返力矩](../reports/elastic/curves.html) · [端侧补偿](../deploy/spiral_edge/README.md) |
+| 只能看到半支笔时，哪些观测仍然可信？ | [单目短时预测](vision/README.md) · [交接后初握偏心](vision/DESK.md) | [逐拍观测](../reports/vision/trace.html) · [遮挡与误停](../reports/vision/README.md) |
+| 怎样从桌上取回陌生笔，试探配重并连续转五圈？ | [分层控制](../HAND_STACK.md) · [取笔、交接与固定腕转笔](pen/README.md) | [逐场记录](../reports/pen/index.html) · [端侧回放](../deploy/hand_edge/README.md) |
+| 怎样从平放的牌或硬币进入指尖夹持，再完成换手？ | [桌面起手与连续操作](skills/README.md) · [弹性牌与摩擦](../FRICTION.md) | [取牌与取币](../reports/skills/entry.mp4) · [双手连续交接](../reports/skills/follow.mp4) |
 
-## 单次并行复核
+## 怎样把结果连起来
 
-在已准备好模型和 Python 环境的主目录执行。检查器只读取分支状态，不会切换分支、推送代码或启动后台服务。可用 `--jobs 2` 降低资源占用。
+- **机构与控制**　[卷簧转笔对照](SPIRAL_SPIN.md)在同一初握和配重下比较原手、直接加装、标定补偿。把[持握出力](elastic/LIMITS.md)和[连续转笔](../reports/spiral/pen.mp4)放在一起看，才能评估省力的代价。该批次[已暂停](PAUSED.md)。
+- **感知与动作**　从[相机和关节反馈](../SENSORS.md)进入短时预测，结合[图像到达时间](TIMING.md)和[编码器制动](ENCODER.md)决定继续、等待或停止。离线重放能检查误认和迟帧，改变电机指令后的成功率要由闭环试验重新测量。
+- **单手与整机**　[双手安装与坐标](../DUAL.md)和[腕部视野](../WRIST.md)连接取笔、交接和近景操作。比较任务时分别记录从桌面开始、预先夹持和中途失手三种起点。保留失败样本、配对种子和各自分母。
 
-```bash
-python3 research/parallel.py --trees --list     # 查四个开发目录和提交号
-python3 research/parallel.py --trees            # 各自用所在工作树的代码
-python3 research/parallel.py --strict           # 用整合源码复核，要求开始和结束时同一提交且工作区干净
-python3 research/parallel.py --trees --tracks elastic vision  # 只查弹性与视觉
-```
+早期演示按能力查阅 [在手转动物体](../IN_HAND.md)、[动作代价与选指](../EFFORT.md)、[筷子](../CHOPSTICKS.md)、[纸牌、硬币和杯球](../MAGIC.md)。演示记录与随机初态评估分开报告。
 
-也可以组合 `--trees --strict` 核对四个目录的提交。在有其他人在运行实验或编辑时，省略 `--strict` 仍会记录改动。整合版还复算[图像迟帧和控制时序](TIMING.md)、[制动时的编码器估速和物体稳定性](ENCODER.md)。
+## 一个版本，按专题并行
 
-检查时使用 CPU 与 Mesa EGL，避免多条研究线同时占用显存。每次调用在 `outputs/research/` 下新建带时间戳的目录，四份日志、命令、退出码、开始和结束时的提交号以及新生成的取牌取币记录都在其中。任何分支检查失败都会让本次命令以非零状态返回。整合和分支检查均包含 `research/vision/run.sh desk-check`，它核对合成用例、桌面证据表和偏心方向补报。这个快速检查不重复训练、重渲染或重跑全部批次。
+从项目根目录操作。共享的 `scripts/`、`controls/`、`models/` 和 `deploy/` 随代码一起提交。专题的协议、入口与分析放在 `research/<专题>/`，跨专题协议放在 `research/`，可随 Git 恢复的证据放在 `reports/`。新增试验使用独立输出目录，旧协议保持原来的相对路径，避免覆盖训练权重或其他批次的记录。
 
-## 实验边界
-
-- 卷簧线使用固定腕 Wave 01、被动关节模型和编码器闭环。对照试验、掉电、长握和各关节的干扰分开计分。卷簧模型只在这条线启用，不能直接把原手转笔成功率归给卷簧手。
-- 转笔线管理策略、取笔、接力和转动记录。视觉线读取带版本的观测和命令记录，单独训练与校准。改变观察器后先做回放核验，实际发出的命令改变时再做闭环试验。不得把旁路预测改善当成转笔成功数改善。
-- 近景线使用 T800 的两只灵巧手，单手试验使用右臂，双手试验进一步验证连续交接。仿真保留纸牌弹性、硬币的自由运动及桌沿。一次仿真同时核对策略输入和电机重放。近景动作不共享转笔的奖惩或成功判据。
-- 已锁定的上游机器人资源和依赖可共用，只读使用。各自的 `outputs/`、试验日志和临时检查点应分开。跨线比较时固定输入、权重、种子和评分规则。合入主目录前逐项检查差异，保留失败样本和原始分母。
-- 详细原始记录与大视频留在实验机。代码、选定权重、小型端侧回放包和报告随分支提交。参见[备份与恢复](../BACKUP.md)。
-
-## 在另一台机器上恢复
-
-只需要看结果或运行整合版时，克隆 `main`、按[项目说明](../README.md)安装环境即可。需要四个独立目录时，在已获取这四条分支的主目录里执行以下命令。若先从本地 Git 包还原，请先按备份文档恢复对应分支。
+暂停期间可以只读查看计划和断点。第二条命令需要本地原始数据。
 
 ```bash
-git worktree list
-for study in elastic pen vision skills; do
-    git worktree add "../Astra-hand-$study" "research/$study"
-done
+python3 research/parallel.py --list
+.venv/bin/python -B research/checkpoint.py
 ```
 
-新工作目录不会自动得到忽略的依赖和模型。可在各自目录运行 `./run.sh setup` 和按需运行 `./run.sh setup-t800`。Moying5090 上四个工作目录已经链接了同一份 `.venv`、`assets/sharpa` 和 `assets/engineai`，需要不同依赖版本时另建环境。
+以下复核会执行测试和短仿真，按需手动运行。它们不会续跑暂停批次。
+
+```bash
+python3 research/parallel.py --strict
+python3 research/parallel.py --tracks vision pen --jobs 2
+```
+
+复核器从同一个项目根目录调用各模块，使用 CPU 和 Mesa EGL。每次在 `outputs/research/` 下新建目录，按专题分开保存日志、命令、退出码与新生成的取牌取币记录。任一检查失败都会返回非零状态。`--strict` 还核对提交和工作区状态。完整训练及大批次评测见各专题协议。

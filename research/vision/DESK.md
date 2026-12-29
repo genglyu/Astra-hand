@@ -30,7 +30,7 @@ research/vision/run.sh desk-check
 
 命令默认使用 `.venv/bin/python`。也可设置 `PYTHON_BIN` 指向已安装 NumPy 的解释器。无需 `outputs/v5`、`.cache/vision`、PyTorch、MuJoCo 或渲染器。它运行 12 项合成输入测试，覆盖重复曝光、未来输入、缺测、换手、重抓、反向与同源计权。随后逐场对照已提交的 CSV 和 JSON，核对分母、分段、漏报、错向时长、首次触发的曝光时刻、两种渲染记录、消融逐拍变化、方案和代码摘要。另检查 SVG 是否可解析。这里只交叉核对 9 组输入的摘要，无法代替原始 1,189 个文件的逐字节校验或全轨迹重放。只跑合成测试时可用 `research/vision/run.sh desk-test`。
 
-完整原始复核需要 `outputs/v5/grips/{nominal,random}`、`outputs/v5/corner_spin/{base,guard}` 和 `outputs/v5/sweep/planned` 各自的 `protocol.json`、`results.jsonl` 及原始首对 NPZ。控制提交的原样快照从本地 Git 对象临时解包，不切换分支、不覆盖控制代码或权重。建立好根目录的模型、仿真资源、CPU 依赖和软件 EGL 后，可在未生成复验的独立工作树逐项运行
+完整原始复核需要 `outputs/v5/grips/{nominal,random}`、`outputs/v5/corner_spin/{base,guard}` 和 `outputs/v5/sweep/planned` 各自的 `protocol.json`、`results.jsonl` 及原始首对 NPZ。控制提交的原样快照从本地 Git 对象临时解包，不切换分支、不覆盖控制代码或权重。建立好根目录的模型、仿真资源、CPU 依赖和软件 EGL 后，可在尚未写入复验结果的项目目录逐项运行
 
 ```bash
 git cat-file -e '00dd64a58ef2c3bd79d02659527126bac2b16c7d^{commit}'
@@ -62,4 +62,4 @@ research/vision/run.sh desk-check
 
 ## 原始记录校验
 
-`research/vision/run.sh desk-manifest` 核对原始完整存档与只用电机指令进行的物理重放审计，逐场核对全部可评分轮次的传感文件是否齐全。文件清单写到 `.cache/vision/transfer/records.sha256`。备份后在工作树根目录运行 `sha256sum --check --quiet .cache/vision/transfer/records.sha256`。重跑可能因传感档案压缩元数据或图形栈不同产生不同的字节校验值，应另行核对实际传感读数和动作。
+`research/vision/run.sh desk-manifest` 核对原始完整存档与只用电机指令进行的物理重放审计，逐场核对全部可评分轮次的传感文件是否齐全。文件清单写到 `.cache/vision/transfer/records.sha256`。备份后在项目根目录运行 `sha256sum --check --quiet .cache/vision/transfer/records.sha256`。重跑可能因传感档案压缩元数据或图形栈不同产生不同的字节校验值，应另行核对实际传感读数和动作。

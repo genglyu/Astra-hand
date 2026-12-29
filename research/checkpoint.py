@@ -8,7 +8,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ELASTIC = ROOT.with_name(ROOT.name + "-elastic")
 
 
 def sha(path):
@@ -115,7 +114,9 @@ def main(o):
     index = [["study", "key", "saved", "complete_block", "row_sha256", "tape_sha256"]]
     status = {}
     for name in ("reference", "bench", "desk"):
-        rows, info = inventory(name, o.elastic if name == "reference" else o.main)
+        rows, info = inventory(
+            name, o.elastic if name == "reference" and o.elastic else o.main
+        )
         index.extend(rows)
         status[name] = info
         print(
@@ -135,7 +136,11 @@ def main(o):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--main", type=Path, default=ROOT)
-    p.add_argument("--elastic", type=Path, default=ELASTIC)
+    p.add_argument(
+        "--main", type=Path, default=ROOT, help="Project root for all three experiments"
+    )
+    p.add_argument(
+        "--elastic", type=Path, help="Optional separate root for legacy hold archives"
+    )
     p.add_argument("--out", type=Path)
     main(p.parse_args())

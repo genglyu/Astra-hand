@@ -1,5 +1,7 @@
 # 固定腕转笔的短时预判
 
+[研究总览](../README.md) · [实验结果](../RESULTS.md) · [项目首页](../../README.md)
+
 这项研究只允许一台标定单目、带噪关节角、控制时钟和刚发出的关节目标。物体参数、真值姿态、接触、关节力矩、仿真关节速度及试验结果只用于离线监督和评分。已有策略及 `models/turn_sense.npz` 冻结。新估计器放在本目录，单独评测。实验不改原有 V5 记录或策略。
 
 [结果、失败与时延](../../reports/vision/README.md) · [20 ms 误差图](../../reports/vision/pose.svg) · [误停和暂缓](../../reports/vision/stops.svg) · [单端色环](../../reports/vision/partial.svg) · [物性与配重](../../reports/vision/properties.svg) · [遮挡时限](../../reports/vision/deadlines.svg) · [逐拍交互图](../../reports/vision/trace.html) · [旧版转笔研究](../../PEN_ADAPT.md)
@@ -78,7 +80,7 @@ research/vision/run.sh smoke
 research/vision/run.sh check
 ```
 
-使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。四组独立实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，应在另一份工作树保存新数据。
+使用已提交权重重新运行独立固定腕评测时安装 Wave 01、CPU PyTorch 和项目依赖。脚本使用单线程 BLAS 和 Mesa EGL 软件渲染。使用 `JOBS=1` 到 `4` 选择物理仿真进程数，默认两个。四组独立实验均可从中断处继续，程序先核对协议及权重。若环境或源代码改变，先归档旧批次，再单独保存新数据。
 
 ```bash
 JOBS=2 research/vision/run.sh closed

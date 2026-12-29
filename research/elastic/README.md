@@ -1,5 +1,7 @@
 # 独立卷簧、开合精度与持握出力
 
+[研究总览](../README.md) · [实验结果](../RESULTS.md) · [项目首页](../../README.md)
+
 [实心配重件的质量来源与暂停记录](SILHOUETTES.md) · [五档预紧与空手复位对照](PROFILE191.md) · [同尺度外形图](../../reports/elastic/silhouettes.png)
 
 [拖动角度观察往返力矩](../../reports/elastic/curves.html) · [29.6 秒仿真回放](../../reports/elastic/spiral.mp4) · [力矩曲线](../../reports/elastic/torque.png) · [开合跟踪](../../reports/elastic/precision.png) · [指间影响](../../reports/elastic/independence.png) · [圆柱传力实例](../../reports/elastic/path_trace.png) · [小指与无名指的接触](../../reports/elastic/restore_trace.png) · [30 秒持握](../../reports/elastic/hold.png) · [整段动作](../../reports/elastic/duty.png) · [松手时序](../../reports/elastic/unload.png) · [端侧验证](../../deploy/spiral_edge/README.md) · [试验方案和种子](PROTOCOL.md)

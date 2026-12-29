@@ -23,16 +23,27 @@
 .venv/bin/python -B research/checkpoint.py
 ```
 
-原始文件保存在主工作树 `outputs/research/spiral/{bench,desk}` 和相邻的 `Astra-hand-elastic/outputs/glove/prop191/reference`。每项都有原始 `protocol.json` 和 `trials`，已完成记录与计划逐项对照。归档 `outputs/backups/paused-20261228T1639Z.tar.zst` 还包含两组旧持握试验、空手复位、回放记录和中断前日志。已把解压结果逐文件与原目录比较。归档校验值见[清单](../reports/paused/archive.sha256)。轨迹归档独立于 Git 备份。
+三个断点现已统一到项目根目录下的 `outputs/research/spiral/{bench,desk}` 和 `outputs/glove/prop191/reference`。迁移后离线重建的索引、进度文件与上述两份记录逐字节一致。每项都有原始 `protocol.json` 和 `trials`，已完成记录与计划逐项对照。归档 `outputs/backups/paused-20261228T1639Z.tar.zst` 还包含两组旧持握试验、空手复位、回放记录和中断前日志。已把解压结果逐文件与原目录比较。归档校验值见[清单](../reports/paused/archive.sha256)。轨迹归档独立于 Git 备份。
+
+### 从历史归档恢复数据
+
+在全新项目副本中准备 Python 3.11 或更高版本，将原始归档复制到 `outputs/backups/`。本地旧归档有两个顶层目录，去掉第一层后，持握和转笔数据会分别落在 `outputs/glove/` 与 `outputs/research/`。下列命令只用于缺失原始数据时，保留已有文件。离线检查需要与协议匹配的代码，可用提交 `bf47eeb` 的 `scripts/`。
+
+```bash
+set -e
+(cd outputs/backups && sha256sum --check ../../reports/paused/archive.sha256)
+tar --zstd -xkf outputs/backups/paused-20261228T1639Z.tar.zst --strip-components=1
+python3 -B research/checkpoint.py
+```
 
 ## 未来恢复时的约定
 
-只有明确恢复后才继续。按原协议在各自的工作树使用原输出目录，三项运行器都会跳过已保存记录。中途尚未写出完整文件的单场从该场种子重做。不得以日志行号作为下一场编号，并行任务的完成顺序可能不同。完整的再现需要已安装的项目环境、机器人资产与相同版本。缺失的模拟台架标定可由 `scripts/glove_prepare.py` 重建并核对指纹。
+只有明确恢复后才继续。从同一项目根目录按原协议使用上述输出目录，三项运行器都会跳过已保存记录。中途尚未写出完整文件的单场从该场种子重做。不得以日志行号作为下一场编号，并行任务的完成顺序可能不同。完整的再现需要已安装的项目环境、机器人资产与相同版本。缺失的模拟台架标定可由 `scripts/glove_prepare.py` 重建并核对指纹。
 
-| 工作树 | 入口及原参数 |
+| 试验 | 入口及原参数 |
 |---|---|
-| Astra-hand-elastic | `.venv/bin/python -B scripts/glove_reference.py --jobs 3` |
-| Astra-hand | `.venv/bin/python -B scripts/spiral_spin.py --split --jobs 6` |
-| Astra-hand | `.venv/bin/python -B scripts/spiral_desk.py --jobs 3` |
+| 持握 | `.venv/bin/python -B scripts/glove_reference.py --jobs 3` |
+| 固定腕转笔 | `.venv/bin/python -B scripts/spiral_spin.py --split --jobs 6` |
+| 双手取笔 | `.venv/bin/python -B scripts/spiral_desk.py --jobs 3` |
 
 原固定腕与桌面评测采用 Mesa EGL。运行环境的 `MUJOCO_GL` 为 `egl`，`__EGL_VENDOR_LIBRARY_FILENAMES` 为 `/usr/share/glvnd/egl_vendor.d/50_mesa.json`，`LP_NUM_THREADS` 和 `LIBGL_ALWAYS_SOFTWARE` 为 1。OpenBLAS、MKL 和 OpenMP 都采用单线程。输出目录的协议指纹不一致时运行器会拒绝混用结果。

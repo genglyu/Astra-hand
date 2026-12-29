@@ -1,8 +1,16 @@
-# Astra Hand · 灵巧手与人形机器人接触仿真
+# Astra Hand · 灵巧手研究
 
-**[四项研究的仿真结果与限制](research/RESULTS.md)** · [工作目录与并行复核](research/README.md) · [关节往返力矩图](reports/elastic/curves.html) · [独立卷簧](research/elastic/README.md) · [桌面取笔与连续转笔](research/pen/README.md) · [视觉预测与遮挡](research/vision/README.md) · [平桌取牌与取币](research/skills/README.md) · [备份和恢复](BACKUP.md)
+研究一只灵巧手如何在物体属性未知、视线受阻、关节特性变化时，依靠相机和关节反馈自主操作。固定腕 Wave 01 用来检验手内控制，T800 Pro 双手平台用来检验从桌面取物到连续交接的完整过程。
 
-从整合版运行 `python3 research/parallel.py` 可同时检查四条研究线。以下画面是相关任务的历次演示，当前的泛化测试和未通过样本以各研究报告为准。
+**[研究总览](research/README.md)** · [实验结果与局限](research/RESULTS.md) · [持握与转笔暂停记录](research/PAUSED.md) · [环境与资产](#引擎和资产) · [备份和恢复](BACKUP.md)
+
+| 从这里开始 | 相关研究 |
+|---|---|
+| 手如何发力 | [独立卷簧](research/elastic/README.md) · [低层控制与任务规划](HAND_STACK.md) · [卷簧手和原手的转笔对照](research/SPIRAL_SPIN.md) |
+| 手如何感知和纠偏 | [传感器设计](SENSORS.md) · [视觉预测与遮挡](research/vision/README.md) · [迟帧与制动](research/ENCODER.md) |
+| 手如何完成任务 | [取笔与连续转笔](research/pen/README.md) · [取牌、取币与双手交接](research/skills/README.md) · [筷子](CHOPSTICKS.md) · [近景魔术](MAGIC.md) |
+
+所有专题共用一份 `main`。在项目根目录运行 `python3 research/parallel.py --list` 可查看复核计划，不会启动仿真。下面是历次演示，部分大视频和原始数据只保存在实验机的 `outputs/` 中。
 
 ## T800 Pro 已装上两只 Sharpa Wave 01
 

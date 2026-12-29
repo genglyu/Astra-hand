@@ -80,7 +80,7 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 | `verify` | 从记录重新生成动作、复算部分物理轨迹、配对统计、刷新部署文件 | [物理复核](outputs/v4/pen/crosscheck.json)、[差值与区间](outputs/v4/pen/contrasts.json) |
 | `movies` | 用既有记录和同模型重放制作十段演示 | [离线索引](outputs/v4/index.html) |
 
-`verify` 会更新 `deploy/pen_edge` 和 `deploy/pen_vision` 等导出物。仅需检查现有输出时可用下一节的只读核对脚本。若要重新训练，先在另一份干净工作树准备环境再用 `./run.sh pen-train all`。训练会替换对应的 `models/` 权重，[训练脚本](scripts/pen_train.sh)还提供分阶段入口。
+`verify` 会更新 `deploy/pen_edge` 和 `deploy/pen_vision` 等导出物。仅需检查现有输出时可用下一节的只读核对脚本。若要重新训练，先备份当前权重和导出物，再用 `./run.sh pen-train all`。训练会替换对应的 `models/` 权重，[训练脚本](scripts/pen_train.sh)还提供分阶段入口。
 
 ## 3　复核既有影片和统计
 
