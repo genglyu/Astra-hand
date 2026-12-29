@@ -91,6 +91,8 @@ def trial(
     driver=None,
     servo=None,
     coast_delay_ms=0,
+    prefix_ms=0,
+    sides=None,
 ):
     key, group, seed, sub, cut = spec
     m = copy(template())
@@ -100,11 +102,21 @@ def trial(
     u = task.commands(key, grip=grip)
     if driver is not None and camera is not None:
         raise ValueError("select one source of commands")
+    if prefix_ms < 0 or (prefix_ms and (targets is None or coast_delay_ms)):
+        raise ValueError("extra preparation requires a matching trajectory")
     if targets is not None:
-        if camera is not None or driver is not None or targets.shape != u.shape:
+        if (
+            camera is not None
+            or driver is not None
+            or targets.shape != (len(u) + prefix_ms, 22)
+        ):
             raise ValueError("targets require a fixed complete trajectory")
         u = targets
     n = len(u) * sub
+    if sides is not None:
+        if sides.shape != (n, 2):
+            raise ValueError("need both opposing forces per physics step")
+        sides.fill(0)
     q = np.empty((n + 1, 29))
     q[0] = d.qpos
     v = np.empty((n, 28))
@@ -139,6 +151,8 @@ def trial(
                 continue
             body = m.body(m.geom_bodyid[sum(c.geom) - pen]).name
             mj.mj_contactForce(m, d, j, wrench)
+            if sides is not None and ("index" in body or "middle" in body):
+                sides[i, int("middle" in body)] += wrench[0]
             load[
                 i,
                 0
@@ -161,10 +175,13 @@ def trial(
         u,
         [m.joint(i).name for i in range(22)],
         coast_delay_ms=coast_delay_ms,
+        prefix_ms=prefix_ms,
     )
 
 
-def score(spec, keep, q, v, pivot, load, depth, u, names, *, coast_delay_ms=0):
+def score(
+    spec, keep, q, v, pivot, load, depth, u, names, *, coast_delay_ms=0, prefix_ms=0
+):
     """Independent scoring in palm coordinates, also used on the moving body."""
     key, group, seed, sub, cut = spec
     n = len(v)
@@ -176,6 +193,9 @@ def score(spec, keep, q, v, pivot, load, depth, u, names, *, coast_delay_ms=0):
     rotation = degrees_xy(axis)
     if not 0 <= coast_delay_ms <= 100:
         raise ValueError("invalid coast delay")
+    if prefix_ms and len(u) != 1150 + prefix_ms:
+        raise ValueError("preparation length mismatch")
+    coast_delay_ms += prefix_ms
     coast = slice((180 + coast_delay_ms) * sub, (400 + coast_delay_ms) * sub)
     tail = slice(-500 * sub, None)
     share = (load[coast, 0] > 0.005).mean()

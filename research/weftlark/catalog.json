@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_pause","name":"先夹稳、等回复再拨笔","type":"仿真评估","platform":"Wave 01 · 固定右腕",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"第 20 ms 根据预计等待、关节和触觉决定是否夹持。单帧视觉建议拨笔参数，局部触觉可否决。",
+      "judge":"逐步核对双侧夹持、松开后的拨笔姿势和完整转笔结果。比较原姿等待、每次夹持和按需夹持。",
+      "limit":"视觉建议未稳定提高成功率。触觉可放行错误姿势，否决后未验证安全收尾。",
+      "links":{"实验说明":"research/pen/THUMB_PAUSE.md","双视角慢放":"reports/pen/thumb_pause/pause.mp4","策略汇总":"reports/pen/thumb_pause/summary.csv","在线复跑":"reports/pen/thumb_pause/online.csv"}
+    },
+    {
       "id":"thumb_margin","name":"拨笔前判断容错和等待代价","type":"仿真评估","platform":"Wave 01 · 织翎 0.2 离线交付",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"109 ms 前的编码器残差、拇指压力与可选的单帧轮廓特征。预测食指目标偏差下的成功机会。",

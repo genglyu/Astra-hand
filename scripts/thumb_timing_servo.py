@@ -3,11 +3,11 @@
 import numpy as np
 
 
-def noise(seed, mode):
+def noise(seed, mode, n=1150):
     rng = np.random.default_rng([21307, seed])
-    white = rng.normal(0, 50, (1150, 22))
+    white = rng.normal(0, 50, (n, 22))
     offset = rng.uniform(-200, 200, 22)
-    ramp = np.arange(1150)[:, None] / 350 * rng.uniform(-200, 200, 22)
+    ramp = np.arange(n)[:, None] / 350 * rng.uniform(-200, 200, 22)
     if mode == "clean":
         return white
     if mode == "bias":
@@ -22,10 +22,10 @@ def noise(seed, mode):
 
 
 class Servo:
-    def __init__(self, seed, mode, inner=True):
-        self.error = noise(seed, mode)
+    def __init__(self, seed, mode, inner=True, *, n=1150):
+        self.error = noise(seed, mode, n)
         self.inner = inner
-        self.encoder = np.empty((1150, 22), dtype=np.int32)
+        self.encoder = np.empty((n, 22), dtype=np.int32)
 
     def __call__(self, t, m, d):
         if not t:

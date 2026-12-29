@@ -399,6 +399,27 @@ def summary(pens, rows):
         f"1 ms 下局部模型选出 {len(chosen)}/160 场，其中 {count(chosen, 'both200')} 场通过三个目标偏差点。"
         f"全部 {count(local, 'both200')} 个三点通过的起点中，{sum(flag(r['both200']) and not flag(r['mid']) for r in local)} 个在中间点失败。"
     )
+    pause = unique(
+        read("pen/thumb_pause/online.csv"), lambda r: (r["seed"], r["sub"]), 624
+    )
+    shared = [
+        [r for r in pause.values() if int(r["seed"]) >= 6140000 and r["sub"] == sub]
+        for sub in ("1", "2")
+    ]
+    check(
+        all(len(rows) == 120 for rows in shared)
+        and all(
+            flag(r["hold"]) == (int(r["eta"]) > 89)
+            and (not flag(r["ok"]) or r["status"] == "launched")
+            for rows in shared
+            for r in rows
+        ),
+        "Shared waiting rule",
+    )
+    results["thumb_pause"] = (
+        f"新起点每步长 120 场，按需选择夹持 {count(shared[0], 'hold')} 次。"
+        f"1 和 0.5 ms 分别成功 {count(shared[0], 'ok')} 和 {count(shared[1], 'ok')} 场。"
+    )
     return results
 
 
