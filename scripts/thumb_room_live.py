@@ -6,6 +6,9 @@ vector, actions or branch scores to the controller. Compare only afterwards.
 
 import argparse
 import csv
+import json
+from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -155,14 +158,43 @@ def execute(c, model, method, delta, *, keep=False):
     return (row, s, tr) if keep else (row, s)
 
 
+def digest(x):
+    if x is None:
+        return ""
+    return sha256(np.asarray(x, dtype="<f8", order="C").tobytes()).hexdigest()
+
+
+@lru_cache
+def identity(folder):
+    return json.loads((folder / "camera.json").read_text()), sha256(
+        (folder / "policy.json").read_bytes()
+    ).hexdigest()
+
+
+def evidence(method, x, late):
+    return {
+        "early_sha256": digest(compact(x) if method == "compact" else x),
+        "late_sha256": digest(late),
+    }
+
+
 def run(job):
     folder, c, method, delta = job
-    camera_check()
+    camera, model_id = identity(folder)
+    assert camera_check() == camera
     m = frozen(folder)
     row, s = execute(c, m, method, delta)
     q = path(c[4], parameters(m, s.program, s.x), s.finger)
     np.testing.assert_array_equal(s.output[: s.writes], integers(q[: s.writes]) / SCALE)
-    return row, s.x, s.late
+    return row | {"policy_sha256": model_id} | evidence(method, s.x, s.late)
+
+
+def plan(folder):
+    """Schedule only from the census. Do not open the branch or score tables."""
+    for c, _ in reached(folder):
+        for name in LIVE:
+            for d in STEPS:
+                yield folder, c, name, d
 
 
 def trials(folder, methods=LIVE):
@@ -187,15 +219,22 @@ def trials(folder, methods=LIVE):
                 )
 
 
-def verify(job, expected, row, x=None, late=None):
-    _, c, method, delta = job
-    prior, p, j, early, signal, transition, effects = expected
+def order(job, row):
+    folder, c, method, delta = job
     assert (int(row["seed"]), int(row["sub"]), row["method"], int(row["delta"])) == (
         c[0],
         c[3],
         method,
         delta,
     )
+    if folder is not None:
+        assert row["policy_sha256"] == identity(folder)[1]
+
+
+def verify(job, expected, row, x=None, late=None):
+    order(job, row)
+    folder, _, method, _ = job
+    prior, p, j, early, signal, transition, effects = expected
     assert (int(row["program"]), int(row["finger"])) == (p, j)
     assert row["first"] == row["regrip"] == "1" and row["extra"] == row["used"] == "0"
     launch = int(prior["reply"]) + 220
@@ -209,6 +248,9 @@ def verify(job, expected, row, x=None, late=None):
     if x is not None:
         take = compact if method == "compact" else np.asarray
         np.testing.assert_array_equal(take(x), take(early))
+    if folder is not None:
+        ref = evidence(method, early, signal if row["late"] else None)
+        assert all(row[k] == v for k, v in ref.items())
     if transition[0]:
         assert row["status"] == "launched" and int(row["launch"]) == launch
         assert (
@@ -234,18 +276,18 @@ def check_all(folder):
 
 
 def collect(folder, n):
-    table = list(trials(folder))
+    table = list(plan(folder))
     path_out = folder / "live.csv"
     done = rows(folder, path_out.name) if path_out.exists() else []
     for i, row in enumerate(done):
-        verify(*table[i], row)
+        order(table[i], row)
     with pool(n) as w, path_out.open("a") as out:
         writer = None
-        for i, (row, x, late) in enumerate(
-            w.map(run, (job for job, _ in table[len(done) :]), buffersize=n * 3),
+        for i, row in enumerate(
+            w.map(run, table[len(done) :], buffersize=n * 3),
             len(done),
         ):
-            verify(*table[i], {k: str(v) for k, v in row.items()}, x, late)
+            order(table[i], row)
             if writer is None:
                 writer = csv.DictWriter(out, list(row), lineterminator="\n")
                 if not out.tell():
@@ -261,7 +303,13 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--jobs", type=int, default=5)
     p.add_argument("--run", action="store_true")
+    p.add_argument(
+        "--capture-only",
+        action="store_true",
+        help="record live evidence independently, verify later with the completed grid",
+    )
     a = p.parse_args()
-    if a.run:
+    if a.run or a.capture_only:
         collect(a.folder, a.jobs)
-    check_all(a.folder)
+    if not a.capture_only:
+        check_all(a.folder)
