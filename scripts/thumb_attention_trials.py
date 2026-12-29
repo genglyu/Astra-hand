@@ -59,22 +59,48 @@ def camera():
     return Camera()
 
 
+def local_skill(name):
+    if name == "reliable":
+        from thumb_reliable import Reliable
+
+        return Reliable()
+    if name == "adaptive":
+        from thumb_reliable_drift import Adaptive
+
+        return Adaptive()
+    return policy.Local(name)
+
+
 class Driver:
-    def __init__(self, seed, name):
+    def __init__(self, seed, name, *, thumb_error=None):
         self.lib, args = platform()
-        self.local = policy.Local(name)
+        self.local = local_skill(name)
         self.seed = seed
         self.noise = np.random.default_rng([5720, seed]).normal(0, 50, (1150, 22))
         self.noise[301:351, :5] = np.random.default_rng([5719, seed]).normal(
             0, 50, (50, 5)
         )
+        if thumb_error is not None:
+            self.noise[1:351, :5] = thumb_error
         self.frames = 0
         self.image = None
         self.snapshot = None
         self.q = np.empty((50, 5))
         self.seq = 0
         if not self.lib.begin(
-            *args, ("guard", "C", 0, 1, 3, "joint", "sparse", "band").index(name)
+            *args,
+            (
+                "guard",
+                "C",
+                0,
+                1,
+                3,
+                "joint",
+                "sparse",
+                "band",
+                "reliable",
+                "adaptive",
+            ).index(name),
         ):
             raise RuntimeError("delegate rejected")
 
@@ -96,9 +122,9 @@ class Driver:
         return np.frombuffer(report.command, dtype=np.int32) / SCALE
 
 
-def run(case, name):
+def run(case, name, *, thumb_error=None):
     group, seed, sub = case
-    driver = Driver(seed, name)
+    driver = Driver(seed, name, thumb_error=thumb_error)
     result = thumb_trials.trial(("refined", group, seed, sub, -1), driver=driver)
     # trial has returned, physics is stopped, no queue or live device remains.
     verdict = driver.lib.finish(

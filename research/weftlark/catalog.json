@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"reliable","name":"关节反馈有漂移时，何时需要视觉","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"前 100 ms 的拇指角度波动和前 350 ms 的五个关节历史。训练小网络学习读数误差和跳过相机的风险。",
+      "judge":"同一批 768 个物理条件，分别施加零偏加线性漂移、零偏加快速随机游走。按需拍照，与每场都看的 C 逐对检查。",
+      "limit":"误差只施加在技能观测端。快速随机漂移下仍漏掉 3 场单帧能完成的动作。未验证伺服内环受损或真机。",
+      "links":{"研究报告":"research/pen/THUMB_RELIABLE.md","确认组实跑":"reports/pen/thumb_reliable/confirm/live.csv","分组比较":"reports/pen/thumb_reliable/confirm/summary.csv","本地模型":"scripts/thumb_reliable.py","训练程序":"scripts/thumb_reliable_fit.py"}
+    },
+    {
       "id":"attention","name":"转笔时是否需要看一眼","type":"仿真评估","platform":"Wave 01 · 织翎 Rust 执行端",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"311–350 ms 拇指末节角度之和。局部技能选择接法 1、接法 3 或请求一帧。相机只有 350 ms 一次机会。",

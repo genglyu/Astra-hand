@@ -291,6 +291,23 @@ def summary(pens, rows):
         f"1,536 对仿真。每场拍一帧成功 {count(before.values(), 'passed')} 场。按需拍 {frames} 帧，"
         f"成功 {count(after.values(), 'passed')} 场，视觉观测减少 {1 - frames / len(after):.1%}。"
     )
+    live = read("pen/thumb_reliable/confirm/live.csv")
+    arms = [
+        unique([r for r in live if r["mode"] == mode], lambda r: r["seed"], 768)
+        for mode in ("both", "fastwalk")
+    ]
+    check(len(live) == 1536 and arms[0].keys() == arms[1].keys(), "Drift pairing")
+    check(
+        all(r["writes"] == "1150" and r["closed"] == "1" for r in live),
+        "Drift execution",
+    )
+    numbers = [
+        f"拍 {count(arm.values(), 'frames')} 帧、成功 {count(arm.values(), 'passed')} 场"
+        for arm in arms
+    ]
+    results["reliable"] = (
+        f"各 768 场。零偏叠加线性漂移{numbers[0]}。零偏叠加快速随机游走{numbers[1]}。"
+    )
     return results
 
 

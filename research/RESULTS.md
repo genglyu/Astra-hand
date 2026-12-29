@@ -10,6 +10,8 @@
 
 [拇指尖惯性转笔](pen/THUMB_ATTENTION.md)首批保守规则少看 58.8%，1,536 场与单帧基线逐场成败一致。第二批三选一规则少看 79.8%，相对同批单帧基线挽回 10 场、丢失 2 场。限于指定模拟编码器和已测条件。
 
+[轻量可靠性模型](pen/THUMB_RELIABLE.md)接入织翎 0.2，确认组零偏叠加线性漂移时减少 78.0% 视觉观测，快速随机漂移时只减少 33.2% 且丢失 3 场。两组使用相同的 768 个物理条件。
+
 ## 独立卷簧
 
 [拖动角度看力矩](../reports/elastic/curves.html) · [受力模型](elastic/README.md) · [实物特性与补偿模型](elastic/MODELS.md) · [逐轴强度](elastic/SIZING.md) · [长握与松手](elastic/LIMITS.md) · [开合和持握回放](../reports/elastic/spiral.mp4) · [拇指和中指的逐拍对照](../reports/elastic/path_trace.png) · [无名指和小指的复电对照](../reports/elastic/restore_trace.png)
