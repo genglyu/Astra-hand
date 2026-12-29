@@ -2,7 +2,7 @@
 
 研究一只灵巧手如何在物体属性未知、视线受阻、关节特性变化时，依靠相机和关节反馈自主操作。固定腕 Wave 01 用来检验手内控制，T800 Pro 双手平台用来检验从桌面取物到连续交接的完整过程。
 
-**[研究总览](research/README.md)** · [实验结果与局限](research/RESULTS.md) · [持握与转笔暂停记录](research/PAUSED.md) · [环境与资产](#引擎和资产) · [备份和恢复](BACKUP.md)
+**[分层控制 S0–S3](HAND_STACK.md#分层的含义)** · [研究总览](research/README.md) · [实验结果与局限](research/RESULTS.md) · [持握与转笔暂停记录](research/PAUSED.md) · [环境与资产](#引擎和资产) · [备份和恢复](BACKUP.md)
 
 | 从这里开始 | 相关研究 |
 |---|---|
