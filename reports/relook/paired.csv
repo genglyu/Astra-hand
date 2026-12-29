@@ -1,0 +1,8 @@
+task,setting,n,base_gain,base_loss,base_p,local_gain,local_loss,local_p,always_gain,always_loss,always_p
+sticks,all,128,63,0,2.168404e-19,63,0,2.168404e-19,0,0,1.0
+apple,all,256,41,3,1.618332e-09,27,3,8.430332e-06,1,7,0.0703125
+apple,nominal,128,22,3,0.0001565218,18,2,0.0004024506,0,1,1.0
+apple,shift,128,19,0,3.814697e-06,9,1,0.02148438,1,6,0.125
+ball,all,256,11,1,0.006347656,0,0,1.0,4,2,0.6875
+ball,nominal,128,0,0,1.0,0,0,1.0,0,0,1.0
+ball,shift,128,11,1,0.006347656,0,0,1.0,4,2,0.6875

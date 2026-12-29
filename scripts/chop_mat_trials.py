@@ -72,14 +72,19 @@ def register(b, ref, rgb, R, org, q, nominal):
 
 
 class MatTrial(Trial):
-    def __init__(self):
+    def __init__(self, *, reference_pose=None):
         self.b = b = PaddedBench()
         design = optimize()
         self.steps = [program(b, design, revised=r) for r in (False, True)]
         self.app = b.approach()
         self.camera = Camera(b.visual())
-        with np.load(OUT / "runner.npz") as z:
-            q = z["qpos"][10480]
+        if reference_pose is None:
+            with np.load(OUT / "runner.npz") as z:
+                q = z["qpos"][10480]
+        else:
+            q = np.asarray(reference_pose)
+            if q.shape != (b.m.nq,) or not np.isfinite(q).all():
+                raise ValueError("invalid calibration pose")
         rgb, R, o = self.camera.image(q)
         self.ref = templates(b, rgb[WINDOW], R, o)
         self.nominal = truth(b, q)

@@ -16,7 +16,8 @@ EYE = np.array([0.48, -0.003, 0.080])
 class TopCamera:
     """Simulated measurement process, separate from the policy."""
 
-    def __init__(self, m, seed):
+    def __init__(self, m, seed, *, marks=MARKS, normals=NORM):
+        self.marks, self.normals = marks, normals
         self.m = m
         self.d = mj.MjData(m)
         self.rng = np.random.default_rng(seed)
@@ -26,13 +27,13 @@ class TopCamera:
 
     def capture(self, pose):
         rot = Rotation.from_quat(pose[25:29], scalar_first=True)
-        points = pose[22:25] + rot.apply(MARKS)
+        points = pose[22:25] + rot.apply(self.marks)
         vec = EYE - points
         lens = np.linalg.norm(vec, axis=1)
         uv = -vec[:, 1:] * FOCAL / np.maximum(0.01, vec[:, :1]) + np.array(
             [WIDTH / 2, HEIGHT / 2]
         )
-        ok = (vec[:, 0] > 0.02) & (np.sum(rot.apply(NORM) * vec, axis=1) > 0)
+        ok = (vec[:, 0] > 0.02) & (np.sum(rot.apply(self.normals) * vec, axis=1) > 0)
         ok &= ((uv >= 8) & (uv < [WIDTH - 8, HEIGHT - 8])).all(1)
         self.d.qpos[:] = pose
         mj.mj_fwdPosition(self.m, self.d)

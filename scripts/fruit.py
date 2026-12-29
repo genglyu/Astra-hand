@@ -480,6 +480,42 @@ def play(
     loads, counts, depth, self_depth = loads[:n], counts[:n], depth[:n], self_depth[:n]
     if not np.isfinite(q).all() or any(w.number for w in d.warning):
         raise RuntimeError("Invalid physics state")
+    r, data = assess(kind, m, ctrl, q, v, torque, counts, loads, depth, self_depth)
+    settle, stop = data["settle_steps"], data["stop_steps"]
+    active = slice(settle, stop)
+    if camera_seed is not None:
+        data["camera_px"] = np.array(eye.records)
+        data["camera_ms"] = len(pre) + np.arange(len(eye.records)) * FRAME_MS
+        data["estimated_turns"] = np.array(brake.estimates)
+        r.update(
+            policy="top_camera",
+            camera_seed=int(camera_seed),
+            cycle_gains=brake.gains,
+            visible_both=float((data["camera_px"][:, :, 2] > 0).all(1).mean()),
+        )
+    if grip is not None:
+        r["grip_rad"] = np.asarray(grip).tolist()
+        f = loads[active, 1:].reshape(-1, PERIOD, 5)
+        r["cycles_with_load"] = dict(
+            zip(FINGER_DOF, ((f > 0.1).sum(1) > 10).sum(0).tolist())
+        )
+    if offset is not None:
+        r["offset_rad"] = np.asarray(offset).tolist()
+    if freeze:
+        r.update(
+            frozen_targets=list(freeze), freeze_from_ms=0 if before_grip else len(pre)
+        )
+    from effort import measured
+
+    r["effort"] = measured(data)
+    r["periodic_fingers"] = periodic_digits(ctrl) if stop - settle >= 3 * PERIOD else []
+    return r, data
+
+
+def assess(kind, m, ctrl, q, v, torque, counts, loads, depth, self_depth):
+    """Use the original two-turn judge on any complete fixed-clock trace."""
+    n = len(ctrl)
+    digits = ["hand", "thumb", "index", "middle", "ring", "pinky"]
     settle = len(pre)
     stop = n - 860
     active = slice(settle, stop)
@@ -567,30 +603,4 @@ def play(
         "dt": DT,
         "gravity": m.opt.gravity.copy(),
     }
-    if camera_seed is not None:
-        data["camera_px"] = np.array(eye.records)
-        data["camera_ms"] = len(pre) + np.arange(len(eye.records)) * FRAME_MS
-        data["estimated_turns"] = np.array(brake.estimates)
-        r.update(
-            policy="top_camera",
-            camera_seed=int(camera_seed),
-            cycle_gains=brake.gains,
-            visible_both=float((data["camera_px"][:, :, 2] > 0).all(1).mean()),
-        )
-    if grip is not None:
-        r["grip_rad"] = np.asarray(grip).tolist()
-        f = loads[active, 1:].reshape(-1, PERIOD, 5)
-        r["cycles_with_load"] = dict(
-            zip(FINGER_DOF, ((f > 0.1).sum(1) > 10).sum(0).tolist())
-        )
-    if offset is not None:
-        r["offset_rad"] = np.asarray(offset).tolist()
-    if freeze:
-        r.update(
-            frozen_targets=list(freeze), freeze_from_ms=0 if before_grip else len(pre)
-        )
-    from effort import measured
-
-    r["effort"] = measured(data)
-    r["periodic_fingers"] = periodic_digits(ctrl) if stop - settle >= 3 * PERIOD else []
     return r, data
