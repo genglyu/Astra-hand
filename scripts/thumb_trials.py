@@ -27,6 +27,17 @@ def conditions(seed, group):
     pos = rng.uniform(-1, 1, 3) * 0.10
     angles = rng.uniform(-1, 1, 2) * 0.08
     mass, mu = rng.uniform(-1, 1, 2) * [0.01, 0.01]
+    if isinstance(group, int):
+        # Factorial ablations keep all random draws paired with the original mix.
+        return (
+            flow * (0.20 if group & 1 else 0),
+            pos
+            * bool(group & 2)
+            * np.array([not (group & (16 << axis)) for axis in range(3)]),
+            angles * bool(group & 4),
+            mass if group & 8 else 0,
+            mu if group & 8 else 0,
+        )
     if group not in ("pose", "mix", "position"):
         pos[:] = 0
     if group not in ("pose", "mix", "angle"):
@@ -131,6 +142,15 @@ def trial(
     mj.mj_kinematics(m, d)
     mj.mj_comPos(m, d)
     pivot[-1] = d.xipos[thumb]
+    return score(
+        spec, keep, q, v, pivot, load, depth, u, [m.joint(i).name for i in range(22)]
+    )
+
+
+def score(spec, keep, q, v, pivot, load, depth, u, names):
+    """Independent scoring in palm coordinates, also used on the moving body."""
+    key, group, seed, sub, cut = spec
+    n = len(v)
     axis = hand.axis(q[:, 25:])
     center = q[:, 22:25]
     ends = center[:, None, :] + axis[:, None, :] * np.array([-0.071, 0.071])[:, None]
@@ -150,7 +170,7 @@ def trial(
     radial = np.linalg.norm(radii[: end + 1, :, :2], axis=2).min() * 1000
     offset = np.linalg.norm((center - pivot)[coast, :2], axis=1).max() * 1000
     speed = (np.abs(v[:, :22]) / spin.SPEED).max()
-    bounds = demo.check_commands([m.joint(i).name for i in range(22)], u, q[::sub])
+    bounds = demo.check_commands(names, u, q[::sub])
     safe = speed <= 1 and depth > -0.002 and not bounds
     turn = (
         not len(escaped)

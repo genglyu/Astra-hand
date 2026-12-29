@@ -345,6 +345,26 @@ def summary(pens, rows):
         f"位置伺服带误差的 768 场仿真。试探、校准和调整拨笔后成功 {count(probe.values(), 'passed')} 场，"
         f"拍 {count(probe.values(), 'frames')} 帧。{sum(r['ask'] != '-1' for r in probe.values())} 场由触觉异常触发上层复核。"
     )
+    inspections = unique(
+        read("pen/thumb_inspect/review.csv"),
+        lambda r: (r["group"], r["seed"], r["screen"]),
+        256,
+    )
+    views = [[], []]
+    for (group, seed, screen), row in inspections.items():
+        other = inspections[group, seed, str(1 - int(screen))]
+        check(row["spin"] == other["spin"], "Inspection prefix changed")
+        check(
+            not flag(row["complete"])
+            or all(flag(row[k]) for k in ("spin", "seen", "pinch", "within")),
+            "Inspection acceptance",
+        )
+        views[int(screen)].append(row)
+    clear, blocked = views
+    results["thumb_inspect"] = (
+        f"人形转笔 128 对。无遮挡抬手 {count(clear, 'lift')} 次，遮挡时抬手 {count(blocked, 'lift')} 次。"
+        f"包括末端复核在内，分别通过 {count(clear, 'complete')} 和 {count(blocked, 'complete')} 场。"
+    )
     return results
 
 

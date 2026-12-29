@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_inspect","name":"转笔后转头，视线受阻再抬手","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"先检查双指触觉，头部左眼受遮挡时抬起右手再看。固定腕另学微动和拍摄计划。",
+      "judge":"旋转过程、末端夹持、视野和运动限制分开验收。同一动作配对有无遮挡，另用等时等待检查接触变化。",
+      "limit":"骨盆固定，遮挡仅影响渲染。头手动作由规则选择。末端照片不足以确认转过整圈，未验证硬件。",
+      "links":{"研究报告":"research/pen/THUMB_INSPECT.md","双视角视频":"reports/pen/thumb_inspect/inspect.mp4","连续仿真":"reports/pen/thumb_inspect/review.csv","局部模型":"reports/pen/thumb_inspect/local.csv"}
+    },
+    {
       "id":"thumb_probe","name":"拨笔前试探和校准，触觉异常时求助","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"拇指微动、关节角度和模拟触觉。学习拨笔幅度、回撤和延时。接触异常时请求图像与上层建议。",

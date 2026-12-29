@@ -2,6 +2,8 @@
 
 [研究总览](../README.md) · [实验结果](../RESULTS.md) · [项目首页](../../README.md)
 
+[人形转笔与抬手观察](THUMB_INSPECT.md)比较接稳后转头、抬手与等待的效果，并拆解固定腕混合扰动，测试试探和拍摄选择。[双视角慢放](../../reports/pen/thumb_inspect/inspect.mp4)
+
 [独立复验 · Dex5-S 接落笔与转笔](DEX5S.md)使用另一只手和 60 秒防掉落判据，单独统计。
 
 [拇指尖惯性转笔与接回](THUMB_SPIN.md)记录单圈动作、角速度干预和空气扰动复验。
