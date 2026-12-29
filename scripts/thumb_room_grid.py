@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from thumb_relook_data import pool
-from thumb_room_census import reached
+from thumb_room_census import SUBSTEPS, reached
 from thumb_room_motion import SHIFTS, old
 from thumb_room_rank import library
 from thumb_room_sim import EFFECTS, HANDOFF, STEPS, Start, earlier
@@ -102,9 +102,17 @@ def dataset(folder, stage):
     return verify(load(folder / f"{stage}.npz"), items(folder, stage), library(folder))
 
 
-def collect(folder, stage, n, scratch):
+def collect(folder, stage, n, scratch, through=SUBSTEPS[-1]):
     """Flush small verified chunks so a long run can resume without dropping a start."""
-    pairs = items(folder, stage)
+    partial = through != SUBSTEPS[-1]
+    if partial:
+        if stage != "assessment":
+            raise ValueError("only the assessment census may be in progress")
+        pairs = reached(folder, SUBSTEPS[: SUBSTEPS.index(through) + 1])
+        # The next step's first starts must be allowed to complete the last chunk.
+        pairs = pairs[: len(pairs) // 48 * 48]
+    else:
+        pairs = items(folder, stage)
     bank = library(folder)
     dest = folder / f"{stage}.npz"
     if dest.exists():
@@ -126,6 +134,8 @@ def collect(folder, stage, n, scratch):
                 tmp.replace(path)
             parts.append(verify(load(path), batch, bank))
             print(stage, i + len(batch), len(pairs), flush=True)
+    if partial:
+        return
     data = key(bank)
     for k in parts[0]:
         if k not in data:
@@ -140,6 +150,7 @@ if __name__ == "__main__":
     p.add_argument("stages", nargs="+", choices=STAGES)
     p.add_argument("--jobs", type=int, default=8)
     p.add_argument("--scratch", type=Path)
+    p.add_argument("--through", type=int, choices=SUBSTEPS, default=SUBSTEPS[-1])
     a = p.parse_args()
     for stage in a.stages:
-        collect(a.folder, stage, a.jobs, a.scratch or a.folder / "chunks")
+        collect(a.folder, stage, a.jobs, a.scratch or a.folder / "chunks", a.through)

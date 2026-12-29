@@ -10,6 +10,7 @@ from thumb_relook_actions import BANK
 from thumb_relook_grasp import H
 from thumb_relook_handover import controls
 from thumb_relook_rust import SCALE, integers, limits
+from thumb_room_compact import AT_REPLY
 from thumb_room_live import LIVE, execute, verify
 from thumb_room_motion import LENGTH, ZERO, adjustment, old, path, valid
 from thumb_room_policy import PROFILES, compact, decide, finish
@@ -134,6 +135,12 @@ class Motion(unittest.TestCase):
         with patch.object(source, "visual", return_value=p.x[-21:-17]) as camera:
             for method in LIVE:
                 row, s = execute(c, m, method, -1)
+                if method == "compact":
+                    np.testing.assert_array_equal(
+                        s.snapshot, compact(s.x)[list(AT_REPLY)]
+                    )
+                else:
+                    self.assertIsNone(s.snapshot)
                 prog, finger = s.program, s.finger
                 params = m["coefficients"][prog] if prog else p.old_params
                 h = p.handoff(params)

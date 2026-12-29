@@ -14,11 +14,13 @@ from pathlib import Path
 
 import numpy as np
 from thumb_room_census import SUBSTEPS
+from thumb_room_compact import export
 from thumb_room_evidence import summarize
 from thumb_room_grid import STAGES, dataset, load
 from thumb_room_information import analyze
 from thumb_room_learning import record
 from thumb_room_live import check_all
+from thumb_room_page import payload, render
 from thumb_room_policy import fit
 from thumb_room_rank import select
 from thumb_room_search import GENERATIONS, balanced, evolve, probes
@@ -33,6 +35,7 @@ SOURCE = (
     *(f"starts_{sub}.csv" for sub in SUBSTEPS),
     *(f"{stage}.npz" for stage in STAGES),
     "live.csv",
+    "examples.csv",
     "stress.npz",
 )
 OUTPUT = (
@@ -43,11 +46,16 @@ OUTPUT = (
     "paired.csv",
     "matched.csv",
     "barriers.csv",
+    "resolution.csv",
+    "sensors.csv",
     "rank_ability.csv",
     "feedback.csv",
     "crossed.csv",
     "stress.csv",
     "learning.json",
+    "picker_data.rs",
+    "compact.json",
+    "index.html",
 )
 
 
@@ -124,8 +132,10 @@ def verify(folder, prep_only=False):
         summarize(tmp, tmp)
         analyze(tmp, tmp)
         stress(tmp, tmp)
+        export(tmp, tmp)
         check_all(tmp)
         record(tmp, tmp, verified=True)
+        render(payload(tmp), tmp)
         for name in OUTPUT:
             compare(folder, tmp, name)
         print("identical", len(OUTPUT), "derived files")

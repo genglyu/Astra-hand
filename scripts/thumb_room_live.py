@@ -23,7 +23,8 @@ from thumb_relook_online import Controller, learned
 from thumb_relook_pair import inputs
 from thumb_relook_reflex import LEAD, feedback
 from thumb_relook_rust import SCALE, Port, integers, limits, pack, platform
-from thumb_room_census import camera_check, reached
+from thumb_room_census import SUBSTEPS, camera_check, reached
+from thumb_room_compact import AT_REPLY
 from thumb_room_grid import dataset
 from thumb_room_motion import LENGTH, path, prepare, strike
 from thumb_room_policy import (
@@ -53,6 +54,7 @@ class PracticePort(Port):
         self.output = np.empty_like(proposed)
         self.writes = 0
         self.end = self.x = self.late = None
+        self.snapshot = None
         self.program = self.finger = None
         self.lib = platform()
         revision = 101 + METHODS.index(method)
@@ -78,6 +80,13 @@ class PracticePort(Port):
 
     def __call__(self, t, m, d):
         super().__call__(t, m, d)
+        # A passive copy only. It cannot set a target or bypass any of the
+        # later support checks. The regular 12-input decision still runs at +40.
+        if self.method == "compact" and t >= DECIDE and self.hold and t == self.reply:
+            assert self.photo + 9 <= t
+            self.snapshot = np.r_[
+                self.pad[self.photo : self.photo + 10].mean(0), self.first[:3]
+            ]
         if self.x is not None and self.finger is None and t == self.launch - LEAD:
             self.late = feedback(self.encoder[: t + 1], self.pad[: t + 1], t)
             self.finger = finish(self.study, self.program, self.x, self.late)
@@ -184,14 +193,21 @@ def run(job):
     assert camera_check() == camera
     m = frozen(folder)
     row, s = execute(c, m, method, delta)
+    if method == "compact":
+        np.testing.assert_array_equal(s.snapshot, compact(s.x)[list(AT_REPLY)])
+    row.update(
+        snapshot_ms=s.reply if s.snapshot is not None else "",
+        snapshot_sha256=digest(s.snapshot),
+    )
     q = path(c[4], parameters(m, s.program, s.x), s.finger)
     np.testing.assert_array_equal(s.output[: s.writes], integers(q[: s.writes]) / SCALE)
     return row | {"policy_sha256": model_id} | evidence(method, s.x, s.late)
 
 
-def plan(folder):
+def plan(folder, through=SUBSTEPS[-1]):
     """Schedule only from the census. Do not open the branch or score tables."""
-    for c, _ in reached(folder):
+    subs = SUBSTEPS[: SUBSTEPS.index(through) + 1]
+    for c, _ in reached(folder, subs):
         for name in LIVE:
             for d in STEPS:
                 yield folder, c, name, d
@@ -249,6 +265,11 @@ def verify(job, expected, row, x=None, late=None):
         take = compact if method == "compact" else np.asarray
         np.testing.assert_array_equal(take(x), take(early))
     if folder is not None:
+        if method == "compact":
+            assert int(row["snapshot_ms"]) == int(prior["reply"]) == launch - 220
+            assert row["snapshot_sha256"] == digest(compact(early)[list(AT_REPLY)])
+        else:
+            assert not row["snapshot_ms"] and not row["snapshot_sha256"]
         ref = evidence(method, early, signal if row["late"] else None)
         assert all(row[k] == v for k, v in ref.items())
     if transition[0]:
@@ -275,8 +296,8 @@ def check_all(folder):
     print("matched", len(results))
 
 
-def collect(folder, n):
-    table = list(plan(folder))
+def collect(folder, n, through):
+    table = list(plan(folder, through))
     path_out = folder / "live.csv"
     done = rows(folder, path_out.name) if path_out.exists() else []
     for i, row in enumerate(done):
@@ -304,12 +325,21 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=5)
     p.add_argument("--run", action="store_true")
     p.add_argument(
+        "--through",
+        type=int,
+        choices=SUBSTEPS,
+        default=SUBSTEPS[-1],
+        help="capture a complete prefix of substeps while the later census runs",
+    )
+    p.add_argument(
         "--capture-only",
         action="store_true",
         help="record live evidence independently, verify later with the completed grid",
     )
     a = p.parse_args()
+    if a.through != SUBSTEPS[-1] and not a.capture_only:
+        p.error("partial captures are not a verification")
     if a.run or a.capture_only:
-        collect(a.folder, a.jobs)
+        collect(a.folder, a.jobs, a.through)
     if not a.capture_only:
         check_all(a.folder)

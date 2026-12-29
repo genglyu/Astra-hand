@@ -10,7 +10,7 @@ import thumb_relook_online as source
 import thumb_trials
 from thumb_pause_data import write_csv
 from thumb_room_evidence import breakdown, classify, effect
-from thumb_room_information import auc, barriers
+from thumb_room_information import auc, barriers, resolution
 from thumb_room_learning import FRAMEWORK, finding, record
 from thumb_room_live import evidence, execute
 from thumb_room_policy import choices
@@ -20,6 +20,31 @@ from thumb_room_test import fixture
 
 
 class Evidence(unittest.TestCase):
+    def test_changing_solution_is_not_identical_reference(self):
+        # One shared start, only the dynamic branch looks stable. Programs
+        # 2 and 3 name the same motion. Program 4 is vetoed in the last group.
+        d = {
+            "sub": np.array([1, 2, 4, 4]),
+            "seed": np.array([9, 9, 9, 10]),
+            "params": np.array([[1], [2], [2], [3]]),
+            "grid": np.zeros((4, 5, 7, 3, 1)),
+            "hand": np.ones((4, 5, 2)),
+        }
+        d["grid"][:, 0] = 1
+        d["grid"][:2, 1, 0] = 1
+        d["grid"][2, 2:4, 0] = 1
+        d["hand"][2, 4, 0] = 0
+        results = list(resolution(d))
+        self.assertEqual(results[0]["same_solution"], 1)
+        all_steps = results[-1]
+        self.assertEqual(all_steps["matched"], 1)
+        self.assertEqual(all_steps["any_reached"], 2)
+        self.assertEqual(all_steps["menu"], 21)
+        self.assertEqual(all_steps["solvable_each"], 1)
+        self.assertEqual(all_steps["same_solution"], 0)
+        self.assertEqual(all_steps["commands_all_launched"], 14)
+        self.assertEqual(all_steps["commands_changed_outcome"], 2)
+
     def test_review_checks_every_offset(self):
         base = [
             {

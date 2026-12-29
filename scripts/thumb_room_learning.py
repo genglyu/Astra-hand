@@ -109,6 +109,7 @@ def audit(folder, store, *, verified=False):
                 "room_live",
                 "room_policy",
                 "room_motion",
+                "room_compact",
                 "relook_rust",
                 "relook_online",
                 "relook_actions",
