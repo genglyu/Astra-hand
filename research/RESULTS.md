@@ -4,6 +4,8 @@
 
 各条研究都在 Moying5090 上运行。运动试验采用正常重力。每一行有各自的手部配置、控制器和统计分母。探测动作可以在场内更新估计，独立评估时固定权重。按实验重复计数，不能把同一只手的不同轴、同一支笔的多次重试或不同版本试验累加成独立样本。
 
+跨任务比较见[接触技能与证据对照](weftlark/README.md)。接落笔循环手型、拇指尖惯性转笔与单帧接笔另见[转笔专题](pen/README.md)，均有独立起点和判据。
+
 ## 独立卷簧
 
 [拖动角度看力矩](../reports/elastic/curves.html) · [受力模型](elastic/README.md) · [实物特性与补偿模型](elastic/MODELS.md) · [逐轴强度](elastic/SIZING.md) · [长握与松手](elastic/LIMITS.md) · [开合和持握回放](../reports/elastic/spiral.mp4) · [拇指和中指的逐拍对照](../reports/elastic/path_trace.png) · [无名指和小指的复电对照](../reports/elastic/restore_trace.png)

@@ -2,7 +2,7 @@
 
 2026-12-29 · Moying5090 · 已暂停
 
-[项目入口](../README.md) · [分专题结果](RESULTS.md) · [原始断点清单](PAUSED.md) · [备份范围](../BACKUP.md) · [织翎体系设计](https://github.com/genglyu/weftlark/blob/main/docs/architecture.zh-CN.md)
+[项目入口](../README.md) · [分专题结果](RESULTS.md) · [原始断点清单](PAUSED.md) · [备份范围](../BACKUP.md) · [织翎视角与统一验收对照](weftlark/README.md) · [织翎体系设计](https://github.com/genglyu/weftlark-framework/blob/main/docs/architecture.zh-CN.md)
 
 **当前结论**　专项控制器在正常重力的 MuJoCo 仿真中，能从桌面取物、尝试操作并在部分失败后自行恢复。最值得保留的差别是物理上完成了什么、机器人凭观测能确认什么、换条件后还能复现什么。跨任务通用策略、任意可达位置取物和真机表现都还没有验证。
 
@@ -33,6 +33,8 @@
 | 筷子与近景手法 | 保留[从桌上取筷至夹放](../CHOPSTICKS.md)、[换牌和滚币](../TRICKS.md)、[弹性牌、升牌与杯球](../MAGIC.md) | 明确每段有无预握、已知几何和固定时序。0.20 mm 分段牌只近似纵向弯曲，[摩擦测量](../FRICTION.md)仍是方案 |
 
 ## 与织翎的交界
+
+**后续只读整理**　[研究图谱](../reports/weftlark/index.html)收录本页及后续的 [Dex5-S 复验](pen/DEX5S.md)、[拇指尖惯性转笔](pen/THUMB_SPIN.md)和[单帧反馈](pen/THUMB_ONCE.md)。[核对入口](weftlark/README.md)可检查 192 场桌面转笔和 32 场硬币连续交接。保留原批次状态，尚未产生织翎执行记录。
 
 织翎负责跨平台的体系设计。这里保留具体手型、标定、任务控制器、仿真与证据。旧文档中的 S0–S3 是当时的职责简称，便于读懂历史代码。设备的语言、时钟和可用信号由平台实际能力决定。
 

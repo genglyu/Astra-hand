@@ -1,0 +1,177 @@
+{
+  "skills": {
+    "locate": ["定位与复核", "物体在哪里？", "保留相机、坐标系、曝光和到达时间、标定版本与遮挡。预测要标明距上次实测多久。证据不足时换视角或拒判。"],
+    "acquire": ["建立接触", "怎样从当前支撑转到手里？", "先核对桌沿、插入空间和可用手指。试提后观察物体是否随手移动，未通过时保留原支撑或重新定位。"],
+    "probe": ["试探与辨识", "哪些物性会改变动作？", "只在获准的动作幅度内试探。比较指令、关节响应与物体运动，保留不确定性，重抓后重建当前握姿。"],
+    "hold": ["持稳与减夹", "当前谁在承重？", "联合检查滑移、姿态、关节余量和保持时间。减小出力后重新核实支撑，分开记录机械功和持握代价。"],
+    "transfer": ["换握与交接", "原支撑何时可以撤掉？", "先建立替代支撑，再撤原支撑，最后独立确认接收姿态满足下一段要求。双手的控制权分别管理。"],
+    "turn": ["手内重排", "怎样改变物体相对手的姿态？", "指定允许的支撑变化、转轴、方向和腕部约束。累计净转角，单独核对是否借腕、过冲或掉落。"],
+    "flight": ["释放与接回", "何时必须利用惯性？", "显式标记允许失去接触的窗口。提前选择拦截动作，接触后继续测稳定性。漏接进入该任务允许的恢复路径。"],
+    "tool": ["工具与环境", "外部对象是否按目标变化？", "把桌沿、牌面、筷尖或杯口纳入任务模型。工具握稳后，还要核对被操作物、相对位移或呈现结果。"],
+    "recover": ["异常与恢复", "还可以继续吗？", "区分可等待、可重试和必须退出。保留剩余时限、尝试次数和历史违规。重试不能擦除先前失败。"],
+    "verify": ["终止与验收", "凭什么宣布完成？", "分开检查目标、末端约束、全程条件和退出证据。记录误放行、漏确认和未知，缺少独立证据时不补判。"]
+  },
+  "studies": [
+    {
+      "id":"desk","name":"桌面取笔、交接与五圈停稳","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
+      "skills":["locate","acquire","transfer","probe","turn","recover","verify"],
+      "input":"全桌随机起点，同外观反配重笔。相机和关节历史用于取笔、换手与试探。转笔段固定接收腕。",
+      "judge":"60 秒内至多 5 次拨回、3 次取笔和 3 次转笔。连续五圈、停稳、整场合规，再对照传感结束许可。",
+      "limit":"重取也消耗同一组三次机会时，有效确认从 136 降至 122。失败、不可达和未开转都留在分母内。",
+      "links":{"整桌协议":"research/pen/SWEEP.md","桌角拨回":"research/pen/CORNERS.md","腕部约束":"research/pen/WRIST.md","逐场报告":"reports/pen/index.html","原表":"reports/pen/episodes.csv"}
+    },
+    {
+      "id":"coin","name":"硬币从桌面到三次交接","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
+      "skills":["locate","acquire","hold","transfer","recover","verify"],
+      "input":"从桌沿提币，双腕图像和关节读数指导右交左、交回右、第三次交接。需要两手可用且共享工作空间。",
+      "judge":"逐段保留此前全部判据。发出松手指令、通过交接、具备下一次起姿、完成整链分别计数。",
+      "limit":"同一批 32 个新初态，常规和低抓力各 16。接续时要检查币面法向，已有轨迹对积分步长敏感。",
+      "links":{"连续交接":"research/skills/README.md","双手坐标":"DUAL.md","逐场记录":"reports/skills/cycles_brake_fusion_oriented.jsonl","连续回放":"reports/skills/continuation.mp4"}
+    },
+    {
+      "id":"entry","name":"散牌与硬币的桌沿试提","type":"仿真评估","platform":"T800 Pro · 右手",
+      "skills":["locate","acquire","hold","transfer","verify"],
+      "input":"单件平放。识别轮廓后推到可从下方伸指的直桌沿，换向夹取，再试提。",
+      "judge":"物体与桌面分离且双指保持目标夹姿。交接或换牌要另验下一段起姿。",
+      "limit":"只覆盖普通摩擦的初始组。双牌分离、软牌弯曲和无桌沿起手仍需各自验证。",
+      "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
+    },
+    {
+      "id":"once","name":"转笔中只看一帧","type":"仿真评估","platform":"Wave 01 · 固定腕",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"笔预置于拇指尖。350 ms 拍一张俯视 RGB，假设延迟 10 ms。按像素重心选择优化接法或延后 4 ms 接笔。",
+      "judge":"沿用拇指尖单圈的四项物理要求。配对比较原开环、重搜固定接法、单帧、错配图像，单列每种步长。",
+      "limit":"重心向下偏 1 像素，强气流组降到 47/128。质量摩擦组的主要收益来自重新调参。单帧不能直接给出角速度。",
+      "links":{"单帧研究":"research/pen/THUMB_ONCE.md","逐场结果":"reports/pen/thumb_once/trials.csv","对照回放":"reports/pen/thumb_once/replay.mp4","图像决策":"scripts/thumb_once.py"}
+    },
+    {
+      "id":"inertia","name":"拇指尖拨动、惯性旋转与接回","type":"仿真评估","platform":"Wave 01 · 固定腕",
+      "skills":["turn","flight","hold","verify"],
+      "input":"起始笔在拇指尖。技能按时序给出 22 轴目标，底层位置伺服运行。拇指允许间歇支撑。",
+      "judge":"两端绕拇指远节一圈，180–400 ms 排除其他指持续拨动，末 500 ms 共同夹持与姿态合格，全程符合模型限制。",
+      "limit":"仅对笔清除垂直于长轴的角速度做机制对照。没有验证从书写握姿绕拇指背，也未解决自动摆笔。",
+      "links":{"实验与干预":"research/pen/THUMB_SPIN.md","逐场结果":"reports/pen/thumb_spin/trials.csv","干预回放":"reports/pen/thumb_spin/replay.mp4"}
+    },
+    {
+      "id":"dex","name":"接落笔与循环手型","type":"仿真评估","platform":"Unitree Dex5-S · 固定腕",
+      "skills":["acquire","turn","hold","verify"],
+      "input":"开场读取带噪笔位姿选相位，随后循环八组手型。控制周期 20 ms，物理步长 5 ms。",
+      "judge":"60 秒内接触过笔、未触地并累计至少十个有效圈。另在接住后的片段比较手型切换时的速度干预。",
+      "limit":"不要求最后停稳。12 场诊断中切换前清零线速度和角速度仍能推进，不能证明每帧静稳定。与拇指尖实验干预方式不同。",
+      "links":{"复验与支撑诊断":"research/pen/DEX5S.md","逐场结果":"reports/pen/dex5s.csv","慢放对照":"reports/pen/dex5s_hold/slow.mp4"}
+    },
+    {
+      "id":"adapt","name":"陌生配重的辨识与连续转笔","type":"仿真评估","platform":"Wave 01 · 固定腕",
+      "skills":["locate","probe","hold","turn","verify"],
+      "input":"预置在无名指与小指之间。相同合指命令下，用单目图像、关节角与指令历史估计偏重和握位。",
+      "judge":"同时核对估计方向、五圈停稳、失手和跨轮保持。一次放笔的三轮相关，只计一个起点。",
+      "result":"首轮动作兼作探测。80 ms 初估，换握和第一圈后再更新。即使第一轮通过仍执行后两轮。",
+      "limit":"物性估计服务于选动作，不能作精密测量。预夹持长演示、独立放笔和整桌起手分开报告。",
+      "links":{"三轮自适应":"PEN_ADAPT.md","物性辨识":"PEN_SENSING.md","长演示":"SPIN.md","固定腕复现":"PEN_RUN.md","端侧策略":"deploy/pen_edge/README.md"}
+    },
+    {
+      "id":"toss","name":"固定腕连续低抛与回位","type":"仿真评估","platform":"Wave 01 · 固定腕",
+      "skills":["locate","flight","hold","verify"],
+      "input":"掌心朝上先承重，随后反复低抛同一支自由笔。用图像和关节角调整承接。",
+      "judge":"每抛既要有飞行过程，也要接稳并回到下一抛所需位置。以独立放笔次数计分。",
+      "result":"在 160 和 320 ms 更新承接，连续五抛都回位从 180/240 提至 225/240。配对挽回 50，也退步 5。",
+      "limit":"飞行中允许失去接触。不能将持握任务的连续支撑要求直接套用。",
+      "links":{"抛接与回位":"PEN_THROW.md","再检验":"scripts/toss_recheck.py"}
+    },
+    {
+      "id":"effort","name":"苹果与球的手内旋转和选指","type":"仿真评估","platform":"Wave 01 · 固定腕",
+      "skills":["hold","turn","verify"],
+      "input":"物体预放。运行时固定动作加关节伺服，搜索时允许五指自由分工。",
+      "judge":"先核对旋转和持稳，再在共同成功的配对上比较正机械功、活动手指和多余运动。",
+      "result":"加动作成本后，苹果和球的正机械功均值分别下降 19.4% 和 43.3%。两者选出的周期用指不同。",
+      "limit":"未参与周期动作的手指仍可能支撑或避让。正机械功不能直接推算电池消耗。",
+      "links":{"代价与选指":"EFFORT.md","手内操作":"IN_HAND.md"}
+    },
+    {
+      "id":"spring","name":"独立卷簧、持握与复电","type":"仿真评估","platform":"Wave 01 · 机构变体",
+      "skills":["probe","hold","recover","verify"],
+      "input":"各轴分别标定。在线用命令、编码器与历史补偿，比较同一负载下原手轻握和逐轴配置。",
+      "judge":"区分仍握住、姿态达标和重新张开。比较稳定段出力、全程积分和正机械功，复电另外核对指间接触。",
+      "limit":"机构各轴独立，共握物仍会传力。改动机构需要重新声明能力、标定和复验。掉电仿真不能证明样机安全。",
+      "links":{"机构原理":"SPRING.md","逐轴配置":"research/elastic/SIZING.md","标定与滞回":"research/elastic/MODELS.md","失电边界":"research/elastic/LIMITS.md","转笔迁移":"research/SPIRAL_SPIN.md","原表":"reports/elastic/sizing.csv"}
+    },
+    {
+      "id":"relief","name":"辨认过夹并减小夹持","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
+      "skills":["probe","hold","recover","verify"],
+      "input":"用空载张手估计滞后，比较无名指和小指的指令与关节响应。只在条件触发时有界减夹。",
+      "judge":"既看物理通过，也看合规且获结束许可的场数。仿真接触力不进入减夹分支。",
+      "limit":"确认数的配对区间包含零。该组与全桌随机批次的分布不同，不能合并。",
+      "links":{"独立复验":"research/pen/RELIEF.md","执行器响应":"research/pen/RESPONSE.md","关节试探":"research/pen/PROBE.md","原表":"reports/pen/episodes.csv"}
+    },
+    {
+      "id":"delay","name":"关键帧迟到时保持还是启动","type":"仿真评估","platform":"T800 Pro · 双 Wave 01",
+      "skills":["locate","probe","hold","recover","verify"],
+      "input":"初握第三帧延迟 31 ms。比较准时、迟到立即行动、保持 40 ms 后用新曝光启动。",
+      "judge":"保持期间整机继续运行，等待计入时限。以最终有效确认计数，另看首轮与掉落。",
+      "limit":"限已持稳的初握阶段。飞行中的笔不会等待相机。额外曝光不等同于向上层请求建议。",
+      "links":{"独立复验":"research/pen/HOLD.md","闭环时序":"research/pen/LATE.md","逐场结果":"reports/pen/hold_independent.csv"}
+    },
+    {
+      "id":"vision","name":"单目遮挡、短时预测与拒判","type":"旁路回放","platform":"固定腕 · 已存观测",
+      "skills":["locate","probe","recover","verify"],
+      "input":"保留色环、曝光年龄、关节响应和控制器的物性估计。比较直接报告与两路同向才报告。",
+      "judge":"同时统计曾报错、始终拒报和掩蔽后的覆盖率。补报必须引用后续的新曝光。",
+      "limit":"旁路只改读数。二维外推不提供独立深度，也不能据此给新的电机指令记成功。",
+      "links":{"视觉预测":"research/vision/README.md","记忆边界":"research/vision/MEMORY.md","补报试验":"research/vision/RECOVERY.md","交接偏心":"research/vision/DESK.md","统计源":"reports/vision/long_gap.json"}
+    },
+    {
+      "id":"wrist","name":"腕部视野与近场复核","type":"仿真评估","platform":"T800 Pro · 右腕相机",
+      "skills":["locate","acquire","hold","verify"],
+      "input":"头部视线移开时，比较移动腕部光心和改变手指姿态。保留机位与遮挡条件。",
+      "judge":"分开核对看见币缘、稳定亮币和整段动作合规。机位变化要更新坐标与标定。",
+      "result":"32 组扰动中，低位相机与原机位加两指微调各 26 次稳定亮币，各 22 次满足全部要求。",
+      "limit":"可见性只解决一部分状态估计。腕部复核工具可读照片，当前结果来自仿真。",
+      "links":{"腕部相机":"WRIST.md","整机配置":"T800.md","照片复核":"REVIEW.md","传感器":"SENSORS.md","视觉闭环":"VISION.md"}
+    },
+    {
+      "id":"chop","name":"从桌面取筷、换握到夹放","type":"动作演示","platform":"T800 Pro · 右手与工具",
+      "skills":["locate","acquire","hold","transfer","flight","tool","verify"],
+      "input":"两筷分置桌内。先定位、滚开和临时捏起，再借桌沿换到常用握姿。",
+      "judge":"筷子和被夹物分层检查。两筷接回、有效开合、方块被夹起并放到指定位置各有独立条件。",
+      "result":"展示轨迹中两筷同时脱手 65 ms 后接回，再转腕夹取。桌面在换握时提供临时支撑。",
+      "limit":"已知几何下的分段动作。不能从一条轨迹推定随机位置夹取率。",
+      "links":{"完整任务":"CHOPSTICKS.md"}
+    },
+    {
+      "id":"magic","name":"换牌、滚币、假交接与杯球","type":"动作演示","platform":"固定腕或 T800 Pro · 分场景",
+      "skills":["locate","hold","transfer","turn","tool","verify"],
+      "input":"按场景声明预夹持、薄牌模型、可用视角与固定时序。分别追踪哪只手实际持有物体和观众看到什么。",
+      "judge":"真交接要转移支撑，假交接要保留原持有方。升牌或杯球还要检查道具位置、可见性和意外接触。",
+      "result":"同样的合指与松指可以服务相反目标。应由任务规定最终持有方，不能只按动作外观验收。",
+      "limit":"部分演示有预摆或固定脚本。薄牌接触近似和摩擦假设仍需实测。",
+      "links":{"近景操作":"MAGIC.md","换牌与滚币":"TRICKS.md","双手平台":"DUAL.md"}
+    },
+    {
+      "id":"timing","name":"主机时序、编码器与制动","type":"计时与回放","platform":"Moying5090 · 已存输入",
+      "skills":["locate","hold","recover","verify"],
+      "input":"比较曝光、观测可用与动作计算的先后。另用带噪角度估速检查超限。",
+      "judge":"按时到达、仍可使用和改变已发动作要分别核对。关节速度超限与笔是否停稳分别记账。",
+      "result":"主机并发计时 5,160 帧中 272 帧迟到，44 帧最终未使用。另一次制动影子试验仍漏掉 1/18 段超限。",
+      "limit":"主机计时不能给出真机端到端时限。影子判定没有接管原控制器。",
+      "links":{"主机时序":"research/TIMING.md","制动估速":"research/ENCODER.md","端侧回放":"deploy/hand_edge/README.md"}
+    },
+    {
+      "id":"friction","name":"纸牌摩擦的独立测量设计","type":"待验证","platform":"台架方案 · 未实测",
+      "skills":["probe","hold","tool","verify"],
+      "input":"拟用斜板测起滑，再双指对捏检查哪层先滑。缺力矩回读时考虑独立拉力计。",
+      "judge":"分别记录指牌、牌间接触和起滑参考，核对材料状态、法向载荷和重复性。",
+      "result":"已有模拟信号与仿真录像，真实材料的摩擦系数仍未知。",
+      "limit":"不能把软件测试设定值当作台架标定。",
+      "links":{"测量方案":"FRICTION.md"}
+    },
+    {
+      "id":"reflex","name":"无触觉通用局部反馈","type":"待验证","platform":"Wave 01 · 22 轴接口原型",
+      "skills":["acquire","hold","transfer","recover","verify"],
+      "input":"近期关节与已发指令历史、局部参考、允许修正范围和接触意图。输出有界修正候选与风险估计。",
+      "judge":"拟冻结同一版本跨取笔、夹牌、交接复测，独立保留各任务验收条件。",
+      "result":"43,820 个参数描述网络结构。已有接口和测试，尚未训练通用权重。",
+      "limit":"跟踪误差不能唯一识别接触和滑移。不能为这个原型记入任何专项控制器成绩。",
+      "links":{"局部反馈原型":"research/s0/README.md","历史分层":"HAND_STACK.md","时间窗口":"research/control/README.md","原型测试":"research/control/test_window.py"}
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+"""Read frozen domain evidence. No controller, simulator or online protocol imports."""
+
+import argparse
+import csv
+import json
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+REPORTS = ROOT / "reports"
+PAGE = REPORTS / "weftlark/index.html"
+DESK = "pen/episodes.csv"
+COIN = "skills/cycles_brake_fusion_oriented.jsonl"
+
+
+def check(test, why):
+    if not test:
+        raise ValueError(why)
+
+
+def read(name):
+    with (REPORTS / name).open(encoding="utf-8", newline="") as f:
+        if name.endswith(".jsonl"):
+            return [json.loads(line) for line in f]
+        return list(csv.DictReader(f))
+
+
+def flag(v):
+    check(type(v) is bool or v in ("0", "1", "True", "False"), f"Invalid flag {v!r}")
+    return v in (True, "1", "True")
+
+
+def count(rows, field):
+    return sum(flag(r[field]) for r in rows)
+
+
+def unique(rows, key, size):
+    data = {key(r): r for r in rows}
+    check(len(data) == len(rows) == size, f"Expected {size} distinct records")
+    return data
+
+
+def opposite(rows, pairs):
+    data = unique(rows, lambda r: (r["group"], r["pair"], r["sign"]), 2 * pairs)
+    check(
+        all((g, p, str(-int(s))) in data and s in ("-1", "1") for g, p, s in data),
+        "Unpaired loads",
+    )
+    return data
+
+
+def pen_record(r):
+    success, stop, confirmed = map(
+        flag, (r["success"], r["sensor_stop"], r["confirmed"])
+    )
+    check(confirmed == (success and stop), f"Bad confirmation in episode {r['id']}")
+    check(
+        not success or flag(r["full_safe"]),
+        "A violation cannot be cleared by a later turn",
+    )
+    return {
+        "case": "desk/" + r["id"],
+        "file": "reports/" + DESK,
+        "subset": r["run"],
+        "id": r["id"],
+        "online": stop,
+        "physical": success,
+        "matched": confirmed,
+        "original": {
+            k: r[k]
+            for k in (
+                "group",
+                "pair",
+                "sign",
+                "turn_pass",
+                "spin_attempts",
+                "first_violation_ms",
+                "first_violation_stage",
+                "violations",
+                "full_safe",
+                "success",
+                "sensor_stop",
+                "confirmed",
+            )
+        },
+    }
+
+
+def coin_record(r):
+    score = r["score"]
+    stages = [
+        r["pickup_passed"],
+        r["handoff_passed"],
+        r["third"]["start_passed"],
+        score["passed"],
+    ]
+    check(
+        all(type(v) is bool for v in stages) and stages == sorted(stages, reverse=True),
+        "Inconsistent cumulative stages",
+    )
+    passing = stages[-1]
+    stop = r["outcome"] == "confirmed"
+    return {
+        "case": "coin/" + r["id"],
+        "file": "reports/" + COIN,
+        "subset": "cycles_brake_fusion_oriented",
+        "id": r["id"],
+        "online": stop,
+        "physical": passing,
+        "matched": stop and passing,
+        "original": {
+            "pickup_passed": stages[0],
+            "handoff_passed": stages[1],
+            "third.start_passed": stages[2],
+            "score.passed": passing,
+            "outcome": r["outcome"],
+            "score.failures": score["failures"],
+        },
+    }
+
+
+def records(pens):
+    desk = [r for r in pens if r["run"] == "sweep/sensor"]
+    opposite(desk, 96)
+    coins = read(COIN)
+    unique(coins, lambda r: r["id"], 32)
+    unique(desk, lambda r: r["id"], 192)
+    for r in [*map(pen_record, desk), *map(coin_record, coins)]:
+        # These are domain observations only. Never invent events from a summary.
+        yield {
+            "world": "simulation",
+            "use": "offline_analysis",
+            "weftlark_outcome": "unknown",
+            **r,
+        }
+
+
+def summary(pens, rows):
+    desk = [r for r in rows if r["case"].startswith("desk/")]
+    coins = [r for r in rows if r["case"].startswith("coin/")]
+    split = Counter((r["physical"], r["online"]) for r in desk)
+    both, miss, false, neither = (
+        split[k] for k in [(True, True), (True, False), (False, True), (False, False)]
+    )
+    check((both, miss, false, neither) == (136, 16, 11, 29), "Desk baseline changed")
+    pickup, first, ready = [
+        sum(r["original"][k] for r in coins)
+        for k in ("pickup_passed", "handoff_passed", "third.start_passed")
+    ]
+    results = {
+        "desk": f"192 场中 {both + miss} 场物理通过，{both} 场同时获许可。漏确认 {miss}，误放行 {false}，两项都未通过 {neither}。",
+        "coin": f"32 场中，提起 {pickup}，首次交接合格 {first}，具备第三段起姿 {ready}，整链通过 {count(coins, 'physical')}。在线报完成 {count(coins, 'online')} 次。",
+    }
+
+    entries = read("skills/auto.jsonl")
+    kinds = Counter(r["sample"]["kind"] for r in entries if flag(r["score"]["passed"]))
+    results["entry"] = (
+        f"首组 {len(entries)} 场中，单牌通过 {kinds['card']} 场，硬币通过 {kinds['coin']} 场。"
+    )
+
+    def compare(data, names, pairs):
+        groups = [opposite([r for r in data if r["run"] == n], pairs) for n in names]
+        check(
+            all(g.keys() == groups[0].keys() for g in groups),
+            "Conditions differ across arms",
+        )
+        return [
+            " / ".join(str(count(g.values(), f)) for g in groups)
+            for f in ("success", "confirmed")
+        ]
+
+    physical, matched = compare(pens, ["relief/adaptive", "relief/relieve"], 80)
+    results["relief"] = (
+        f"原策略与减夹各 160 场。物理通过 {physical}，有效确认 {matched}。"
+    )
+    physical, matched = compare(
+        read("pen/hold_independent.csv"), ["ontime", "late", "hold"], 12
+    )
+    results["delay"] = (
+        f"准时、立即、保持各 24 场。物理通过 {physical}，有效确认 {matched}。"
+    )
+
+    vision = json.loads((REPORTS / "vision/long_gap.json").read_text())["long_gap"]
+    a, b = (vision["continuous_sign"][k] for k in ("direct", "agreement"))
+    results["vision"] = (
+        f"{vision['placements']} 场中曾错向由 {a['ever_wrong']} 减至 {b['ever_wrong']}，始终不报由 {a['silent']} 增至 {b['silent']}。"
+    )
+
+    fitted, stock = [
+        unique(
+            [
+                r
+                for r in read("elastic/sizing.csv")
+                if r["phase"] == "verify" and r["policy"] == policy
+            ],
+            lambda r: (r["seed"], r["initial_sha256"]),
+            64,
+        )
+        for policy in ("fitted", "stock")
+    ]
+    check(
+        fitted.keys() == stock.keys()
+        and all(count(t.values(), "aligned") == 64 for t in (fitted, stock)),
+        "Changed spring pairs",
+    )
+    column = "static_cost_Nm2"
+    gain = statistics.median(
+        1 - float(fitted[i][column]) / float(stock[i][column]) for i in fitted
+    )
+    work = [
+        statistics.median(float(r["active_work_J"]) for r in arm.values())
+        for arm in [stock, fitted]
+    ]
+    results["spring"] = (
+        f"64 对圆柱持握，稳定段力矩平方和降幅中位数 {gain:.1%}。正机械功中位数从 {work[0]:.2f} 增至 {work[1]:.2f} J。"
+    )
+
+    dex = [r for r in read("pen/dex5s.csv") if r["suite"] == "new"]
+    unique(dex, lambda r: r["seed"], 1024)
+    rates = " / ".join(
+        str(count(dex, k + "_pass")) for k in ["base", "thick", "adjusted"]
+    )
+    results["dex"] = (
+        f"扩展组 1,024 个起点。原笔、加粗笔、加粗笔适配的通过数依次为 {rates}。"
+    )
+
+    cuts = [
+        r
+        for r in read("pen/thumb_spin/trials.csv")
+        if r["policy"] == "refined" and r["group"] == "still"
+    ]
+    check(
+        Counter((r["substeps"], r["cut_ms"]) for r in cuts)
+        == Counter(
+            (s, t) for s in ("1", "2", "4") for t in ("-1", "190", "260", "330")
+        ),
+        "Missing intervention",
+    )
+    normal = count([r for r in cuts if r["cut_ms"] == "-1"], "passed")
+    results["inertia"] = (
+        f"静止空气下三种步长通过 {normal}/3。三个时刻清除横向角速度后通过 {count(cuts, 'passed') - normal}/9。"
+    )
+
+    wind = [
+        r
+        for r in read("pen/thumb_once/trials.csv")
+        if r["group"] == "draft" and r["substeps"] == "1"
+    ]
+    arms = [
+        unique([r for r in wind if r["policy"] == k], lambda r: r["seed"], 128)
+        for k in ("A", "fixed", "C", "shuffled")
+    ]
+    check(all(g.keys() == arms[0].keys() for g in arms), "Mismatched wind cases")
+    check(
+        all(r["frames"] == "1" and r["source_seed"] == i for i, r in arms[2].items()),
+        "C needs one matched exposure",
+    )
+    rates = " / ".join(str(count(g.values(), "passed")) for g in arms)
+    results["once"] = (
+        f"较强气流、1 ms 步长，每组 128 场。原开环、重搜固定、单帧、错配图像分别通过 {rates}。"
+    )
+    return results
+
+
+def catalog():
+    data = json.loads((HERE / "catalog.json").read_text())
+    pens = read(DESK)
+    archive = list(records(pens))
+    facts = summary(pens, archive)
+    skills = data["skills"]
+    studies = data["studies"]
+    unique(studies, lambda r: r["id"], len(studies))
+    used = set()
+    for r in studies:
+        check(len(set(r["skills"])) == len(r["skills"]) and r["skills"], r["id"])
+        used.update(r["skills"])
+        for path in r["links"].values():
+            p = (ROOT / path).resolve()
+            check(p.is_relative_to(ROOT) and p.is_file(), path)
+        if r["id"] in facts:
+            check("result" not in r, r["id"])
+            r["result"] = facts.pop(r["id"])
+            r["computed"] = True
+        check(r["result"] and r["links"], r["id"])
+    check(used == skills.keys() and not facts, "Unmapped skills or evidence")
+    data["archive"] = archive
+    return data
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    opts = p.add_mutually_exclusive_group()
+    opts.add_argument(
+        "--write", action="store_true", help="Rebuild only the HTML index"
+    )
+    opts.add_argument(
+        "--records",
+        action="store_true",
+        help="Print historical desk and coin rows as JSONL",
+    )
+    opts.add_argument("--case", help="Inspect one historical example, e.g. desk/0")
+    args = p.parse_args()
+    if args.records or args.case:
+        found = False
+        for r in records(read(DESK)):
+            if args.records or r["case"] == args.case:
+                print(
+                    json.dumps(
+                        r, ensure_ascii=False, indent=None if args.records else 2
+                    )
+                )
+                found = True
+        if not found:
+            p.error("Unknown historical case")
+        return
+    data = catalog()
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", r"\u003c"
+    )
+    html = (HERE / "page.html.in").read_text().replace("@CATALOG@", payload)
+    if args.write:
+        PAGE.parent.mkdir(parents=True, exist_ok=True)
+        PAGE.write_text(html)
+    elif PAGE.read_text() != html:
+        sys.exit(
+            "Stale offline index. Review the source changes and rebuild with --write."
+        )
+    print(
+        len(data["studies"]),
+        "studies,",
+        len(data["skills"]),
+        "skills,",
+        sum(bool(r.get("computed")) for r in data["studies"]),
+        "data summaries",
+    )
+
+
+if __name__ == "__main__":
+    main()

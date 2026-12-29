@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灵巧手研究图谱 · 织翎</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f36;--teal:#006b61;--mute:#52666a;--line:#d5dfdd;--paper:#fff;--back:#f3f6f4}
+body{margin:0;font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--back)}
+header{background:#12363d;color:white;padding:25px max(4vw,calc((100vw - 1430px)/2)) 26px}
+nav,.bar,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:13px;color:#9edace;letter-spacing:.05em}
+nav a{color:#d1efea}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:.03em;margin:15px 0 4px;line-height:1.4}
+header p{color:#c5dddb;margin:6px 0 0}
+main{max-width:1430px;margin:auto;width:92%}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:6px;padding:7px 12px}
+button,select{cursor:pointer}
+button:hover{background:#e9f5f1}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #cf702b;outline-offset:2px}
+.bar{margin:22px 0 13px;gap:7px}
+.bar button{font-size:14px}
+.row{justify-content:space-between;margin-bottom:16px}
+.row label{color:var(--mute);font-size:14px}
+input{min-width:210px}
+#prompt{max-width:770px;flex:1 1 340px;font-size:14px;color:var(--mute)}
+#prompt strong{color:var(--ink);margin-right:.7em}
+.grid{display:grid;grid-template-columns:minmax(310px,34%) minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+aside{border-right:1px solid var(--line)}
+#count{font-size:13px;color:var(--mute);padding:12px 18px;background:#edf3f1}
+#list{max-height:655px;overflow:auto}
+#list button{display:block;width:100%;border:0;border-top:1px solid #e7eeec;text-align:left;border-radius:0;padding:13px 18px;font-weight:600}
+#list button[aria-pressed=true]{background:#dbf0eb;color:#00574e;box-shadow:inset 4px 0 var(--teal)}
+small{font-size:12px;font-weight:400;color:var(--mute);display:block;margin-top:4px}
+article{padding:25px 32px;min-height:540px}
+h2{font-size:25px;margin:5px 0 10px;line-height:1.45}
+#source{color:var(--teal);font-size:13px;font-weight:600}
+h3{font-size:14px;color:var(--teal);margin:19px 0 5px}
+p{margin:0}
+#route,#links{display:flex;gap:7px;flex-wrap:wrap}
+#route button{font-size:13px;padding:3px 9px}
+.result{background:#eff7f4;padding:13px 18px;margin-top:18px;border-left:3px solid var(--teal)}
+.result h3{margin:0 0 5px;font-size:13px}
+.result p{font-size:17px;font-weight:600}
+#limit{color:#814215}
+#links a,footer a{color:#00645b;text-underline-offset:4px;font-size:14px;margin-right:12px}
+#cases{margin-top:16px;border:1px solid var(--line);border-radius:6px;padding:8px 13px}
+summary{color:var(--teal);cursor:pointer;font-weight:600}
+#cases .row{margin:10px 0;justify-content:flex-start}
+#cases select{max-width:100%;padding:5px;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:var(--mute);font-size:13px}
+article{min-width:0}
+footer{padding:18px 0 26px;color:var(--mute);font-size:13px}
+@media(max-width:830px){.grid{grid-template-columns:1fr}#list{max-height:202px}aside{border:0;border-bottom:1px solid var(--line)}article{padding:19px;min-height:300px}#list button{padding:8px 15px}h2{font-size:21px}.bar button{padding:5px 8px}input{flex:1;min-width:140px}header{padding:20px 4%}.row{gap:7px}}
+</style>
+<header>
+<nav><b>织翎　/　ASTRA HAND</b><a href="../../research/weftlark/README.md">体系说明与复核方法 ↗</a></nav>
+<h1>灵巧手研究图谱</h1>
+<p>按能力找实验，比较起手条件、可见证据和验收标准。选择专题中的能力，可以找到其他用到它的任务。</p>
+</header>
+<main>
+<div class="bar" id="skills" aria-label="按能力筛选"></div>
+<div class="row">
+<div id="prompt"></div>
+<input id="query" placeholder="搜索物体、方法或判据" type="search" aria-label="搜索专题">
+<select id="type" aria-label="证据类型"><option value="">全部证据类型</option></select>
+<button id="reset">重置</button>
+</div>
+<div class="grid">
+<aside><div id="count" aria-live="polite"></div><div id="list"></div></aside>
+<article aria-live="polite">
+<div id="source"></div><h2 id="name"></h2>
+<div id="route"></div>
+<div id="detail">
+<h3>起点与可用信息</h3><p id="input"></p>
+<h3>怎样才算完成</h3><p id="judge"></p>
+<div class="result"><h3 id="basis"></h3><p id="result"></p></div>
+<details id="cases"><summary id="caption"></summary>
+<div class="row"><select id="category" aria-label="按验收结果筛选"></select><select id="case" aria-label="场次编号"></select></div>
+<p id="verdict"></p><small>历史仿真 · 仅展示原始字段。缺少织翎委托、提交和退出记录，协议结果未知。</small><pre id="original"></pre>
+</details>
+<h3>适用边界</h3><p id="limit"></p>
+<h3>原始资料</h3><div id="links"></div>
+</div>
+</article>
+</div>
+<footer>离线索引　·　各专题保留自己的样本与分母。能力标签表示研究关联，未证明同一控制器可跨任务执行。<br>
+<a href="../../research/README.md">研究总览</a><a href="../../research/PAUSED.md">暂停记录</a><a href="../../research/weftlark/catalog.json">结构化目录</a>
+</footer>
+</main>
+<script>
+const {skills,studies,archive}=@CATALOG@;
+const $=id=>document.getElementById(id);
+const put=(root,tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;$(root).append(e);return e};
+let filter='',current=location.hash.slice(1);
+function selectSkill(k){
+  filter=k;
+  refresh();
+  $('list').scrollTop=0;
+}
+for(const type of new Set(studies.map(x=>x.type)))put('type','option',type);
+for(const [k,[name]] of Object.entries({'':['全部能力'],...skills})){
+  const b=put('skills','button',name);
+  b.dataset.key=k;b.onclick=()=>selectSkill(k);
+}
+function cases(id){
+  const all=archive.filter(x=>x.case.startsWith(id+'/'));
+  $('cases').hidden=!all.length;
+  $('cases').open=false;
+  if(!all.length)return;
+  $('caption').textContent='逐场核对 · '+all.length+' 场仿真';
+  const labels=['未通过且未报告','误放行','漏确认','通过且已确认'];
+  const key=x=>2*Number(x.physical)+Number(x.online);
+  $('category').replaceChildren();
+  for(const k of [1,2,3,0]){
+    const n=all.filter(x=>key(x)===k).length;
+    if(n)put('category','option',labels[k]+' · '+n+' 场').value=k;
+  }
+  $('category').onchange=()=>{
+    $('case').replaceChildren();
+    const rows=all.filter(x=>key(x)===Number($('category').value));
+    for(const x of rows)put('case','option',x.case);
+    $('case').onchange=()=>{
+      const x=rows[$('case').selectedIndex];
+      const signal=id==='desk'?'传感结束许可':'在线完成报告';
+      $('verdict').textContent='仿真物理判据'+(x.physical?'通过':'未通过')+'，'+(x.online?'有':'无')+signal+'。';
+      $('original').textContent=JSON.stringify(x.original,null,2);
+    };
+    $('case').onchange();
+  };
+  $('category').onchange();
+}
+function show(r){
+  current=r?.id||'';
+  history.replaceState(null,'',current?'#'+current:'#');
+  for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.key===current);
+  $('name').textContent=r?.name||'没有匹配的专题，请调整筛选条件';
+  $('source').textContent=r?r.platform+'　/　'+r.type:'';
+  $('route').replaceChildren();
+  $('detail').hidden=!r;
+  if(!r)return;
+  cases(r.id);
+  for(const k of r.skills){
+    const b=put('route','button',skills[k][0]);
+    b.setAttribute('aria-pressed',k===filter);
+    b.onclick=()=>{clearFields();selectSkill(k);$('skills').scrollIntoView({block:'nearest'})};
+  }
+  for(const k of ['input','result','limit','judge'])$(k).textContent=r[k];
+  $('basis').textContent=r.computed?'从归档数据复核':'据专题记录整理';
+  $('links').replaceChildren();
+  for(const [title,path] of Object.entries(r.links)){
+    const a=put('links','a',title+' ↗');a.href='../../'+path;a.target='_blank';a.rel='noopener';
+  }
+}
+function refresh(){
+  const q=$('query').value.trim().toLowerCase(),t=$('type').value;
+  for(const b of $('skills').children)b.setAttribute('aria-pressed',b.dataset.key===filter);
+  const [_,title,tip]=skills[filter]||['','从哪里开始？','选一类能力或搜索“硬币”“单帧”“卷簧”等关键词。'];
+  $('prompt').replaceChildren();
+  put('prompt','strong',title);$('prompt').append(tip);
+  const rows=studies.filter(r=>(!filter||r.skills.includes(filter))&&(!t||r.type===t)&&
+    [r.name,r.platform,r.input,r.result,r.judge,r.limit,...r.skills.map(k=>skills[k][0])].join(' ').toLowerCase().includes(q));
+  $('count').textContent='专题　'+rows.length+' / '+studies.length;
+  $('list').replaceChildren();
+  for(const r of rows){
+    const b=put('list','button',r.name);
+    b.dataset.key=r.id;b.onclick=()=>show(r);
+    const sub=document.createElement('small');sub.textContent=r.type+'　·　'+r.platform;b.append(sub);
+  }
+  show(rows.find(r=>r.id===current)||rows[0]);
+}
+function clearFields(){$('type').value='';$('query').value=''}
+$('query').oninput=refresh;$('type').onchange=refresh;
+$('reset').onclick=()=>{clearFields();current='';selectSkill('')};
+refresh();
+</script>
+</html>
