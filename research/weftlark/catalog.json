@@ -37,6 +37,14 @@
       "links":{"试提协议":"research/skills/README.md","原表":"reports/skills/auto.jsonl","取物回放":"reports/skills/entry.mp4"}
     },
     {
+      "id":"thumb_timing","name":"位置伺服有偏差时，转笔该什么时候看","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
+      "skills":["locate","turn","flight","hold","verify"],
+      "input":"22 轴位置伺服与技能共享带误差的读数。局部树模型根据关节历史在八个时刻选择最多一帧。",
+      "judge":"同一批留出初态，比较仅关节、每场 350 ms 拍摄、自主择时。分别开关伺服误差，核对转角、接触、停稳和安全限制。",
+      "limit":"主试验假定图像 10 ms 后可用。拨笔动作固定。只在 350 和 360 ms 拍过，尚不能证明成功率无损。速度阻尼仍用真值。",
+      "links":{"研究报告":"research/pen/THUMB_TIMING.md","实跑":"reports/pen/thumb_timing/live.csv","伺服对照":"reports/pen/thumb_timing/controls.csv","分组比较":"reports/pen/thumb_timing/summary.csv","本地模型":"scripts/thumb_timing.py","训练程序":"scripts/thumb_timing_fit.py"}
+    },
+    {
       "id":"reliable","name":"关节反馈有漂移时，何时需要视觉","type":"仿真评估","platform":"Wave 01 · 织翎 0.2",
       "skills":["locate","turn","flight","hold","verify"],
       "input":"前 100 ms 的拇指角度波动和前 350 ms 的五个关节历史。训练小网络学习读数误差和跳过相机的风险。",

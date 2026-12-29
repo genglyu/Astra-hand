@@ -72,9 +72,11 @@ def local_skill(name):
 
 
 class Driver:
+    skill = staticmethod(local_skill)
+
     def __init__(self, seed, name, *, thumb_error=None):
         self.lib, args = platform()
-        self.local = local_skill(name)
+        self.local = self.skill(name)
         self.seed = seed
         self.noise = np.random.default_rng([5720, seed]).normal(0, 50, (1150, 22))
         self.noise[301:351, :5] = np.random.default_rng([5719, seed]).normal(
@@ -100,6 +102,9 @@ class Driver:
                 "band",
                 "reliable",
                 "adaptive",
+                "timed",
+                "fixed350",
+                "blind",
             ).index(name),
         ):
             raise RuntimeError("delegate rejected")
@@ -114,7 +119,10 @@ class Driver:
             self.image = exposure(camera(), q, self.seed)
             self.frames += 1
         action = self.local.update(t, self.image if t == 360 else None)
-        target = Joints.from_buffer_copy(commands(action)[t])
+        return self.dispatch(t, enc, commands(action)[t])
+
+    def dispatch(self, t, enc, command):
+        target = Joints.from_buffer_copy(command)
         report = self.lib.advance(t, Joints.from_buffer_copy(enc * 1000), target)
         if report.seq != t + 1:
             raise RuntimeError(("command rejected", t))
@@ -126,6 +134,10 @@ def run(case, name, *, thumb_error=None):
     group, seed, sub = case
     driver = Driver(seed, name, thumb_error=thumb_error)
     result = thumb_trials.trial(("refined", group, seed, sub, -1), driver=driver)
+    return driver, assess(driver, result)
+
+
+def assess(driver, result):
     # trial has returned, physics is stopped, no queue or live device remains.
     verdict = driver.lib.finish(
         result["turn"] and result["stable"],
@@ -136,7 +148,7 @@ def run(case, name, *, thumb_error=None):
     if verdict != result["passed"]:
         raise RuntimeError(("assessment", result, verdict))
     result.update(writes=driver.seq, closed=int(verdict in (0, 1)))
-    return driver, result
+    return result
 
 
 def compare(case):

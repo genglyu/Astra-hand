@@ -12,6 +12,8 @@
 
 [关节反馈可靠性学习](THUMB_RELIABLE.md)训练局部网络，比较零偏、线性漂移和快速随机游走下的视觉需求。
 
+[位置伺服误差与自主择时](THUMB_TIMING.md)让编码器误差同时影响手指运动和拍摄决策，评估八个可选时刻。
+
 在 T800 Pro 机身和两只 Wave 01 手的 MuJoCo 模型上，从桌面拿起外观相同、内部配重相反的笔。模型看到六个色环和关节反馈，重量、摩擦、重心与接触标签由评测程序保留。每场最多三次转笔，成功要求一次连续五圈并停稳，且从开场到实际结束全程满足物理限制。
 
 [实验与限制](../../HAND_STACK.md) · [离线报告](../../reports/pen/index.html) · [随机交接视频](../../reports/pen/desk_random.mp4) · [同外观反配重视频](../../reports/pen/desk_mixed.mp4) · [端侧 NumPy 包](../../deploy/hand_edge/README.md)

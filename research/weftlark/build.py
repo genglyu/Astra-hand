@@ -308,6 +308,27 @@ def summary(pens, rows):
     results["reliable"] = (
         f"各 768 场。零偏叠加线性漂移{numbers[0]}。零偏叠加快速随机游走{numbers[1]}。"
     )
+    live = read("pen/thumb_timing/live.csv")
+    arms = {
+        name: unique(
+            [r for r in live if r["policy"] == name], lambda r: r["seed"], 1152
+        )
+        for name in ("timed", "fixed350", "blind", "outer")
+    }
+    timed = arms["timed"]
+    check(
+        len(live) == 4608 and all(a.keys() == timed.keys() for a in arms.values()),
+        "Timing pairing",
+    )
+    check(
+        all(r["writes"] == "1150" and r["closed"] == "1" for r in live),
+        "Timing execution",
+    )
+    results["thumb_timing"] = (
+        f"伺服位置反馈带误差的 1,152 场仿真。自主择时拍 {count(timed.values(), 'frames')} 帧，"
+        f"成功 {count(timed.values(), 'passed')} 场。每场 350 ms 都看成功 {count(arms['fixed350'].values(), 'passed')} 场，"
+        f"只读关节成功 {count(arms['blind'].values(), 'passed')} 场。"
+    )
     return results
 
 

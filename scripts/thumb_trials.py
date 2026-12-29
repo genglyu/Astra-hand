@@ -70,7 +70,9 @@ def reset(m, group, seed, sub):
     return d, flow
 
 
-def trial(spec, keep=False, *, grip=None, camera=None, targets=None, driver=None):
+def trial(
+    spec, keep=False, *, grip=None, camera=None, targets=None, driver=None, servo=None
+):
     key, group, seed, sub, cut = spec
     m = copy(template())
     d, flow = reset(m, group, seed, sub)
@@ -101,6 +103,8 @@ def trial(spec, keep=False, *, grip=None, camera=None, targets=None, driver=None
         if i == cut * sub:
             d.qvel[25:27] = 0
         m.opt.wind[:] = flow[int(i >= 220 * sub)]
+        if servo is not None and i % sub == 0:
+            servo(i // sub, m, d)
         if driver is not None and i % sub == 0:
             u[i // sub] = driver(i // sub, d.qpos.copy())
         d.ctrl[:] = u[i // sub]
