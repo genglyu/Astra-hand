@@ -4,10 +4,11 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+from thumb_defer_render import image as visual
+from thumb_defer_render import shared_pool
 from thumb_defer_sim import data, save, schedule, verify
 from thumb_defer_source import CLOCKS, LENSES, ROOM, camera, inputs
 from thumb_pause import PHOTO
-from thumb_pause_data import visual
 from thumb_pause_fit import advise, frame
 from thumb_relook_data import pool, prior
 from thumb_relook_fast import Fork
@@ -30,9 +31,9 @@ def reobserve(pair):
     return frame(pixels) if pixels[0] is not None else np.full(4, np.nan)
 
 
-def frames(folder, stage, n):
+def frames(folder, stage, n, shared=False):
     work = inputs(folder, stage)
-    with pool(n) as w:
+    with (shared_pool if shared else pool)(n) as w:
         values = []
         for i, extra in enumerate(w.map(reobserve, work, buffersize=4 * n), 1):
             values.append(extra)
@@ -109,10 +110,11 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("stage", nargs="+", choices=("practice", "cal", "test"))
     p.add_argument("--frames", action="store_true")
+    p.add_argument("--shared-camera", action="store_true")
     p.add_argument("--jobs", type=int, default=2)
     a = p.parse_args()
     for stage in a.stage:
         if a.frames:
-            frames(a.folder, stage, a.jobs)
+            frames(a.folder, stage, a.jobs, a.shared_camera)
         else:
             validate(a.folder, stage)

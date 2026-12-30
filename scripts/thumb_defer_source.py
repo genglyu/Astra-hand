@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 
 import numpy as np
+from thumb_defer_render import checked, identical, shared_pool
 from thumb_pause import PHOTO
 from thumb_pause_data import MODES
 from thumb_relook_audit import rows
 from thumb_relook_data import REPORT, branch, pool
 from thumb_relook_grasp import H, supported
 from thumb_relook_rust import execute
-from thumb_room_census import SUBSTEPS, camera_check, census
+from thumb_room_census import SUBSTEPS, census
 from thumb_room_sim import earlier
 
 ROOM = REPORT.parent / "thumb_room"
@@ -24,12 +25,12 @@ LENSES = ("options", "aim")
 BANDS = ((30, 90), (90, 180), (180, 551))
 
 
-def cases(sub):
-    if sub not in SUBSTEPS:
-        raise ValueError("unsupported step")
-    for i in range(COUNT // 3):
+def cases(sub, *, base=BASE, count=COUNT):
+    if sub not in SUBSTEPS or count <= 0 or count % 24:
+        raise ValueError("unsupported step or unbalanced cohort")
+    for i in range(count // 3):
         for j, (lo, hi) in enumerate(BANDS):
-            seed = BASE + 3 * i + j
+            seed = base + 3 * i + j
             rng = np.random.default_rng([seed, 174])
             delay = int(rng.integers(lo, hi))
             eta = max(10, delay + int(rng.normal(0, 25)))
@@ -37,7 +38,7 @@ def cases(sub):
 
 
 def camera():
-    info = camera_check()
+    info = checked()
     if info != json.loads((ROOM / "camera.json").read_text()):
         raise RuntimeError("different image pipeline")
     return info
@@ -86,11 +87,15 @@ def check(c, r):
     return reached
 
 
-def new_rows(folder, subs=SUBSTEPS):
+def new_rows(folder, subs=SUBSTEPS, *, base=BASE, count=COUNT):
     info = json.loads((folder / "camera.json").read_text())
     assert info == json.loads((ROOM / "camera.json").read_text())
     for sub in subs:
-        for c, r in zip(cases(sub), rows(folder, f"starts_{sub}.csv"), strict=True):
+        for c, r in zip(
+            cases(sub, base=base, count=count),
+            rows(folder, f"starts_{sub}.csv"),
+            strict=True,
+        ):
             yield c, r, check(c, r)
 
 
@@ -124,17 +129,28 @@ def inputs(folder, stage, subs=SUBSTEPS):
     return sorted(found, key=lambda p: (p[0][3], p[0][0]))
 
 
-def collect(folder, n, subs):
+def collect(
+    folder, n, subs, shared=False, verify_only=False, *, base=BASE, count=COUNT
+):
     folder.mkdir(exist_ok=True, parents=True)
-    with pool(n) as workers:
+    with (shared_pool if shared else pool)(n) as workers:
         for sub in subs:
             path = folder / f"starts_{sub}.csv"
             done = rows(folder, path.name) if path.exists() else []
-            work = list(cases(sub))
+            work = list(cases(sub, base=base, count=count))
             if len(done) > len(work):
                 raise ValueError("unexpected rows")
             for i, r in enumerate(done):
                 check(work[i], r)
+            if verify_only:
+                if len(done) != len(work):
+                    raise ValueError("reference cohort is incomplete")
+                again = workers.map(reference, work, buffersize=3 * n)
+                for i, (old, (_, fresh)) in enumerate(zip(done, again, strict=True), 1):
+                    identical(old, fresh)
+                    if i % 200 == 0:
+                        print("verified", sub, i, len(work), flush=True)
+                continue
             writer = None
             with path.open("a") as out:
                 for i, (info, r) in enumerate(
@@ -157,13 +173,18 @@ def collect(folder, n, subs):
                     out.flush()
                     if i == 0 or (i + 1) % 200 == 0:
                         print("source", sub, i + 1, len(work), flush=True)
-            assert sum(1 for _ in new_rows(folder, (sub,))) == COUNT
+            assert (
+                sum(1 for _ in new_rows(folder, (sub,), base=base, count=count))
+                == count
+            )
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("--jobs", type=int, default=5)
+    p.add_argument("--shared-camera", action="store_true")
+    p.add_argument("--verify-only", action="store_true")
     p.add_argument("--sub", type=int, choices=SUBSTEPS, nargs="+", default=SUBSTEPS)
     args = p.parse_args()
-    collect(args.folder, args.jobs, args.sub)
+    collect(args.folder, args.jobs, args.sub, args.shared_camera, args.verify_only)

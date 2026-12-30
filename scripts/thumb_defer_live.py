@@ -25,10 +25,12 @@ from thumb_defer_policy import (
     Supervisor,
     frozen,
 )
+from thumb_defer_render import identical, shared_pool
+from thumb_defer_render import image as visual
 from thumb_defer_sim import evidence, schedule
 from thumb_defer_source import CLOCKS, LENSES, ROOM, camera, inputs, new_rows
 from thumb_pause import DECIDE, PHOTO, reference
-from thumb_pause_data import SHIFTS, N, grade, trial, visual
+from thumb_pause_data import SHIFTS, N, grade, trial
 from thumb_pause_fit import frame
 from thumb_pause_online import Veto
 from thumb_relook_audit import rows
@@ -345,13 +347,21 @@ def order(work, row):
         raise ValueError("archived run is from a different edition")
 
 
-def collect(folder, n, transfer=False, through=4):
+def collect(folder, n, workers, transfer=False, through=4, recheck=False):
     work = list(tasks(folder, transfer, through))
     file = folder / ("live_transfer.csv" if transfer else "live.csv")
     old = rows(folder, file.name) if file.exists() else []
+    if len(old) > len(work):
+        raise ValueError("saved runs extend beyond requested cohort")
     for i, r in enumerate(old):
         order(work[i], r)
-    with pool(n) as workers, file.open("a") as out:
+    if recheck:
+        again = workers.map(job, work[: len(old)], buffersize=3 * n)
+        for i, (saved, actual) in enumerate(zip(old, again, strict=True), 1):
+            identical(saved, actual)
+            if i % 100 == 0 or i == len(old):
+                print("verified", file.name, i, len(old), flush=True)
+    with file.open("a") as out:
         writer = None
         for i, r in enumerate(
             workers.map(job, work[len(old) :], buffersize=3 * n), len(old)
@@ -371,7 +381,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("--jobs", type=int, default=5)
-    p.add_argument("--transfer", action="store_true")
+    batch = p.add_mutually_exclusive_group()
+    batch.add_argument("--transfer", action="store_true")
+    batch.add_argument("--both", action="store_true")
+    p.add_argument("--shared-camera", action="store_true")
+    p.add_argument("--recheck", action="store_true")
     p.add_argument("--through", type=int, choices=(1, 2, 4), default=4)
     a = p.parse_args()
-    collect(a.folder, a.jobs, a.transfer, a.through)
+    with (shared_pool if a.shared_camera else pool)(a.jobs) as workers:
+        for transfer in (False, True) if a.both else (a.transfer,):
+            collect(a.folder, a.jobs, workers, transfer, a.through, a.recheck)
