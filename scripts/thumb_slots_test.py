@@ -16,6 +16,7 @@ from thumb_slots_evidence import analyze, interval, stratify
 from thumb_slots_fit import SLOTS, labels, propose, train
 from thumb_slots_grid import check, missing, more
 from thumb_slots_live import Appointment, run
+from thumb_slots_route import PARENT, branch, replay
 
 
 def fixture():
@@ -28,6 +29,24 @@ def rule():
 
 
 class Nomination(unittest.TestCase):
+    def test_removing_the_upstream_choice_keeps_local_feedback(self):
+        pair = fixture()
+        baseline = Signal(*pair).compare(0, (ZERO,), details=True)
+        aimed = branch(pair)
+        for route in ("aim", "choose"):
+            result = replay((pair, PARENT, route, -1))
+            self.assertEqual(result["wait"], 0)
+            self.assertEqual(result["first"], digest(pair[1]))
+            self.assertEqual(result["at_r"], digest(aimed["preview"]))
+            if route == "aim":
+                self.assertEqual(result["method"], 1)
+            expected = aimed if result["method"] else baseline
+            self.assertEqual(
+                (result["program"], result["finger"]), tuple(expected["picks"])
+            )
+            self.assertEqual(result["late"], digest(expected["late"]))
+            self.assertEqual(result["ok"], expected["grid"].reshape(3, -1)[1, 0])
+
     def test_two_good_times_do_not_imply_the_interval(self):
         tests = np.ones((4, 21, 3), dtype=int)
         # Endpoints and middle passed, but one interior velocity did not.

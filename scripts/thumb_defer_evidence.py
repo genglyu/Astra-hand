@@ -24,6 +24,7 @@ from thumb_room_evidence import effect
 SUBS = (1, 2, 4)
 FOCUS = (
     "fixed_0",
+    "fixed_aim",
     "instant",
     "fixed_5",
     "fixed_10",
@@ -377,6 +378,13 @@ def evidence(folder, d, a):
                     (tag, p + "local"),
                 ]
             )
+        contrasts.extend(
+            [
+                ("fixed_aim", "fixed_0"),
+                ("gain", "fixed_aim"),
+                ("excluded", "fixed_aim"),
+            ]
+        )
         for i, (key, base) in enumerate(dict.fromkeys(contrasts)):
             detail["contrasts"][key + "-vs-" + base] = effect(
                 a[key]["three"][mask], a[base]["three"][mask], 76370 + sub * 101 + i

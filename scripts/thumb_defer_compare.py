@@ -198,6 +198,11 @@ def play(model, d, v):
         selections[f"fixed_{t}"] = rulebook(
             d, pred, Setting(gate="off", cap=t), None, False, force=k * len(LENSES)
         )
+    # Post-hoc ablation on the same precomputed grid. No learned upstream
+    # routing, but the downstream aim controller still uses its own feedback.
+    selections["fixed_aim"] = rulebook(
+        d, pred, Setting(gate="off", cap=0), None, False, force=LENSES.index("aim")
+    )
     for name, (s, lag, permit) in settings().items():
         selections[name] = rulebook(d, pred, s, lag, permit)
     # These hold a chosen part of the plan fixed. They are diagnostic

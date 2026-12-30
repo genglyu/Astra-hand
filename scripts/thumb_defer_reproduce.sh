@@ -48,6 +48,7 @@ if [[ $# -eq 1 ]]; then exit 0; fi
 python -B scripts/thumb_defer_verify.py --physics
 python -B scripts/thumb_signal_verify.py --physics
 python -B scripts/thumb_slots_evidence.py --physics --verify
+python -B scripts/thumb_slots_route.py --physics --verify
 python -B scripts/thumb_defer_page.py --verify
 export WEFTLARK_ROOT="$run/use/weftlark"
 export PYTHONPATH="$WEFTLARK_ROOT:scripts"

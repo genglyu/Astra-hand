@@ -22,6 +22,7 @@ from thumb_signal_trials import pairs as new_cases
 LABELS = {
     "fixed_0": "按期松夹 · 原策略",
     "gain": "主对照 · 按预计收益申请",
+    "fixed_aim": "事后对照 · 按期只用 aim",
     "local": "主对照 · 最多 5 ms",
     "risk": "主对照 · 按失败风险申请",
     "ready": "主对照 · 预先给足时间",
