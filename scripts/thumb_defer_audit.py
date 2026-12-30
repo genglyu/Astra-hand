@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from thumb_defer_check import validate
 from thumb_defer_compare import NONE, alternatives
-from thumb_defer_live import PROFILES, TRANSFER, digest, edition, order, tasks
+from thumb_defer_live import SCENARIOS, TRANSFER, digest, edition, order, tasks
 from thumb_defer_policy import CAMERA, EARLY, STEP
 from thumb_defer_sim import schedule
 from thumb_defer_source import CLOCKS, LENSES, ROOM
@@ -62,7 +62,7 @@ def verify_one(row, c, i, d, v, a, *, transfer=None):
         sent = arrived = None
         permit = False
     else:
-        s = PROFILES[name][0]
+        s = SCENARIOS[name][0]
         z = a[name]
         k, method = divmod(z["action"][i], len(LENSES))
         program, j = d["picks"][i, k, method]

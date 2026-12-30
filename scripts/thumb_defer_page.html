@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>夹得稳，还能等多久？ · 灵巧手研究</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f6f2;--panel:#fff;--ink:#112d31;--muted:#4c6567;--line:#d6e1dc;--sub:#edf2ef;--win:#006b5a;--green:#d9f3e7;--red:#a04122;--error:#fbe8d9;--pick:#2353a5;--blue:#e3efff;--both:#426e71;--bothbg:#dae7e3;--none:#dde1e1;--grey:#566164}
+@media(prefers-color-scheme:dark){:root{--paper:#0f181c;--panel:#162429;--ink:#e7f3f1;--muted:#b1c4c4;--line:#344a50;--sub:#1d3035;--win:#78dfbe;--green:#114638;--red:#ffb28e;--error:#552f22;--pick:#9fc3ff;--blue:#223856;--both:#91b7ba;--bothbg:#295055;--none:#425358;--grey:#bacace}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+button,select{appearance:auto;cursor:pointer;font:inherit;line-height:1.35;min-height:43px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;padding:7px 12px;max-width:100%;min-width:0}
+button:hover,select:hover{border-color:var(--pick)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+a{color:var(--pick);text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,5vw,56px);line-height:1.24;letter-spacing:-.035em;margin:25px 0 14px}
+h2{font-size:clamp(21px,2.5vw,26px);line-height:1.36;letter-spacing:-.025em}
+h3{font-size:17px;line-height:1.48}
+main{margin:auto;width:min(1160px,95%);padding:22px 8px 55px}
+nav,header,.line,.row,.buttons,.legend,.chooser{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.line{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+header strong{letter-spacing:.06em}
+nav{gap:12px 21px}
+small,nav,footer,.hint,.subtle,.legend,.tag{font-size:14px;line-height:1.55;color:var(--muted)}
+.lede{font-size:clamp(16px,1.7vw,19px);max-width:49em;color:var(--muted)}
+.tabs{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:25px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;padding:10px 0 13px;background:transparent;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--win);border-bottom-color:var(--win);background:transparent}
+.control{padding:15px 0 0;gap:12px 30px}
+.group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.group button{font-size:14px;min-height:38px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:20px;padding:clamp(15px,2.5vw,28px)}
+article>p,.block{margin-top:12px}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+label{display:grid;gap:6px;color:var(--muted);font-size:14px;min-width:0}
+label select{width:100%;font-size:16px;color:var(--ink)}
+.comparison{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:25px;align-items:start;margin-top:20px}
+.band{display:flex;width:100%;gap:2px;margin:14px 0 10px}
+.band span{min-width:0;height:16px}
+.band span:first-child{border-radius:4px 0 0 4px}.band span:last-child{border-radius:0 4px 4px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.c0{background:var(--both)}.c1{background:var(--win)}.c2{background:var(--red)}.c3{background:var(--none)}
+.stat{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.stat b{font-size:clamp(28px,3.3vw,42px);line-height:1.25;letter-spacing:-.035em;font-weight:620}
+.good{color:var(--win)}.bad{color:var(--red)}
+.insight{padding:12px 15px;background:var(--sub);border-radius:9px;margin-top:17px;font-size:15px}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;font-weight:400;padding:7px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted)}
+tr:last-child td{border-bottom:0}td:first-child,th:first-child{text-align:left}
+.tablebox th,.tablebox td{white-space:nowrap}
+.chooser{margin:19px 0 13px;align-items:end}
+.chooser label{flex:1 1 170px}
+.chooser .buttons{flex:0 0 auto;gap:5px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 23px}
+.choice{background:var(--sub);padding:14px 16px;border-radius:10px}
+.choice h3{margin-bottom:9px}
+.choice b{font-size:21px}
+.choice p{margin-top:5px;font-size:14px}
+.plans{margin-top:12px;display:grid;gap:6px}
+.held{grid-template-columns:minmax(78px,1fr) repeat(2,minmax(0,1.35fr))}
+.plans .col{text-align:center;align-self:center;font-size:14px;color:var(--muted)}
+.axis{align-self:center}
+.axis span{display:block;font-size:13px;color:var(--muted)}
+.cell{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;background:var(--sub);border:2px solid transparent;min-height:51px}
+.cell[aria-pressed=true]{background:var(--blue);color:var(--ink);border-color:var(--pick)}
+.cell em{min-width:16px;display:inline-block;line-height:1;font-size:14px;font-style:normal}
+.marks{display:inline-flex;gap:4px;align-items:center}
+.marks i{font:600 15px/1.3 system-ui;display:inline-grid;place-items:center;border-radius:5px;width:24px;height:25px;background:var(--none)}
+.marks i.yes{background:var(--green);color:var(--win)}
+.marks i.no{background:var(--error);color:var(--red)}
+.tag{font-size:13px}
+.strikes{grid-template-columns:repeat(7,minmax(0,1fr))}
+.strikes .cell{flex-direction:column;padding:9px 0}
+.strikes .cell div{font-size:14px}
+.result{margin-top:16px;border-left:3px solid var(--pick);padding-left:16px}
+.result h3{margin-bottom:6px}
+.result table{margin-top:9px}
+.result td:nth-child(4){max-width:22em}
+.notation{letter-spacing:0;color:var(--muted);font-size:14px}
+.matrix{display:grid;gap:7px;margin:12px 0;grid-template-columns:60px repeat(3,minmax(0,1fr))}
+.matrix .cell{padding:5px 1px;min-height:36px;cursor:default;border:0}
+.matrix .focus{color:var(--pick);font-weight:630}
+.matrix .axis{font-size:14px}
+.matrix .all{background:var(--green);color:var(--win);font-weight:620}
+.matrix .empty{font-size:14px;color:var(--muted);background:var(--paper)}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--pick)}
+details p{margin-top:12px;max-width:62em}
+footer{display:grid;gap:10px;padding:18px 2px}
+[hidden]{display:none!important}
+@media(max-width:840px){.comparison{grid-template-columns:1fr;gap:14px}.strikes{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{gap:8px 20px}}
+@media(max-width:580px){body{font-size:15px}main{width:100%;padding:16px 12px 34px}.tabs{gap:7px 15px}.tabs button{font-size:14px}.filters,.choices{grid-template-columns:1fr}.choice{padding:12px}.marks{gap:2px}.marks i{width:18px;height:22px;font-size:14px}.chooser .buttons{flex:1}.chooser .buttons button{flex:1}.cell{gap:2px;padding:6px 1px}.plans,.matrix{gap:4px}.axis span,.plans .col,.tag{font-size:12px}.result{padding-left:10px}.result td,.result th,td,th{font-size:13px;padding:6px 3px}.control{gap:12px}.strikes{grid-template-columns:repeat(3,minmax(0,1fr))}.matrix{grid-template-columns:38px repeat(3,minmax(0,1fr))}.cell em{font-size:12px;min-width:12px}}
+@media(max-width:370px){.tabs{gap:3px 13px}.tabs button{font-size:13px}.group button{font-size:13px;padding:6px 8px}.cell{gap:3px}.cell em{flex-basis:100%}.choice p{font-size:13px}.axis span{font-size:11px}.strikes{grid-template-columns:repeat(2,minmax(0,1fr))}.legend{font-size:13px}.result{border:0;padding:0}}
+</style>
+<main>
+<header><strong>灵巧手研究　/　织翎</strong><nav>
+<a href="hold.mp4">六路慢放</a><a href="../../../research/pen/THUMB_DEFER.md">择时记录</a><a href="../../../research/pen/THUMB_SIGNAL.md">听信号的练习</a>
+</nav></header>
+<h1>夹得稳，还能等多久？</h1>
+<p class="lede">让同一只手从相同的夹持状态出发，改变一个决定。看它何时松夹、采用哪条退回轨迹，以及三种余速下能否转满一圈并接住。</p>
+<div class="tabs" id="modes" role="group" aria-label="实验问题">
+<button data-mode="held" aria-pressed="true">让手自己择时</button>
+<button data-mode="finger" aria-pressed="false">必须等 10 ms</button>
+<button data-mode="signal" aria-pressed="false">等上层信号</button>
+</div>
+<div class="line control">
+<div class="group" id="steps" role="group" aria-label="物理积分步长">
+<span class="hint">物理步长　</span>
+<button data-step="1" aria-pressed="false">1 ms</button>
+<button data-step="2" aria-pressed="true">0.5 ms</button>
+<button data-step="4" aria-pressed="false">0.25 ms</button>
+</div>
+<span class="hint" id="cohort"></span>
+</div>
+<article>
+<div class="line"><h2 id="question"></h2><span id="stage" class="tag"></span></div>
+<p class="hint" id="intro"></p>
+<div class="filters">
+<label>原做法 A<select id="before"></select></label>
+<label>作比较的做法 B<select id="after"></select></label>
+</div>
+<div class="comparison">
+<div>
+<div class="stat" aria-live="polite" id="headline"></div>
+<div id="denominator" class="subtle"></div>
+<div class="band" id="band" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+</div>
+<div class="tablebox"><table>
+<thead id="cols"></thead>
+<tbody id="stats"></tbody>
+</table></div>
+</div>
+<div class="insight" id="note"></div>
+<details id="overall">
+<summary id="moreTitle"></summary>
+<div class="tablebox block"><table id="overview"></table></div>
+<p id="overallNote" class="hint"></p>
+</details>
+</article>
+<article>
+<div class="line"><h2>同一个起点，换个决定</h2><span class="tag" id="position"></span></div>
+<p class="hint" id="examplesText">这两个例子中，延长答复分别挽回和损失了一次三点通过。两次都在原定松夹前 20 ms 提出申请。</p>
+<div class="buttons block" id="examples">
+<button data-example="6323011">多等后挽回</button>
+<button data-example="6324583">多等后退步</button>
+<button data-example="6320017">获准却没多等</button>
+</div>
+<div class="chooser">
+<label>按成对结果查阅<select id="filter"></select></label>
+<label>仿真起点<select id="seed"></select></label>
+<div class="buttons"><button id="prev">上一个</button><button id="next">下一个</button></div>
+</div>
+<div class="hint" id="conditions"></div>
+<div class="choices" id="choices"></div>
+<h3 id="detailTitle"></h3>
+<p class="subtle" id="caseIntro"></p>
+<div id="plans" class="plans"></div>
+<div class="result" id="result" aria-live="polite"></div>
+<details>
+<summary>怎样理解通过、受限和未知</summary>
+<p>每个起点用同一套手指目标分别试验。表中的三个位置依次是世界坐标 y 向余速 −1、原速、+1 mm/s。扰动在选完动作后施加。三次都通过才算三点通过。手在作决定时看不到这些结果。</p>
+<p>触觉或时序条件未满足，停止后续动作并记为未知。起姿和交接、整圈转动、惯性段、接稳以及运动约束必须分别通过。惯性段要求转过 210° 以上，持续由拇指承力的时间比例超过 25%，其他部位的峰值载荷小于 5 mN，且笔心距拇指支点的水平距离始终小于 20 mm。</p>
+<p>计时从原定第二次松夹时刻开始。初次照片在第 170 ms 拍下，建议到达后 100 ms 是原定松夹时刻。延长时仍逐拍测量支撑。实际松夹后第 40 ms 选退回轨迹，第 110 ms 选食指侧摆，第 120 ms 复查支撑后开始拨笔。总时限为 2,000 ms。</p>
+<p id="scope"></p>
+</details>
+</article>
+<footer>
+<div>Wave 01 固定右腕 · MuJoCo 独立仿真 · 每 1 ms 控制一次 · 所有结果均为仿真或配对回放。未作实机验证或默认策略切换。</div>
+<nav><a href="methods.csv">择时统计</a><a href="window.csv">时限反例</a><a href="retention.csv">逐点退步</a><a href="../thumb_signal/by_cue.csv">按信号时刻统计</a><a href="../thumb_signal/per_start.csv">信号逐场表</a><a href="../../../research/weftlark/BOUNDARIES.md">三种职责</a></nav>
+</footer>
+</main>
+<script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const D=JSON.parse(el("payload").textContent);
+const directions=["−1 mm/s","原速","+1 mm/s"], index=[1,0,2], weights=[64,1,4096];
+const kinds=["都通过","只在 B 通过","只在 A 通过","都未通过"];
+const ticks=[0,5,10,15,20], palette=["c0","c1","c2","c3"];
+const modes={
+  held:["有权多等，能多救回几次？","首帧之后，手在松夹前预测后续表现。本地可以等 5 ms，上层最多能给到 20 ms。主对照保留了原练习记录，探索组更换了生成练习成绩的办法。","fixed_0","gain"],
+  finger:["再练食指或补拍一帧，能弥补等待吗？","模拟任务要求多夹 10 ms。各组都按实际反馈选择同一条退回轨迹。只改变食指侧摆的选择。补拍组在原定松夹时拍照，10 ms 后到帧。","original","practiced"],
+  signal:["上层随时发令，手都能接得住吗？","上层事先允许等 20 ms。收到信号就松开，手不能挑选更容易成功的时刻。两种练法使用相同的练习次数，最多只改拨动开始后的一小段指令。","punctual","varied"]
+};
+let mode="held", step=2, names, labels, A, B, group=0, groups, pool, which, selected, all;
+const option=(v,t)=>new Option(t,v);
+function setup(kind,sub,config){
+  mode=kind;step=Number(sub);
+  const signal=mode==="signal";
+  labels=mode==="held"?D.choices:signal?D.signals:D.finger;
+  names=Object.keys(labels);
+  [A,B]=config||modes[mode].slice(2);
+  el("question").textContent=modes[mode][0];el("intro").textContent=modes[mode][1];
+  for(const key of ["before","after"]){
+    const box=el(key);box.replaceChildren(...names.map(k=>option(k,labels[k])));
+    box.value=key==="before"?A:B;
+  }
+  for(const b of el("modes").children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+  for(const b of el("steps").querySelectorAll("button"))b.setAttribute("aria-pressed",String(+b.dataset.step===step));
+  all=signal?D.signal[step]:D.held[step];
+  el("examples").hidden=el("examplesText").hidden=mode!=="held";
+  el("cohort").textContent=(signal?4800:D.census[step].n).toLocaleString("zh-CN")+" 场起手　·　"+all.length+" 次进入配对";
+  el("stage").textContent=(step===2?"主评步长":"步长复核")+"　·　"+(signal?"634":"632")+" 系列";
+  group=0;
+  update();
+}
+function bits(code){return weights.map(w=>Math.floor(code/w)%64)}
+const ok=code=>bits(code).every(c=>c&1);
+const pct=(n,d)=>d?(100*n/d).toFixed(1)+"%":"—";
+const signed=n=>(n>0?"+":"")+n;
+const count=(rows,f)=>rows.filter(f).length;
+function motion(r,k){
+  const j=names.indexOf(k);
+  if(mode==="signal"){
+    const z=r.grid[j],done=ticks.filter(t=>ok(z[t])).length;
+    return {pass:done===5,done,inner:z.every(c=>c>=0&&ok(c))};
+  }
+  const held=mode==="held", p=held?r.p[j]:0;
+  const g=held?(p&15):r.f[j],entry=held?r.g[g]:r.s[g];
+  const code=entry?entry[2]:0;
+  return {pass:ok(code),code,idx:g,entry,
+    asked:!!(p&16),permit:!!(p&32),answer:!!(p&512),veto:!!(p&256),
+    frame:held?!!(p&64):k==="camera",used:held?!!(p&128):k==="camera"&&!!r.v&&g>=0,
+    wait:held?r.h[Math.floor(g/2)][4]:10,unknown:!code,limit:bits(code).some(c=>c&&!(c&2))};
+}
+function marks(code){
+  return '<span class="marks">'+bits(code).map((c,i)=>{
+    const result=!c?"未知":c&1?"通过":"未过", sign=!c?"?":c&1?"✓":"×";
+    return '<i class="'+(!c?"":c&1?"yes":"no")+'" aria-label="'+directions[i]+result+'">'+sign+'</i>';
+  }).join("")+'</span>';
+}
+function th(cells){return "<tr>"+cells.map(t=>"<th>"+t+"</th>").join("")+"</tr>"}
+function tr(cells){return "<tr>"+cells.map(t=>"<td>"+t+"</td>").join("")+"</tr>"}
+function update(){
+  A=el("before").value;B=el("after").value;
+  groups=[[],[],[],[]];
+  const xs=[],ys=[];
+  for(const r of all){
+    const a=motion(r,A),b=motion(r,B);xs.push(a);ys.push(b);
+    groups[a.pass?(b.pass?0:2):(b.pass?1:3)].push(r);
+  }
+  const n=all.length, [both,won,lost,none]=groups.map(z=>z.length);
+  const za=both+lost,zb=both+won, diff=zb-za;
+  el("headline").innerHTML='<b>'+za+' → '+zb+'</b><span class="'+(diff>0?"good":diff<0?"bad":"")+'">'+signed(diff)+' 次</span>';
+  el("denominator").textContent=(mode==="signal"?"五个信号都过三点":"三种余速全部通过")+"　·　"+pct(za,n)+" → "+pct(zb,n);
+  el("legend").innerHTML=groups.map((list,i)=>'<span><i class="dot '+palette[i]+'"></i>'+kinds[i]+' '+list.length+'</span>').join("");
+  el("band").innerHTML=groups.map((list,i)=>list.length?'<span class="'+palette[i]+'" style="flex:'+list.length+'"></span>':"").join("");
+  const fs=mode==="signal"?[["至少一刻",v=>v.done>0],["五刻全过",v=>v.pass],["21 刻全过",v=>v.inner]]
+    :mode==="held"?[["申请",v=>v.asked],["获准",v=>v.permit],["超 5 ms",v=>v.wait>5],["补拍",v=>v.frame],["用图",v=>v.used]]
+    :[["补拍",v=>v.frame],["用图",v=>v.used],["未决",v=>v.unknown],["触限",v=>v.limit]];
+  el("cols").innerHTML=th(["做法",...fs.map(q=>q[0])]);
+  el("stats").innerHTML=[xs,ys].map((arr,i)=>tr([i?"B":"A",...fs.map(q=>count(arr,q[1]))])).join("");
+  const x=el("filter");
+  x.replaceChildren(...[...kinds,"全部配对"].map((t,i)=>option(i,t+"　"+(i===4?n:groups[i].length))));
+  Array.from(x.options).forEach((o,i)=>o.disabled=i!==4&&!groups[i].length);
+  if(group!==4&&!groups[group].length)group=4;
+  const prev=pool?.[which]?.id[0];
+  information(xs,ys);
+  choose(group,prev);
+}
+
+function information(xs,ys){
+  const together=arr=>count(arr,v=>v.pass);
+  const n=all.length;
+  let note="",head,body,source,scope;
+  if(mode==="held"){
+    const anyone=all.map(r=>ticks.map((t,i)=>r.g.slice(2*i,2*i+2).some(q=>ok(q[2]))));
+    const beyond=count(anyone,x=>!x[0]&&!x[1]&&x.slice(2).some(Boolean));
+    const early=count(anyone,x=>(x[0]||x[1])&&!x.slice(2).some(Boolean));
+    const gaps=count(anyone,x=>x.some((v,k)=>!v&&x.slice(0,k).some(Boolean)&&x.slice(k+1).some(Boolean)));
+    note="事后逐一试过十种选择，有 "+beyond+" 个起点只在 5 ms 之后找到办法，另有 "+early+" 个只在前 5 ms 找到。"+gaps+" 个曾失去机会、随后又出现机会。";
+    const v=D.primary.fixed_0;
+    if(step===2&&A==="fixed_0"&&B==="gain"){
+      note="主对照的差值为 "+signed(v.pp.toFixed(2))+" 个百分点，95% 配对区间为 "+v.lower.toFixed(2)+" 至 "+v.upper.toFixed(2)+"，校正后 p = "+v.holm.toFixed(3)+"。这组申请了 "+count(ys,r=>r.asked)+" 次延长。"+note;
+    }
+    head=["多夹","维持支撑","此刻有解","首次有解","最后有解"];
+    body=ticks.map((w,i)=>tr([w+" ms",count(all,r=>r.h[i][3]),count(anyone,x=>x[i]),count(anyone,x=>x.indexOf(true)===i),count(anyone,x=>x.lastIndexOf(true)===i)])).join("");
+    el("moreTitle").textContent="夹持合格与下一步能做什么";
+    source="有解指该时刻两种退回办法中至少一种能过三点。手只能依据首帧、触觉、编码器和已到的答复作决定。事后枚举只衡量这十种选择的机会。";
+    scope="“留出”表示练习上层判断时，选退回和食指的下层模型没有用本折起点拟合。各组在复测时共享同一个下层控制器。“见过”与“留出”训练集大小相同，其他成员有变化。动作库和更早决策有共同开发历史。首帧在所有配对中都已获取，补拍及用图列只计额外图像。";
+  }else if(mode==="finger"){
+    const oracle=count(all,r=>r.s.some(q=>ok(q[2])));
+    const observed=count(all,r=>r.v);
+    note="事后试遍七种食指侧摆，在 "+oracle+" 个起点找到至少一个共同拨法。B 真正选中 "+together(ys)+" 个。可识别补拍图像 "+observed+" 帧。";
+    el("moreTitle").textContent="七种食指侧摆逐项比较";
+    head=["侧摆量","三点通过","原速通过","A 选用","B 选用"];
+    body=D.shifts.map((angle,k)=>tr([signed(angle)+" mrad",count(all,r=>ok(r.s[k][2])),count(all,r=>r.s[k][2]&1),count(xs,v=>v.idx===k),count(ys,v=>v.idx===k)])).join("");
+    source="侧摆以毫弧度表示。每行都沿用本次松夹后按原策略选定的退回轨迹。不同起点的退回轨迹可以不同。";
+    scope="七种食指动作和原退回轨迹来自上一轮。另练组按等待后的历史选食指，补拍组再增加一帧图像，这两组在拨出前 10 ms 做最后决定。固定、查表和提前选择各组是事后分析，只在已存物理分支上比较。触觉许可还需要现场检查。";
+  }else{
+    const count5=together(ys),count21=count(ys,x=>x.inner);
+    note="B 有 "+count5+" 个起点通过五种信号。再检查中间 16 个整数毫秒，其中 "+(count5-count21)+" 个出现了失败。测过的 21 个时刻不能证明连续时间范围。";
+    el("moreTitle").textContent="分时刻查看完成三点的起点数";
+    head=["收到信号",...Object.values(D.signals)];
+    body=ticks.map(w=>tr([signed(w)+" ms",...Object.keys(D.signals).map((k,i)=>count(all,r=>ok(r.grid[i][w])))] )).join("");
+    source="上层决定发令时刻。手按当次读数选退回和食指，收到信号前维持支撑。额外学到的 14 个参数只在拨笔开始后修正拇指和中指的目标。";
+    scope="先在 0、5、10、15、20 ms 五次发令。至少一个版本五次都通过的起点，补查三个版本在中间 16 个整数时刻的表现。其他起点已无法通过全部 21 刻，未测单格保留空白。每种物理步长另取前 "+D.spot.per_step+" 个配对起点做织翎逐拍复跑。";
+  }
+  el("note").textContent=note;
+  el("overview").innerHTML="<thead>"+th(head)+"</thead><tbody>"+body+"</tbody>";
+  el("overallNote").textContent=source;
+  el("scope").textContent=scope+" 当前分母为 "+n+" 个到达第二次松夹前的起点。前两项实验有 "+D.cross+" 个起点在三个物理步长都进入配对。";
+}
+function choose(next,seed){
+  group=+next;
+  pool=group===4?all:groups[group];
+  if(!pool.length){group=4;pool=all}
+  el("filter").value=String(group);
+  which=Math.max(0,pool.findIndex(r=>r.id[0]===seed));
+  el("seed").replaceChildren(...pool.map((r,i)=>option(i,r.id[0])));
+  el("prev").disabled=el("next").disabled=pool.length<2;
+  display();
+}
+function choice(r,k,title){
+  const z=motion(r,k);
+  let html='<div class="choice"><h3>'+title+'　'+labels[k]+'</h3>';
+  if(mode==="signal"){
+    html+='<div class="line"><b>'+z.done+' / 5 个时刻</b><span>'+(z.inner?"21 刻全过":z.pass?"中间时刻失手":"五刻未全过")+'</span></div>';
+    const row=D.general[step].methods[k].contact;
+    if(row.issued)html+='<p>本组早段两指都接触时，中指先触笔 '+row.middle_before+' / '+(row.middle_before+row.index_before+row.same_tick)+' 次</p>';
+    return html+'</div>';
+  }
+  const countPassed=bits(z.code).filter(c=>c&1).length;
+  let line=z.veto?"触觉否决":"多夹 "+z.wait+" ms";
+  html+='<div class="line"><b>'+line+'</b><div class="row">'+marks(z.code)+'<strong>'+countPassed+'/3</strong></div></div>';
+  const grant=z.asked?(z.answer?z.permit?"申请获准":"申请被拒":"未赶上答复"):(mode==="finger"||k.includes("ready")||k.includes("photo")||k.endsWith("_time")||k.startsWith("fixed_")?"预先约定":"没有申请");
+  const extra=z.frame?(z.used?"补拍并用图":"补拍未用"):"无补拍";
+  html+='<p>'+grant+" · "+extra+(z.entry&&z.entry[0]>=0?" · "+D.prep[z.entry[0]]+" · "+signed(D.shifts[z.entry[1]])+" mrad":" · 未选择食指")+'</p>';
+  return html+'</div>';
+}
+function display(){
+  const r=pool[which], [seed,env,error,delay]=r.id;
+  el("seed").value=String(which);
+  el("position").textContent=(which+1)+" / "+pool.length;
+  const envName=env==="draft"?"气流扰动":"气流、初姿和材料扰动";
+  el("conditions").textContent="起点 "+seed+"　·　"+envName+"　·　编码器 "+error+"　·　首帧建议耗时 "+delay+" ms　·　原定松夹 "+(270+delay)+" ms";
+  el("choices").innerHTML=choice(r,A,"A")+choice(r,B,"B");
+  if(mode==="signal")return sent(r);
+  const v1=motion(r,A), v2=motion(r,B);
+  const make=i=>{
+    const q=mode==="held"?r.g[i]:r.s[i];
+    const text=[v1.idx===i?"A":"",v2.idx===i?"B":""].join("");
+    const label=mode==="held"?("多夹 "+ticks[Math.floor(i/2)]+" 毫秒，"+(i%2?"按最佳搭配":"按可用拨法")):("侧摆 "+signed(D.shifts[i])+" 毫弧度");
+    const count3=bits(q[2]).filter(c=>c&1).length;
+    return '<button type="button" class="cell" data-i="'+i+'" aria-label="'+label+'，通过 '+count3+' 个速度点 '+text+'">'+
+      (mode==="finger"?'<div>'+signed(D.shifts[i])+'</div>':"")+marks(q[2])+'<em>'+text+'</em></button>';
+  };
+  let grid="";
+  el("result").hidden=false;
+  if(mode==="held"){
+    el("detailTitle").textContent="逐一试验五个时刻、两种退回办法";
+    el("caseIntro").textContent="每格依次为 −1、原速、+1 mm/s。A 和 B 标出实际选择。其余格为事后试验，可选中查看。";
+    grid='<div class="col">多夹</div><div class="col">按可用拨法</div><div class="col">按最佳搭配</div>';
+    for(const [k,w] of ticks.entries()){
+      const h=r.h[k];
+      grid+='<div class="axis">'+w+' ms<span>'+(h[3]?"支撑通过":"支撑未过")+'</span></div>'+make(2*k)+make(2*k+1);
+    }
+    el("plans").className="plans held";
+  }else{
+    el("detailTitle").textContent="同一条退回轨迹，改选食指侧摆";
+    el("caseIntro").textContent="每格标明侧摆量（mrad），依次为 −1、原速、+1 mm/s。选中任一格查看验收。";
+    for(let i=0;i<7;i++)grid+=make(i);
+    el("plans").className="plans strikes";
+  }
+  el("plans").innerHTML=grid;
+  inspect(v2.idx<0?0:v2.idx);
+}
+function inspect(i){
+  selected=i;
+  const r=pool[which], held=mode==="held", q=held?r.g[i]:r.s[i];
+  const w=held?Math.floor(i/2):2;
+  const h=r.h[w];
+  for(const b of el("plans").querySelectorAll("button"))b.setAttribute("aria-pressed",String(+b.dataset.i===i));
+  const key=q[0]<0?"未能交接":D.prep[q[0]]+"，食指侧摆 "+signed(D.shifts[q[1]])+" mrad";
+  const actually=[A,B].some(k=>motion(r,k).idx===i);
+  let html='<h3>'+(actually?"所选分支":"事后分支")+"　+"+ticks[w]+" ms　"+key+'</h3>';
+  const val=(h[1]/10).toFixed(1);
+  html+='<div class="hint">等待时两侧最小承力 '+val+' mN　·　笔心移动范围 '+(h[2]/1000).toFixed(3)+' mm　·　最小触觉读数 '+h[0]+' mN</div>';
+  const rows=bits(q[2]).map((v,j)=>{
+    if(!v)return tr([directions[j],"—","—","未知"]);
+    const start=3+2*index[j],flag=["运动约束","转圈","惯性段","接稳"].filter((_,m)=>!(v&(2<<m)));
+    const pass=!!(v&1);
+    const why=(pass?'<span class="good">通过</span>':'<span class="bad">'+(flag.join("、")||"交接或支撑")+'未过</span>');
+    return tr([directions[j],(q[start]/10).toFixed(1)+"°",(q[start+1]/10).toFixed(1)+"°",why]);
+  });
+  html+="<table><thead>"+th(["余速","转角","惯性段","验收"])+"</thead><tbody>"+rows.join("")+"</tbody></table>";
+  el("result").innerHTML=html;
+}
+function sent(r){
+  const full=r.grid.some(line=>line.every(v=>v>=0));
+  el("result").hidden=true;
+  el("detailTitle").textContent=full?"五个发令时刻与中间的 16 次补测":"五个发令时刻";
+  el("caseIntro").textContent="各格为通过的速度点数，满分 3。蓝色标出原定五个时刻。"+(full?"":"三种做法都未通过五个时刻，本起点没有补测。");
+  el("plans").className="matrix";
+  let grid='<div class="col">ms</div>'+Object.values(D.signals).map(t=>'<div class="col">'+t+'</div>').join("");
+  for(let t=0;t<=20;t++){
+    const tested=ticks.includes(t);
+    if(!full&&!tested)continue;
+    grid+='<div class="axis '+(tested?"focus":"")+'">+'+t+'</div>';
+    for(const line of r.grid){
+      const v=line[t],success=bits(v).filter(c=>c&1).length;
+      grid+='<div class="cell '+(success===3?"all":v?"":"empty")+'">'+(v?success+" / 3":"未知")+'</div>';
+    }
+  }
+  el("plans").innerHTML=grid;
+}
+el("filter").onchange=()=>choose(+el("filter").value);
+el("seed").onchange=()=>{which=+el("seed").value;display()};
+for(const id of ["prev","next"])el(id).onclick=()=>{which=(which+(id==="next"?1:-1)+pool.length)%pool.length;display()};
+for(const key of ["before","after"])el(key).onchange=()=>{group=4;update()};
+for(const b of el("modes").children)b.onclick=()=>setup(b.dataset.mode,step);
+for(const b of el("steps").querySelectorAll("button"))b.onclick=()=>setup(mode,b.dataset.step,[A,B]);
+for(const b of el("examples").children)b.onclick=()=>{
+  setup("held",1,["excluded_expired","excluded_last"]);
+  const seed=+b.dataset.example;
+  const index=groups.findIndex(z=>z.some(v=>v.id[0]===seed));
+  choose(index,seed);
+};
+el("plans").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)inspect(+b.dataset.i)};
+setup("held",2);
+</script>
+</html>

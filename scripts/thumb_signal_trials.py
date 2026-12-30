@@ -66,11 +66,15 @@ def worklist(folder, extra):
 def branch(job):
     pair, times, params = job
     current = Signal(*pair)
+    # Kept for the separate proposal experiment. They are not inputs to
+    # the externally cued corrections, which are already fixed.
+    preview = current.observations[:2].copy()
     results = [current.compare(t, params, details=True) for t in times]
     return {
         "seed": pair[0][0],
         "sub": pair[0][3],
         "history": int(current.history),
+        "preview": preview,
         **bundle(results),
     }
 
@@ -88,6 +92,10 @@ def check(d, pairs, times, params):
     }.items():
         np.testing.assert_array_equal(d[k], v)
     keys = np.array([(c[0], c[3]) for c, _ in pairs])
+    assert d["preview"].shape == (len(pairs), 2, 95)
+    assert np.isfinite(d["preview"]).all()
+    for k in (0, 1):
+        np.testing.assert_array_equal(d["preview"][:, k, :5], [v for _, v in pairs])
     np.testing.assert_array_equal(np.c_[d["seed"], d["sub"]], keys)
     assert len(set(map(tuple, keys))) == len(keys)
     assert d["grid"].shape == (

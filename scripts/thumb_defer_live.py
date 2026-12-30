@@ -24,10 +24,11 @@ from thumb_defer_policy import (
     Setting,
     Supervisor,
     frozen,
+    request,
 )
 from thumb_defer_render import identical, shared_pool
 from thumb_defer_render import image as visual
-from thumb_defer_sim import evidence, schedule
+from thumb_defer_sim import data, evidence, schedule
 from thumb_defer_source import CLOCKS, LENSES, ROOM, camera, inputs, new_rows
 from thumb_pause import DECIDE, PHOTO, reference
 from thumb_pause_data import SHIFTS, N, grade, trial
@@ -63,6 +64,8 @@ PROFILES = {
 }
 tickets = itertools.count(1)
 TRANSFER = ("practiced", "camera", "original")
+REPLIES = {f"excluded_{name}": PROFILES[name] for name in ("denied", "last", "expired")}
+SCENARIOS = PROFILES | REPLIES
 
 
 class HeldPort(PracticePort):
@@ -179,8 +182,8 @@ def run(c, model, name, delta, *, keep=False):
         port = HeldPort if name == "original" else TrainedFinger
         review, revision = Required, 301 + TRANSFER.index(name)
     else:
-        setting, lag, permit = PROFILES[name]
-        port, review, revision = HeldPort, Review, 201 + list(PROFILES).index(name)
+        setting, lag, permit = SCENARIOS[name]
+        port, review, revision = HeldPort, Review, 201 + list(SCENARIOS).index(name)
     server = Supervisor(lag, permit)
     p = Pending(model, setting, server.submit, server.take, review)
     s = port(c, previous(ROOM), "options", revision=revision)
@@ -295,6 +298,8 @@ def execute(c, s, name, delta, *, keep=False):
 
 @lru_cache
 def edition(folder, name):
+    if name in REPLIES:
+        return edition(folder, "excluded")
     if name == "original":
         return None, sha256((ROOM / "policy.json").read_bytes()).hexdigest()
     if name in TRANSFER or name in VARIANTS:
@@ -346,6 +351,17 @@ def tasks(folder, transfer=False, through=4):
             for name in list(PROFILES)[1:]:
                 if name not in ("excluded", "baseline"):
                     yield folder, c, name, 0
+    # Simulate both sides of the permission deadline for *every* request.
+    # Filter on the -20 ms reading alone. Never filter on whether the arm
+    # changed its plan or whether a later speed test happened to pass.
+    d = data(folder / "test.npz")
+    asked = request(edition(folder, "excluded")[0], EARLY, d["signal"][:, 0], "gain")
+    for i, ((c, _), yes) in enumerate(zip(work, asked, strict=True)):
+        assert (c[0], c[3]) == (d["seed"][i], d["sub"][i])
+        if yes:
+            for name in REPLIES:
+                for delta in STEPS:
+                    yield folder, c, name, delta
 
 
 def order(work, row):
