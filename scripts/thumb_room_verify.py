@@ -65,6 +65,7 @@ OUTPUT = (
     "reversion.csv",
     "routing.csv",
     "learning.json",
+    "retention.csv",
     "picker_data.rs",
     "compact.json",
     "index.html",

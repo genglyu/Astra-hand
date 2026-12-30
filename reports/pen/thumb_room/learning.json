@@ -1,0 +1,178 @@
+{
+  "plan": {
+    "study": "Pointwise retention after second release +40 ms. No installation.",
+    "subject": "wave.01.right",
+    "scope": "630 series, decision reached before changing either finger",
+    "unit": "one seed, paired at all three offsets, separate review per substep",
+    "base": "old",
+    "proposals": [
+      "options",
+      "compact",
+      "aim"
+    ],
+    "supplement": "aim was nominated on 628 calibration, separately captured",
+    "offsets_mm_s": [
+      0,
+      -1,
+      1
+    ],
+    "fail": "a previously completed trial is lost or a new invalid launch or limit violation occurs at any offset",
+    "unknown": "either trial vetoed at any offset, unless a loss already applies",
+    "pass": "otherwise"
+  },
+  "checks": [
+    {
+      "sub": 1,
+      "method": "options",
+      "practice_runs": 1066,
+      "paired": 370,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9d70d17b44ff294fb6cfca4e9e8cdc537f5334bf859ee62422dbacc7f87f5599",
+      "change": "5e98f8fb2629c372ed44266b7bdf4339cb4810e9383965f1172ffaa4e43164e0",
+      "review": "dd30b10bc835a46f8c9af0b862d8941ea9060fa56a6df3a38ddc2be37288acef",
+      "findings": {
+        "pass": 292,
+        "fail": 78
+      },
+      "rust": "regression",
+      "selected": "47067a433846fc54686f174675c29ede53039e53ce4c8e63d41ee69d129620df",
+      "installed": false
+    },
+    {
+      "sub": 1,
+      "method": "compact",
+      "practice_runs": 1066,
+      "paired": 370,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9e49783ea8727bed3210df0bc799d9ce279a5568a620c62409de764e11c91729",
+      "change": "f29df7ae815d8daee4dcb24395187481caed126710f7c3fecf8eb17c3c20e05c",
+      "review": "87fa0e93752a112632c71e13d968ab22d7297f7a43dd78c28f84615bbc2cd88e",
+      "findings": {
+        "pass": 265,
+        "fail": 105
+      },
+      "rust": "regression",
+      "selected": "47067a433846fc54686f174675c29ede53039e53ce4c8e63d41ee69d129620df",
+      "installed": false
+    },
+    {
+      "sub": 1,
+      "method": "aim",
+      "practice_runs": 1066,
+      "paired": 370,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "5955ee27b200a8af2931b7d900d3838739c99e3ede4eb2f56417d97cdfd365ea",
+      "change": "5d62bfcfa316c4381a33e3c84ca33f26ca3dc618767c1405455e87beb5db6f6a",
+      "review": "f736cb50278d91b6d1a1523b925d74f9b9938a1b0f1cc9a4a2a9c1cfe7fad4f1",
+      "findings": {
+        "pass": 299,
+        "fail": 71
+      },
+      "rust": "regression",
+      "selected": "47067a433846fc54686f174675c29ede53039e53ce4c8e63d41ee69d129620df",
+      "installed": false
+    },
+    {
+      "sub": 2,
+      "method": "options",
+      "practice_runs": 1066,
+      "paired": 326,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9d70d17b44ff294fb6cfca4e9e8cdc537f5334bf859ee62422dbacc7f87f5599",
+      "change": "1354bd96171b60cb2490a8d118112eb9105246c866205ba0afea215adfa90ae1",
+      "review": "0bedd7780fd1c4be5fb7091ebb870dad5cd8b880cf4453ec3c9507e31b243745",
+      "findings": {
+        "fail": 93,
+        "pass": 233
+      },
+      "rust": "regression",
+      "selected": "0d9407769d5b1974797724d405c825647f3544dee49d132b32d9201ba4dea333",
+      "installed": false
+    },
+    {
+      "sub": 2,
+      "method": "compact",
+      "practice_runs": 1066,
+      "paired": 326,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9e49783ea8727bed3210df0bc799d9ce279a5568a620c62409de764e11c91729",
+      "change": "f137450b1d8b6e773f0598b1b9dfa5afaaf1f33d8a9fb417d58a184e6637eb1e",
+      "review": "0f35f94ff5afd4c3702dc5ad9e72fdedb61e69e34aedfa29346b8dc62643479c",
+      "findings": {
+        "fail": 130,
+        "pass": 196
+      },
+      "rust": "regression",
+      "selected": "0d9407769d5b1974797724d405c825647f3544dee49d132b32d9201ba4dea333",
+      "installed": false
+    },
+    {
+      "sub": 2,
+      "method": "aim",
+      "practice_runs": 1066,
+      "paired": 326,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "5955ee27b200a8af2931b7d900d3838739c99e3ede4eb2f56417d97cdfd365ea",
+      "change": "a393ec22a501f243aebc47ae071e75ccee906cf6fec1538e6a3a8d42e72c4fb1",
+      "review": "d08335ebb6bd7f9023a93b6ab3bf4808ec6f2e92280da48cf50c630a23224437",
+      "findings": {
+        "fail": 84,
+        "pass": 242
+      },
+      "rust": "regression",
+      "selected": "0d9407769d5b1974797724d405c825647f3544dee49d132b32d9201ba4dea333",
+      "installed": false
+    },
+    {
+      "sub": 4,
+      "method": "options",
+      "practice_runs": 1066,
+      "paired": 303,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9d70d17b44ff294fb6cfca4e9e8cdc537f5334bf859ee62422dbacc7f87f5599",
+      "change": "dd4ce956c34bd50cac1dfd04264b877cdaa123545df7139df69187eae4afe3c4",
+      "review": "284f4b085c423fdcbe0fc0d37701d5d1411a0ac60be2e1efe0d0c8f16d755825",
+      "findings": {
+        "pass": 251,
+        "fail": 52
+      },
+      "rust": "regression",
+      "selected": "c6d1f59b9b4befd63f6885bbf29771cd7111afc66dfde14c0b8f4b0e1239ce96",
+      "installed": false
+    },
+    {
+      "sub": 4,
+      "method": "compact",
+      "practice_runs": 1066,
+      "paired": 303,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "9e49783ea8727bed3210df0bc799d9ce279a5568a620c62409de764e11c91729",
+      "change": "889672b13791a09ccb9179ad29437c57f2d3f8cc186e8191506d261559ed2fe4",
+      "review": "5e7bdb8ad80ea8187032ff95f457b2da623da14fa2ba49ee9db900466d254296",
+      "findings": {
+        "pass": 234,
+        "fail": 69
+      },
+      "rust": "regression",
+      "selected": "c6d1f59b9b4befd63f6885bbf29771cd7111afc66dfde14c0b8f4b0e1239ce96",
+      "installed": false
+    },
+    {
+      "sub": 4,
+      "method": "aim",
+      "practice_runs": 1066,
+      "paired": 303,
+      "base": "274d7e4b4fa98c646aaf38e7a4ab35a6fb769b55c55dd0bd43faac92b55e2c6d",
+      "candidate": "5955ee27b200a8af2931b7d900d3838739c99e3ede4eb2f56417d97cdfd365ea",
+      "change": "d78cf881d8330fbc3637ea86a7af74c72cdc8ae3c86458e1fa9e0ac06900f72b",
+      "review": "6859cc92e317613c11f76dc33f10d80304ede135a293d3348d6e043ac71ca4c9",
+      "findings": {
+        "pass": 261,
+        "fail": 42
+      },
+      "rust": "regression",
+      "selected": "c6d1f59b9b4befd63f6885bbf29771cd7111afc66dfde14c0b8f4b0e1239ce96",
+      "installed": false
+    }
+  ]
+}

@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
+from thumb_pause_data import write_csv
 from thumb_relook_audit import rows
 from thumb_relook_bridge import FRAMEWORK, HERE, contract
 from thumb_relook_data import PREVIOUS, REPORT
@@ -90,7 +91,22 @@ def practice(folder, store):
     return records
 
 
-def audit(folder, store, *, verified=False):
+def change_points(before, after):
+    """Expose the offset behind each loss, including partially successful starts."""
+    points = {
+        "old_three": int(all(r["ok"] == "1" for r in before)),
+        "new_three": int(all(r["ok"] == "1" for r in after)),
+    }
+    for tag, x, y in zip(("nominal", "minus", "plus"), before, after, strict=True):
+        points["lost_" + tag] = int(x["ok"] == "1" and y["ok"] != "1")
+        points["new_limit_" + tag] = int(x["safe"] != "0" and y["safe"] == "0")
+        points["new_invalid_" + tag] = int(
+            x["restored"] != "0" and y["restored"] == "0"
+        )
+    return points
+
+
+def audit(folder, store, *, verified=False, details=None):
     if not verified:
         check_all(folder)
         check_all(folder, nominee=True)
@@ -196,6 +212,21 @@ def audit(folder, store, *, verified=False):
             for group, (seed, cases) in zip(holdout, pairs, strict=True):
                 before, after = cases["old"], cases[name]
                 item = {"group": group, "finding": finding(before, after)}
+                if details is not None:
+                    points = change_points(before, after)
+                    violation = any(
+                        v for k, v in points.items() if not k.endswith("_three")
+                    )
+                    assert violation == (item["finding"] == "fail")
+                    details.append(
+                        {
+                            "sub": sub,
+                            "seed": seed,
+                            "method": name,
+                            "verdict": item["finding"],
+                            **points,
+                        }
+                    )
                 for role, values in (("before", before), ("after", after)):
                     policy = values[0]["method"]
                     item[role] = {
@@ -250,9 +281,11 @@ def audit(folder, store, *, verified=False):
 
 
 def record(folder, out, *, verified=False):
+    details = []
     with tempfile.TemporaryDirectory() as tmp:
-        report = audit(folder, Archive(tmp), verified=verified)
+        report = audit(folder, Archive(tmp), verified=verified, details=details)
     (out / "learning.json").write_text(json.dumps(report, indent=2) + "\n")
+    write_csv(out / "retention.csv", details)
     return report
 
 

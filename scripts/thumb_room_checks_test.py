@@ -14,7 +14,7 @@ from thumb_pause_data import write_csv
 from thumb_room_evidence import breakdown, classify, effect, stages
 from thumb_room_exchange import branches, replace
 from thumb_room_information import auc, barriers, resolution
-from thumb_room_learning import FRAMEWORK, finding, record
+from thumb_room_learning import FRAMEWORK, change_points, finding, record
 from thumb_room_live import evidence, execute
 from thumb_room_motion import ZERO
 from thumb_room_policy import METHODS, choices
@@ -206,6 +206,13 @@ class Evidence(unittest.TestCase):
         self.assertEqual(finding(base, base), "pass")
         for key in ("safe", "restored", "ok"):
             self.assertEqual(finding(base, base[:2] + [base[2] | {key: "0"}]), "fail")
+        partial = [base[0] | {"ok": "0"}, *base[1:]]
+        loss = partial[:2] + [base[2] | {"ok": "0"}]
+        detail = change_points(partial, loss)
+        self.assertEqual(
+            (detail["old_three"], detail["new_three"], detail["lost_plus"]), (0, 0, 1)
+        )
+        self.assertEqual(finding(partial, loss), "fail")
         stopped = [
             r | {"safe": "", "restored": "", "ok": "0", "status": "support"}
             for r in base
@@ -256,6 +263,9 @@ class Evidence(unittest.TestCase):
                 folder / "live_nominee.csv", [r for r in trials if r["method"] == "aim"]
             )
             reviews = record(folder, folder, verified=True)["checks"]
+            self.assertEqual(
+                len((folder / "retention.csv").read_text().splitlines()), 10
+            )
             self.assertEqual(
                 [r["rust"] for r in reviews], ["regression", "accepted", "accepted"] * 3
             )
