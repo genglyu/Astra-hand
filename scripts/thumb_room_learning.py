@@ -27,7 +27,8 @@ PLAN = {
     "scope": "630 series, decision reached before changing either finger",
     "unit": "one seed, paired at all three offsets, separate review per substep",
     "base": "old",
-    "proposals": ["options", "compact"],
+    "proposals": ["options", "compact", "aim"],
+    "supplement": "aim was nominated on 628 calibration, separately captured",
     "offsets_mm_s": list(STEPS),
     "fail": "a previously completed trial is lost or a new invalid launch or limit violation occurs at any offset",
     "unknown": "either trial vetoed at any offset, unless a loss already applies",
@@ -92,8 +93,9 @@ def practice(folder, store):
 def audit(folder, store, *, verified=False):
     if not verified:
         check_all(folder)
+        check_all(folder, nominee=True)
     data = defaultdict(lambda: defaultdict(list))
-    for r in rows(folder, "live.csv"):
+    for r in rows(folder, "live.csv") + rows(folder, "live_nominee.csv"):
         data[int(r["sub"]), r["seed"]][r["method"]].append(r)
 
     def manifest(paths):

@@ -35,6 +35,7 @@ SOURCE = (
     *(f"starts_{sub}.csv" for sub in SUBSTEPS),
     *(f"{stage}.npz" for stage in STAGES),
     "live.csv",
+    "live_nominee.csv",
     "examples.csv",
     "stress.npz",
 )
@@ -134,6 +135,7 @@ def verify(folder, prep_only=False):
         stress(tmp, tmp)
         export(tmp, tmp)
         check_all(tmp)
+        check_all(tmp, nominee=True)
         record(tmp, tmp, verified=True)
         render(payload(tmp), tmp)
         for name in OUTPUT:

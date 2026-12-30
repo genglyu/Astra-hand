@@ -204,11 +204,26 @@ def run(job):
     return row | {"policy_sha256": model_id} | evidence(method, s.x, s.late)
 
 
-def plan(folder, through=SUBSTEPS[-1]):
+def edition(folder, nominee=False):
+    """The calibration winner gets a separate trace after selection.
+
+    Keep the prespecified study and its capture order unchanged.
+    """
+    if nominee:
+        method = frozen(folder)["selected"]
+        if method != "aim":
+            raise ValueError(
+                "different calibration result, review the supplemental plan"
+            )
+        return "live_nominee.csv", (method,)
+    return "live.csv", LIVE
+
+
+def plan(folder, through=SUBSTEPS[-1], methods=LIVE):
     """Schedule only from the census. Do not open the branch or score tables."""
     subs = SUBSTEPS[: SUBSTEPS.index(through) + 1]
     for c, _ in reached(folder, subs):
-        for name in LIVE:
+        for name in methods:
             for d in STEPS:
                 yield folder, c, name, d
 
@@ -289,16 +304,18 @@ def verify(job, expected, row, x=None, late=None):
         assert all(row[k] == "" for k in EFFECTS[1:])
 
 
-def check_all(folder):
-    results = rows(folder, "live.csv")
-    for (job, expected), row in zip(trials(folder), results, strict=True):
+def check_all(folder, nominee=False):
+    name, methods = edition(folder, nominee)
+    results = rows(folder, name)
+    for (job, expected), row in zip(trials(folder, methods), results, strict=True):
         verify(job, expected, row)
-    print("matched", len(results))
+    print("matched", name, len(results))
 
 
-def collect(folder, n, through):
-    table = list(plan(folder, through))
-    path_out = folder / "live.csv"
+def collect(folder, n, through, nominee=False):
+    name, methods = edition(folder, nominee)
+    table = list(plan(folder, through, methods))
+    path_out = folder / name
     done = rows(folder, path_out.name) if path_out.exists() else []
     for i, row in enumerate(done):
         order(table[i], row)
@@ -325,6 +342,11 @@ if __name__ == "__main__":
     p.add_argument("--jobs", type=int, default=5)
     p.add_argument("--run", action="store_true")
     p.add_argument(
+        "--nominee",
+        action="store_true",
+        help="separate supplemental check of the calibration winner",
+    )
+    p.add_argument(
         "--through",
         type=int,
         choices=SUBSTEPS,
@@ -340,6 +362,6 @@ if __name__ == "__main__":
     if a.through != SUBSTEPS[-1] and not a.capture_only:
         p.error("partial captures are not a verification")
     if a.run or a.capture_only:
-        collect(a.folder, a.jobs, a.through)
+        collect(a.folder, a.jobs, a.through, a.nominee)
     if not a.capture_only:
-        check_all(a.folder)
+        check_all(a.folder, a.nominee)

@@ -92,7 +92,7 @@ class Evidence(unittest.TestCase):
                 np.savez(folder / (name + ".npz"), seed=[6240001 + i], sub=[1])
             trials = []
             for sub in (1, 2, 4):
-                for name in ("old", "options", "compact"):
+                for name in ("old", "options", "compact", "aim"):
                     for d in (0, -1, 1):
                         trials.append(
                             {
@@ -106,10 +106,13 @@ class Evidence(unittest.TestCase):
                                 "ok": int(name != "options" or d != 1),
                             }
                         )
-            write_csv(folder / "live.csv", trials)
+            write_csv(folder / "live.csv", [r for r in trials if r["method"] != "aim"])
+            write_csv(
+                folder / "live_nominee.csv", [r for r in trials if r["method"] == "aim"]
+            )
             reviews = record(folder, folder, verified=True)["checks"]
             self.assertEqual(
-                [r["rust"] for r in reviews], ["regression", "accepted"] * 3
+                [r["rust"] for r in reviews], ["regression", "accepted", "accepted"] * 3
             )
             self.assertFalse(any(r["installed"] for r in reviews))
 

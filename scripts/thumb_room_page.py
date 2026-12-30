@@ -109,7 +109,7 @@ def payload(folder):
         keys.append((int(r["sub"]), int(r["seed"])))
     return {
         "labels": LABELS,
-        "live": LIVE,
+        "live": (*LIVE, m["selected"]),
         "shifts": SHIFTS,
         "groups": groups,
         "calibrated": m["selected"],
