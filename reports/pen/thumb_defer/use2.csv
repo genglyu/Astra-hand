@@ -1,0 +1,17 @@
+test,ms,slot,open,review,reason,condition,write,independent_6320047_at_requested_ms
+first,0,pass,1,pass,ok,,unknown,pass
+second,20,pass,1,pass,ok,,unknown,pass
+time_only,10,omitted,1,pass,ok,,unknown,fail
+interior,10,fail,1,fail,blocked,slot,unknown,fail
+unmeasured,1,fail,1,fail,blocked,slot,unknown,unknown
+already_chosen,20,fail,1,fail,blocked,slot,unknown,pass
+old_offer,0,fail,1,fail,blocked,slot,unknown,pass
+other_tick,10,fail,1,fail,blocked,slot,unknown,fail
+phase_unknown,20,unknown,1,unknown,unproved,slot,unknown,pass
+missing_choice,0,unknown,1,unknown,unproved,slot,unknown,pass
+late,0,pass,1,fail,stale,cue,unknown,pass
+withdrawn,20,pass,1,fail,revoked,,unknown,pass
+restored,0,pass,1,fail,guard_lost,authority,unknown,pass
+polling,0,pass,1,unknown,guard_indirect,authority,unknown,pass
+history_gap,20,pass,1,unknown,guard_gap,authority,unknown,pass
+edge,20,pass,1,unknown,guard_uncovered,authority,unknown,pass

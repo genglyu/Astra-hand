@@ -1,0 +1,351 @@
+{
+  "purpose": "offline_only",
+  "source": {
+    "file": "test.npz",
+    "sha256": "5804d58dfe99e4db4c4d69259c68707fb90a59c2f1b8ea53ab5fc3d5ac28c005"
+  },
+  "integration_us": 500,
+  "control_us": 1000,
+  "vy_mm_s": [
+    0,
+    -1,
+    1
+  ],
+  "cases": {
+    "6320047": [
+      {
+        "ms": 0,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ms": 5,
+        "options": [
+          1,
+          1,
+          0
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ms": 10,
+        "options": [
+          1,
+          1,
+          0
+        ],
+        "aim": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "ms": 15,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ms": 20,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "6320136": [
+      {
+        "ms": 0,
+        "options": [
+          0,
+          0,
+          0
+        ],
+        "aim": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "ms": 5,
+        "options": [
+          0,
+          1,
+          0
+        ],
+        "aim": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "ms": 10,
+        "options": [
+          0,
+          0,
+          0
+        ],
+        "aim": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "ms": 15,
+        "options": [
+          0,
+          1,
+          0
+        ],
+        "aim": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "ms": 20,
+        "options": [
+          0,
+          1,
+          0
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "6324294": [
+      {
+        "ms": 0,
+        "options": [
+          0,
+          0,
+          0
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ms": 5,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "ms": 10,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "ms": 15,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "ms": 20,
+        "options": [
+          1,
+          1,
+          1
+        ],
+        "aim": [
+          1,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "checks": [
+    [
+      6320047,
+      "options",
+      [
+        0,
+        20
+      ],
+      "pass"
+    ],
+    [
+      6320047,
+      "options",
+      [
+        0,
+        1,
+        20
+      ],
+      "unknown"
+    ],
+    [
+      6320047,
+      "options",
+      [
+        0,
+        1,
+        10,
+        20
+      ],
+      "fail"
+    ],
+    [
+      6320047,
+      "options",
+      [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "fail"
+    ],
+    [
+      6320047,
+      "aim",
+      [
+        0,
+        5,
+        15,
+        20
+      ],
+      "pass"
+    ],
+    [
+      6320047,
+      "after_cue",
+      [
+        0,
+        10,
+        20
+      ],
+      "fail"
+    ],
+    [
+      6320136,
+      "after_cue",
+      [
+        5
+      ],
+      "fail"
+    ],
+    [
+      6320136,
+      "after_disturbance",
+      [
+        5
+      ],
+      "pass"
+    ],
+    [
+      6324294,
+      "before_cue",
+      [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "fail"
+    ],
+    [
+      6324294,
+      "after_cue",
+      [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "pass"
+    ]
+  ],
+  "totals_by_sub": {
+    "1": {
+      "starts": 748,
+      "any_one_time": 280,
+      "all_times_after_cue": 30,
+      "all_times_before_cue": 23,
+      "interior_gap": 65,
+      "hindsight_only_start_times": 62,
+      "hindsight_only_starts": 52
+    },
+    "2": {
+      "starts": 685,
+      "any_one_time": 442,
+      "all_times_after_cue": 108,
+      "all_times_before_cue": 103,
+      "interior_gap": 100,
+      "hindsight_only_start_times": 55,
+      "hindsight_only_starts": 44
+    },
+    "4": {
+      "starts": 627,
+      "any_one_time": 352,
+      "all_times_after_cue": 80,
+      "all_times_before_cue": 79,
+      "interior_gap": 73,
+      "hindsight_only_start_times": 28,
+      "hindsight_only_starts": 25
+    }
+  }
+}
