@@ -1,0 +1,34 @@
+{
+  "trees": 4,
+  "input_columns": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    9
+  ],
+  "splits": 26,
+  "leaves": [
+    8,
+    8,
+    7,
+    7
+  ],
+  "tuples": 3136,
+  "feasible_float32": 663,
+  "distinct_choices": 12,
+  "all_tuple_table_bytes": 2044,
+  "lookup_bytes": 558,
+  "selector_bytes": 764,
+  "motion_bytes": 138,
+  "scope": "typed arrays only. Excludes executable, shared movement, sensing, decision to regrip, safety and servo.",
+  "verified_inputs": 2806,
+  "rejected_nonfinite": 36,
+  "total_bytes": 902,
+  "recorded": {
+    "practice": 718,
+    "calibration": 348,
+    "assessment": 999
+  }
+}

@@ -1,0 +1,9 @@
+steps,field,any_reached,matched,menu,solvable_each,same_solution,different_only,commands_all_launched,commands_changed_outcome,starts_with_change
+1+2,nominal,374,322,35,296,181,115,11270,2764,321
+1+2,three,374,322,35,194,58,136,11270,1392,310
+2+4,nominal,328,301,35,282,251,31,10535,1785,293
+2+4,three,328,301,35,234,170,64,10535,1321,269
+1+4,nominal,371,302,35,281,151,130,10570,2541,300
+1+4,three,371,302,35,180,43,137,10570,1357,289
+1+2+4,nominal,374,300,35,270,120,150,10500,3449,300
+1+2+4,three,374,300,35,164,21,143,10500,1990,292
