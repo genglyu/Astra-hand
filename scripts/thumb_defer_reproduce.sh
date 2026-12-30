@@ -46,7 +46,10 @@ python -B scripts/thumb_relook_fast.py
 printf 'Work in %s\n' "$PWD"
 if [[ $# -eq 1 ]]; then exit 0; fi
 python -B scripts/thumb_defer_verify.py --physics
+python -B scripts/thumb_interrupt_evidence.py --verify --physics
+python -B scripts/thumb_notice.py --verify
 python -B scripts/thumb_signal_verify.py --physics
+python -B scripts/thumb_notice_evidence.py --verify --physics
 python -B scripts/thumb_slots_evidence.py --physics --verify
 python -B scripts/thumb_slots_route.py --physics --verify
 python -B scripts/thumb_defer_page.py --verify
