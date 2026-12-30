@@ -32,6 +32,13 @@ def schedule(delay, wait):
     """Insert copies of the last position target, without stopping the plant."""
     if wait not in CLOCKS:
         raise ValueError("unknown extension")
+    return held_target(delay, wait)
+
+
+def held_target(delay, wait):
+    """The same motion, including intervening ticks for external cue checks."""
+    if type(wait) is not int or not 0 <= wait <= max(CLOCKS):
+        raise ValueError("invalid time")
     z = regrip(delay, UNIVERSAL)
     r = PHOTO + delay + H
     assert np.all(z[r - 18 : r] == z[r - 1])
@@ -90,6 +97,8 @@ def support(center, sides):
 
 
 class Held(Start):
+    target_at = staticmethod(schedule)
+
     def __init__(self, case, first):
         self.case, self.first = case, first
         self.sub = case[3]
@@ -119,7 +128,7 @@ class Held(Start):
     def release(self, wait):
         f, s = self.f, self.f.sensor
         a = self.r + wait
-        self.raw = schedule(self.case[4], wait)
+        self.raw = self.target_at(self.case[4], wait)
         self.launch = a + RETURN
         self.begin = self.launch - LENGTH
         cmd = integers(self.raw) / SCALE

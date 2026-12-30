@@ -170,7 +170,6 @@ class Pending:
 def run(c, model, name, delta, *, keep=False):
     if delta not in STEPS:
         raise ValueError("unknown intervention")
-    seed, group, _, sub, delay, _ = c
     if name in TRANSFER:
         setting, lag, permit = (
             Setting(gate="off", cap=CAMERA, camera=name == "camera"),
@@ -184,9 +183,21 @@ def run(c, model, name, delta, *, keep=False):
         port, review, revision = HeldPort, Review, 201 + list(PROFILES).index(name)
     server = Supervisor(lag, permit)
     p = Pending(model, setting, server.submit, server.take, review)
-    a = p.review
     s = port(c, previous(ROOM), "options", revision=revision)
     s.intercept = p
+    result = execute(c, s, name, delta, keep=keep)
+    assert server.count == int(p.review.sent is not None)
+    return result
+
+
+def execute(c, s, name, delta, *, keep=False):
+    """Common physical replay and independent scoring of a held start."""
+    if delta not in STEPS:
+        raise ValueError("unknown intervention")
+    seed, group, _, sub, delay, _ = c
+    p = s.intercept
+    a = p.review
+    setting = a.setup
     sides = np.empty((N * sub, 2))
     r = PHOTO + delay + H
     tr = None
@@ -245,7 +256,6 @@ def run(c, model, name, delta, *, keep=False):
         z["travel"] = trajectory_length(tr["q"][r * sub :])
         outcome = {k: z[k] for k in EFFECTS}
     assert s.again and a.closed and s.first is not None and not s.asked
-    assert server.count == int(a.sent is not None)
     assert a.released is None or a.released <= setting.cap or a.permit
     np.testing.assert_array_equal(
         s.output[: s.writes], integers(s.commands[: s.writes]) / SCALE
@@ -278,6 +288,8 @@ def run(c, model, name, delta, *, keep=False):
         "late": digest(s.late),
         "output": digest(s.output[: s.writes]),
     }
+    if keep and tr is not None:
+        tr["sides"] = sides[: len(tr["v"])]
     return (row, s, tr) if keep else row
 
 
