@@ -42,7 +42,7 @@ LIVE = ("old", "plain", "pose", "options", "compact")
 
 
 class PracticePort(Port):
-    def __init__(self, case, model, method, *, revision=None):
+    def __init__(self, case, model, method):
         proposed = np.empty((N, 22))
         proposed[:DECIDE] = reference()[:DECIDE]
         # Same sensing and veto rules, separate identity for each simulation.
@@ -57,8 +57,7 @@ class PracticePort(Port):
         self.snapshot = None
         self.program = self.finger = None
         self.lib = platform()
-        if revision is None:
-            revision = 101 + METHODS.index(method)
+        revision = 101 + METHODS.index(method)
         if not self.lib.begin_release(*map(pack, limits()), revision):
             raise RuntimeError("Weftlark did not accept this release")
 
@@ -79,9 +78,6 @@ class PracticePort(Port):
             new = strike(new, self.finger)
         self.install(new, t)
 
-    def select_finger(self):
-        return finish(self.study, self.program, self.x, self.late)
-
     def __call__(self, t, m, d):
         super().__call__(t, m, d)
         # A passive copy only. It cannot set a target or bypass any of the
@@ -93,7 +89,7 @@ class PracticePort(Port):
             ]
         if self.x is not None and self.finger is None and t == self.launch - LEAD:
             self.late = feedback(self.encoder[: t + 1], self.pad[: t + 1], t)
-            self.finger = self.select_finger()
+            self.finger = finish(self.study, self.program, self.x, self.late)
             # The current tick was already emitted. No command before launch
             # may change even when the last decision is made with new evidence.
             z = strike(self.base, self.finger)

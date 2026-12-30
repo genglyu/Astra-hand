@@ -230,19 +230,12 @@ def alternatives(folder, d, v):
     result = play(edition(folder, "gain")[0], d, v)
     for variant in VARIANTS:
         m = edition(folder, variant)[0]
-        pred = forecast(m, d, v)
-        for name in (
-            "gain",
-            "local",
-            "risk",
-            "ready",
-            "instant",
-            "time",
-            "once",
-            "photo",
-            "all_last",
-            "all_expired",
-        ):
-            rule = rulebook(d, pred, *settings()[name])
-            result[variant if name == "gain" else f"{variant}_{name}"] = assess(d, rule)
+        for name, row in play(m, d, v).items():
+            if name.startswith("fixed_"):
+                continue
+            if variant != "excluded" and name.startswith(
+                ("reply_", "off_", "gain_0", "gain_5", "gain_10", "gain_15")
+            ):
+                continue
+            result[variant if name == "gain" else f"{variant}_{name}"] = row
     return result

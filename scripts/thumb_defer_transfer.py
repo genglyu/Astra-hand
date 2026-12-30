@@ -13,8 +13,8 @@ import numpy as np
 from relook_policy import forest, infer
 from thumb_defer_fit import LOCAL, sha
 from thumb_defer_policy import CAMERA
-from thumb_defer_sim import BATCH, Held, bundle, data, save
-from thumb_defer_source import CLOCKS, ROOM, inputs
+from thumb_defer_sim import BATCH, Held, bundle, data, save, worklist
+from thumb_defer_source import CLOCKS, ROOM
 from thumb_relook_data import pool
 from thumb_relook_rust import integers
 from thumb_room_motion import SHIFTS, strike
@@ -118,8 +118,8 @@ def verify(b, d):
     )
 
 
-def collect(folder, stage, n):
-    work = inputs(folder, stage)
+def collect(folder, stage, n, through=4):
+    work = worklist(folder, stage, through)
     parts = folder / "parts"
     parts.mkdir(exist_ok=True, parents=True)
     chunks = []
@@ -137,6 +137,8 @@ def collect(folder, stage, n):
             )
             chunks.append(b)
             print("transfer", stage, i + len(part), len(work), flush=True)
+    if through != 4:
+        return
     result = {k: np.concatenate([b[k] for b in chunks]) for k in chunks[0]}
     save(
         folder / f"transfer_{stage}.npz",
@@ -240,6 +242,7 @@ if __name__ == "__main__":
         "stage", nargs="+", choices=("practice", "cal", "test", "train", "check")
     )
     p.add_argument("--jobs", type=int, default=5)
+    p.add_argument("--through", type=int, choices=(1, 2, 4), default=4)
     a = p.parse_args()
     for stage in a.stage:
         if stage == "train":
@@ -249,4 +252,4 @@ if __name__ == "__main__":
                 b, _, _ = load(a.folder, cohort)
                 print("checked", cohort, len(b["seed"]))
         else:
-            collect(a.folder, stage, a.jobs)
+            collect(a.folder, stage, a.jobs, a.through)

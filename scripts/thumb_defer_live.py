@@ -27,16 +27,19 @@ from thumb_defer_policy import (
 )
 from thumb_defer_sim import evidence, schedule
 from thumb_defer_source import CLOCKS, LENSES, ROOM, camera, inputs, new_rows
-from thumb_pause import DECIDE, PHOTO
+from thumb_pause import DECIDE, PHOTO, reference
 from thumb_pause_data import SHIFTS, N, grade, trial, visual
 from thumb_pause_fit import frame
 from thumb_pause_online import Veto
 from thumb_relook_audit import rows
 from thumb_relook_data import EARLY as RETURN_CHECK
-from thumb_relook_data import pool
+from thumb_relook_data import REPORT, pool
 from thumb_relook_grasp import H, check
-from thumb_relook_rust import SCALE, integers
+from thumb_relook_online import Controller, learned
+from thumb_relook_reflex import LEAD, feedback
+from thumb_relook_rust import SCALE, Port, integers, limits, pack, platform
 from thumb_room_live import PracticePort, digest, identity
+from thumb_room_motion import strike
 from thumb_room_policy import frozen as previous
 from thumb_room_sim import EFFECTS, STEPS, trajectory_length
 
@@ -53,10 +56,30 @@ PROFILES = {
     "all_last": (Setting(gate="all", park=True), 25, True),
     "all_expired": (Setting(gate="all", park=True), 26, True),
     "risk": (Setting(gate="risk"), 20, True),
+    "baseline": (Setting(gate="off", cap=0, options=True), None, False),
     **{variant: (Setting(), 20, True) for variant in VARIANTS},
 }
 tickets = itertools.count(1)
-TRANSFER = ("practiced", "camera")
+TRANSFER = ("practiced", "camera", "original")
+
+
+class HeldPort(PracticePort):
+    """Use distinct release identities without changing the archived room source."""
+
+    def __init__(self, case, model, method, *, revision):
+        proposed = np.empty((N, 22))
+        proposed[:DECIDE] = reference()[:DECIDE]
+        Controller.__init__(self, case, learned(REPORT), proposed)
+        self.study, self.method = model, method
+        self.views = False
+        self.pair = self.intercept = None
+        self.output = np.empty_like(proposed)
+        self.writes = 0
+        self.end = self.x = self.late = None
+        self.program = self.finger = None
+        self.lib = platform()
+        if not self.lib.begin_release(*map(pack, limits()), revision):
+            raise RuntimeError("Weftlark rejected the held trial")
 
 
 class Required(Review):
@@ -75,7 +98,7 @@ class Required(Review):
         return 0
 
 
-class TrainedFinger(PracticePort):
+class TrainedFinger(HeldPort):
     def select_finger(self):
         from thumb_defer_transfer import decide_finger
 
@@ -85,6 +108,13 @@ class TrainedFinger(PracticePort):
             raise ValueError("the new strike requires the timed release")
         review.seen = p.view is not None
         return int(decide_finger(review.model, self.x, self.program, self.late, p.view))
+
+    def __call__(self, t, m, d):
+        Port.__call__(self, t, m, d)
+        if self.x is not None and self.finger is None and t == self.launch - LEAD:
+            self.late = feedback(self.encoder[: t + 1], self.pad[: t + 1], t)
+            self.finger = self.select_finger()
+            self.install(strike(self.base, self.finger), t + 1)
 
 
 class Pending:
@@ -145,10 +175,11 @@ def run(c, model, name, delta, *, keep=False):
             None,
             False,
         )
-        port, review, revision = TrainedFinger, Required, 301 + TRANSFER.index(name)
+        port = HeldPort if name == "original" else TrainedFinger
+        review, revision = Required, 301 + TRANSFER.index(name)
     else:
         setting, lag, permit = PROFILES[name]
-        port, review, revision = PracticePort, Review, 201 + list(PROFILES).index(name)
+        port, review, revision = HeldPort, Review, 201 + list(PROFILES).index(name)
     server = Supervisor(lag, permit)
     p = Pending(model, setting, server.submit, server.take, review)
     a = p.review
@@ -250,6 +281,8 @@ def run(c, model, name, delta, *, keep=False):
 
 @lru_cache
 def edition(folder, name):
+    if name == "original":
+        return None, sha256((ROOM / "policy.json").read_bytes()).hexdigest()
     if name in TRANSFER or name in VARIANTS:
         path = "transfer" if name in TRANSFER else name
         buf = (folder / f"{path}.json").read_bytes()
@@ -269,17 +302,24 @@ def job(work):
     return run(c, model, name, delta) | {"model": model_id}
 
 
-def tasks(folder, transfer=False):
+def tasks(folder, transfer=False, through=4):
+    # The front of this list is independent of later step cohorts. The final
+    # run always verifies the entire prefix before resuming.
+    if through not in (1, 2, 4):
+        raise ValueError("invalid step")
+    work = inputs(folder, "test", tuple(s for s in (1, 2, 4) if s <= through))
     if transfer:
-        for c, _ in inputs(folder, "test"):
+        for c, _ in work:
             for name in TRANSFER:
                 for delta in STEPS:
                     yield folder, c, name, delta
         return
-    for c, _ in inputs(folder, "test"):
-        for name in ("gain", "excluded"):
+    for c, _ in work:
+        for name in ("baseline", "gain", "excluded"):
             for delta in STEPS:
                 yield folder, c, name, delta
+    if through != 4:
+        return
     # Include reservations made at -20 which fail the pad test at 0.
     for c, row, reached in new_rows(folder):
         if not reached and int(row["regrip"]):
@@ -290,7 +330,7 @@ def tasks(folder, transfer=False):
         group = [c for c, _ in inputs(folder, "test", (sub,))]
         for c in group[:16]:
             for name in list(PROFILES)[1:]:
-                if name != "excluded":
+                if name not in ("excluded", "baseline"):
                     yield folder, c, name, 0
 
 
@@ -305,8 +345,8 @@ def order(work, row):
         raise ValueError("archived run is from a different edition")
 
 
-def collect(folder, n, transfer=False):
-    work = list(tasks(folder, transfer))
+def collect(folder, n, transfer=False, through=4):
+    work = list(tasks(folder, transfer, through))
     file = folder / ("live_transfer.csv" if transfer else "live.csv")
     old = rows(folder, file.name) if file.exists() else []
     for i, r in enumerate(old):
@@ -332,5 +372,6 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--jobs", type=int, default=5)
     p.add_argument("--transfer", action="store_true")
+    p.add_argument("--through", type=int, choices=(1, 2, 4), default=4)
     a = p.parse_args()
-    collect(a.folder, a.jobs, a.transfer)
+    collect(a.folder, a.jobs, a.transfer, a.through)

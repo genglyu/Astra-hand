@@ -239,8 +239,18 @@ def verify(d, work):
     assert np.all(d["grid"][..., 0] <= d["history"][:, None, None, None])
 
 
-def collect(folder, stage, n):
-    work = inputs(folder, stage)
+def worklist(folder, stage, through):
+    """Allow complete batches from a closed step while other steps are collected."""
+    if through == 4:
+        return inputs(folder, stage)
+    if stage != "test" or through not in (1, 2):
+        raise ValueError("partial batches apply only to the new cohort")
+    records = inputs(folder, stage, (1,) if through == 1 else (1, 2))
+    return records[: len(records) // BATCH * BATCH]
+
+
+def collect(folder, stage, n, through=4):
+    work = worklist(folder, stage, through)
     parts = folder / "parts"
     parts.mkdir(parents=True, exist_ok=True)
     batches = []
@@ -257,6 +267,8 @@ def collect(folder, stage, n):
                 save(file, **part)
             batches.append(part)
             print(stage, i + len(tasks), len(work), flush=True)
+    if through != 4:
+        return
     d = {k: np.concatenate([b[k] for b in batches]) for k in batches[0]}
     verify(d, work)
     save(
@@ -277,6 +289,7 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("stage", nargs="+", choices=("practice", "cal", "test"))
     parser.add_argument("--jobs", type=int, default=6)
+    parser.add_argument("--through", type=int, choices=(1, 2, 4), default=4)
     args = parser.parse_args()
     for stage in args.stage:
-        collect(args.folder, stage, args.jobs)
+        collect(args.folder, stage, args.jobs, args.through)
