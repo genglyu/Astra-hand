@@ -1,5 +1,7 @@
 # Astra Hand · 灵巧手研究
 
+**[松夹后，还剩几种拨法？](research/pen/THUMB_ROOM.md)** · [逐场检查](reports/pen/thumb_room/index.html) · [两组同步慢放](reports/pen/thumb_room/handoff.mp4)　让手练习把笔交到下一步容易接续的位置与速度，再用新起点检查能否选对。
+
 **[基本动作、肌肉记忆和高等控制](research/weftlark/BOUNDARIES.md)** · [四项任务的离线对照](reports/weftlark/control.html) · [两指配合慢放](reports/pen/thumb_relook/pair.mp4)　用转笔、换握筷子、转苹果和转球检验手可以独立处理什么，什么时候需要新证据或新的授权。
 
 **[织翎视角下的接触技能](research/weftlark/README.md)** · [离线研究图谱](reports/weftlark/index.html)　按能力查实验，逐场对照在线判断和仿真物理结果。另见[接入织翎的转笔按需视觉实验](research/pen/THUMB_ATTENTION.md)。
