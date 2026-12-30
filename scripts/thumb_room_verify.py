@@ -15,9 +15,11 @@ from pathlib import Path
 import numpy as np
 from thumb_room_census import SUBSTEPS
 from thumb_room_compact import export
+from thumb_room_contact import summarize as contact
 from thumb_room_evidence import summarize
 from thumb_room_exchange import summarize as exchange
 from thumb_room_grid import STAGES, dataset, load
+from thumb_room_impulse import summarize as impulse
 from thumb_room_information import analyze
 from thumb_room_learning import record
 from thumb_room_live import check_all
@@ -43,6 +45,8 @@ SOURCE = (
     "stress.npz",
     "exchange.npz",
     "refine.npz",
+    "contact.npz",
+    "impulse.npz",
 )
 OUTPUT = (
     "preparations.json",
@@ -61,6 +65,8 @@ OUTPUT = (
     "stress.csv",
     "exchange.csv",
     "refine.csv",
+    "contact.csv",
+    "impulse.csv",
     "warnings.csv",
     "reversion.csv",
     "routing.csv",
@@ -147,6 +153,8 @@ def verify(folder, prep_only=False):
         stress(tmp, tmp)
         exchange(tmp, tmp)
         refine(tmp, tmp)
+        contact(tmp, tmp)
+        impulse(tmp, tmp)
         warnings(tmp, tmp)
         export(tmp, tmp)
         check_all(tmp)

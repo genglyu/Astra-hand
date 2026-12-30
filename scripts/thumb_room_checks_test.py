@@ -11,12 +11,14 @@ import numpy as np
 import thumb_relook_online as source
 import thumb_trials
 from thumb_pause_data import write_csv
+from thumb_room_contact import END, coast, failures, measurements, momentum
 from thumb_room_evidence import breakdown, classify, effect, stages
 from thumb_room_exchange import branches, replace
+from thumb_room_impulse import window
 from thumb_room_information import auc, barriers, resolution
 from thumb_room_learning import FRAMEWORK, change_points, finding, record
 from thumb_room_live import evidence, execute
-from thumb_room_motion import ZERO
+from thumb_room_motion import ZERO, N
 from thumb_room_policy import METHODS, choices
 from thumb_room_refine import history, resume
 from thumb_room_sim import EFFECTS, Start, earlier
@@ -26,6 +28,93 @@ from thumb_room_warning import compare_signals, counts, routes, signals, thresho
 
 
 class Evidence(unittest.TestCase):
+    def test_contact_moment_on_half_tick_does_not_absorb_numerical_residual(self):
+        pair = next(
+            item
+            for item in earlier("practice")
+            if item[0][0] == 6240053 and item[0][3] == 2
+        )
+        s = Start(*pair)
+        s.handoff(ZERO)
+        _, t = s.run(N, 0, keep=True)
+        metrics = coast(s, t)
+        first = metrics[4]
+        self.assertEqual(first, 190.5)
+        onset = s.f.s[int((s.launch + first) * s.sub), 62:65].copy()
+        impulse = window(s, onset, first, metrics[-1])
+        self.assertLess(impulse[1], 0)
+        np.testing.assert_array_equal(impulse[[0, 2, 3]], 0)
+        self.assertAlmostEqual(impulse[1], impulse[4], places=8)
+        self.assertAlmostEqual(impulse[6], metrics[-1], places=8)
+        self.assertAlmostEqual(
+            impulse[6], sum(impulse[:4]) + impulse[5] + impulse[7], places=8
+        )
+        self.assertGreater(abs(impulse[7]), 1)
+        with self.assertRaises(ValueError):
+            window(s, onset, 285.5, metrics[-1])
+        with self.assertRaises(AssertionError):
+            window(s, onset + 1, first, metrics[-1])
+
+    def test_spin_momentum_matches_mujoco_and_coast_uses_strict_limits(self):
+        s = Start(*earlier("practice")[2])
+        s.handoff(ZERO)
+        r, t = s.run(N, 0, keep=True)
+        m, d = s.f.m, copy(s.f.d)
+        for ms in (33, 70, 180, 290):
+            i = (s.launch + ms) * s.sub
+            d.qpos[:] = t["q"][i]
+            d.qvel[:] = t["v"][i - 1]
+            mj.mj_forward(m, d)
+            mj.mj_subtreeVel(m, d)
+            self.assertAlmostEqual(
+                momentum(m, t, i),
+                -1e6 * d.subtree_angmom[m.body("pen").id, 2],
+                places=8,
+            )
+        measured = np.array(coast(s, t))
+        self.assertEqual(round(measured[0], 6), r["coast_deg"])
+        self.assertEqual(not any(failures(measured).values()), bool(r["solo"]))
+        limits = np.array([210, 0.25, 0.005, 20])
+        self.assertTrue(all(failures(limits).values()))
+        self.assertFalse(
+            any(failures(limits + np.array([1, 0.01, -0.001, -1])).values())
+        )
+        launch = s.launch * s.sub
+        t["load"][launch:, 1:] = 0
+        t["load"][launch + 290 * s.sub, 1] = 1
+        self.assertEqual(coast(s, t)[4], -1)
+        self.assertTrue(np.isnan(coast(s, t)[-1]))
+        for ms in (286, 285):
+            t["load"][launch + ms * s.sub, 1] = 0.02
+            self.assertEqual(np.isfinite(coast(s, t)[-1]), ms == 285)
+        t["load"][launch + 70 * s.sub, 2] = 0.005
+        self.assertEqual(coast(s, t)[4], 70)
+        t["pivot"][launch + 70 * s.sub, 0] += 0.1
+        self.assertEqual(coast(s, t)[8], 70)
+
+    def test_launch_contact_units_and_missing_contact(self):
+        for sub in (1, 2, 4):
+            force = np.zeros((4, END * sub, 2))
+            force[0, 10 * sub : 12 * sub, 1] = 0.25
+            force[0, 14 * sub : 15 * sub, 0] = 0.125
+            force[1, 4 * sub, 0] = 0.01
+            force[1, 4 * sub + 1, 1] = 0.01
+            force[2, 2 * sub, :] = 0.02
+            force[3, :, 1] = 0.005
+            angle = np.tile(np.linspace(0, 70, END + 1), (4, 1))
+            values, tally = measurements(force, angle, sub)
+            self.assertEqual(
+                tally,
+                {"both": 3, "middle_first": 1, "index_first": 1, "same_interval": 1},
+            )
+            self.assertEqual(values["middle_first_ms"][0], 10)
+            self.assertTrue(np.isnan(values["middle_first_ms"][3]))
+            self.assertEqual(values["middle_duration_ms"][0], 2)
+            self.assertEqual(values["middle_normal_mNs"][0], 0.5)
+            np.testing.assert_allclose(values["speed_rad_s"], np.deg2rad(1000))
+            with self.assertRaises(ValueError):
+                measurements(force, angle[:, :-1], sub)
+
     def test_routing_observes_only_early_data_and_uses_whole_branches(self):
         x = np.zeros((5, 90))
         m = fixture()

@@ -187,8 +187,8 @@ def summarize(folder, out):
         ("all_after_three", three, all_ok),
     )
     result = []
-    for tick, cal, score in zip((40, 110), prior, current, strict=True):
-        limit = threshold(cal)
+    for tick, reference, score in zip((40, 110), prior, current, strict=True):
+        limit = threshold(reference)
         for sub in SUBSTEPS:
             for idx, (label, group, ok) in enumerate(tests):
                 selected = group & (d["sub"] == sub)
@@ -207,8 +207,8 @@ def summarize(folder, out):
                         "sub": sub,
                         "target": label,
                         "threshold": limit,
-                        "calibration": len(cal),
-                        "cal_alerts": int((cal < limit).sum()),
+                        "calibration": len(reference),
+                        "cal_alerts": int((reference < limit).sum()),
                         **row,
                         **rank,
                     }

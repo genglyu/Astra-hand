@@ -114,6 +114,9 @@ def summarize(folder, out):
     stats = []
     for sub in SUBSTEPS:
         ix = d["sub"] == sub
+        old = table[ix, METHODS.index("old"), :, 0] == 1
+        old_nine = old[:, : len(DENSE)].all(1)
+        old_all = old.all(1)
         for i, method in enumerate(METHODS):
             a = table[ix, i]
             success = a[:, :, 0] == 1
@@ -138,6 +141,10 @@ def summarize(folder, out):
                     "gusts_only": (~three & both).sum(),
                     "three_only": (three & ~both).sum(),
                     "all": (nine & both).sum(),
+                    "nine_gains": (nine & ~old_nine).sum(),
+                    "nine_losses": (~nine & old_nine).sum(),
+                    "all_gains": (nine & both & ~old_all).sum(),
+                    "all_losses": (~(nine & both) & old_all).sum(),
                     "any_limit_dense": limit[:, : len(DENSE)].any(1).sum(),
                     "any_limit_wind": limit[:, len(DENSE) :].any(1).sum(),
                 }
