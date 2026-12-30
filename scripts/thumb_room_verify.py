@@ -28,6 +28,7 @@ from thumb_room_refine import summarize as refine
 from thumb_room_search import GENERATIONS, balanced, evolve, probes
 from thumb_room_sim import EFFECTS, HANDOFF, STEPS, earlier
 from thumb_room_stress import summarize as stress
+from thumb_room_warning import summarize as warnings
 
 REPORT = Path(__file__).resolve().parents[1] / "reports/pen/thumb_room"
 PREP = ("search.npz", "pilot.npz", "rank_pose.npz", "rank_room.npz")
@@ -60,6 +61,9 @@ OUTPUT = (
     "stress.csv",
     "exchange.csv",
     "refine.csv",
+    "warnings.csv",
+    "reversion.csv",
+    "routing.csv",
     "learning.json",
     "picker_data.rs",
     "compact.json",
@@ -142,6 +146,7 @@ def verify(folder, prep_only=False):
         stress(tmp, tmp)
         exchange(tmp, tmp)
         refine(tmp, tmp)
+        warnings(tmp, tmp)
         export(tmp, tmp)
         check_all(tmp)
         check_all(tmp, nominee=True)

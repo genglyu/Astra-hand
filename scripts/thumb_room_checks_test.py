@@ -17,14 +17,71 @@ from thumb_room_information import auc, barriers, resolution
 from thumb_room_learning import FRAMEWORK, finding, record
 from thumb_room_live import evidence, execute
 from thumb_room_motion import ZERO
-from thumb_room_policy import choices
+from thumb_room_policy import METHODS, choices
 from thumb_room_refine import history, resume
 from thumb_room_sim import EFFECTS, Start, earlier
 from thumb_room_stress import GUST, WINDOW, wind
 from thumb_room_test import fixture
+from thumb_room_warning import compare_signals, counts, routes, signals, threshold
 
 
 class Evidence(unittest.TestCase):
+    def test_routing_observes_only_early_data_and_uses_whole_branches(self):
+        x = np.zeros((5, 90))
+        m = fixture()
+        m["early"] = {"width": 90, "forest": [[[-1, *np.eye(42)[0].tolist()]]]}
+        future, negative_gain = signals(x, m)
+        np.testing.assert_array_equal(future, np.ones(5))
+        np.testing.assert_array_equal(negative_gain, -np.ones(5))
+        d = {"x": x, "sub": np.full(len(x), 2)}
+        trials = np.ones((5, len(METHODS), 12, 10))
+        trials[0, METHODS.index("options"), :, 0] = 0
+        trials[1, METHODS.index("aim"), 1, 0] = 0
+        trials[1, METHODS.index("aim"), 11, 1] = 0
+        pred = np.arange(5), np.array([-1, -2, 0, 0, 0])
+        with patch("thumb_room_warning.signals", return_value=pred):
+            rows = {
+                r["rule"]: r for r in compare_signals(d, d, m, trials) if r["sub"] == 2
+            }
+        self.assertEqual((rows["risk"]["use_aim"], rows["risk"]["three"]), (1, 5))
+        self.assertEqual((rows["gain"]["use_aim"], rows["gain"]["three"]), (1, 3))
+        self.assertEqual(rows["gain"]["any_limit"], 0)
+        self.assertEqual(rows["gain"]["any_limit_extended"], 1)
+        self.assertEqual(rows["aim"]["three"], rows["options"]["three"])
+
+    def test_a_late_confirmation_cannot_rewind_the_thumb(self):
+        p, j, old = np.arange(1, 5), np.arange(4), np.full(4, 6)
+        a, b = np.array([1, 1, 0, 0], bool), np.array([1, 0, 1, 0], bool)
+        choices = {k: (t, on, x, y) for k, t, on, x, y in routes(p, j, old, a, b)}
+        np.testing.assert_array_equal(choices["early"][2], [0, 0, 3, 4])
+        np.testing.assert_array_equal(choices["wait"][3], [6, 6, 2, 3])
+        np.testing.assert_array_equal(choices["confirm"][3], [6, 1, 2, 3])
+        np.testing.assert_array_equal(choices["late"][3], [6, 1, 6, 3])
+        for t, on, x, y in choices.values():
+            if t == 110:
+                np.testing.assert_array_equal(p, x)
+            np.testing.assert_array_equal(p[~on], x[~on])
+            np.testing.assert_array_equal(j[~on], y[~on])
+
+    def test_low_score_is_neither_a_veto_nor_a_failure_label(self):
+        cut = threshold([1, 0, 1, 2, 4, 1, 6, 7, 8, 9])
+        self.assertEqual(cut, 1)
+        for bad in ([], [1, np.nan], [[3]]):
+            with self.assertRaises(ValueError):
+                threshold(bad)
+        z = counts(
+            np.array([0, 1, 0.5, -1, 2, 1]),
+            cut,
+            np.array([1, 1, 1, 1, 0, 1], bool),
+            np.arange(6) == 3,
+            np.array([1, 0, 0, 0, 0, 1], bool),
+        )
+        self.assertEqual((z["selected"], z["alerts"], z["alerts_unknown"]), (5, 3, 1))
+        self.assertEqual(
+            (z["warned_fail"], z["warned_pass"], z["missed_fail"], z["unwarned_pass"]),
+            (1, 1, 1, 1),
+        )
+
     def test_refinement_preserves_prefix_and_follows_direct_step_loop(self):
         item = next(a for a in earlier("practice") if a[0][3] == 2)
         s = Start(*item)

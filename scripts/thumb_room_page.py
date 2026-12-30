@@ -8,12 +8,16 @@ import numpy as np
 from thumb_relook_audit import rows
 from thumb_room_census import SUBSTEPS
 from thumb_room_evidence import decisions
-from thumb_room_grid import dataset
+from thumb_room_grid import dataset, load
 from thumb_room_live import LIVE
 from thumb_room_motion import SHIFTS
 from thumb_room_movie import ORDER, select
 from thumb_room_policy import METHODS, PROFILES, choices, frozen
-from thumb_room_sim import EFFECTS, STEPS
+from thumb_room_refine import NATIVE, SCHEDULE, STUDY, reference
+from thumb_room_refine import verify as verify_schedule
+from thumb_room_sim import DENSE, EFFECTS, STEPS
+from thumb_room_stress import manifest, verify
+from thumb_room_warning import scores, threshold
 
 LABELS = {
     "old": "原局部策略",
@@ -76,9 +80,38 @@ def packed(d, m):
     return data
 
 
+def checks(folder, d, m, cases):
+    """Add actual-choice evidence only. The user can still probe the 7 x 3 grid."""
+    extra = verify(load(folder / "stress.npz"), d, manifest(d, m))
+    ok = extra[..., 0].astype(int)
+    # Increasing speeds, then both winds. The central wind repeats the nominal run.
+    assert len(DENSE) == 9 and ok.shape[-1] == 12
+    bits = ok[..., [*np.argsort(DENSE), 10, 11]] @ (1 << np.arange(11))
+    np.testing.assert_array_equal((bits >> 4) % 2, ok[..., 9])
+    path = verify_schedule(load(folder / "refine.npz"), reference(d, m))
+    fine = path[..., 0].astype(int).sum(-1)
+    _, prior = scores(dataset(folder, "calibration"), m)
+    _, current = scores(d, m)
+    low = np.stack(
+        [y < threshold(z) for y, z in zip(current, prior, strict=True)], axis=1
+    )
+    for sub, data in cases.items():
+        ids = np.flatnonzero(d["sub"] == sub)
+        for k, (i, row) in enumerate(zip(ids, data, strict=True)):
+            assert row[0] == d["seed"][i]
+            row.extend(
+                [
+                    bits[i].tolist(),
+                    low[i].tolist(),
+                    fine[k].tolist() if sub == NATIVE else [],
+                ]
+            )
+
+
 def payload(folder):
     d, m = dataset(folder, "assessment"), frozen(folder)
     cases = packed(d, m)
+    checks(folder, d, m, cases)
     groups = {k: {} for k in SUBSTEPS}
     stress = {(int(r["sub"]), r["method"]): r for r in rows(folder, "stress.csv")}
     for r in rows(folder, "results.csv"):
@@ -109,6 +142,8 @@ def payload(folder):
         keys.append((int(r["sub"]), int(r["seed"])))
     return {
         "labels": LABELS,
+        "refined": STUDY,
+        "schedule": SCHEDULE,
         "live": (*LIVE, m["selected"]),
         "shifts": SHIFTS,
         "groups": groups,

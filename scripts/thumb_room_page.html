@@ -90,6 +90,16 @@ section + section {margin-top:35px}
 .grid .anchor {font-size:12px; min-height:23px; font-weight:700; color:var(--mark)}
 .tryResult {min-height:46px; margin:15px 0 0; font-size:14px}
 .tryResult b {color:var(--ink)}
+.observed {margin-top:12px; padding-top:13px; border-top:1px solid var(--line); font-size:14px}
+.observed p {margin-top:5px; font-size:13px}
+.marks {display:flex; gap:3px; margin-top:9px; text-align:center}
+.marks span {flex:1; background:var(--soft); color:var(--note); border-radius:3px; line-height:1.9}
+.marks .yes {background:var(--win-bg); color:var(--win); font-weight:700}
+.marks span:nth-child(10) {margin-left:8px}
+.marks span:nth-child(5) {text-decoration:underline; text-underline-offset:3px}
+.detail {margin-top:10px; padding-top:10px; border-top:1px solid var(--line)}
+.detail div {display:flex; justify-content:space-between; gap:12px}
+.detail span {color:var(--note)}
 .help {font-size:14px; margin-top:8px}
 details {border-block:1px solid var(--line); padding:16px 0; margin-top:26px}
 summary {font-size:17px; font-weight:650; cursor:pointer}
@@ -172,6 +182,7 @@ footer {margin-top:32px; display:flex; gap:12px 20px; flex-wrap:wrap; font-size:
   </div>
   <div id="cases" class="cases"></div>
   <p class="help">蓝框标出手实际选的侧摆量。点击其他列的数值，可查那一拨的三种结果。✓ 为通过，× 为未通过，— 为没有执行。试选不改变上方统计。</p>
+  <p class="help">复测只看实选动作。前九格按 −1 到 +1 mm/s 排列，间隔 0.25，中央下划线是原速。末两格在原速下分别加 −0.4 与 +0.4 m/s 横风。分段细化保留此前的轨迹，只改后续物理步长。</p>
   <p class="help">笔心偏差和横向余速来自仿真真值，只在事后显示。共同拨法须在同一列三行均通过，三个点不能证明整段连续可行。</p>
 </section>
 <details open>
@@ -183,6 +194,9 @@ footer {margin-top:32px; display:flex; gap:12px 20px; flex-wrap:wrap; font-size:
   <span>Wave 01 固定右腕　·　MuJoCo 3.10　·　未作真机验证</span>
   <a href="results.csv">汇总</a><a href="choices.csv">逐场选择</a>
   <a href="paired.csv">配对比较</a><a href="stress.csv">加密和横风</a>
+  <a href="criteria.csv">分项验收</a><a href="warnings.csv">低分预警</a>
+  <a href="reversion.csv">改用旧动作</a>
+  <a href="exchange.csv">速度交换</a><a href="refine.csv">分段细化</a>
   <a href="learning.json">织翎复核</a>
 </footer>
 </main>
@@ -251,9 +265,41 @@ function panel(row,name){
   probe(a.chosen);
   return article;
 }
+function evidence(row,name,article){
+  const a=inspect(row,name);
+  if(!a.state)return;
+  const mask=row[3][names.indexOf(name)];
+  const passed=Array.from({length:11},(_,i)=>(mask>>i)&1);
+  if(a.pass!==Boolean(passed[0]&&passed[4]&&passed[8]))throw Error('实选复测与三点结果不符');
+  const outcome=passed.map((ok,i)=>{
+    const label=i<9?sign((i-4)/4)+' mm/s':sign(i===9?-.4:.4)+' m/s 横风';
+    return '<span class="'+(ok?'yes':'')+'" title="'+label+'" role="img" aria-label="'+label+(ok?' 通过':' 未通过')+'">'+(ok?'✓':'×')+'</span>';
+  });
+  const sum=xs=>xs.reduce((x,y)=>x+y,0);
+  const box=document.createElement('div');
+  box.className='observed';
+  box.innerHTML='<div class="line"><b>实选动作复测</b><span>余速 '+sum(passed.slice(0,9))+
+    '/9　横风 '+sum(passed.slice(9))+'/2</span></div><div class="marks">'+outcome.join('')+'</div>';
+  const col=D.refined.indexOf(name);
+  if(row[5].length && col>=0){
+    const totals=row[5][col];
+    if((totals[0]===3)!==a.pass)throw Error('分段基准不一致');
+    const lines=D.schedule.map(([t,sub],i)=>{
+      const prefix=sub===2?'原步长':t?'拨出后 '+t+' ms 改用':'从拨出起用';
+      return '<div><span>'+prefix+' '+(1/sub)+' ms</span><b>'+totals[i]+' / 3</b></div>';
+    });
+    box.innerHTML+='<div class="detail"><b>分段细化　通过的速度点</b>'+lines.join('')+'</div>';
+  }
+  if(name==='options'){
+    const text=row[4].map((low,i)=>(i?'拨出前 10 ms':'拨出前 80 ms')+(low?' 报低分':' 未报低分'));
+    box.innerHTML+='<p>'+text.join('　')+'</p><p>仅作离线预警，低分没有改变动作或触发求助。</p>';
+  }
+  article.append(box);
+}
 function display(){
   const i=el('seed').selectedIndex, row=pool[i];
   el('cases').replaceChildren(panel(row,left),panel(row,right));
+  [left,right].forEach((name,k)=>evidence(row,name,el('cases').children[k]));
   el('index').textContent='组内第 '+(i+1)+' / '+pool.length+' 个起点'+
     (D.examples.some(([s,k])=>s===step&&k===row[0])?'　·　慢放示例':'');
   el('prev').disabled=el('next').disabled=pool.length<2;
@@ -305,7 +351,10 @@ function update(){
     e.innerHTML=label+'<b>'+groups[i].length+'</b>';
     e.disabled=!groups[i].length;e.onclick=()=>choose(i);el('filter').append(e);
   }
-  choose(groups[filter].length?filter:groups.findIndex(g=>g.length),seed);
+  const previous=groups.findIndex(g=>g.some(r=>r[0]===seed));
+  const next=previous>=0?previous:groups[filter].length?filter:groups.findIndex(g=>g.length);
+  choose(next,seed);
+  if(seed && previous<0)el('index').textContent+='　·　原起点未到达此步长的决策点，已换起点';
   costs();
 }
 options(el('before'),Object.entries(D.labels));options(el('after'),Object.entries(D.labels));
