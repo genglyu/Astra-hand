@@ -1,0 +1,272 @@
+"""Fresh simulation from physical rest with a sole Weftlark writer on every tick.
+
+PracticePort already samples the 22 encoders and three pads. The intercept
+hook runs inside that port after sensing and before the current command is
+authorized. It can change a future release, never an emitted setpoint.
+"""
+
+import argparse
+import csv
+import itertools
+import json
+from pathlib import Path
+
+import numpy as np
+from thumb_defer_policy import (
+    CAMERA,
+    EARLY,
+    FULL,
+    STEP,
+    Review,
+    Setting,
+    Supervisor,
+    frozen,
+)
+from thumb_defer_sim import evidence, schedule
+from thumb_defer_source import CLOCKS, LENSES, ROOM, camera, inputs, new_rows
+from thumb_pause import DECIDE, PHOTO
+from thumb_pause_data import SHIFTS, N, grade, trial, visual
+from thumb_pause_fit import frame
+from thumb_pause_online import Veto
+from thumb_relook_audit import rows
+from thumb_relook_data import EARLY as RETURN_CHECK
+from thumb_relook_data import pool
+from thumb_relook_grasp import H, check
+from thumb_relook_rust import SCALE, integers
+from thumb_room_live import PracticePort, digest, identity
+from thumb_room_policy import frozen as previous
+from thumb_room_sim import EFFECTS, STEPS, trajectory_length
+
+PROFILES = {
+    "gain": (Setting(), 20, True),
+    "local": (Setting(gate="off"), None, False),
+    "denied": (Setting(), 20, False),
+    "silent": (Setting(), None, False),
+    "last": (Setting(park=True), 25, True),
+    "expired": (Setting(park=True), 26, True),
+    "now": (Setting(ask_at=0, read_at=0), 20, True),
+    "photo": (Setting(gate="off", cap=FULL, camera=True), None, False),
+    "ready": (Setting(gate="off", cap=FULL), None, False),
+    "all_last": (Setting(gate="all", park=True), 25, True),
+    "all_expired": (Setting(gate="all", park=True), 26, True),
+}
+tickets = itertools.count(1)
+
+
+class Pending:
+    def __init__(self, model, setting, submit, take):
+        self.review = Review(model, setting, next(tickets))
+        self.submit, self.take = submit, take
+        self.readings = []
+        self.view = None
+        self.chosen = None
+
+    def tick(self, s, t, d):
+        a = self.review
+        r = s.reply + H
+        elapsed = t - r
+        if elapsed < EARLY:
+            return
+        if a.closed:
+            # A missing handoff at +40 is a veto. It is never "repaired"
+            # with the benefit of observations obtained after that check.
+            if t == s.start + RETURN_CHECK and s.x is None:
+                raise Veto("release")
+            return
+        if elapsed > 0 and s.pad[t, 1:].min() <= 0.02:
+            a.stop()
+            raise Veto("extension")
+        if elapsed in (EARLY, *CLOCKS):
+            signal = evidence(s, np.r_[s.first, s.choice], s.reply, t)
+            self.readings.append(signal)
+            if elapsed in (EARLY, 0) and a.trigger(elapsed, signal):
+                self.submit(a.ticket, elapsed)
+        a.receive(elapsed, self.take(elapsed))
+        if elapsed not in CLOCKS:
+            return
+        if s.start != t:
+            raise ValueError("scheduled release mismatch")
+        self.chosen = a.decide(
+            elapsed, signal, self.view if elapsed >= CAMERA else None
+        )
+        if elapsed == 0 and a.captured:
+            pixels = visual(d.qpos.copy(), s.seed + 17000000)
+            if pixels[0] is not None:
+                self.view = frame(pixels)
+        if self.chosen is None:
+            # Install just the next five milliseconds of additional hold.
+            s.install(schedule(s.delay, elapsed + STEP), t)
+            s.start = t + STEP
+        else:
+            s.method = LENSES[self.chosen]
+
+
+def run(c, model, name, delta, *, keep=False):
+    if delta not in STEPS:
+        raise ValueError("unknown intervention")
+    seed, group, _, sub, delay, _ = c
+    setting, lag, permit = PROFILES[name]
+    server = Supervisor(lag, permit)
+    p = Pending(model, setting, server.submit, server.take)
+    a = p.review
+    s = PracticePort(
+        c, previous(ROOM), "options", revision=201 + list(PROFILES).index(name)
+    )
+    s.intercept = p
+    sides = np.empty((N * sub, 2))
+    r = PHOTO + delay + H
+    tr = None
+    span = minimum = restored = ""
+
+    def plant(t, m, d):
+        s(t, m, d)
+        if t >= DECIDE and t == s.launch:
+            d.qvel[23] += delta / 1000
+
+    try:
+        score, tr = trial(
+            ("refined", group, seed, sub, -1),
+            True,
+            targets=s.output,
+            servo=plant,
+            sides=sides,
+            finished=s.finished,
+            prefix_ms=N - 1150,
+        )
+    except Veto as e:
+        a.stop()
+        status = str(e)
+        outcome = dict.fromkeys(EFFECTS, "")
+        outcome["ok"] = 0
+    else:
+        assert (
+            s.again
+            and s.end == s.writes == len(tr["ctrl"]) <= N
+            and s.start == r + a.released
+        )
+        z = grade(c, s.hold, SHIFTS[s.choice], score, tr, s, sides)
+        check(z, tr, sides, s, s.reply, sub)
+        i, j = (r - 25) * sub, s.start * sub
+        minimum = float(sides[i:j].min())
+        span = float(np.linalg.norm(np.ptp(tr["q"][i : j + 1, 22:25], axis=0)) * 1e3)
+        assert s.pad[r - 24 : s.start + 1, 1:].min() > 0.02
+        retained = int(minimum > 0.005 and span < 1)
+        history = int(
+            z["ready"]
+            and z["restored"]
+            and z["contact_ok"]
+            and z["clamped"]
+            and z["sensed"]
+            and z["again"]
+            and retained
+        )
+        verdict = s.lib.finish(
+            int(z["turn"] and z["solo"] and z["stable"]), int(z["safe"]), history, True
+        )
+        z["ok"] *= retained
+        if verdict != z["ok"]:
+            raise ValueError("Weftlark and independent result differ")
+        status = "launched"
+        restored = z["restored"]
+        z["travel"] = trajectory_length(tr["q"][r * sub :])
+        outcome = {k: z[k] for k in EFFECTS}
+    assert s.again and a.closed and s.first is not None and not s.asked
+    assert server.count == int(a.sent is not None)
+    assert a.released is None or a.released <= setting.cap or a.permit
+    np.testing.assert_array_equal(
+        s.output[: s.writes], integers(s.commands[: s.writes]) / SCALE
+    )
+    row = {
+        "seed": seed,
+        "sub": sub,
+        "profile": name,
+        "delta": delta,
+        "r": r,
+        "writes": s.writes,
+        "status": status,
+        "sent": a.sent,
+        "arrived": a.arrived,
+        "permit": int(a.permit),
+        "wait": a.released,
+        "method": p.chosen,
+        "captured": int(a.captured),
+        "used": int(a.seen),
+        "trace": json.dumps(a.trace, separators=(",", ":")),
+        "program": s.program,
+        "finger": s.finger,
+        "min_n": minimum,
+        "span_mm": span,
+        "restored": restored,
+        **outcome,
+        "signal": digest(p.readings),
+        "frame": digest(p.view),
+        "early": digest(s.x),
+        "late": digest(s.late),
+        "output": digest(s.output[: s.writes]),
+    }
+    return (row, s, tr) if keep else row
+
+
+def job(work):
+    folder, c, name, delta = work
+    info, model_id = identity(folder)
+    if info != camera():
+        raise ValueError("rendering pipeline changed")
+    return run(c, frozen(folder), name, delta) | {"model": model_id}
+
+
+def tasks(folder):
+    for c, _ in inputs(folder, "test"):
+        for delta in STEPS:
+            yield folder, c, "gain", delta
+    # Include reservations made at -20 which fail the pad test at 0.
+    for c, row, reached in new_rows(folder):
+        if not reached and int(row["regrip"]):
+            yield folder, c, "gain", 0
+    # An outcome-independent diagnostic set for deadline and frame conditions.
+    for sub in (1, 2, 4):
+        group = [c for c, _ in inputs(folder, "test", (sub,))]
+        for c in group[:16]:
+            for name in list(PROFILES)[1:]:
+                yield folder, c, name, 0
+
+
+def order(work, row):
+    folder, c, name, delta = work
+    if (int(row["seed"]), int(row["sub"]), row["profile"], int(row["delta"])) != (
+        c[0],
+        c[3],
+        name,
+        delta,
+    ) or row["model"] != identity(folder)[1]:
+        raise ValueError("archived run is from a different edition")
+
+
+def collect(folder, n):
+    work = list(tasks(folder))
+    file = folder / "live.csv"
+    old = rows(folder, file.name) if file.exists() else []
+    for i, r in enumerate(old):
+        order(work[i], r)
+    with pool(n) as workers, file.open("a") as out:
+        writer = None
+        for i, r in enumerate(
+            workers.map(job, work[len(old) :], buffersize=3 * n), len(old)
+        ):
+            order(work[i], r)
+            if writer is None:
+                writer = csv.DictWriter(out, list(r), lineterminator="\n")
+                if not out.tell():
+                    writer.writeheader()
+            writer.writerow(r)
+            out.flush()
+            if not i or (i + 1) % 100 == 0 or i + 1 == len(work):
+                print("live", i + 1, len(work), flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("folder", type=Path)
+    p.add_argument("--jobs", type=int, default=5)
+    a = p.parse_args()
+    collect(a.folder, a.jobs)

@@ -42,7 +42,7 @@ LIVE = ("old", "plain", "pose", "options", "compact")
 
 
 class PracticePort(Port):
-    def __init__(self, case, model, method):
+    def __init__(self, case, model, method, *, revision=None):
         proposed = np.empty((N, 22))
         proposed[:DECIDE] = reference()[:DECIDE]
         # Same sensing and veto rules, separate identity for each simulation.
@@ -57,7 +57,8 @@ class PracticePort(Port):
         self.snapshot = None
         self.program = self.finger = None
         self.lib = platform()
-        revision = 101 + METHODS.index(method)
+        if revision is None:
+            revision = 101 + METHODS.index(method)
         if not self.lib.begin_release(*map(pack, limits()), revision):
             raise RuntimeError("Weftlark did not accept this release")
 
