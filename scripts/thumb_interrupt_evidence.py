@@ -99,6 +99,11 @@ def stats(b, sub):
             "any_limit": unsafe[:, k].any(-1).sum(),
             "new_limit": (unsafe[:, k] & ~unsafe[:, 0]).any(-1).sum(),
             "travel_rad": average(grid[launched[:, k], k, 0, -1]),
+            "restored_at_launch": (launched[:, k] & ~invalid[:, k]).sum(),
+            **{
+                "nominal_" + name: (grid[:, k, 0, column] == 1).sum()
+                for column, name in enumerate(EFFECTS[1:5], start=1)
+            },
             "nominal": ok[:, k, 0].sum(),
             "three": success[:, k].sum(),
             "wins": (success[:, k] & ~success[:, 0]).sum(),
@@ -114,6 +119,11 @@ def stats(b, sub):
         )
         assert stats["same_wins"] + stats["same_losses"] == stats["same_but_changed"]
         assert stats["three"] == stats["wins"] - stats["losses"] + success[:, 0].sum()
+        assert stats["restored_at_launch"] + stats["invalid"] == stats["launched"]
+        assert all(
+            stats["nominal"] <= stats["nominal_" + field] <= stats["launched"]
+            for field in EFFECTS[1:5]
+        )
         records.append(stats)
     horizon = last(passed)
     first = {
@@ -232,6 +242,11 @@ def audit(parent, folder, out, physics=False):
     result["all_retained_by_k"] = (
         np.stack([kept(b)[b["sub"] == s] for s in SUBSTEPS]).all(0).sum(0)
     )
+    paired = np.stack(
+        [(b["grid"][b["sub"] == s, ..., 0] == 1).all(-1) for s in SUBSTEPS]
+    )
+    result["all_three_by_k"] = paired.all(0).sum(0)
+    assert (result["all_three_by_k"] <= result["all_retained_by_k"]).all()
     table(out / "interrupt.csv", report)
     table(out / "interrupt_examples.csv", examples)
     (out / "interrupt.json").write_text(

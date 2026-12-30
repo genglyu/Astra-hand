@@ -49,6 +49,9 @@ class TimingChange(unittest.TestCase):
         self.assertEqual(series[6]["both_at_request"], 1)
         self.assertTrue(kept(b)[0, 5])
         self.assertFalse(kept(b)[0, 6])
+        self.assertEqual(series[6]["nominal_stable"], 0)
+        self.assertEqual(series[6]["nominal_safe"], 0)
+        self.assertEqual(series[6]["restored_at_launch"], 0)
         self.assertEqual(b["first_pad"][0, 6], 13)
         self.assertEqual(b["stage"][0, 10], 0)
         for k in (None, 0, 1, 5, 6, 10):

@@ -1,0 +1,482 @@
+{
+  "source": "5804d58dfe99e4db4c4d69259c68707fb90a59c2f1b8ea53ab5fc3d5ac28c005",
+  "hashes": {
+    "interrupt.npz": "c6b72c8eb74c563163b0ec820c63112dad7dd4b6286deffb70238fb3daffe055",
+    "interrupt_live.csv": "eb4a5c7f8d014f83dc91be11d0e63f8cd588b29ba38369945d1a0e8b7fea35a1"
+  },
+  "writer": {
+    "n": 864,
+    "per_step": 8,
+    "writes": 1147047,
+    "status": {
+      "decline": 81,
+      "interrupted": 291,
+      "release": 0,
+      "support": 0,
+      "launched": 492
+    },
+    "no_change": 72
+  },
+  "bins_last_consecutive_k": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sub": {
+    "1": {
+      "n": 611,
+      "last_consecutive_k": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        224,
+        366,
+        21,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_returns_after_miss": 0,
+      "spin_returns_after_miss": 129,
+      "spin_through_five": 3,
+      "same_motion": {
+        "0": {
+          "center_um_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "changed": 0
+        },
+        "1": {
+          "center_um_p10_50_90": [
+            0.779736,
+            1.076336,
+            1.117353
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.009405,
+            0.016863,
+            0.018291
+          ],
+          "changed": 13
+        },
+        "2": {
+          "center_um_p10_50_90": [
+            1.936148,
+            2.706653,
+            2.881063
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.028047,
+            0.035925,
+            0.039461
+          ],
+          "changed": 38
+        },
+        "3": {
+          "center_um_p10_50_90": [
+            3.202283,
+            3.923541,
+            4.514313
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.028219,
+            0.037836,
+            0.049547
+          ],
+          "changed": 55
+        },
+        "4": {
+          "center_um_p10_50_90": [
+            4.276154,
+            5.387046,
+            6.224652
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.021336,
+            0.039266,
+            0.095396
+          ],
+          "changed": 52
+        },
+        "5": {
+          "center_um_p10_50_90": [
+            4.592028,
+            6.44224,
+            7.430475
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.051848,
+            0.082292,
+            0.15139
+          ],
+          "changed": 31
+        },
+        "6": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "7": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "8": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "9": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "10": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        }
+      },
+      "one_tick_vs_none": {
+        "n": 611,
+        "before": 87,
+        "after": 95,
+        "wins": 16,
+        "losses": 8,
+        "pp": 1.3093,
+        "lower": -0.1637,
+        "upper": 2.946,
+        "p": 0.15158963203430176,
+        "holm": ""
+      }
+    },
+    "2": {
+      "n": 611,
+      "last_consecutive_k": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        179,
+        388,
+        43,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_returns_after_miss": 0,
+      "spin_returns_after_miss": 181,
+      "spin_through_five": 15,
+      "same_motion": {
+        "0": {
+          "center_um_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "changed": 0
+        },
+        "1": {
+          "center_um_p10_50_90": [
+            0.606457,
+            1.00342,
+            1.088467
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.008375,
+            0.016178,
+            0.017756
+          ],
+          "changed": 29
+        },
+        "2": {
+          "center_um_p10_50_90": [
+            1.70818,
+            2.491401,
+            2.768427
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.026536,
+            0.03435,
+            0.038083
+          ],
+          "changed": 78
+        },
+        "3": {
+          "center_um_p10_50_90": [
+            2.803666,
+            3.687844,
+            4.212653
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.028177,
+            0.037754,
+            0.05021
+          ],
+          "changed": 88
+        },
+        "4": {
+          "center_um_p10_50_90": [
+            4.030578,
+            5.163145,
+            6.088699
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.02106,
+            0.045112,
+            0.083328
+          ],
+          "changed": 119
+        },
+        "5": {
+          "center_um_p10_50_90": [
+            4.654014,
+            6.06423,
+            7.212599
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.051968,
+            0.078082,
+            0.150293
+          ],
+          "changed": 62
+        },
+        "6": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "7": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "8": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "9": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "10": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        }
+      },
+      "one_tick_vs_none": {
+        "n": 611,
+        "before": 181,
+        "after": 185,
+        "wins": 23,
+        "losses": 19,
+        "pp": 0.6547,
+        "lower": -1.473,
+        "upper": 2.7823,
+        "p": 0.6439689563703723,
+        "holm": ""
+      }
+    },
+    "4": {
+      "n": 611,
+      "last_consecutive_k": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        195,
+        339,
+        74,
+        0,
+        0,
+        0,
+        0
+      ],
+      "support_returns_after_miss": 0,
+      "spin_returns_after_miss": 124,
+      "spin_through_five": 6,
+      "same_motion": {
+        "0": {
+          "center_um_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "changed": 0
+        },
+        "1": {
+          "center_um_p10_50_90": [
+            0.598606,
+            0.970446,
+            1.071048
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.008156,
+            0.015731,
+            0.01754
+          ],
+          "changed": 27
+        },
+        "2": {
+          "center_um_p10_50_90": [
+            1.697178,
+            2.377491,
+            2.68514
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.026263,
+            0.033557,
+            0.037135
+          ],
+          "changed": 56
+        },
+        "3": {
+          "center_um_p10_50_90": [
+            2.726842,
+            3.508277,
+            4.119452
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.031838,
+            0.038888,
+            0.049823
+          ],
+          "changed": 65
+        },
+        "4": {
+          "center_um_p10_50_90": [
+            3.881296,
+            4.983049,
+            5.998553
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.022961,
+            0.046397,
+            0.088331
+          ],
+          "changed": 83
+        },
+        "5": {
+          "center_um_p10_50_90": [
+            4.503455,
+            5.836498,
+            7.179561
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.046105,
+            0.071786,
+            0.135311
+          ],
+          "changed": 53
+        },
+        "6": {
+          "center_um_p10_50_90": [
+            6.025751,
+            6.489412,
+            7.072132
+          ],
+          "speed_difference_mm_s_p10_50_90": [
+            0.117553,
+            0.141685,
+            0.167871
+          ],
+          "changed": 0
+        },
+        "7": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "8": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "9": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        },
+        "10": {
+          "center_um_p10_50_90": null,
+          "speed_difference_mm_s_p10_50_90": null,
+          "changed": 0
+        }
+      },
+      "one_tick_vs_none": {
+        "n": 611,
+        "before": 151,
+        "after": 148,
+        "wins": 18,
+        "losses": 21,
+        "pp": -0.491,
+        "lower": -2.455,
+        "upper": 1.473,
+        "p": 0.7492586247608418,
+        "holm": ""
+      }
+    }
+  },
+  "same_last_k": 418,
+  "all_retained_by_k": [
+    611,
+    611,
+    611,
+    611,
+    608,
+    344,
+    14,
+    0,
+    0,
+    0,
+    0
+  ],
+  "all_three_by_k": [
+    9,
+    13,
+    9,
+    5,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

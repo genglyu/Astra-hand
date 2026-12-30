@@ -110,6 +110,7 @@ main{gap:14px}.card{padding-left:11px}.bar button{border-radius:5px}
 <div class="bar" id="bar" role="group" aria-label="选择来信时刻"></div>
 <div class="totals" id="count" aria-live="polite"></div>
 <div class="note" id="explain"></div>
+<p id="launch" class="muted block"></p>
 <details>
 <summary>逐拍统计和独立验收</summary>
 <p class="muted block">来信时有支撑指两侧触觉历史均超过 20 mN，每个物理步实有两侧承力都超过 5 mN，笔心极差小于 1 mm。维持支撑须把这三项保持到第 20 拍。转笔还需通过起姿、过程、接稳和运动约束，三个余速都合格。每行是同一批起点，不能跨行相加。</p>
@@ -188,6 +189,12 @@ function display(){
   for(const btn of document.querySelectorAll("button[data-k]"))btn.setAttribute("aria-pressed",String(+btn.dataset.k===k));
   $("count").innerHTML=show(t.both_at_request,"来信时有支撑")+show(t.retained,"保持到第 20 拍")+show(t.three,"转笔三点通过");
   $("explain").textContent="第 "+k+" 拍改期，"+t.lost_after_request+" 个起点在来信时有支撑，却没能证实持续保持。"+(k>0&&t.same_commands?"和直接等待相比，有 "+t.same_commands+" 个起点持续夹住且正式松夹后每拍指令完全相同，仍有 "+t.same_but_changed+" 个三点结果发生变化。":"");
+  if(t.lost_after_request){
+    $("explain").textContent+=" 其中 "+t.failed_physical_after_request+" 次已测到支撑验收未过，"+t.unknown_end_after_veto+" 次在仍有支撑时中止，之后未知。";
+  }
+  $("launch").textContent=t.launched?
+    "实际拨出 "+t.launched+" 次，起姿合格 "+t.restored_at_launch+" 次。只看原速，整圈 "+t.nominal_turn+" 次、惯性段 "+t.nominal_solo+" 次、接稳 "+t.nominal_stable+" 次，所有条件合计通过 "+t.nominal+" 次。各项可以重叠。":
+    "这批没有拨出。后续转笔结果未知。";
   $("counts").innerHTML=d.totals.map(r=>tr([r.k,r.both_at_request,r.retained,r.three,r.unissued],r.k===k)).join("");
   $("case").textContent="同一个起点 "+d.seed+"，第 "+k+" 拍改期";
   const status={decline:"收到时拒绝",interrupted:"折返或等待中止",release:"交接条件未满足",support:"没有拨出许可",launched:"已拨出"};
