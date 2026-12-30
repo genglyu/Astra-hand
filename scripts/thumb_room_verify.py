@@ -16,6 +16,7 @@ import numpy as np
 from thumb_room_census import SUBSTEPS
 from thumb_room_compact import export
 from thumb_room_evidence import summarize
+from thumb_room_exchange import summarize as exchange
 from thumb_room_grid import STAGES, dataset, load
 from thumb_room_information import analyze
 from thumb_room_learning import record
@@ -38,6 +39,7 @@ SOURCE = (
     "live_nominee.csv",
     "examples.csv",
     "stress.npz",
+    "exchange.npz",
 )
 OUTPUT = (
     "preparations.json",
@@ -53,6 +55,7 @@ OUTPUT = (
     "feedback.csv",
     "crossed.csv",
     "stress.csv",
+    "exchange.csv",
     "learning.json",
     "picker_data.rs",
     "compact.json",
@@ -133,6 +136,7 @@ def verify(folder, prep_only=False):
         summarize(tmp, tmp)
         analyze(tmp, tmp)
         stress(tmp, tmp)
+        exchange(tmp, tmp)
         export(tmp, tmp)
         check_all(tmp)
         check_all(tmp, nominee=True)

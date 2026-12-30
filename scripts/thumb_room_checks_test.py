@@ -2,17 +2,21 @@
 
 import tempfile
 import unittest
+from copy import copy
 from pathlib import Path
 from unittest.mock import patch
 
+import mujoco as mj
 import numpy as np
 import thumb_relook_online as source
 import thumb_trials
 from thumb_pause_data import write_csv
 from thumb_room_evidence import breakdown, classify, effect
+from thumb_room_exchange import branches, replace
 from thumb_room_information import auc, barriers, resolution
 from thumb_room_learning import FRAMEWORK, finding, record
 from thumb_room_live import evidence, execute
+from thumb_room_motion import ZERO
 from thumb_room_policy import choices
 from thumb_room_sim import EFFECTS, Start, earlier
 from thumb_room_stress import GUST, WINDOW, wind
@@ -20,6 +24,45 @@ from thumb_room_test import fixture
 
 
 class Evidence(unittest.TestCase):
+    def test_exchange_matches_world_velocity_and_restores_history(self):
+        s = Start(*earlier("practice")[2])
+        _, _, original = s.grid(ZERO)
+        self.assertTrue(s.handoff(ZERO)[0])
+        f = s.f
+        q = f.d.qpos.copy()
+        v = f.d.qvel.copy()
+        recipient = np.r_[q[25:], v[22:]]
+        donor = np.r_[0.5, 0.5, -0.5, 0.5, 0.02, -0.09, 0.1, 1.0, 2.0, -3.0]
+
+        def world(quat, vel):
+            data = copy(f.d)
+            data.qpos[25:] = quat
+            data.qvel[22:] = vel
+            mj.mj_forward(f.m, data)
+            w = np.empty(6)
+            mj.mj_objectVelocity(
+                f.m, data, mj.mjtObj.mjOBJ_BODY, f.m.body("pen").id, w, 0
+            )
+            return w
+
+        lateral = v[22:].copy()
+        lateral[1] = donor[5]
+        np.testing.assert_array_equal(replace("lateral", recipient, donor), lateral)
+        np.testing.assert_array_equal(
+            replace("translation", recipient, donor), np.r_[donor[4:7], v[25:]]
+        )
+        rigid = replace("rigid", recipient, donor)
+        np.testing.assert_allclose(
+            world(q[25:], rigid), world(donor[:4], donor[4:]), atol=1e-12, rtol=0
+        )
+        with self.assertRaises(ValueError):
+            replace("pose", recipient, donor)
+        self.assertFalse(np.array_equal(branches(s, lateral), original))
+        np.testing.assert_array_equal(branches(s, v[22:]), original)
+        np.testing.assert_array_equal(f.d.qpos, q)
+        np.testing.assert_array_equal(f.d.qvel, v)
+        self.assertEqual(s.v0, v[23])
+
     def test_changing_solution_is_not_identical_reference(self):
         # One shared start, only the dynamic branch looks stable. Programs
         # 2 and 3 name the same motion. Program 4 is vetoed in the last group.
