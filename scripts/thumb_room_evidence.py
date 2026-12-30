@@ -238,11 +238,37 @@ def cross(d, settings):
     return rows
 
 
+def stages(d, a, use):
+    """Count individual and joint requirements, without ordering the failures."""
+    p, j = a["program"][use], a["finger"][use]
+    selected = d["grid"][np.flatnonzero(use), p, j]
+    known = np.isfinite(selected[:, 0, 1])
+    assert np.array_equal(~known, a["unknown"][use])
+    values = {
+        "n": len(selected),
+        "launched": int(known.sum()),
+        "eligible": int((known & ~a["bad_start"][use]).sum()),
+    }
+    for mode, limit in (("nominal", 1), ("three", 3)):
+        data = selected[:, :limit]
+        for key in ("safe", "turn", "solo", "stable", "ok"):
+            values[f"{mode}_{key}"] = int(
+                (data[..., list(d["effects"]).index(key)] == 1).all(1).sum()
+            )
+        assert values[f"{mode}_ok"] == a[mode][use].sum()
+    for key in ("degrees", "coast_deg"):
+        series = selected[known, 0, list(d["effects"]).index(key)]
+        values["median_" + key] = (
+            round(float(np.median(series)), 5) if len(series) else ""
+        )
+    return values
+
+
 def summarize(folder, out):
     d = dataset(folder, "assessment")
     model = frozen(folder)
     settings = {k: decisions(d, model, k) for k in METHODS}
-    summary_rows, tests, assignments = [], [], []
+    summary_rows, tests, assignments, criteria = [], [], [], []
     for sub in SUBSTEPS:
         use = d["sub"] == sub
         base = initial(folder, sub)
@@ -251,6 +277,7 @@ def summarize(folder, out):
             if method == "old":
                 assert stats["whole_ok"] == base["original_ok"]
             summary_rows.append({"sub": sub, "method": method, **base, **stats})
+            criteria.append({"sub": sub, "method": method, **stages(d, a, use)})
         tests.extend(comparisons(settings, sub, use))
     for i, (seed, sub) in enumerate(zip(d["seed"], d["sub"], strict=True)):
         for name, a in settings.items():
@@ -267,6 +294,7 @@ def summarize(folder, out):
         ("paired", tests),
         ("choices", assignments),
         ("matched", cross(d, settings)),
+        ("criteria", criteria),
     ]:
         write_csv(out / (k + ".csv"), table)
 

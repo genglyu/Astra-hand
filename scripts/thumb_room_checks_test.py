@@ -2,7 +2,7 @@
 
 import tempfile
 import unittest
-from copy import copy
+from copy import copy, deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,19 +11,64 @@ import numpy as np
 import thumb_relook_online as source
 import thumb_trials
 from thumb_pause_data import write_csv
-from thumb_room_evidence import breakdown, classify, effect
+from thumb_room_evidence import breakdown, classify, effect, stages
 from thumb_room_exchange import branches, replace
 from thumb_room_information import auc, barriers, resolution
 from thumb_room_learning import FRAMEWORK, finding, record
 from thumb_room_live import evidence, execute
 from thumb_room_motion import ZERO
 from thumb_room_policy import choices
+from thumb_room_refine import history, resume
 from thumb_room_sim import EFFECTS, Start, earlier
 from thumb_room_stress import GUST, WINDOW, wind
 from thumb_room_test import fixture
 
 
 class Evidence(unittest.TestCase):
+    def test_refinement_preserves_prefix_and_follows_direct_step_loop(self):
+        item = next(a for a in earlier("practice") if a[0][3] == 2)
+        s = Start(*item)
+        self.assertTrue(s.handoff(ZERO)[0])
+        f = s.f
+        j = 1
+        with self.assertRaises(ValueError):
+            history(f, s.launch, 3)
+        with self.assertRaises(ValueError):
+            resume(s, j, 1, 31, 4)
+        original, native = s.run(j, 1, keep=True)
+        # A cut with the same solver settings cannot change a single value.
+        check, same = resume(s, j, 1, 290, 2, keep=True)
+        for k in EFFECTS:
+            self.assertEqual(original[k], check[k])
+        for k in ("q", "pivot", "v", "load", "ctrl"):
+            np.testing.assert_array_equal(same[k], native[k])
+        tick = s.launch + 33
+        _, trace = resume(s, j, 1, 33, 4, keep=True)
+        for k in ("q", "pivot"):
+            np.testing.assert_array_equal(
+                trace[k][: 4 * tick + 1 : 2], native[k][: 2 * tick + 1]
+            )
+        for k in ("v", "load"):
+            np.testing.assert_array_equal(
+                trace[k][: 4 * tick], np.repeat(native[k][: 2 * tick], 2, axis=0)
+            )
+        # Independent path. Do not reuse the split, the C++ update, the
+        # expanded scoring buffer or the resume helper for the suffix.
+        m, d, sensor = copy(f.m), copy(f.d), deepcopy(f.sensor)
+        d.qvel[23] = s.v0 + 0.001
+        for t in range(s.launch, len(s.options[j])):
+            sub = 2 if t < tick else 4
+            m.opt.timestep = 0.001 / sub
+            m.opt.wind[:] = f.flow[1]
+            sensor(t, m, d)
+            d.ctrl[:] = s.options[j][t]
+            for _ in range(sub):
+                mj.mj_step(m, d)
+        np.testing.assert_array_equal(d.qpos, trace["q"][-1])
+        np.testing.assert_array_equal(d.qvel, trace["v"][-1])
+        self.assertEqual(f.m.opt.timestep, 0.0005)
+        self.assertEqual(f.tick, s.launch)
+
     def test_exchange_matches_world_velocity_and_restores_history(self):
         s = Start(*earlier("practice")[2])
         _, _, original = s.grid(ZERO)
@@ -207,6 +252,13 @@ class Evidence(unittest.TestCase):
         self.assertEqual(stats["any_limit"].sum(), 0)
         self.assertEqual(stats["count"].sum(), 4)
         self.assertEqual(stats["common"].sum(), 2)
+        data = {"grid": g[:, None], "effects": np.array(EFFECTS)}
+        picks = stats | {"program": np.zeros(7, int), "finger": np.zeros(7, int)}
+        tab = stages(data, picks, np.ones(7, bool))
+        self.assertEqual((tab["n"], tab["launched"], tab["eligible"]), (7, 6, 4))
+        self.assertEqual((tab["nominal_safe"], tab["three_safe"]), (6, 6))
+        self.assertEqual((tab["nominal_ok"], tab["three_ok"]), (2, 1))
+        self.assertEqual(stages(data, picks, np.arange(7) == 0)["median_degrees"], "")
         g[0, 1, :, 0] = 1
         with self.assertRaises(AssertionError):
             classify(h, g, np.zeros(7, int), hist)

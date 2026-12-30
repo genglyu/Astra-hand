@@ -24,6 +24,7 @@ from thumb_room_live import check_all
 from thumb_room_page import payload, render
 from thumb_room_policy import fit
 from thumb_room_rank import select
+from thumb_room_refine import summarize as refine
 from thumb_room_search import GENERATIONS, balanced, evolve, probes
 from thumb_room_sim import EFFECTS, HANDOFF, STEPS, earlier
 from thumb_room_stress import summarize as stress
@@ -40,6 +41,7 @@ SOURCE = (
     "examples.csv",
     "stress.npz",
     "exchange.npz",
+    "refine.npz",
 )
 OUTPUT = (
     "preparations.json",
@@ -48,6 +50,7 @@ OUTPUT = (
     "results.csv",
     "paired.csv",
     "matched.csv",
+    "criteria.csv",
     "barriers.csv",
     "resolution.csv",
     "sensors.csv",
@@ -56,6 +59,7 @@ OUTPUT = (
     "crossed.csv",
     "stress.csv",
     "exchange.csv",
+    "refine.csv",
     "learning.json",
     "picker_data.rs",
     "compact.json",
@@ -137,6 +141,7 @@ def verify(folder, prep_only=False):
         analyze(tmp, tmp)
         stress(tmp, tmp)
         exchange(tmp, tmp)
+        refine(tmp, tmp)
         export(tmp, tmp)
         check_all(tmp)
         check_all(tmp, nominee=True)
