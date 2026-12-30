@@ -8,6 +8,7 @@ import numpy as np
 import thumb_relook_online as original
 from thumb_defer_compare import NONE, forecast, rulebook, settings
 from thumb_defer_fit import fold_ids, threshold
+from thumb_defer_folds import partitions
 from thumb_defer_live import run
 from thumb_defer_policy import (
     EARLY,
@@ -18,7 +19,7 @@ from thumb_defer_policy import (
     choose,
     score,
 )
-from thumb_defer_sim import Held, evidence, schedule, signals, support
+from thumb_defer_sim import Held, data, evidence, schedule, signals, support
 from thumb_defer_source import BASE, CLOCKS, COUNT, ROOM, cases
 from thumb_defer_transfer import PHASES, phased
 from thumb_pause import PHOTO
@@ -41,6 +42,16 @@ def model():
 
 
 class Decision(unittest.TestCase):
+    def test_paired_exclusion_masks(self):
+        old = data(ROOM / "practice.npz")
+        seeds = old["seed"]
+        fold, masks = partitions(seeds)
+        np.testing.assert_array_equal(masks.sum(1), [570] * 5)
+        for k in range(5):
+            self.assertTrue(masks[(k + 1) % 5, fold == k].all())
+            self.assertFalse(masks[k, fold == k].any())
+            self.assertFalse(set(seeds[masks[k]]) & set(seeds[~masks[k]]))
+
     def test_commands_and_budget(self):
         for delay in (30, 205, 550):
             original = regrip(delay, UNIVERSAL)
@@ -211,6 +222,28 @@ class Plant(unittest.TestCase):
                 )
                 np.testing.assert_array_equal(prefix, a.f.s[: a.r * a.sub])
                 self.assertIsNotNone(tr)
+
+    def test_forced_wait_uses_frame_only_in_final_choice(self):
+        def policy(width, finger):
+            return {"width": width, "forest": [[[-1, *np.eye(7)[finger]]]]}
+
+        weights = {"proprio": policy(275, 1), "visual": policy(283, 5)}
+        a = Held(self.c, self.first)
+        self.assertTrue(a.release(10))
+        programs = []
+        with (
+            patch.object(original, "visual", return_value=self.first[:4]),
+            patch("thumb_defer_live.visual", side_effect=[self.first[:4], [None] * 4]),
+        ):
+            for name, finger in (("practiced", 1), ("camera", 5), ("camera", 1)):
+                row, s, _ = run(self.c, weights, name, 0, keep=True)
+                self.assertEqual((row["wait"], s.finger), (10, finger))
+                self.assertEqual(row["captured"], int(name == "camera"))
+                self.assertEqual(row["used"], int(finger == 5))
+                programs.append(s.program)
+                a.handoff(parameters(frozen(ROOM), s.program, a.x))
+                np.testing.assert_array_equal(s.output[: s.writes], a.options[finger])
+        self.assertEqual(len(set(programs)), 1)
 
 
 if __name__ == "__main__":

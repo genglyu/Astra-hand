@@ -79,6 +79,9 @@ class PracticePort(Port):
             new = strike(new, self.finger)
         self.install(new, t)
 
+    def select_finger(self):
+        return finish(self.study, self.program, self.x, self.late)
+
     def __call__(self, t, m, d):
         super().__call__(t, m, d)
         # A passive copy only. It cannot set a target or bypass any of the
@@ -90,7 +93,7 @@ class PracticePort(Port):
             ]
         if self.x is not None and self.finger is None and t == self.launch - LEAD:
             self.late = feedback(self.encoder[: t + 1], self.pad[: t + 1], t)
-            self.finger = finish(self.study, self.program, self.x, self.late)
+            self.finger = self.select_finger()
             # The current tick was already emitted. No command before launch
             # may change even when the last decision is made with new evidence.
             z = strike(self.base, self.finger)

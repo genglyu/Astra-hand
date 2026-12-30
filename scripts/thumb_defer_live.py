@@ -9,9 +9,12 @@ import argparse
 import csv
 import itertools
 import json
+from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+from thumb_defer_folds import VARIANTS
 from thumb_defer_policy import (
     CAMERA,
     EARLY,
@@ -49,13 +52,44 @@ PROFILES = {
     "ready": (Setting(gate="off", cap=FULL), None, False),
     "all_last": (Setting(gate="all", park=True), 25, True),
     "all_expired": (Setting(gate="all", park=True), 26, True),
+    "risk": (Setting(gate="risk"), 20, True),
+    **{variant: (Setting(), 20, True) for variant in VARIANTS},
 }
 tickets = itertools.count(1)
+TRANSFER = ("practiced", "camera")
+
+
+class Required(Review):
+    """A separate task, with ten milliseconds required in advance."""
+
+    def decide(self, t, signal, view=None):
+        if self.closed or t not in (0, 5, CAMERA) or self.setup.cap != CAMERA:
+            raise ValueError("wrong phase")
+        self.trace.append((t, CAMERA, CAMERA, 0))
+        if t == 0:
+            self.captured = self.setup.camera
+        if t < CAMERA:
+            return None
+        self.closed = True
+        self.released = t
+        return 0
+
+
+class TrainedFinger(PracticePort):
+    def select_finger(self):
+        from thumb_defer_transfer import decide_finger
+
+        p = self.intercept
+        review = p.review
+        if review.released != CAMERA:
+            raise ValueError("the new strike requires the timed release")
+        review.seen = p.view is not None
+        return int(decide_finger(review.model, self.x, self.program, self.late, p.view))
 
 
 class Pending:
-    def __init__(self, model, setting, submit, take):
-        self.review = Review(model, setting, next(tickets))
+    def __init__(self, model, setting, submit, take, review=Review):
+        self.review = review(model, setting, next(tickets))
         self.submit, self.take = submit, take
         self.readings = []
         self.view = None
@@ -105,13 +139,20 @@ def run(c, model, name, delta, *, keep=False):
     if delta not in STEPS:
         raise ValueError("unknown intervention")
     seed, group, _, sub, delay, _ = c
-    setting, lag, permit = PROFILES[name]
+    if name in TRANSFER:
+        setting, lag, permit = (
+            Setting(gate="off", cap=CAMERA, camera=name == "camera"),
+            None,
+            False,
+        )
+        port, review, revision = TrainedFinger, Required, 301 + TRANSFER.index(name)
+    else:
+        setting, lag, permit = PROFILES[name]
+        port, review, revision = PracticePort, Review, 201 + list(PROFILES).index(name)
     server = Supervisor(lag, permit)
-    p = Pending(model, setting, server.submit, server.take)
+    p = Pending(model, setting, server.submit, server.take, review)
     a = p.review
-    s = PracticePort(
-        c, previous(ROOM), "options", revision=201 + list(PROFILES).index(name)
-    )
+    s = port(c, previous(ROOM), "options", revision=revision)
     s.intercept = p
     sides = np.empty((N * sub, 2))
     r = PHOTO + delay + H
@@ -207,28 +248,50 @@ def run(c, model, name, delta, *, keep=False):
     return (row, s, tr) if keep else row
 
 
+@lru_cache
+def edition(folder, name):
+    if name in TRANSFER or name in VARIANTS:
+        path = "transfer" if name in TRANSFER else name
+        buf = (folder / f"{path}.json").read_bytes()
+        m = json.loads(buf)
+        if name in VARIANTS and m["variant"] != name:
+            raise ValueError("variant mismatch")
+        return m, sha256(buf).hexdigest()
+    return frozen(folder), identity(folder)[1]
+
+
 def job(work):
     folder, c, name, delta = work
-    info, model_id = identity(folder)
+    info, _ = identity(folder)
+    model, model_id = edition(folder, name)
     if info != camera():
         raise ValueError("rendering pipeline changed")
-    return run(c, frozen(folder), name, delta) | {"model": model_id}
+    return run(c, model, name, delta) | {"model": model_id}
 
 
-def tasks(folder):
+def tasks(folder, transfer=False):
+    if transfer:
+        for c, _ in inputs(folder, "test"):
+            for name in TRANSFER:
+                for delta in STEPS:
+                    yield folder, c, name, delta
+        return
     for c, _ in inputs(folder, "test"):
-        for delta in STEPS:
-            yield folder, c, "gain", delta
+        for name in ("gain", "excluded"):
+            for delta in STEPS:
+                yield folder, c, name, delta
     # Include reservations made at -20 which fail the pad test at 0.
     for c, row, reached in new_rows(folder):
         if not reached and int(row["regrip"]):
-            yield folder, c, "gain", 0
+            for name in ("gain", "excluded"):
+                yield folder, c, name, 0
     # An outcome-independent diagnostic set for deadline and frame conditions.
     for sub in (1, 2, 4):
         group = [c for c, _ in inputs(folder, "test", (sub,))]
         for c in group[:16]:
             for name in list(PROFILES)[1:]:
-                yield folder, c, name, 0
+                if name != "excluded":
+                    yield folder, c, name, 0
 
 
 def order(work, row):
@@ -238,13 +301,13 @@ def order(work, row):
         c[3],
         name,
         delta,
-    ) or row["model"] != identity(folder)[1]:
+    ) or row["model"] != edition(folder, name)[1]:
         raise ValueError("archived run is from a different edition")
 
 
-def collect(folder, n):
-    work = list(tasks(folder))
-    file = folder / "live.csv"
+def collect(folder, n, transfer=False):
+    work = list(tasks(folder, transfer))
+    file = folder / ("live_transfer.csv" if transfer else "live.csv")
     old = rows(folder, file.name) if file.exists() else []
     for i, r in enumerate(old):
         order(work[i], r)
@@ -268,5 +331,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("--jobs", type=int, default=5)
+    p.add_argument("--transfer", action="store_true")
     a = p.parse_args()
-    collect(a.folder, a.jobs)
+    collect(a.folder, a.jobs, a.transfer)

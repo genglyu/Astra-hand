@@ -5,7 +5,7 @@ The simulations have ten possible continuations each, not ten independent cases.
 """
 
 import numpy as np
-from thumb_defer_live import PROFILES
+from thumb_defer_live import PROFILES, VARIANTS, edition
 from thumb_defer_policy import (
     CAMERA,
     EARLY,
@@ -24,7 +24,7 @@ POSSIBLE = len(LENSES) * len(CLOCKS)
 
 
 def settings():
-    plans = PROFILES.copy()
+    plans = {k: v for k, v in PROFILES.items() if k not in VARIANTS}
     plans.update(
         {
             "instant": (Setting(gate="off", cap=0), None, False),
@@ -224,3 +224,25 @@ def play(model, d, v):
     ):
         np.testing.assert_array_equal(selections[a]["action"], selections[b]["action"])
     return {name: assess(d, r) for name, r in selections.items()}
+
+
+def alternatives(folder, d, v):
+    result = play(edition(folder, "gain")[0], d, v)
+    for variant in VARIANTS:
+        m = edition(folder, variant)[0]
+        pred = forecast(m, d, v)
+        for name in (
+            "gain",
+            "local",
+            "risk",
+            "ready",
+            "instant",
+            "time",
+            "once",
+            "photo",
+            "all_last",
+            "all_expired",
+        ):
+            rule = rulebook(d, pred, *settings()[name])
+            result[variant if name == "gain" else f"{variant}_{name}"] = assess(d, rule)
+    return result
