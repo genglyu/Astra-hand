@@ -53,6 +53,7 @@ python -B scripts/thumb_defer_verify.py --physics
 python -B scripts/thumb_interrupt_evidence.py --verify --physics
 python -B scripts/thumb_notice.py --verify
 python -B scripts/thumb_signal_verify.py --physics
+python -B scripts/thumb_signal_nonzero.py --verify --physics
 python -B scripts/thumb_notice_evidence.py --verify --physics
 python -B scripts/thumb_notice_alias.py 632 --verify
 python -B scripts/thumb_notice_alias.py 634 --verify
