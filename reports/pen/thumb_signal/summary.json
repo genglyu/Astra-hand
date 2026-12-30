@@ -1,0 +1,1593 @@
+{
+  "arms": [
+    "original",
+    "punctual",
+    "varied"
+  ],
+  "hashes": {
+    "search.npz": "4c0c43c29ffb4615ca6b7dc5859bc1b48fb7feb1770cfaf753c17431157d5322",
+    "choose.npz": "48c69ead04a513da9479912fe1cb9318cd74a5248e34e97c39102478e4bc2d59",
+    "pulse.json": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+    "cues.npz": "95247168d643ba4b37c7ed0438a19a5e0bf4cbc1144f5cd2204bdf8b353a3a67",
+    "inner.npz": "5ada39cb185ffb93403fbdea03d310bb80279a13e40c07033f10ba7cb1b33ffc",
+    "live.csv": "761b85a55e7bc66723f039832c0fc9fcf30b2b765b8ba5e98ae71a77f093d954",
+    "camera.json": "6e3f1e627314bb5507b35614f63051cc678d874380d53fd4c3ba6b2e969969b7",
+    "starts_1.csv": "5d2214cf98632fe42a7e54ae60650f4b90823d7e02802b64489985d287ddd90b",
+    "starts_2.csv": "5d9b0ca58c5190c6661926c16842bb8f81bae960ba94ccc7f0b70bd05e7055a9",
+    "starts_4.csv": "090a8d1f0aeeac6b2a487a11d66f34ff7d5ec210728c910c8becc931e0337a7d"
+  },
+  "cross": {
+    "n": 290,
+    "all_five_across_steps": [
+      0,
+      0,
+      0
+    ],
+    "at_least_one_step": [
+      57,
+      57,
+      57
+    ],
+    "all_twenty_one_across_steps": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sub": {
+    "1": {
+      "n": 353,
+      "total": 4800,
+      "regrip": 353,
+      "unaffected_nominal": 2202,
+      "prelaunch_unknown": 0,
+      "invalid": 0,
+      "pad_passes": 1765,
+      "physical_passes": 1765,
+      "min_load_n": 0.11232121187661165,
+      "max_span_mm": 0.20944276461512498,
+      "methods": {
+        "original": {
+          "all_5": 8,
+          "all_21": 3,
+          "lost_inside": 5,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "18": 1,
+            "2": 1,
+            "4": 1,
+            "9": 1
+          },
+          "any": 99,
+          "never": 254,
+          "completed_cues": 222,
+          "all_nominal": 35,
+          "noncontiguous": 28,
+          "histogram": [
+            254,
+            41,
+            21,
+            17,
+            12,
+            8
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.190823,
+          "travel_n": 1765,
+          "contact": {
+            "issued": 5295,
+            "middle_before": 5295,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.045720064589522,
+              9.491027105540438,
+              9.751855305563371
+            ],
+            "index_n_ms": [
+              11.939297334693881,
+              15.953538642770537,
+              23.00935883983287
+            ],
+            "middle_n_ms": [
+              13.734178468538614,
+              17.511159666384454,
+              24.524693577318768
+            ],
+            "index_first_ms": [
+              39.0,
+              40.0,
+              42.0
+            ],
+            "middle_first_ms": [
+              29.0,
+              30.0,
+              31.0
+            ]
+          }
+        },
+        "punctual": {
+          "all_5": 8,
+          "all_21": 3,
+          "lost_inside": 5,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "18": 1,
+            "2": 1,
+            "4": 1,
+            "9": 1
+          },
+          "any": 99,
+          "never": 254,
+          "completed_cues": 222,
+          "all_nominal": 35,
+          "noncontiguous": 28,
+          "histogram": [
+            254,
+            41,
+            21,
+            17,
+            12,
+            8
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.190823,
+          "travel_n": 1765,
+          "contact": {
+            "issued": 5295,
+            "middle_before": 5295,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.045720064589522,
+              9.491027105540438,
+              9.751855305563371
+            ],
+            "index_n_ms": [
+              11.939297334693881,
+              15.953538642770537,
+              23.00935883983287
+            ],
+            "middle_n_ms": [
+              13.734178468538614,
+              17.511159666384454,
+              24.524693577318768
+            ],
+            "index_first_ms": [
+              39.0,
+              40.0,
+              42.0
+            ],
+            "middle_first_ms": [
+              29.0,
+              30.0,
+              31.0
+            ]
+          }
+        },
+        "varied": {
+          "all_5": 8,
+          "all_21": 3,
+          "lost_inside": 5,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "18": 1,
+            "2": 1,
+            "4": 1,
+            "9": 1
+          },
+          "any": 99,
+          "never": 254,
+          "completed_cues": 222,
+          "all_nominal": 35,
+          "noncontiguous": 28,
+          "histogram": [
+            254,
+            41,
+            21,
+            17,
+            12,
+            8
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.190823,
+          "travel_n": 1765,
+          "contact": {
+            "issued": 5295,
+            "middle_before": 5295,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.045720064589522,
+              9.491027105540438,
+              9.751855305563371
+            ],
+            "index_n_ms": [
+              11.939297334693881,
+              15.953538642770537,
+              23.00935883983287
+            ],
+            "middle_n_ms": [
+              13.734178468538614,
+              17.511159666384454,
+              24.524693577318768
+            ],
+            "index_first_ms": [
+              39.0,
+              40.0,
+              42.0
+            ],
+            "middle_first_ms": [
+              29.0,
+              30.0,
+              31.0
+            ]
+          }
+        }
+      },
+      "contrasts": {
+        "varied-vs-original": {
+          "five": {
+            "n": 353,
+            "before": 8,
+            "after": 8,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 353,
+            "before": 3,
+            "after": 3,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 353,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 353,
+              "before": 49,
+              "after": 49,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 37,
+              "after": 37,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 46,
+              "after": 46,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "varied-vs-punctual": {
+          "five": {
+            "n": 353,
+            "before": 8,
+            "after": 8,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 353,
+            "before": 3,
+            "after": 3,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 353,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 353,
+              "before": 49,
+              "after": 49,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 37,
+              "after": 37,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 46,
+              "after": 46,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "punctual-vs-original": {
+          "five": {
+            "n": 353,
+            "before": 8,
+            "after": 8,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 353,
+            "before": 3,
+            "after": 3,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 353,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 353,
+              "before": 49,
+              "after": 49,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 37,
+              "after": 37,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 45,
+              "after": 45,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 353,
+              "before": 46,
+              "after": 46,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        }
+      }
+    },
+    "2": {
+      "n": 322,
+      "total": 4800,
+      "regrip": 322,
+      "unaffected_nominal": 2769,
+      "prelaunch_unknown": 0,
+      "invalid": 0,
+      "pad_passes": 1610,
+      "physical_passes": 1610,
+      "min_load_n": 0.14054985885107338,
+      "max_span_mm": 0.20005900505155472,
+      "methods": {
+        "original": {
+          "all_5": 39,
+          "all_21": 26,
+          "lost_inside": 13,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "11": 1,
+            "12": 1,
+            "16": 1,
+            "17": 2,
+            "18": 1,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "6": 1,
+            "8": 1
+          },
+          "any": 182,
+          "never": 140,
+          "completed_cues": 509,
+          "all_nominal": 86,
+          "noncontiguous": 31,
+          "histogram": [
+            140,
+            58,
+            28,
+            28,
+            29,
+            39
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 5,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.175001,
+          "travel_n": 1610,
+          "contact": {
+            "issued": 4830,
+            "middle_before": 4830,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.412316415485991,
+              9.786980774008791,
+              12.840546499397494
+            ],
+            "index_n_ms": [
+              15.043843912187482,
+              17.395507132289126,
+              21.771653430953442
+            ],
+            "middle_n_ms": [
+              16.83907897399684,
+              18.96334964306445,
+              22.840162310271204
+            ],
+            "index_first_ms": [
+              39.0,
+              39.5,
+              41.5
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.5,
+              31.0
+            ]
+          }
+        },
+        "punctual": {
+          "all_5": 39,
+          "all_21": 26,
+          "lost_inside": 13,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "11": 1,
+            "12": 1,
+            "16": 1,
+            "17": 2,
+            "18": 1,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "6": 1,
+            "8": 1
+          },
+          "any": 182,
+          "never": 140,
+          "completed_cues": 509,
+          "all_nominal": 86,
+          "noncontiguous": 31,
+          "histogram": [
+            140,
+            58,
+            28,
+            28,
+            29,
+            39
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 5,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.175001,
+          "travel_n": 1610,
+          "contact": {
+            "issued": 4830,
+            "middle_before": 4830,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.412316415485991,
+              9.786980774008791,
+              12.840546499397494
+            ],
+            "index_n_ms": [
+              15.043843912187482,
+              17.395507132289126,
+              21.771653430953442
+            ],
+            "middle_n_ms": [
+              16.83907897399684,
+              18.96334964306445,
+              22.840162310271204
+            ],
+            "index_first_ms": [
+              39.0,
+              39.5,
+              41.5
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.5,
+              31.0
+            ]
+          }
+        },
+        "varied": {
+          "all_5": 39,
+          "all_21": 26,
+          "lost_inside": 13,
+          "first_inner_failure_ms": {
+            "1": 1,
+            "11": 1,
+            "12": 1,
+            "16": 1,
+            "17": 2,
+            "18": 1,
+            "2": 1,
+            "3": 1,
+            "4": 2,
+            "6": 1,
+            "8": 1
+          },
+          "any": 182,
+          "never": 140,
+          "completed_cues": 509,
+          "all_nominal": 86,
+          "noncontiguous": 31,
+          "histogram": [
+            140,
+            58,
+            28,
+            28,
+            29,
+            39
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 5,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.175001,
+          "travel_n": 1610,
+          "contact": {
+            "issued": 4830,
+            "middle_before": 4830,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.412316415485991,
+              9.786980774008791,
+              12.840546499397494
+            ],
+            "index_n_ms": [
+              15.043843912187482,
+              17.395507132289126,
+              21.771653430953442
+            ],
+            "middle_n_ms": [
+              16.83907897399684,
+              18.96334964306445,
+              22.840162310271204
+            ],
+            "index_first_ms": [
+              39.0,
+              39.5,
+              41.5
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.5,
+              31.0
+            ]
+          }
+        }
+      },
+      "contrasts": {
+        "varied-vs-original": {
+          "five": {
+            "n": 322,
+            "before": 39,
+            "after": 39,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": 1.0
+          },
+          "twenty_one": {
+            "n": 322,
+            "before": 26,
+            "after": 26,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 322,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 322,
+              "before": 107,
+              "after": 107,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 116,
+              "after": 116,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 94,
+              "after": 94,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 95,
+              "after": 95,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 97,
+              "after": 97,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "varied-vs-punctual": {
+          "five": {
+            "n": 322,
+            "before": 39,
+            "after": 39,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": 1.0
+          },
+          "twenty_one": {
+            "n": 322,
+            "before": 26,
+            "after": 26,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 322,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 322,
+              "before": 107,
+              "after": 107,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 116,
+              "after": 116,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 94,
+              "after": 94,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 95,
+              "after": 95,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 97,
+              "after": 97,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "punctual-vs-original": {
+          "five": {
+            "n": 322,
+            "before": 39,
+            "after": 39,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 322,
+            "before": 26,
+            "after": 26,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 322,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 322,
+              "before": 107,
+              "after": 107,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 116,
+              "after": 116,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 94,
+              "after": 94,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 95,
+              "after": 95,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 322,
+              "before": 97,
+              "after": 97,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        }
+      }
+    },
+    "4": {
+      "n": 294,
+      "total": 4800,
+      "regrip": 294,
+      "unaffected_nominal": 2407,
+      "prelaunch_unknown": 0,
+      "invalid": 0,
+      "pad_passes": 1470,
+      "physical_passes": 1470,
+      "min_load_n": 0.11960984937012484,
+      "max_span_mm": 0.20432042160197472,
+      "methods": {
+        "original": {
+          "all_5": 24,
+          "all_21": 15,
+          "lost_inside": 9,
+          "first_inner_failure_ms": {
+            "1": 2,
+            "11": 1,
+            "18": 1,
+            "2": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "any": 137,
+          "never": 157,
+          "completed_cues": 378,
+          "all_nominal": 55,
+          "noncontiguous": 26,
+          "histogram": [
+            157,
+            40,
+            24,
+            26,
+            23,
+            24
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.15759,
+          "travel_n": 1470,
+          "contact": {
+            "issued": 4410,
+            "middle_before": 4410,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.550147327128686,
+              10.312538796883853,
+              13.256149640722738
+            ],
+            "index_n_ms": [
+              15.426840537443463,
+              17.47507384805599,
+              22.050680675677338
+            ],
+            "middle_n_ms": [
+              17.26646027259819,
+              19.066428821330312,
+              22.7427620997006
+            ],
+            "index_first_ms": [
+              39.0,
+              39.75,
+              41.25
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.25,
+              31.5
+            ]
+          }
+        },
+        "punctual": {
+          "all_5": 24,
+          "all_21": 15,
+          "lost_inside": 9,
+          "first_inner_failure_ms": {
+            "1": 2,
+            "11": 1,
+            "18": 1,
+            "2": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "any": 137,
+          "never": 157,
+          "completed_cues": 378,
+          "all_nominal": 55,
+          "noncontiguous": 26,
+          "histogram": [
+            157,
+            40,
+            24,
+            26,
+            23,
+            24
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.15759,
+          "travel_n": 1470,
+          "contact": {
+            "issued": 4410,
+            "middle_before": 4410,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.550147327128686,
+              10.312538796883853,
+              13.256149640722738
+            ],
+            "index_n_ms": [
+              15.426840537443463,
+              17.47507384805599,
+              22.050680675677338
+            ],
+            "middle_n_ms": [
+              17.26646027259819,
+              19.066428821330312,
+              22.7427620997006
+            ],
+            "index_first_ms": [
+              39.0,
+              39.75,
+              41.25
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.25,
+              31.5
+            ]
+          }
+        },
+        "varied": {
+          "all_5": 24,
+          "all_21": 15,
+          "lost_inside": 9,
+          "first_inner_failure_ms": {
+            "1": 2,
+            "11": 1,
+            "18": 1,
+            "2": 2,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "any": 137,
+          "never": 157,
+          "completed_cues": 378,
+          "all_nominal": 55,
+          "noncontiguous": 26,
+          "histogram": [
+            157,
+            40,
+            24,
+            26,
+            23,
+            24
+          ],
+          "point_losses_vs_original": 0,
+          "starts_with_lost_point": 0,
+          "limits": 7,
+          "new_limits": 0,
+          "starts_with_new_limit": 0,
+          "mean_travel_rad": 9.15759,
+          "travel_n": 1470,
+          "contact": {
+            "issued": 4410,
+            "middle_before": 4410,
+            "index_before": 0,
+            "same_tick": 0,
+            "middle_only": 0,
+            "index_only": 0,
+            "neither": 0,
+            "thumb_n_ms": [
+              9.550147327128686,
+              10.312538796883853,
+              13.256149640722738
+            ],
+            "index_n_ms": [
+              15.426840537443463,
+              17.47507384805599,
+              22.050680675677338
+            ],
+            "middle_n_ms": [
+              17.26646027259819,
+              19.066428821330312,
+              22.7427620997006
+            ],
+            "index_first_ms": [
+              39.0,
+              39.75,
+              41.25
+            ],
+            "middle_first_ms": [
+              29.5,
+              30.25,
+              31.5
+            ]
+          }
+        }
+      },
+      "contrasts": {
+        "varied-vs-original": {
+          "five": {
+            "n": 294,
+            "before": 24,
+            "after": 24,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 294,
+            "before": 15,
+            "after": 15,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 294,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 294,
+              "before": 73,
+              "after": 73,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 77,
+              "after": 77,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 76,
+              "after": 76,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 78,
+              "after": 78,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 74,
+              "after": 74,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "varied-vs-punctual": {
+          "five": {
+            "n": 294,
+            "before": 24,
+            "after": 24,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 294,
+            "before": 15,
+            "after": 15,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 294,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 294,
+              "before": 73,
+              "after": 73,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 77,
+              "after": 77,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 76,
+              "after": 76,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 78,
+              "after": 78,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 74,
+              "after": 74,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        },
+        "punctual-vs-original": {
+          "five": {
+            "n": 294,
+            "before": 24,
+            "after": 24,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "twenty_one": {
+            "n": 294,
+            "before": 15,
+            "after": 15,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "average": {
+            "n": 294,
+            "mean_pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "better": 0,
+            "worse": 0,
+            "cue_wins": 0,
+            "cue_losses": 0
+          },
+          "each": [
+            {
+              "n": 294,
+              "before": 73,
+              "after": 73,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 77,
+              "after": 77,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 76,
+              "after": 76,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 78,
+              "after": 78,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            },
+            {
+              "n": 294,
+              "before": 74,
+              "after": 74,
+              "wins": 0,
+              "losses": 0,
+              "pp": 0.0,
+              "lower": 0.0,
+              "upper": 0.0,
+              "p": 1.0,
+              "holm": ""
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rust": {
+    "per_step": 12,
+    "trials": 1620,
+    "writes": 2725425
+  },
+  "inner_starts": 71
+}

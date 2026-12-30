@@ -1,0 +1,82 @@
+{
+  "scope": "Boolean only, 1 mN sensor bins, original veto and feedback remain",
+  "source": "9188f7aeda751df8a58aeef548e55f2e504513edcd2315f8d77d2eb920ed2ca5",
+  "cells": [
+    {
+      "k": 0,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 1
+    },
+    {
+      "k": 1,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 1
+    },
+    {
+      "k": 2,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 1
+    },
+    {
+      "k": 3,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 1
+    },
+    {
+      "k": 4,
+      "total": 45,
+      "feasible": 45,
+      "accepted": 30
+    },
+    {
+      "k": 5,
+      "total": 600,
+      "feasible": 181,
+      "accepted": 12
+    },
+    {
+      "k": 6,
+      "total": 360,
+      "feasible": 244,
+      "accepted": 11
+    },
+    {
+      "k": 7,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 0
+    },
+    {
+      "k": 8,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 0
+    },
+    {
+      "k": 9,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 0
+    },
+    {
+      "k": 10,
+      "total": 2,
+      "feasible": 2,
+      "accepted": 0
+    }
+  ],
+  "632": {
+    "histories": 1833,
+    "ticks": 20163,
+    "willing": 10062
+  },
+  "634": {
+    "histories": 969,
+    "ticks": 10659,
+    "willing": 5403
+  }
+}

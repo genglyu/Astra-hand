@@ -1,0 +1,168 @@
+{
+  "scope": "634. On time only. Frozen comparison after seeing 632.",
+  "hashes": {
+    "route.npz": "533f40fd93af10f222724f69a385a5a699ade76fbbb2791199b6937b8e9c74d1",
+    "route_live.csv": "540db6cc7bad0cf8cd254f5cc7ed4e3c8287e35a52457c57e59ade7aad2d65a8",
+    "cues.npz": "95247168d643ba4b37c7ed0438a19a5e0bf4cbc1144f5cd2204bdf8b353a3a67"
+  },
+  "parent_policy": "6603395b88545bcf45f1e6e39ffe0777ab50ad99c5539645ab8c4bce24685862",
+  "live": {
+    "trials": 216,
+    "writes": 361230
+  },
+  "sub": {
+    "1": {
+      "n": 353,
+      "chosen_aim": 221,
+      "options": {
+        "three": 49,
+        "nominal": 119,
+        "unknown": 0,
+        "limit": 1
+      },
+      "aim": {
+        "three": 56,
+        "nominal": 125,
+        "unknown": 0,
+        "limit": 3
+      },
+      "choose": {
+        "three": 56,
+        "nominal": 125,
+        "unknown": 0,
+        "limit": 2
+      },
+      "aim_vs_choose": {
+        "n": 353,
+        "before": 56,
+        "after": 56,
+        "wins": 3,
+        "losses": 3,
+        "pp": 0.0,
+        "lower": -1.4164,
+        "upper": 1.4164,
+        "p": 1.0,
+        "holm": "",
+        "lost_any": 14,
+        "added_limit": 1,
+        "new_invalid": 0
+      },
+      "aim_vs_options": {
+        "n": 353,
+        "before": 49,
+        "after": 56,
+        "wins": 19,
+        "losses": 12,
+        "pp": 1.983,
+        "lower": -1.1331,
+        "upper": 5.0992,
+        "p": 0.28104151505976915,
+        "holm": "",
+        "lost_any": 39,
+        "added_limit": 2
+      }
+    },
+    "2": {
+      "n": 322,
+      "chosen_aim": 231,
+      "options": {
+        "three": 107,
+        "nominal": 176,
+        "unknown": 0,
+        "limit": 2
+      },
+      "aim": {
+        "three": 115,
+        "nominal": 190,
+        "unknown": 0,
+        "limit": 2
+      },
+      "choose": {
+        "three": 113,
+        "nominal": 176,
+        "unknown": 0,
+        "limit": 3
+      },
+      "aim_vs_choose": {
+        "n": 322,
+        "before": 113,
+        "after": 115,
+        "wins": 5,
+        "losses": 3,
+        "pp": 0.6211,
+        "lower": -0.9317,
+        "upper": 2.4845,
+        "p": 0.7265625,
+        "holm": "",
+        "lost_any": 10,
+        "added_limit": 0,
+        "new_invalid": 0
+      },
+      "aim_vs_options": {
+        "n": 322,
+        "before": 107,
+        "after": 115,
+        "wins": 27,
+        "losses": 19,
+        "pp": 2.4845,
+        "lower": -1.5528,
+        "upper": 6.5217,
+        "p": 0.3019956131896606,
+        "holm": "",
+        "lost_any": 37,
+        "added_limit": 2
+      }
+    },
+    "4": {
+      "n": 294,
+      "chosen_aim": 217,
+      "options": {
+        "three": 73,
+        "nominal": 125,
+        "unknown": 0,
+        "limit": 2
+      },
+      "aim": {
+        "three": 91,
+        "nominal": 136,
+        "unknown": 0,
+        "limit": 1
+      },
+      "choose": {
+        "three": 85,
+        "nominal": 135,
+        "unknown": 0,
+        "limit": 1
+      },
+      "aim_vs_choose": {
+        "n": 294,
+        "before": 85,
+        "after": 91,
+        "wins": 8,
+        "losses": 2,
+        "pp": 2.0408,
+        "lower": 0.0,
+        "upper": 4.0816,
+        "p": 0.109375,
+        "holm": "",
+        "lost_any": 11,
+        "added_limit": 0,
+        "new_invalid": 0
+      },
+      "aim_vs_options": {
+        "n": 294,
+        "before": 73,
+        "after": 91,
+        "wins": 30,
+        "losses": 12,
+        "pp": 6.1224,
+        "lower": 2.0408,
+        "upper": 10.5442,
+        "p": 0.007915897334896727,
+        "holm": "",
+        "lost_any": 29,
+        "added_limit": 0
+      }
+    }
+  }
+}

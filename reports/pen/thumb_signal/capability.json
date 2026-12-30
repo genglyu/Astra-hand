@@ -1,0 +1,4133 @@
+{
+  "scope": "Offline finite cohort. Fixture selections only.",
+  "schemas": {
+    "hold": "Keep measured bilateral support through R+20 ms. No launch claim.",
+    "five": "Complete the spin at 0,5,10,15,20 ms for 0,-1,+1 mm/s each.",
+    "dense": "Complete the spin at all 21 integer ticks for 0,-1,+1 mm/s each.",
+    "memory": "One exact choice of downstream correction in a replay fixture."
+  },
+  "cases": [
+    {
+      "sub": 1,
+      "arm": "original",
+      "n": 353,
+      "counts": {
+        "hold": 353,
+        "five": 8,
+        "dense": 3
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "397c2132b1ebeb9ab73f73112b82ca25039960f8cf34f3a18a0531d5a5882636"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              353
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            }
+          },
+          "five": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "48c71ca1868c881b1cf8bc9bdfc863938d4c6b1a427e22b40d8dcfac410178c3",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                8
+              ]
+            }
+          },
+          "dense": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                3
+              ]
+            }
+          },
+          "memory": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "93e11e7e00ab7a120a86271236e47920b1ac73d72a1c3b10021ae721fcf5edbb",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "454b15f6bb81f523f64b5d8057348d27555f405332e20896e9d8243936a2868f",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "1cc8bdb07d0ff799b242d09ad369146460129ad4c0bbdede840e445e29e74b18"
+          }
+        },
+        "five": {
+          "request": "069ebf978a525c18347c3b1c23dea39163ec6cfa1a9f6e9607b5c162e0368d37",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "e8b15a11b2af67b1429ec95bd5161d2b1c7bddaa7830909dbfec446bdb033846",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "eba06c82be09fd855e6f4a0ce62c4eaff66b3f7151b2ec7bb84c2e4d79b018c0",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "135f9d56b54bb5b8df8ba38f694d38a1f99b14c5c9ab28e597e8e88112136f86",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+                  "proof": "cb9a6f42b210f26718da42aaa2adda39efc3a89147d71006bf0d4071d703e063"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+                  "proof": "8d6a2a9c528462119f38127a2d60059927658b6862fa077559969681edd391f7"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "5d24e85f401263f309c2f8968f8ffb95954fa8fe9d464520ee89228579caa400"
+          }
+        },
+        "one_more": {
+          "request": "32521221fdd5e96a881694fba76c5ae15e9afcbb7dd71f9f8de66ae1b051c1e3",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "41f950b029ca53af08a82ab5faf5b094900b03a95da942735e06fe178b32b153",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "571b43a6f177a463493142d84258b127cc6854c68c11d6a9821df8768e410a94",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "03ca08d4191366b5f1713c0e628802bbd143af4e288ac71bf81926738d3cb3b1",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "71000d0824f6f5c3d83c3437e367668c7b0481000861a5692c86c9872b8ece0d",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "fdb1e9618af8c54fac574aec1feec82b896913c418053369b1ee7fd013beac65",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "5b6713a879ce0e2b401c057e547734e70d90f5e2191ed34b020153412515d11b",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 1,
+      "arm": "punctual",
+      "n": 353,
+      "counts": {
+        "hold": 353,
+        "five": 8,
+        "dense": 3
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "397c2132b1ebeb9ab73f73112b82ca25039960f8cf34f3a18a0531d5a5882636"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              353
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            }
+          },
+          "five": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "48c71ca1868c881b1cf8bc9bdfc863938d4c6b1a427e22b40d8dcfac410178c3",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                8
+              ]
+            }
+          },
+          "dense": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                3
+              ]
+            }
+          },
+          "memory": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "ffeb7d1896a2c0f047f30cce1fae4bf5971df331812cfaafc660ef51ac41f2b7",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "454b15f6bb81f523f64b5d8057348d27555f405332e20896e9d8243936a2868f",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "1cc8bdb07d0ff799b242d09ad369146460129ad4c0bbdede840e445e29e74b18"
+          }
+        },
+        "five": {
+          "request": "d97731f143cabfa6f7fc1684d8e73575f52c5814aa41ade8a2c026f2c4555d62",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "d67baecdc4d03bdb2d88a9aaa7ce9058e420d457cf2fcfbfbcb15dd69a491d18",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "f618513e6a79037a448bf3702b379534b32c64b32b2177579760af48a69f05d5",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "135f9d56b54bb5b8df8ba38f694d38a1f99b14c5c9ab28e597e8e88112136f86",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+                  "proof": "cb9a6f42b210f26718da42aaa2adda39efc3a89147d71006bf0d4071d703e063"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+                  "proof": "44ddec5a4d555af5528726f0f81cc827a5f489fa5e34495c79bde2b6c9d6b6e5"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "b354ee62637ec2ca30c8c6840de7fbc12490379b041a5f1be3ee6de275f44690"
+          }
+        },
+        "one_more": {
+          "request": "e768d5ea426676cc0709de1dd80f037f0b3f78bcaa57a82687b4a1f4f5ce6ab0",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "ddd4a0633390ce58a6ccb8ceb9fabde963f51a2669537aeb7b29cdaa48556205",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "67bab2f6586974fe561b6612d23e4aca2f40497c712d179a3b73c80ebf09308f",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "2a3a15853e5e5eeac5e7019c65fb1306d5e53cb077bdd42528dea447459b12bb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "6d5094b6d0fd3caff706587ee078d6d5e373272481ed0166f33175b8b066f77c",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "4c53c0f7e9beb549ea90c6929946d8403ccedb9bcb11a00ea8b14b6e5e9f908a",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "3377d7c7cf824872412dd76d258eb45d4294e3b344a3cb5d9c66241efdc8a9a7",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 1,
+      "arm": "varied",
+      "n": 353,
+      "counts": {
+        "hold": 353,
+        "five": 8,
+        "dense": 3
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "397c2132b1ebeb9ab73f73112b82ca25039960f8cf34f3a18a0531d5a5882636"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              353
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    353
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                353
+              ]
+            }
+          },
+          "five": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "48c71ca1868c881b1cf8bc9bdfc863938d4c6b1a427e22b40d8dcfac410178c3",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                8
+              ]
+            }
+          },
+          "dense": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                3
+              ]
+            }
+          },
+          "memory": {
+            "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+            "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "29fd61feb94013043aa3f5862d12580320095cf709b8edf61b2fec0158c23b23",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "454b15f6bb81f523f64b5d8057348d27555f405332e20896e9d8243936a2868f",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "1cc8bdb07d0ff799b242d09ad369146460129ad4c0bbdede840e445e29e74b18"
+          }
+        },
+        "five": {
+          "request": "571b37a444c22326dbef4594b0ffbc08974e15d7bb600819008d4950c6a824a6",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "f3733fd1ab2068ebba0ea87f8eeaeaada7699302046a0d7d9a3ef1cfe37d160c",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "d9b4731a61f141743498d22faf9f0abcd04fe47fac9802ad1aab0a1152c545d1",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "58e7833095aa2a0a3c281ca0fee8442d81f1a376383c5b1d1d3cb509b621fc2a",
+              "goal": "135f9d56b54bb5b8df8ba38f694d38a1f99b14c5c9ab28e597e8e88112136f86",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "e372120e127d340aa2dd243c9d2ee823edda5bd49bcd03a971c124590fb5e373",
+                  "proof": "cb9a6f42b210f26718da42aaa2adda39efc3a89147d71006bf0d4071d703e063"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "7a7a862ca5fce95cdb827a83621ad4417c765599d62fcc0f9f0ac5da6251757e",
+                  "proof": "83a641dbd08530b57d4cfddbf217812b7b2c4cd0c8f655cd5cdc4129ed8f31b4"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+                  "proof": "4f587da13cf9baf39e946343eac184819c00f731c7872e02cff1a0a04fa597dc"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "14267238627b09bce731b4dfde452abde86518679afe695171f0e67684964d66"
+          }
+        },
+        "one_more": {
+          "request": "b898b2d9a10dea615ad7a3d3f28f217aeb0094f121412a023b62294c39fc2476",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "7529bf78c37d00c90ab92ed2353ab2de4e3897dfb525da747e19a88a931a9e73",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "4633cbbe6c94e54e57ae1d0db884cdf4c6e90bd36955b642e78bf44149771665",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "d23f739dd6ab8074e1117ad4d1fd80ff6f2a62ae0085b414d2bd31ab13475d3a",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "0ce343bdfba791133a60596d16041dc2a7466a8f150a14d75eff47e45ce209f4",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "f0ab0e54615c2d795c9c913136fcf92fa7e08381bbe30d160ff1554b2faa23e2",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "e6870c0cc16aa18d9e70c152f57aae8fee7d47e19898440876bfc9f3c19a3150",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 2,
+      "arm": "original",
+      "n": 322,
+      "counts": {
+        "hold": 322,
+        "five": 39,
+        "dense": 26
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "8a8195f315ebac4413be0e36d2d6feefcc562f79794efdf6d442980e9a705f48"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              322
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            }
+          },
+          "five": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "64903fa3608b58b5b3a58f8d7f44b2e64ab5f667e000c86b2fbd8c7cf5dc4344",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                39
+              ]
+            }
+          },
+          "dense": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                26
+              ]
+            }
+          },
+          "memory": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "8a63c9592160607d1715a28ad10b89f82bf3395ac83df3ba624cf5f84108e6e1",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "965f2b2ef7b6f237068e88dc66af62561fe662872a47bc5be0f1ffa3c5585ed8",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "fad6bea13b49a5e85093b81e247ca8cb89aad7e194f8a3289eb957bfeddba110"
+          }
+        },
+        "five": {
+          "request": "a7e4fba5444ba6fd3884b4cb409e57bf0ff58d29d2967578a5b6e3d0bf49c86f",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "3cf3213393968aba9361c93f8a00f17ca6b4159e2c6283e1f0fbcfa33c8cbcca",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "da012192e3880ca802cd011f7bc4ffa0dd391bfe39a575a49bbf4b82a30ab43c",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "aaba071b465740bf29b0d979ff814fe510d3c2f4aaaba33e18726594af00a7fe",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+                  "proof": "aa386b8756193a69b71eeed370d0d0dbaf930e5bed1db845fd9bfae6fd28f1c1"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+                  "proof": "50670ab2bc4235fb222a7361ccbdf9846edfc81db8e0835baeb0ea4fff68f881"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "63749d454b0440b421010fb50d91d7a939b89f647fb674bd8b769fd71373bd49"
+          }
+        },
+        "one_more": {
+          "request": "197ed56a9fd3429f8fef079d6962625f302053f052ee220876f11667828b457b",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "a19c10ba7fcbbed29476a77b9610bf126ad2fad21d003bf1f6e0aac4d9627d62",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "da17648ea95917c08a71ea2f0f663453ff79323d80c07044f56e2a317e8967b3",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "91a2f31b0682a25695553843e2c6a28c7d697b5c6d52effdd695cdda6446a0be",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "7a631d11d1eb51dd96feaab1d2da0a791c921981653697a88fbb80799309102f",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "7e17595cbd0d666236e10f14c7f98f5b141ed519d901ec00d568a9f1fa0685c9",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "d6d6748ec28543e1e3edd472a65445ebf68dfc541e55a10e99c5ac0c3b0dd490",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 2,
+      "arm": "punctual",
+      "n": 322,
+      "counts": {
+        "hold": 322,
+        "five": 39,
+        "dense": 26
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "8a8195f315ebac4413be0e36d2d6feefcc562f79794efdf6d442980e9a705f48"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              322
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            }
+          },
+          "five": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "64903fa3608b58b5b3a58f8d7f44b2e64ab5f667e000c86b2fbd8c7cf5dc4344",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                39
+              ]
+            }
+          },
+          "dense": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                26
+              ]
+            }
+          },
+          "memory": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "a7e12a97f072ca9b7ef6f5c87661a2fc477f4b302231e6e2d6c29d144e18c23f",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "965f2b2ef7b6f237068e88dc66af62561fe662872a47bc5be0f1ffa3c5585ed8",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "fad6bea13b49a5e85093b81e247ca8cb89aad7e194f8a3289eb957bfeddba110"
+          }
+        },
+        "five": {
+          "request": "21dd3efdb8679b0b7d23869e1f2deef4db68e547718eb75995f3fc3fa6d39634",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "2004441dab5c153a59f627dc36edd8981d45583cf9a045e937a8b25fc4be927d",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "6ff5445a57ef7d7f76f27bd5948a5794efcbe7aed5dd255aec47311caaae505f",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "aaba071b465740bf29b0d979ff814fe510d3c2f4aaaba33e18726594af00a7fe",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+                  "proof": "aa386b8756193a69b71eeed370d0d0dbaf930e5bed1db845fd9bfae6fd28f1c1"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+                  "proof": "465cec74bc458da4a73e16ac9b0dd741d2502af0604387ce0f57a7e4b4936d61"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "a9773c369dc85eb51f67e491d244277f08e57434b7a166c2816be697f9e1a5f8"
+          }
+        },
+        "one_more": {
+          "request": "c8429eef2a77415c56bcd8395bea88ddabb9cd5ab9fa4ed83bc9e1bd9f103bb1",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "77acc9dd3ca2cee568ed28d877746f600231a672e11db1e7c599acd3fb142042",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "3f4aee2c57cc2e740c5922e273c3ff67586e2dd1079f7fad241a99c97ea774cc",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "f4c0c576a776265b05b185d8a842f4d909bf75d9872b5ee0ed5ad593f2056944",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "7b60e0d707001938768d915f9d25255f5ea2559fc0f0678228d2cdffeffd55ce",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "d8bfae3276247da4d2cdb62cf295330aae980f59db4e1f32999b01cfc794189e",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "5bb70cae30e4d441294a539a9d7b252ec787b4498d8c597694fa9dbd0abd1ce7",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 2,
+      "arm": "varied",
+      "n": 322,
+      "counts": {
+        "hold": 322,
+        "five": 39,
+        "dense": 26
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "8a8195f315ebac4413be0e36d2d6feefcc562f79794efdf6d442980e9a705f48"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              322
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    322
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                322
+              ]
+            }
+          },
+          "five": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "64903fa3608b58b5b3a58f8d7f44b2e64ab5f667e000c86b2fbd8c7cf5dc4344",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                39
+              ]
+            }
+          },
+          "dense": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                26
+              ]
+            }
+          },
+          "memory": {
+            "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+            "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "b37e088490f85224aec71119d7f6a1efe88d9c339f8e65be812b1e88ae9346ed",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "965f2b2ef7b6f237068e88dc66af62561fe662872a47bc5be0f1ffa3c5585ed8",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "fad6bea13b49a5e85093b81e247ca8cb89aad7e194f8a3289eb957bfeddba110"
+          }
+        },
+        "five": {
+          "request": "cd3690c2e2dbe239e84cad945d001824b6954af7ab4acde81c40eb707f60fba4",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "02baafc7f3f94fbec1ce4dd6764dbd6daee6c11b475f0186fbd156d4f86bd1c8",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "d5d33e32db090dc3d5120b48eca0e9596caa98bba954c8224c51d8e02ca447bb",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "aeb046cb8457c108ae0fefb4d106ce10423bcdb0bf22b3ed82be331773d69ecf",
+              "goal": "aaba071b465740bf29b0d979ff814fe510d3c2f4aaaba33e18726594af00a7fe",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "591725f6d743fdf45fbb8aacc15364e8bbfcd0ecae9ddd6eb31068ff2edc6106",
+                  "proof": "aa386b8756193a69b71eeed370d0d0dbaf930e5bed1db845fd9bfae6fd28f1c1"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "56a50e6c27e4a9d8136b135a59c8aa2e70e0d3f916d816c58bcf96a8c05c85d9",
+                  "proof": "bd9d4695a183d8590cad45cfe9913d128a2366659c57485c3d7fb4d3e7f8de22"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+                  "proof": "6885b878be4deb03a6c713fc3ad83632bebf2b1c80b495b061372e82835721e0"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "d6bc8fec665b7dcbb03239c7d525e43c99c58277d8ebd25f8d404b0feeed9897"
+          }
+        },
+        "one_more": {
+          "request": "fcfd52c1cdc96812842bde8e7cac760d4f5e492fb47554630dee5920b3201af4",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "ea871889f0952b5c19321b4c564b293d332de4d333c7d0c21bbd009e8e7443ad",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "9ba3b55141f16744f2c81c2ef8d45cfa0a0731743977fb35223d5fa460b5940e",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "76ed31d17287f0a4bdb8beb5136bc7195fcfeb1a7f3da2c6d1a72094bfc499e2",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "98d4f9c68e571db4cb3a939958f98c7ec97a4075d56941d4133ecfe5001fc7d6",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "1be3d2d86f3b8f6235c3606f3b208dbb2206392533a27bb6b0f9a471edffddcb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "4fbee29de89bc034022fcc82791dcc60f1b258ca7dc64b44107824757499ce1a",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 4,
+      "arm": "original",
+      "n": 294,
+      "counts": {
+        "hold": 294,
+        "five": 24,
+        "dense": 15
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "12c8c529f47da7add7c52fe185b27bb67dd751e05f6fe0193db674bc2d64f92a"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              294
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            }
+          },
+          "five": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "e40f307fa56979df913ea2acf2f265c51e66d3d80852953d48c559cb90289ac9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                24
+              ]
+            }
+          },
+          "dense": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                15
+              ]
+            }
+          },
+          "memory": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+            "selection": "f1f598fbdd51a6aeb51238c14973d20ced0fb1df0cbba2b931226ab1581b9e39",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "7a5db36c65a914bf418367afd76ff791e37cdebe45314eeea9d9d58285b5a9f0",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "b96614dfb5fcbd14ddb963798cf2470cc14381d44230d3a0bc952b7879140439",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "556c2a2b65136bc680da3881283cdab271550ea340b6340be3dc6cf4a24a858f"
+          }
+        },
+        "five": {
+          "request": "508c334df67cf18f851351f357d840bf6f1343c4d7b5d18d831a15b59f7bb09e",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "e45355b78312deef7ff0037c243707594830639a57faa2f7af3a661f5c4e3e7c",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "d8feddb0556a5950f8dc82165ab0b7a0eae9d53854d1603d959d6f354e3eba02",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "9c5a66e79c7663752c70328acb7d78ba833660d1c285c0da3d84b9aa2c47ac5f",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+                  "proof": "708bf3015ef3210856b52d6493f605821f8173677c2ff61ce0b42933a0f5e51b"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "35259e4e0598484eee47ad2908bf033c6c77df44128ab864b43d5e28d95526d0",
+                  "proof": "94f80035dd2c5e93089b6499bd03e6820a22e62af8c4052aef140a0ed00e50f7"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "e73cc07d8a9f086ea0a87cd141c9f852bb738549d7875cff024d394cde6e94f9"
+          }
+        },
+        "one_more": {
+          "request": "5a14017bc2be4a68c6844df6df849ef6a04b1f0323197fa3c5b35e8ccf5d16e2",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "24be9b49d407201059f3cabeb94e2b982eeabb2cc97e81a9e6bd58c4ebc52cd5",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "f23439bdbee2c2991ff357e1ec25d05b722121c86b67ad0b6da748723883ea90",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "67ac5b90da199789abd67ed3213b6f76bfdca588e35c020fef254dbb7a230ac1",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "4c55ffadc8c13f596b25308fcb8466aefeecee0ee7a32dd74124f9ea1e03b8bd",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "8c645befeccda6c77be2929455df5ea93d53b7b9162f5a8714f558ed02a50b4e",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "423474794488de6410d6740e1db9c5c9daf1b4493b19b15aaf2de63de4b23ac3",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 4,
+      "arm": "punctual",
+      "n": 294,
+      "counts": {
+        "hold": 294,
+        "five": 24,
+        "dense": 15
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "12c8c529f47da7add7c52fe185b27bb67dd751e05f6fe0193db674bc2d64f92a"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              294
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            }
+          },
+          "five": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "e40f307fa56979df913ea2acf2f265c51e66d3d80852953d48c559cb90289ac9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                24
+              ]
+            }
+          },
+          "dense": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                15
+              ]
+            }
+          },
+          "memory": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+            "selection": "9645f6a6c59901101cc450c6cd76940921fef7002f3d5af20b6ef6c32eb3e1e8",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "4c4b57076dc7793f62adcb4dd45e804efd145527bf58aaf529161261b2c1ded5",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "b96614dfb5fcbd14ddb963798cf2470cc14381d44230d3a0bc952b7879140439",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "556c2a2b65136bc680da3881283cdab271550ea340b6340be3dc6cf4a24a858f"
+          }
+        },
+        "five": {
+          "request": "8ba6821cd57849ee3cf22108907367a554e89f11e843d2a9471681fa489cbaeb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "d5478eeaececacb003d9df30fc73a2bb065823563e8531904e5a34abe1733923",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "7bf4d82ed990b6147a763e3cbd82b286c8abb00b69c8feee736070760a3aa8c1",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "9c5a66e79c7663752c70328acb7d78ba833660d1c285c0da3d84b9aa2c47ac5f",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+                  "proof": "708bf3015ef3210856b52d6493f605821f8173677c2ff61ce0b42933a0f5e51b"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "6cbd1f2053a380c3b89c61d216de7df4c6ce53b5aecda9d6c2cb00bc3ce37910",
+                  "proof": "6038251f4baabb43590d52a56c489ecf11987994763f954c6bedb83060d7044e"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "982c86dea0787d2f81b481c6588edf4281529b9cec01f54eb8cfb7cd98dd52de"
+          }
+        },
+        "one_more": {
+          "request": "c4511f70fbf1d3f5d07fd687479b646d3be8a68e37dd55b9481bb633f3a1381d",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "1222a7e747d7b3c481c77f0796e7d2c94a006562f4fc4f09b272413b560854c6",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "c079b348c59bc8bd862ed3a9b315067f307ef78b65ca3acfe4adb62dedfad5d7",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "4ed36b9a22116c38bf3985ac38f912ba3ca53e49956c6037f4e2c861100b82c9",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "4f6dc14e35fc4e8799744727f172e0beb45163846f45ca22e05e21da60bd97f0",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "2a6bc53cb2e2aca3a79e1388c6f0343371ceb28f627062fe6001b922c994ecb4",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "d97b7a8a689f3b2362989f8c01f7cc1222314615de19c39754e52eb1a79c3ddb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    },
+    {
+      "sub": 4,
+      "arm": "varied",
+      "n": 294,
+      "counts": {
+        "hold": 294,
+        "five": 24,
+        "dense": 15
+      },
+      "snapshot": {
+        "capability": "1",
+        "scope": {
+          "world": "simulation",
+          "host": "hand.audit",
+          "clock": "sealed",
+          "epoch": 1,
+          "context": "12c8c529f47da7add7c52fe185b27bb67dd751e05f6fe0193db674bc2d64f92a"
+        },
+        "at_ns": "0",
+        "goal": {
+          "port": {
+            "interface": "review.hold",
+            "revision": "v1",
+            "mode": "offline",
+            "frame": "wave.01.right",
+            "unit": "indexed.simulation",
+            "result": "observed",
+            "on_loss": "unknown",
+            "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+          },
+          "kinds": [
+            "behavior"
+          ],
+          "period_ns": "1000000",
+          "within_ns": "0",
+          "limits": {
+            "minimum": [
+              "held_cases",
+              0,
+              294
+            ]
+          }
+        },
+        "offers": {
+          "hold": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.hold",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+            },
+            "entry": "audit.hold",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [
+              "hand.record"
+            ],
+            "requires": {}
+          },
+          "five": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.five",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "b3834ace400cd485979da6fda3344057751d32b9ed2f6325c1c74709bd650ef1"
+            },
+            "entry": "audit.five",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "dense": {
+            "kind": "behavior",
+            "port": {
+              "interface": "review.dense",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "6eecfbfc1fb3d914c614f38c9281a18cf8e8181b35993fa5a208b1ec725ded88"
+            },
+            "entry": "audit.dense",
+            "implementation": "79050a3142e11210692f414fb21128c71c4054155a150f1996358f98421f3057",
+            "selection": null,
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            },
+            "resources": [],
+            "requires": {
+              "grip": {
+                "port": {
+                  "interface": "review.hold",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "db6a158e6b0acb28aee70efa63f562375db383d8f90d2807cb9f118721f50d29"
+                },
+                "kinds": [
+                  "behavior"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {
+                  "minimum": [
+                    "held_cases",
+                    0,
+                    294
+                  ]
+                }
+              },
+              "pulse": {
+                "port": {
+                  "interface": "review.memory",
+                  "revision": "v1",
+                  "mode": "offline",
+                  "frame": "wave.01.right",
+                  "unit": "indexed.simulation",
+                  "result": "observed",
+                  "on_loss": "unknown",
+                  "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+                },
+                "kinds": [
+                  "memory"
+                ],
+                "period_ns": "1000000",
+                "within_ns": "0",
+                "limits": {}
+              }
+            }
+          },
+          "memory": {
+            "kind": "memory",
+            "port": {
+              "interface": "review.memory",
+              "revision": "v1",
+              "mode": "offline",
+              "frame": "wave.01.right",
+              "unit": "indexed.simulation",
+              "result": "observed",
+              "on_loss": "unknown",
+              "schema": "511082173fc00a1b70a0b63c4bf981fdd91598c09bc934e37fcd07ed95bcd51f"
+            },
+            "entry": "audit.memory",
+            "implementation": "942799a39c74e03a620e10be3fe338e332a57f1b6a4da0aec53d872f723beadb",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "calibration": null,
+            "period_ns": "1000000",
+            "delay_ns": "0",
+            "rated": {},
+            "resources": [],
+            "requires": {}
+          }
+        },
+        "checks": {
+          "hold": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                294
+              ]
+            }
+          },
+          "five": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "e40f307fa56979df913ea2acf2f265c51e66d3d80852953d48c559cb90289ac9",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                24
+              ]
+            }
+          },
+          "dense": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+            "selection": null,
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {
+              "minimum": [
+                "held_cases",
+                0,
+                15
+              ]
+            }
+          },
+          "memory": {
+            "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+            "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+            "selection": "3fe31f24f308ceb6a06760f4183ee555d54d29576e3703b2f324d75dcb5b929f",
+            "evidence": "c0556ee73a107f6d97b0850e50b0fde59b7dc9eeda3087324454ec694487852d",
+            "status": "pass",
+            "from_ns": "0",
+            "until_ns": "1",
+            "available": {}
+          }
+        },
+        "busy": [],
+        "budget": 16
+      },
+      "decisions": {
+        "hold": {
+          "request": "e366f4c4b9cb3b98c108f9f07ce7df559edb24cfd81cc2f243f9e81a0df9b340",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "b96614dfb5fcbd14ddb963798cf2470cc14381d44230d3a0bc952b7879140439",
+              "steps": [
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "556c2a2b65136bc680da3881283cdab271550ea340b6340be3dc6cf4a24a858f"
+          }
+        },
+        "five": {
+          "request": "5902d9f0b260de17c82cc1e6ce98e4db6a9b2ff127facdc5490032497b0df6eb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "dense": {
+          "request": "a7aa63a11f73e3594458fc1bb976e119a1c5f0a121fd2d480360e216b93ccece",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "measured": {
+          "request": "4131db0f703132497706d4054177a2179c5c11266bfb4e136ecf3e985a295e48",
+          "response": {
+            "error": null,
+            "reasons": [],
+            "plan": {
+              "capability": "1",
+              "scope": "f434a6780ea6e5d71177c3071902e57618b3f58aead05617033bc0e7bacbefa8",
+              "goal": "9c5a66e79c7663752c70328acb7d78ba833660d1c285c0da3d84b9aa2c47ac5f",
+              "steps": [
+                {
+                  "provider": "dense",
+                  "offer": "0a630b4becf8bfdaa263ad1637eb3a2846c10454511355b68ff38a85b3658dde",
+                  "proof": "708bf3015ef3210856b52d6493f605821f8173677c2ff61ce0b42933a0f5e51b"
+                },
+                {
+                  "provider": "hold",
+                  "offer": "f0979d425fdb531bc46e56dab4b2daf18836b4b29ed0816280da32739fb46b98",
+                  "proof": "bc172e4065537b81475ebe7e684bbbca790ecaebfbdf4d43818247b9d33c866b"
+                },
+                {
+                  "provider": "memory",
+                  "offer": "2c98b743945b0649503cb5808de3bb9df7f59661d219c1dae7915c47d87125b9",
+                  "proof": "d664ed0f783bd20951778668af3ea99d136cd0b9fef99679350a91b4653c9bef"
+                }
+              ],
+              "delay_ns": "0",
+              "until_ns": "1"
+            },
+            "plan_id": "35c4de9d1b438e09dad5a1737528778692fae5029b2d55e64ed0edf3bc9661f5"
+          }
+        },
+        "one_more": {
+          "request": "e623cc21b7f827b9dda9f4fa5f05991a78d88c7237b3b1059e8d773218eb87fb",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "limits"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "support_only": {
+          "request": "0b153a23ecfbe120696c6c3d2aa32e1995d47e1d99fb59ade50474d9413c2e12",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "missing"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "other_selection": {
+          "request": "11b1b4a82c128da0128ba14620e993ea52ad2c33a421b9ec2287a675c33826e7",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unselected"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "different_weights": {
+          "request": "f9fcdddc493a88bfb977dc4dd39a1e0ed97c7db2f682f76f2ec9cc3b36cfbd42",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "changed"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "expired": {
+          "request": "a4205e2ab044e1904937c34fd86e721b5814eb656258d7c2a06fc2ea95b4f2e0",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "expired"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "busy": {
+          "request": "32cd8ac166d9530c6adf550767dd606cb2f61cbe4f308cbd0097032df82ac6ac",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "busy"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        },
+        "no_review": {
+          "request": "e3f04f0ec3d46cc58b340f55aacb00786be21c96935ccc782df7c0505758d606",
+          "response": {
+            "error": "unavailable",
+            "reasons": [
+              "unchecked"
+            ],
+            "plan": null,
+            "plan_id": null
+          }
+        }
+      }
+    }
+  ]
+}

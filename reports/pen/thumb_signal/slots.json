@@ -1,0 +1,763 @@
+{
+  "plan": {
+    "version": "report-two.v1",
+    "scope": "634 preapproved simulation only, no controller adoption",
+    "training": "632, original options, 1 and 0.5 ms, equal weight per held start",
+    "slots": [
+      [
+        0,
+        10
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        20
+      ]
+    ],
+    "criterion": "all three offsets at both endpoints, issued and physically verified",
+    "previews_ms": [
+      -20,
+      0
+    ],
+    "seed": 27619,
+    "forest": {
+      "trees": 32,
+      "depth": 6,
+      "leaf": 8
+    },
+    "small": {
+      "trees": 4,
+      "depth": 3,
+      "leaf": 18
+    },
+    "bands": "strictly outside seed-held-out maximum score quantiles 0.2 and 0.8"
+  },
+  "n_development": 1433,
+  "fixed": 1,
+  "cuts": [
+    0.05859196875000003,
+    0.23299251250000014
+  ],
+  "n_middle": 1148,
+  "overlap": 720,
+  "fresh": {
+    "same_as_external": 216,
+    "no_signal": 36,
+    "writes": 382765
+  },
+  "sub": {
+    "1": {
+      "n": 353,
+      "any": 39,
+      "all": 8,
+      "by_pair": [
+        21,
+        25,
+        20
+      ],
+      "methods": {
+        "fixed": {
+          "versus_fixed": {
+            "n": 353,
+            "before": 25,
+            "after": 25,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            0,
+            353,
+            0
+          ],
+          "reassigned_expectation": 25.0,
+          "lost_any": 0,
+          "new_limit": 0,
+          "limit": 5,
+          "unknown": 0,
+          "early_three": 45,
+          "late_three": 45,
+          "suggested_ms": [
+            1765,
+            5295
+          ],
+          "estimated": 0.138172,
+          "actual": 0.070822,
+          "brier": 0.070342,
+          "brier_frequency": 0.070342,
+          "with_midpoint": 16,
+          "all_eleven": 9,
+          "lost_at_midpoint": 9,
+          "lost_inside": 7
+        },
+        "full": {
+          "versus_fixed": {
+            "n": 353,
+            "before": 25,
+            "after": 26,
+            "wins": 7,
+            "losses": 6,
+            "pp": 0.2833,
+            "lower": -1.6997,
+            "upper": 2.2663,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            80,
+            197,
+            76
+          ],
+          "reassigned_expectation": 23.017,
+          "lost_any": 52,
+          "new_limit": 0,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 47,
+          "late_three": 45,
+          "suggested_ms": [
+            1745,
+            5275
+          ],
+          "estimated": 0.086601,
+          "actual": 0.073654,
+          "brier": 0.066315,
+          "brier_frequency": 0.071894,
+          "with_midpoint": 15,
+          "all_eleven": 8,
+          "lost_at_midpoint": 11,
+          "lost_inside": 7
+        },
+        "image": {
+          "versus_fixed": {
+            "n": 353,
+            "before": 25,
+            "after": 27,
+            "wins": 8,
+            "losses": 6,
+            "pp": 0.5666,
+            "lower": -1.4164,
+            "upper": 2.5496,
+            "p": 0.79052734375,
+            "holm": ""
+          },
+          "chosen": [
+            59,
+            203,
+            91
+          ],
+          "reassigned_expectation": 23.042,
+          "lost_any": 52,
+          "new_limit": 0,
+          "limit": 2,
+          "unknown": 0,
+          "early_three": 51,
+          "late_three": 43,
+          "suggested_ms": [
+            1925,
+            5455
+          ],
+          "estimated": 0.13392,
+          "actual": 0.076487,
+          "brier": 0.074138,
+          "brier_frequency": 0.074007
+        },
+        "tiny": {
+          "versus_fixed": {
+            "n": 353,
+            "before": 25,
+            "after": 24,
+            "wins": 4,
+            "losses": 5,
+            "pp": -0.2833,
+            "lower": -1.983,
+            "upper": 1.4164,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            100,
+            216,
+            37
+          ],
+          "reassigned_expectation": 23.343,
+          "lost_any": 51,
+          "new_limit": 0,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 43,
+          "late_three": 43,
+          "suggested_ms": [
+            1450,
+            4980
+          ],
+          "estimated": 0.090951,
+          "actual": 0.067989,
+          "brier": 0.063124,
+          "brier_frequency": 0.067626
+        },
+        "at_release": {
+          "versus_fixed": {
+            "n": 353,
+            "before": 25,
+            "after": 26,
+            "wins": 6,
+            "losses": 5,
+            "pp": 0.2833,
+            "lower": -1.4164,
+            "upper": 1.983,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            46,
+            224,
+            83
+          ],
+          "reassigned_expectation": 23.303,
+          "lost_any": 44,
+          "new_limit": 0,
+          "limit": 4,
+          "unknown": 0,
+          "early_three": 51,
+          "late_three": 45,
+          "suggested_ms": [
+            1950,
+            5480
+          ],
+          "estimated": 0.110613,
+          "actual": 0.073654,
+          "brier": 0.068155,
+          "brier_frequency": 0.072084
+        }
+      },
+      "confidence": {
+        "low": {
+          "n": 112,
+          "predicted": 0.034904,
+          "rate": 0.008929,
+          "passed": 1,
+          "failed": 111,
+          "fixed_passed": 1,
+          "missed_alternative": 0,
+          "no_pair": 111
+        },
+        "middle": {
+          "n": 241,
+          "predicted": 0.110626,
+          "rate": 0.103734,
+          "passed": 25,
+          "failed": 216,
+          "fixed_passed": 24,
+          "missed_alternative": 13,
+          "no_pair": 203
+        },
+        "high": {
+          "n": 0,
+          "predicted": null,
+          "rate": null,
+          "passed": 0,
+          "failed": 0,
+          "fixed_passed": 0,
+          "missed_alternative": 0,
+          "no_pair": 0
+        }
+      },
+      "eleven": {
+        "n": 353,
+        "before": 9,
+        "after": 8,
+        "wins": 1,
+        "losses": 2,
+        "pp": -0.2833,
+        "lower": -1.4164,
+        "upper": 0.5666,
+        "p": 1.0,
+        "holm": ""
+      }
+    },
+    "2": {
+      "n": 322,
+      "any": 91,
+      "all": 39,
+      "by_pair": [
+        64,
+        68,
+        61
+      ],
+      "methods": {
+        "fixed": {
+          "versus_fixed": {
+            "n": 322,
+            "before": 68,
+            "after": 68,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            0,
+            322,
+            0
+          ],
+          "reassigned_expectation": 68.0,
+          "lost_any": 0,
+          "new_limit": 0,
+          "limit": 1,
+          "unknown": 0,
+          "early_three": 116,
+          "late_three": 95,
+          "suggested_ms": [
+            1610,
+            4830
+          ],
+          "estimated": 0.138172,
+          "actual": 0.21118,
+          "brier": 0.171913,
+          "brier_frequency": 0.171913,
+          "with_midpoint": 57,
+          "all_eleven": 42,
+          "lost_at_midpoint": 11,
+          "lost_inside": 15
+        },
+        "full": {
+          "versus_fixed": {
+            "n": 322,
+            "before": 68,
+            "after": 62,
+            "wins": 6,
+            "losses": 12,
+            "pp": -1.8634,
+            "lower": -4.3478,
+            "upper": 0.6211,
+            "p": 0.237884521484375,
+            "holm": ""
+          },
+          "chosen": [
+            19,
+            209,
+            94
+          ],
+          "reassigned_expectation": 65.72,
+          "lost_any": 41,
+          "new_limit": 0,
+          "limit": 1,
+          "unknown": 0,
+          "early_three": 101,
+          "late_three": 100,
+          "suggested_ms": [
+            1985,
+            5205
+          ],
+          "estimated": 0.190969,
+          "actual": 0.192547,
+          "brier": 0.14208,
+          "brier_frequency": 0.15937,
+          "with_midpoint": 52,
+          "all_eleven": 41,
+          "lost_at_midpoint": 10,
+          "lost_inside": 11
+        },
+        "image": {
+          "versus_fixed": {
+            "n": 322,
+            "before": 68,
+            "after": 68,
+            "wins": 8,
+            "losses": 8,
+            "pp": 0.0,
+            "lower": -2.4845,
+            "upper": 2.4845,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            61,
+            173,
+            88
+          ],
+          "reassigned_expectation": 65.329,
+          "lost_any": 55,
+          "new_limit": 2,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 113,
+          "late_three": 98,
+          "suggested_ms": [
+            1745,
+            4965
+          ],
+          "estimated": 0.141587,
+          "actual": 0.21118,
+          "brier": 0.159001,
+          "brier_frequency": 0.173228
+        },
+        "tiny": {
+          "versus_fixed": {
+            "n": 322,
+            "before": 68,
+            "after": 64,
+            "wins": 3,
+            "losses": 7,
+            "pp": -1.2422,
+            "lower": -3.1056,
+            "upper": 0.6211,
+            "p": 0.34375,
+            "holm": ""
+          },
+          "chosen": [
+            12,
+            251,
+            59
+          ],
+          "reassigned_expectation": 66.568,
+          "lost_any": 25,
+          "new_limit": 0,
+          "limit": 1,
+          "unknown": 0,
+          "early_three": 114,
+          "late_three": 95,
+          "suggested_ms": [
+            1845,
+            5065
+          ],
+          "estimated": 0.179026,
+          "actual": 0.198758,
+          "brier": 0.147994,
+          "brier_frequency": 0.1637
+        },
+        "at_release": {
+          "versus_fixed": {
+            "n": 322,
+            "before": 68,
+            "after": 66,
+            "wins": 7,
+            "losses": 9,
+            "pp": -0.6211,
+            "lower": -3.1056,
+            "upper": 1.8634,
+            "p": 0.803619384765625,
+            "holm": ""
+          },
+          "chosen": [
+            33,
+            180,
+            109
+          ],
+          "reassigned_expectation": 65.22,
+          "lost_any": 60,
+          "new_limit": 1,
+          "limit": 2,
+          "unknown": 0,
+          "early_three": 104,
+          "late_three": 98,
+          "suggested_ms": [
+            1990,
+            5210
+          ],
+          "estimated": 0.161199,
+          "actual": 0.204969,
+          "brier": 0.152286,
+          "brier_frequency": 0.167902
+        }
+      },
+      "confidence": {
+        "low": {
+          "n": 44,
+          "predicted": 0.040448,
+          "rate": 0.045455,
+          "passed": 2,
+          "failed": 42,
+          "fixed_passed": 2,
+          "missed_alternative": 0,
+          "no_pair": 42
+        },
+        "middle": {
+          "n": 164,
+          "predicted": 0.164271,
+          "rate": 0.152439,
+          "passed": 25,
+          "failed": 139,
+          "fixed_passed": 31,
+          "missed_alternative": 16,
+          "no_pair": 123
+        },
+        "high": {
+          "n": 114,
+          "predicted": 0.287472,
+          "rate": 0.307018,
+          "passed": 35,
+          "failed": 79,
+          "fixed_passed": 35,
+          "missed_alternative": 13,
+          "no_pair": 66
+        }
+      },
+      "eleven": {
+        "n": 322,
+        "before": 42,
+        "after": 41,
+        "wins": 2,
+        "losses": 3,
+        "pp": -0.3106,
+        "lower": -1.5528,
+        "upper": 0.9317,
+        "p": 1.0,
+        "holm": ""
+      }
+    },
+    "4": {
+      "n": 294,
+      "any": 70,
+      "all": 24,
+      "by_pair": [
+        45,
+        46,
+        50
+      ],
+      "methods": {
+        "fixed": {
+          "versus_fixed": {
+            "n": 294,
+            "before": 46,
+            "after": 46,
+            "wins": 0,
+            "losses": 0,
+            "pp": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            0,
+            294,
+            0
+          ],
+          "reassigned_expectation": 46.0,
+          "lost_any": 0,
+          "new_limit": 0,
+          "limit": 2,
+          "unknown": 0,
+          "early_three": 77,
+          "late_three": 78,
+          "suggested_ms": [
+            1470,
+            4410
+          ],
+          "estimated": 0.138172,
+          "actual": 0.156463,
+          "brier": 0.132317,
+          "brier_frequency": 0.132317,
+          "with_midpoint": 41,
+          "all_eleven": 30,
+          "lost_at_midpoint": 5,
+          "lost_inside": 11
+        },
+        "full": {
+          "versus_fixed": {
+            "n": 294,
+            "before": 46,
+            "after": 52,
+            "wins": 8,
+            "losses": 2,
+            "pp": 2.0408,
+            "lower": 0.0,
+            "upper": 4.4218,
+            "p": 0.109375,
+            "holm": ""
+          },
+          "chosen": [
+            18,
+            203,
+            73
+          ],
+          "reassigned_expectation": 46.932,
+          "lost_any": 23,
+          "new_limit": 2,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 80,
+          "late_three": 83,
+          "suggested_ms": [
+            1745,
+            4685
+          ],
+          "estimated": 0.203006,
+          "actual": 0.176871,
+          "brier": 0.135559,
+          "brier_frequency": 0.147589,
+          "with_midpoint": 42,
+          "all_eleven": 32,
+          "lost_at_midpoint": 10,
+          "lost_inside": 10
+        },
+        "image": {
+          "versus_fixed": {
+            "n": 294,
+            "before": 46,
+            "after": 47,
+            "wins": 8,
+            "losses": 7,
+            "pp": 0.3401,
+            "lower": -2.381,
+            "upper": 3.0612,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            54,
+            160,
+            80
+          ],
+          "reassigned_expectation": 46.905,
+          "lost_any": 45,
+          "new_limit": 0,
+          "limit": 2,
+          "unknown": 0,
+          "early_three": 78,
+          "late_three": 77,
+          "suggested_ms": [
+            1600,
+            4540
+          ],
+          "estimated": 0.14426,
+          "actual": 0.159864,
+          "brier": 0.132114,
+          "brier_frequency": 0.135196
+        },
+        "tiny": {
+          "versus_fixed": {
+            "n": 294,
+            "before": 46,
+            "after": 47,
+            "wins": 4,
+            "losses": 3,
+            "pp": 0.3401,
+            "lower": -1.3605,
+            "upper": 2.0408,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            11,
+            244,
+            39
+          ],
+          "reassigned_expectation": 46.493,
+          "lost_any": 20,
+          "new_limit": 1,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 76,
+          "late_three": 79,
+          "suggested_ms": [
+            1610,
+            4550
+          ],
+          "estimated": 0.196209,
+          "actual": 0.159864,
+          "brier": 0.130558,
+          "brier_frequency": 0.134866
+        },
+        "at_release": {
+          "versus_fixed": {
+            "n": 294,
+            "before": 46,
+            "after": 47,
+            "wins": 6,
+            "losses": 5,
+            "pp": 0.3401,
+            "lower": -2.0408,
+            "upper": 2.7211,
+            "p": 1.0,
+            "holm": ""
+          },
+          "chosen": [
+            28,
+            160,
+            106
+          ],
+          "reassigned_expectation": 47.347,
+          "lost_any": 47,
+          "new_limit": 1,
+          "limit": 3,
+          "unknown": 0,
+          "early_three": 74,
+          "late_three": 77,
+          "suggested_ms": [
+            1860,
+            4800
+          ],
+          "estimated": 0.172269,
+          "actual": 0.159864,
+          "brier": 0.122975,
+          "brier_frequency": 0.135313
+        }
+      },
+      "confidence": {
+        "low": {
+          "n": 24,
+          "predicted": 0.043351,
+          "rate": 0.0,
+          "passed": 0,
+          "failed": 24,
+          "fixed_passed": 0,
+          "missed_alternative": 0,
+          "no_pair": 24
+        },
+        "middle": {
+          "n": 158,
+          "predicted": 0.163755,
+          "rate": 0.107595,
+          "passed": 17,
+          "failed": 141,
+          "fixed_passed": 18,
+          "missed_alternative": 12,
+          "no_pair": 129
+        },
+        "high": {
+          "n": 112,
+          "predicted": 0.292589,
+          "rate": 0.3125,
+          "passed": 35,
+          "failed": 77,
+          "fixed_passed": 28,
+          "missed_alternative": 6,
+          "no_pair": 71
+        }
+      },
+      "eleven": {
+        "n": 294,
+        "before": 30,
+        "after": 32,
+        "wins": 2,
+        "losses": 0,
+        "pp": 0.6803,
+        "lower": 0.0,
+        "upper": 1.7007,
+        "p": 0.5,
+        "holm": ""
+      }
+    }
+  },
+  "hashes": {
+    "cues.npz": "95247168d643ba4b37c7ed0438a19a5e0bf4cbc1144f5cd2204bdf8b353a3a67",
+    "inner.npz": "5ada39cb185ffb93403fbdea03d310bb80279a13e40c07033f10ba7cb1b33ffc",
+    "offer.json": "2b956f3858e37c5e99505c7e5dce7d6eb0582930bde038114d502262ca019893",
+    "intermediate.npz": "560993148a907385d673376c6c5e7befc60f02fa80516a46775b6ce0ef08d5b7",
+    "slot_live.csv": "ad85454002027b8ede36b7c1fbf2f2a500781fe3aec944ff5e9d9c7a73232205",
+    "live.csv": "761b85a55e7bc66723f039832c0fc9fcf30b2b765b8ba5e98ae71a77f093d954"
+  }
+}

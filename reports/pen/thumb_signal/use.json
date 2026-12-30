@@ -1,0 +1,33 @@
+{
+  "framework": "5799c4bb3d83c341eb3f3144d5fffab7b86b0bb4",
+  "protocol": "f58bbd0e96119b7b6fbc203dc8cec2d3dd7fe15f",
+  "records": 102,
+  "first_written": 78,
+  "counts": {
+    "normal": 72,
+    "old_cue": 6,
+    "load_unknown": 6,
+    "no_bound": 6,
+    "one_tick": 6,
+    "withdraw": 6
+  },
+  "normal_completed": 39,
+  "matched_full_runs": 72,
+  "replayed_first_image": true,
+  "deadline": "simulation tick, not wall time",
+  "gate_sha256": "26cdc8e7c8eacaa21e604a0153665c752a7ca0b0672b30edee632ae5aa2ea4a8",
+  "first_reason": {
+    "normal": "ok",
+    "old_cue": "stale",
+    "load_unknown": "unproved",
+    "no_bound": "unbounded",
+    "one_tick": "expired",
+    "withdraw": "ok"
+  },
+  "inputs": {
+    "slot_live.csv": "ad85454002027b8ede36b7c1fbf2f2a500781fe3aec944ff5e9d9c7a73232205",
+    "offer.json": "2b956f3858e37c5e99505c7e5dce7d6eb0582930bde038114d502262ca019893",
+    "camera.json": "6e3f1e627314bb5507b35614f63051cc678d874380d53fd4c3ba6b2e969969b7"
+  },
+  "records_sha256": "259c5a11965babf4de0a7af106004523e9a2aa97eb5ecbf5984d2e970477a078"
+}
